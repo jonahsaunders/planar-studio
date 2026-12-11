@@ -6,6 +6,7 @@ import { mountModal } from './modal-focus.js';
 import { LineChart, legendFor } from './charts.js';
 import { Viewport } from './canvas.js';
 import { artwork, track, bounds } from '../engine/artwork.js';
+import { impedancePlots, heatPanel } from './evidence.js';
 import { placementClearance } from '../engine/boardcheck.js';
 import { placementArtwork } from '../engine/transformer-handoff.js';
 import { mapPlacementNets } from '../engine/placement-nets.js';
@@ -286,6 +287,11 @@ export function openDesignTools(host, initial = 'optimize') {
       chart(body, x, series, metric === 'Z' ? '|Z| Ω' : 'S21 dB', true, 'Measured versus simulated');
       if (kind() === 'filter' && data.rows.some((p) => p.s11db != null)) chart(body, x, [{ name: 'Simulated S11', values: r.response.s11db }, { name: 'Measured S11', values: measurementValues(data, 's11db', x), dash: [4, 3] }], 'S11 dB');
       if (!measurementValues(data, metric, x).some(Number.isFinite)) body.append(note(`No ${metric} data overlaps this sweep. Adjust the frequency range or import a matching measurement.`));
+    }
+    if (kind() === 'inductor') impedancePlots(body,analysisConfig(),r,data,chart,exportReport);
+    if (activeRecord?.conditions?.role === 'held-out') {
+      body.append(note('This sample is held out for evaluation. Fit a separate development sample.'));
+      return;
     }
     if (kind() === 'filter' && !DISTRIBUTED.includes(config().family)) { body.append(note('Parameter fitting currently supports coils and distributed filters. The imported overlay works for all filter families.')); return; }
     body.append(el('h3', { text: 'Fit selected parameters' }), note('Bounded least-squares fit. A fitted material value can also absorb fixture or model error; it is not a unique material measurement. The original prediction is retained.'));
@@ -597,7 +603,7 @@ export function openDesignTools(host, initial = 'optimize') {
   }
   const studyApi = { body, config, host, settings, form, field, select, button, runButton, run, output, note, chart, status,
     exportReport, changed, pruneViews };
-  const renderers = { optimize, measurements, coupling, tolerance, tune, field: fieldTool, board, rotor,
+  const renderers = { heat:()=>heatPanel(host,body,exportReport), optimize, measurements, coupling, tolerance, tune, field: fieldTool, board, rotor,
     ...motorStudies(studyApi), ...stepperStudies(studyApi) };
   function render(id) {
     stop(); clearViews(); body.replaceChildren(); active = id;
@@ -610,7 +616,7 @@ export function openDesignTools(host, initial = 'optimize') {
     }
     try { renderers[id](); } catch (e) { status.textContent = e.message; }
   }
-  const tabs = kind() === 'motor' ? [...TABS, ...MOTOR_TABS, ...(config().motorFamily === 'stepper' ? STEPPER_TABS : [])] : TABS;
+  const tabs = kind() === 'motor' ? [...TABS, ...MOTOR_TABS, ...(config().motorFamily === 'stepper' ? STEPPER_TABS : [])] : kind()==='inductor' ? [...TABS,['heat','Copper loss']] : TABS;
   for (const [id, label] of tabs) { const b = button(label, () => render(id)); b.dataset.tool = id; nav.append(b); }
   render(initial);
 }

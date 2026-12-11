@@ -12,6 +12,7 @@
    they are approximations.
    ========================================================================= */
 
+import { modelEvidence } from './engine/evidence.js';
 import { workflow } from './ui/workflow.js';
 import { designFile, portableConfig, readDesign } from './engine/design-file.js';
 import * as bridge from './bridge.js';
@@ -401,6 +402,9 @@ function renderSide(res) {
 
   const preview=ws.preview?.(cfg(),res,api);
   if(preview && app.ws==='transformer')host.append(preview);
+  const effective = app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : cfg();
+  const evidence = modelEvidence(app.ws,cfg(),res,effective);
+  host.append(el('div',{class:'model-evidence'},evidence.map(text=>el('span',{text}))));
   const tilesData = ws.tiles(cfg(), res);
   if (tilesData.length) {
     const grid = el('div', { class: 'tiles' });
@@ -418,7 +422,6 @@ function renderSide(res) {
       noteList(notes)));
   }
 
-  const effective = app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : cfg();
   const chartSpecs = withMeasurements(ws.charts(cfg(), res), cfg(), app.ws, effective);
   if (chartSpecs.length) {
     const sec = el('div', { class: 'side-section' }, el('h3', { text: 'Response' }));
