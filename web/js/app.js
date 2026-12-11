@@ -42,7 +42,10 @@ import * as wsFilter from './ws/filter.js';
 import * as wsAntenna from './ws/antenna.js';
 import * as wsTransformer from './ws/transformer.js';
 
-const WORKSPACES = { inductor: wsInductor, motor: wsMotor, filter: wsFilter, antenna: wsAntenna, transformer: wsTransformer };
+import { desktop,thumbnail } from './ui/desktop.js';
+import { geometry } from './engine/scene.js';
+import { instruments } from './ws/instruments.js';
+const WORKSPACES = { ...instruments, inductor: wsInductor, motor: wsMotor, filter: wsFilter, antenna: wsAntenna, transformer: wsTransformer };
 const newDesignId = () => crypto.randomUUID();
 
 /* ------------------------------------------------------------------ state */
@@ -50,13 +53,14 @@ const newDesignId = () => crypto.randomUUID();
 const app = {
   ws: 'inductor',
   configs: {
+    ...Object.fromEntries(Object.entries(instruments).map(([key,w])=>[key,w.defaults()])),
     inductor: wsInductor.defaults(),
     motor: wsMotor.defaults(),
     filter: wsFilter.defaults(),
     antenna: wsAntenna.defaults(),
     transformer: wsTransformer.defaults(),
   },
-  names: { inductor: 'L1', motor: 'M1', filter: 'FL1', antenna: 'ANT1', transformer: 'T1' },
+  names: { ...Object.fromEntries(Object.entries(instruments).map(([key,w])=>[key,w.prefix])), inductor: 'L1', motor: 'M1', filter: 'FL1', antenna: 'ANT1', transformer: 'T1' },
   designIds: Object.fromEntries(Object.keys(WORKSPACES).map(kind => [kind, newDesignId()])),
   result: null,
   panel: null,
@@ -173,6 +177,7 @@ function runCompute(quick) {
     res = ws.compute(cfg(), environment(), { quick });
   } catch (err) {
     app.result = null;
+    studio?.clear();
     syncKiCadActions();
     app.view.setArtwork(null, []);
     app.view.setHandles([]);
@@ -201,6 +206,7 @@ function runCompute(quick) {
     scheduleFull();
   } else {
     renderSide(res);
+    studio?.update({kind:app.ws,c:cfg(),r:res,board:designBoard()});
     for(const key of ['_verification','_terminals'])app.panel.fields.get(key)?.set?.();
   }
   return true;
@@ -311,12 +317,13 @@ function reconcile(key, value) {
     || motorLayoutChanged) app.fitPending = true;
 }
 
-let stopWorkflow;
+let stopWorkflow, studio;
 function renderRail() {
   stopWorkflow?.();
   api.reviewHost?.dispose?.();api.reviewHost=null;api.overviewHost=null;
   document.getElementById('transformer-page')?.remove();
   $('app').dataset.workspace=app.ws;
+  studio?.workspace();
   history();
   app.panel = new Panel($('rail'), cfg(), (key, value) => {
     reconcile(key, value);
@@ -482,7 +489,7 @@ function currentArtwork() {
 }
 
 function showDesignTools(tab = 'optimize') {
-  if (['antenna', 'transformer'].includes(app.ws)) tab = 'board';
+  if (instruments[app.ws] || ['antenna', 'transformer'].includes(app.ws)) tab = 'board';
   clearTimeout(fullTimer);
   if (quickTimer) { cancelAnimationFrame(quickTimer); quickTimer = 0; }
   if (!runCompute(false)) return;
@@ -699,6 +706,10 @@ function openExport() {
     grid.append(card);
   }
   const buttons = [{label:'Close',onClick:close=>close()}];
+  if(app.ws==='wireless')buttons.unshift({label:'Receiver board',onClick:async close=>{
+    await bridge.saveFile('RX1.kicad_pcb',exportKicadPcb(app.result.receiver,{boardThickness:cfg().boardT,tolerance:cfg().tolerance}));
+    close();
+  }});
   if ((app.ws==='inductor' && (cfg().layers===1 || cfg().connection==='series'))
       || (app.ws==='antenna' && cfg().family==='patch')) {
     const label=app.ws==='antenna'?'openEMS':cfg().layers===1 && cfg().shape==='circle' && !cfg().obstacleEnabled && Number.isInteger(app.result.coil.spiral.turnsUsed) ? 'FastHenry + FEMM':'FastHenry';
@@ -894,7 +905,8 @@ async function editSelection() {
   } catch (err) { toast(err.message, 'warn'); }
 }
 
-async function openDesignPicker() {
+async function openDesignPicker(dashboard=false) {
+  dashboard=dashboard===true;
   let designs = [];
   try {
     designs = (await bridge.api.listDesigns()).designs || [];
@@ -902,11 +914,12 @@ async function openDesignPicker() {
     toast(`Could not read the design library. ${err.message}`, 'error');
     return;
   }
-  if (!designs.length) {
+  if (!dashboard&&!designs.length) {
     toast('No saved designs yet.', 'info');
     return;
   }
-  const list = el('div', { style: 'display:flex; flex-direction:column; gap:6px' });
+  const list = el('div', dashboard?{class:'project-grid'}:{ style: 'display:flex; flex-direction:column; gap:6px' });
+  if(!designs.length)list.append(el('p',{text:'Use Save in Designs to add the current project here.'}));
   const fallback = app.ws;
   let loading = false;
   for (const d of designs) {
@@ -931,8 +944,19 @@ async function openDesignPicker() {
       }
     });
     list.append(row);
+    if(dashboard)requestAnimationFrame(async()=>{
+      if(!row.isConnected)return;
+      try {
+        const entry=prepareDesign(await bridge.api.loadDesign(d.id),d.kind);
+        const r=WORKSPACES[entry.kind].compute(entry.config,{}, {quick:true});
+        if(row.isConnected)row.prepend(thumbnail(r.art));
+      }catch { /* Older projects retain their name even without a preview. */ }
+    });
   }
-  const { close } = modal('Open a design', list, [{ label: 'Close', onClick: (c) => c() }]);
+  const {close,box}=modal(dashboard?'Projects':'Open a design',list,[
+    ...(dashboard?[{label:'Starter projects',onClick:c=>{c();openStarterProjects();}},{label:'Import…',onClick:c=>{c();importDesignJson();}},
+      {label:'Save current',onClick:c=>{c();saveDesign();}}]:[]),{label:'Close',onClick:c=>c()}]);
+  if(dashboard)box.classList.add('studio-modal');
 }
 
 /* ------------------------------------------------------------ link state */
@@ -1013,6 +1037,14 @@ function adoptBoard(ctx) {
 /* ------------------------------------------------------------------ boot */
 
 function wireChrome() {
+  studio=desktop({
+    kind:()=>app.ws, workspaces:WORKSPACES, modal,change:switchWorkspace, projects:()=>openDesignPicker(true),
+    windings:()=>api.navigateTransformer('windings'),
+    simulation:()=>openExport(),review:()=>showDesignTools('board'),
+    actions:{'Save current design':saveDesign,'Save a copy':saveDesignCopy,'Import design JSON':importDesignJson,
+      'Fabrication profiles':openFabrication,'Edit KiCad selection':editSelection,'Fit layout':()=>$('t-fit').click(),
+      'Toggle analysis':()=>$('t-side').click(),'Toggle parameters':()=>$('t-rail').click()},
+  });
   document.querySelectorAll('.tab').forEach((t) => {
     t.addEventListener('click', () => switchWorkspace(t.dataset.ws));
   });

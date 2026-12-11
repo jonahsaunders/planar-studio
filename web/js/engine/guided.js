@@ -18,7 +18,7 @@ const supported = {
 };
 
 export function requirements(kind, c) {
-  if (!supported[kind](c)) return [];
+  if (!supported[kind]?.(c)) return [];
   const band = ['bandpass', 'bandstop'].includes(c.band);
   const fields = {
     inductor: [['target','Inductance (µH)',c.starterProject==='inductor' ? .88 : 10], ['freq','Frequency (Hz)',c.freq], ['current','RMS current (A)',c.current]],

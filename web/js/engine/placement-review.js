@@ -29,7 +29,7 @@ export function buildPlacementReview(kind, config, result, snapshot) {
     checked.issues.push({ type: 'net', message: 'Map the reference plane to an existing KiCad net.' });
     checked.ready = false;
   }
-  if (kind === 'filter' || kind === 'motor') {
+  if (['filter','motor','position','transmission','current'].includes(kind)) {
     const assigned = groups.filter(group => group.net).map(group => group.net);
     if (new Set(assigned).size !== assigned.length) {
       checked.issues.push({ type: 'net', message: 'Assign different destination nets to the separate conductor groups.' });

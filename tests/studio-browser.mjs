@@ -1,0 +1,66 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import fs from 'node:fs';
+import os from 'node:os';
+
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+
+function startServer(state) {
+  return new Promise((resolve, reject) => {
+    const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+    const proc = spawn(python, ['ipc_entry.py', '--print-url'], { cwd: ROOT, env: { ...process.env, PLANAR_STUDIO_HOME: state } });
+    let buf = '';
+    const timer = setTimeout(() => reject(new Error('server did not print a URL')), 12000);
+    proc.stdout.on('data', (d) => {
+      buf += d.toString();
+      const m = buf.match(/https?:\/\/\S+/);
+      if (m) { clearTimeout(timer); resolve({ proc, url: m[0] }); }
+    });
+    proc.stderr.on('data', (d) => process.env.VERBOSE && process.stderr.write(d));
+    proc.on('error', reject);
+  });
+}
+
+
+import assert from 'node:assert/strict';
+const state=fs.mkdtempSync(path.join(os.tmpdir(),'studio-ci-'));
+const {proc,url}=await startServer(state);
+const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM||undefined,args:['--enable-unsafe-swiftshader']});
+try{
+  const p=await browser.newPage({viewport:{width:1440,height:900}});
+  const errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  p.setDefaultTimeout(12000);
+  await p.goto(url);
+  const solve=()=>p.waitForFunction(()=>document.querySelector('#side .tile')&&document.querySelector('#st-solve').textContent.includes(' ms'));
+  const mode=name=>p.locator('.view-switch').getByText(name,{exact:true}).click();
+  await solve();
+  await p.locator('#btn-theme').click();
+  await p.locator('#btn-theme').click();
+  await mode('3D');
+  await p.getByLabel('Explode',{exact:true}).waitFor();
+  assert.ok(await p.locator('.scene canvas:visible').evaluate(c=>c.width>200));
+  fs.mkdirSync('dist',{recursive:true});
+  await p.screenshot({path:'dist/scene.png'});
+  await mode('Section');await p.getByLabel('Section Y').waitFor();
+  await mode('Fields');await p.getByText(/projected field lines/).waitFor();
+  await mode('Layout');
+  for(const id of ['wireless','current','position','transmission','heater']){
+    await p.selectOption('#more-ws',id);
+    await solve();
+    assert.equal(await p.locator('#app').getAttribute('data-workspace'),id);
+    assert.ok(await p.locator('#side .tile').count()>=4);
+    await p.click('#btn-export');
+    await p.locator('.export-card').first().waitFor();
+    await p.keyboard.press('Escape');
+  }
+  await p.keyboard.press('Control+k');await p.getByRole('searchbox').fill('Open Inductor');
+  await p.keyboard.press('Enter');await solve();
+  assert.equal(await p.locator('[aria-modal=true]').count(),0);
+  await p.setViewportSize({width:1120,height:760});
+  await p.screenshot({path:'dist/layout.png'});
+  assert.deepEqual(errors,[]);
+  console.log('Studio views and five instrument workspaces passed.');
+} finally {await browser.close();proc.kill();}

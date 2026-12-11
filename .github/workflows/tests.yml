@@ -76,7 +76,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        script: ['test:ui', 'test:creators:browser', 'test:design-layout:browser', 'test:browser', 'test:filter:browser']
+        script: ['test:studio', 'test:ui', 'test:creators:browser', 'test:design-layout:browser', 'test:browser', 'test:filter:browser']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

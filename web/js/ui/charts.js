@@ -71,6 +71,7 @@ function siLabel(v, digits = 3) {
  *   markers:[{x, label, color?}]     vertical reference lines
  *   bands:  [{from, to, color?}]     shaded x ranges
  */
+const linked=new Set();
 export class LineChart {
   constructor(canvas, spec = {}) {
     this.canvas = canvas;
@@ -79,11 +80,27 @@ export class LineChart {
     this.hoverIndex = -1;
     this._raf = 0;
     this._bind();
+    linked.add(this);
   }
 
   setSpec(spec) { this.spec = spec; this.draw(); }
 
-  destroy() { this._observer?.disconnect(); cancelAnimationFrame(this._raf); this._raf = 0; }
+  syncCursor(index) {
+    const {values,label}=this.spec.x;
+    for(const other of linked){
+      if(other===this||other.spec.x.label!==label||!label||other.canvas.closest('.modal')!==this.canvas.closest('.modal'))continue;
+      const a=other.spec.x.values,f=values[index];
+      let i=-1;
+      if(index>=0&&f>=a[0]&&f<=a.at(-1)){
+        let lo=0,hi=a.length-1;
+        while(hi-lo>1){const m=(lo+hi)>>1;if(a[m]<f)lo=m;else hi=m;}
+        i=Math.abs(f-a[lo])<Math.abs(f-a[hi])?lo:hi;
+      }
+      other.hoverIndex=i;other.draw();
+    }
+  }
+
+  destroy() { linked.delete(this);this._observer?.disconnect(); cancelAnimationFrame(this._raf); this._raf = 0; }
 
   _bind() {
     const c = this.canvas;
@@ -91,9 +108,9 @@ export class LineChart {
       const r = c.getBoundingClientRect();
       const px = e.clientX - r.left;
       const idx = this._indexAt(px, r.width);
-      if (idx !== this.hoverIndex) { this.hoverIndex = idx; this.draw(); }
+      if (idx !== this.hoverIndex) { this.hoverIndex = idx; this.syncCursor(idx);this.draw(); }
     });
-    c.addEventListener('pointerleave', () => { this.hoverIndex = -1; this.draw(); });
+    c.addEventListener('pointerleave', () => { this.hoverIndex = -1;this.syncCursor(-1); this.draw(); });
     const ro = this._observer = new ResizeObserver(() => this.draw());
     ro.observe(c);
   }

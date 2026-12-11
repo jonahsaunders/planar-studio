@@ -11,7 +11,7 @@ export function modelEvidence(kind,c,r,effective=c) {
     transformer:r.model || 'Winding and load model',
     motor:'Estimated performance · specified field and drive assumptions',
   };
-  const lines = [labels[kind]];
+  const lines = [labels[kind] || r.model || 'Analytical estimate'];
   if (r.extractedResponse) lines.push('External extraction available for comparison');
   if (c.measurementFit) lines.push(hasStaleFit(c,effective) ? 'Calibration out of date' : 'Fitted model inputs');
   if (c.calibration) lines.push('Transformer calibration record attached · check revision in Verify');

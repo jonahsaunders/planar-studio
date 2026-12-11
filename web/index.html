@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/transformer.css">
 <link rel="stylesheet" href="css/workflow.css">
+<link rel="stylesheet" href="css/studio.css">
 </head>
 <body data-token="__PLANAR_TOKEN__" data-version="__PLANAR_VERSION__">
 
@@ -24,6 +25,7 @@
       <span>Planar Studio<span class="sub" id="version"></span></span>
     </div>
 
+    <div class="command-row">
     <nav class="tabs" role="tablist" aria-label="Workspace">
       <button class="tab" role="tab" data-ws="inductor" aria-selected="true">Inductor</button>
       <button class="tab" role="tab" data-ws="motor"    aria-selected="false">PCB motor</button>
@@ -31,6 +33,16 @@
       <button class="tab" role="tab" data-ws="antenna" aria-selected="false">Antenna</button>
       <button class="tab" role="tab" data-ws="transformer" aria-selected="false">Transformer</button>
     </nav>
+    <select id="more-ws" aria-label="More workspaces"><option value="">More designs…</option></select>
+    <span class="spacer"></span>
+    <div class="view-switch" aria-label="Viewport" role="group"></div>
+    <span class="spacer"></span>
+    <button class="btn" id="simulation">Simulation</button>
+    <button class="btn" id="review">Manufacturing</button>
+    <button class="btn" id="commands" title="Search commands (⌘K or Ctrl K)" aria-label="Search commands">
+      <svg viewBox="0 0 20 20" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg>
+    </button></div>
+    <button class="btn" id="projects">Projects</button>
 
     <input class="namefield" id="design-name" value="L1" spellcheck="false" aria-label="Design name">
 
