@@ -8,7 +8,7 @@ const button=(text,onClick)=>el('button',{type:'button',class:'btn small',text,o
 const modes=['Layout','3D','Section','Fields','Thermal'];
 export function desktop(host) {
   const viewer=sceneViewer($('#stage')),picker=$('#more-ws'),views=$('.view-switch'),root=$('#app');
-  let active='Layout';
+  let active='Layout',previous;
   for(const [id,w] of Object.entries(instruments))picker.append(el('option',{value:id,text:w.title}));
   picker.onchange=()=>{if(picker.value)host.change(picker.value);else picker.value=instruments[host.kind()]?host.kind():'';};
   function mode(name){
@@ -29,6 +29,7 @@ export function desktop(host) {
       try{localStorage.setItem('studio.width.'+side,String(w));}catch{}
     };
     try{const w=+localStorage.getItem('studio.width.'+side);if(w&&innerWidth>1150)resize(w);}catch{}
+    grip.setAttribute('aria-valuenow',String($('#'+side).offsetWidth||300));
     grip.onpointerdown=e=>grip.setPointerCapture(e.pointerId);
     grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))resize(side==='rail'?e.clientX:window.innerWidth-e.clientX);};
     grip.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){
@@ -40,7 +41,7 @@ export function desktop(host) {
     const input=el('input',{type:'search',class:'textin',placeholder:'Search workspaces and commands','aria-label':'Search commands'}),list=el('div',{class:'command-results'});
     const actions=[
       ...Object.entries(host.workspaces).map(([id,w])=>['Open '+w.title,()=>host.change(id)]),
-      ...modes.map(m=>['View '+m,()=>mode(m)]),
+      ...modes.filter((_,i)=>!views.children[i].disabled).map(m=>['View '+m,()=>mode(m)]),
       ...Object.entries(host.actions),
       ...['projects','btn-starters','btn-export','btn-place','btn-tools','simulation','review','btn-theme','t-side','t-rail'].map(id=>{
         const el=$('#'+id);return [el.textContent.trim()||el.title,()=>el.click()];
@@ -75,7 +76,8 @@ export function desktop(host) {
         b.disabled=(b.textContent==='Thermal'||b.textContent==='Fields')&&!['inductor','wireless','heater'].includes(id);
         b.title=b.disabled?'Available for inductors, wireless TX and heaters':'Show '+b.textContent;
       }
-      if(id==='transformer'||[...views.children].some(b=>b.disabled&&b.textContent===active))mode('Layout');
+      if(previous!==id){viewer.clear();previous=id;mode('Layout');}
+      else if([...views.children].some(b=>b.disabled&&b.textContent===active))mode('Layout');
     },
     clear:viewer.clear,
     update:viewer.update,

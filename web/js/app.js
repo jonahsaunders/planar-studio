@@ -375,6 +375,11 @@ function renderRail() {
   stopWorkflow = workflow(app.panel,{
     kind:app.ws, ws:current(), id:api.designId, name:api.designName, config:cfg, env:environment, modal, toast,
     solve:()=>current().compute(cfg(),environment()), history, undo:api.undo, redo:api.redo,
+    liveBoard:()=>bridge.state.context,
+    replace(next,label){
+      history();app.configs[app.ws]=next;record(label);app.fitPending=true;
+      app.dirtyWorkspaces.add(app.ws);renderRail();scheduleQuick();
+    },
     apply:patch=>api.applyDesign(patch,'Apply candidate'), windings:()=>{transformerStep='windings';},
     exportFiles:openExport, place:api.reviewPlacement, canPlace:()=>bridge.state.hasBoard,
   });
@@ -1061,7 +1066,7 @@ function wireChrome() {
     kind:()=>app.ws, workspaces:WORKSPACES, modal,change:switchWorkspace, projects:()=>openDesignPicker(true),
     windings:()=>api.navigateTransformer('windings'),
     simulation:()=>openInspector(simulations),review:()=>openInspector(manufacturing),
-    actions:{'Save current design':saveDesign,'Save a copy':saveDesignCopy,'Import design JSON':importDesignJson,
+    actions:{'Design revisions':()=>$('design-revisions')?.click(),'Toggle copper dimensions':()=>$('t-measure').click(),'Save current design':saveDesign,'Save a copy':saveDesignCopy,'Import design JSON':importDesignJson,
       'Fabrication profiles':openFabrication,'Edit KiCad selection':editSelection,'Fit layout':()=>$('t-fit').click(),
       'Toggle analysis':()=>$('t-side').click(),'Toggle parameters':()=>$('t-rail').click()},
   });
@@ -1107,6 +1112,7 @@ function wireChrome() {
   toggle('t-grid', 'grid');
   toggle('t-vias', 'vias');
   toggle('t-labels', 'labels');
+  toggle('t-measure','dimensions');
   toggle('t-handles', 'handles', () => refreshHandles());
 
   $('t-rail').addEventListener('click', () => {
@@ -1125,12 +1131,14 @@ function wireChrome() {
     if (e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
     if (e.target.matches('input, select, textarea')) return;
     if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();restoreHistory(e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo');return;}
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveDesign(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); placeIntoBoard(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.toLowerCase()==='d') $('t-measure').click();
     if (e.key === 'f' || e.key === 'F') { if (app.result) app.view.fit(app.result.bounds); }
     if (e.key === 'g' || e.key === 'G') $('t-grid').click();
     if (e.key === 'h' || e.key === 'H') $('t-handles').click();
     if (e.key === 'l' || e.key === 'L') $('t-labels').click();
-    if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); saveDesign(); }
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); placeIntoBoard(); }
     if (e.key === '1') switchWorkspace('inductor');
     if (e.key === '2') switchWorkspace('motor');
     if (e.key === '3') switchWorkspace('filter');

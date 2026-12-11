@@ -12,6 +12,7 @@
    and the workspace decides which ones exist.
    ========================================================================= */
 
+import {boundsCopper} from '../engine/artwork.js';
 const DPR = () => Math.min(window.devicePixelRatio || 1, 2.5);
 
 export class Viewport {
@@ -230,6 +231,7 @@ export class Viewport {
       if (this.show.vias) this.drawVias(ctx);
       if (this.show.labels) this.drawLabels(ctx);
       if (this.show.ports) this.drawPorts(ctx);
+      if (this.show.dimensions) this.drawSize(ctx,W,H);
     }
     if (this.show.handles) this.drawHandles(ctx);
     this.drawScale(ctx, W, H);
@@ -429,6 +431,25 @@ export class Viewport {
         ctx.textAlign = 'center';
         ctx.fillText(p.name, x, y - 11);
       }
+    }
+  }
+
+  drawSize(ctx,W,H) {
+    const b=boundsCopper(this.art);
+    const [x,y]=this.toScreen(b.x0,b.y1),[r,d]=this.toScreen(b.x1,b.y0);
+    const line=(u,v,span,value,angle)=>{
+      ctx.save();ctx.translate(u,v);ctx.rotate(angle);ctx.lineWidth=1;
+      ctx.strokeStyle=this.theme.accent;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(span,0);
+      for(const t of [0,span]){ctx.moveTo(t,-5);ctx.lineTo(t,5);}ctx.stroke();
+      ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+      const label=value.toFixed(2)+' mm',width=ctx.measureText(label).width+12;
+      ctx.fillStyle=this.theme.bg;ctx.fillRect((span-width)/2,-10,width,20);
+      ctx.fillStyle=this.theme.text;ctx.fillText(label,span/2,0);ctx.restore();
+    };
+    if([x,y,r,d].every(Number.isFinite)&&r>x&&d>y){
+      line(x,Math.max(44,Math.min(H-38,y-18)),r-x,b.w,0);
+      line(Math.max(15,Math.min(W-15,x-18)),d,d-y,b.h,-Math.PI/2);
     }
   }
 

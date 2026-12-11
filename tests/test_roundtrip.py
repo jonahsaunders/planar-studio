@@ -49,6 +49,22 @@ class RoundTrip(unittest.TestCase):
         self.assertEqual(self.live()["editState"], "unknown")
         self.assertEqual(self.live()["meta"]["designConfig"]["turns"], 9)
 
+    def test_portable_association(self):
+        extra = item("c", "second coil")
+        self.items.append(extra)
+        record = {"designId": "remote", "ids": ["c"],
+                  "meta": {"designConfig": {"turns": 6}, "itemDigest": "stale"}}
+        with self.assertRaises(RpcError):
+            self.app.api.call("board.bind", {"placement": record})
+        record["meta"]["itemDigest"] = item_digest([extra])
+        self.assertEqual(self.app.api.call("board.bind", {"placement": record})["count"], 1)
+        with self.assertRaises(RpcError):
+            self.app.api.call("board.bind", {"placement": {**record, "designId": "different"}})
+        snap = self.app.api.call("board.snapshot", {"designId": "remote"})
+        self.assertEqual(snap["previousPlacement"]["editState"], "unchanged")
+        with self.assertRaises(RpcError):
+            self.app.api.call("board.highlight", {"designId": "remote", "revision": "stale", "ids": ["c"]})
+
     def test_failed_export_keeps_last_complete_file(self):
         self.app.link.project_dir = lambda: None
         save = lambda text: self.app.api.call("file.save", {"name": "design.json", "text": text})

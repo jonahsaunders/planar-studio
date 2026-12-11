@@ -26,3 +26,13 @@ assert.equal(options.length,18);
 assert.equal(options[0].count,0);
 assert.ok(options.at(-1).count>0);
 console.log('Copper usage, coupon, vector report, Gerber, schematic and placement review passed.');
+
+import {restore,snapshot} from '../web/js/engine/revisions.js';
+const initial={...c,studio:{revisions:[{name:'older'}],results:[{id:1}],goal:{target:10}}};
+const first=snapshot('v1',initial,null);
+assert.equal(first.config.studio.revisions,undefined);
+assert.equal(first.config.studio.results,undefined);
+const next=restore(first,{...initial,viaDrill:1.2,traceW:.1});
+assert.equal(next.traceW,c.traceW);
+assert.equal(next.viaDrill,undefined);
+assert.equal(next.studio.results.length,1);

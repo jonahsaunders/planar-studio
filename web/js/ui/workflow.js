@@ -3,6 +3,7 @@ import { boundsCopper, artwork } from '../engine/artwork.js';
 import {runSearch,searchOptions,scatter} from './search.js';
 import { requirements } from '../engine/guided.js';
 import { fabricationFindings } from '../engine/fabrication.js';
+import {snapshot,restore} from '../engine/revisions.js';
 import { Viewport } from './canvas.js';
 
 const pins = new Map(), drafts = new Map(), modes = new Set();
@@ -59,6 +60,43 @@ function compare(host, before, after, apply) {
   view = new Viewport(canvas);
   view.setArtwork(over,colors);
   view.fit(boundsCopper(over));
+}
+
+function manageRevisions(host){
+  const c=host.config(),list=c.studio?.revisions||[],board=host.env().board;
+  const name=el('input',{class:'textin','aria-label':'Revision name',maxlength:70,placeholder:'Revision name'});
+  const body=el('div',{class:'studio-section'},note('Save the design to keep these revisions. Restoring keeps attached measurements and simulation history. Use Undo to go back.'),
+    el('label',{class:'tools-field'},'Revision name',name));
+  const status=el('p',{role:'status',class:'hint'});
+  const safe=fn=>()=>{try{fn();}catch(e){status.textContent=e.message;}};
+  const save=()=>{const entry=snapshot(name.value,c,board);
+    if(list.some(q=>q.name===entry.name))throw Error('Choose a different name.');
+    host.solve();close();host.replace({...c,studio:{...c.studio,revisions:[entry,...list]}},'Keep revision');
+    host.toast('Revision added. Save the design to keep it.','info');
+  };
+  for(const entry of list){
+    const changed=JSON.stringify(entry.board?.copperLayers||[])!==JSON.stringify(board?.copperLayers||[]);
+    const show=()=>{
+      const before=capture({...host,name:()=>entry.name,config:()=>entry.config,
+        solve:()=>host.ws.compute(entry.config,{...host.env(),board:entry.board})});
+      const now=capture(host);close();compare(host,before,now);
+    };
+    const revert=()=>{
+      const next=restore(entry,c);
+      const stack=next.fabricationProfile?.stack;
+      host.ws.compute(next,{...host.env(),board:stack?{copperLayers:stack,layerCount:stack.length}:host.liveBoard()});
+      close();host.replace(next,'Restore '+entry.name);
+    };
+    body.append(el('article',{class:'review-group'},el('strong',{text:entry.name}),
+      note(entry.revision+' · '+new Date(entry.date).toLocaleString()),
+      changed?note('Different stack. Comparison uses the saved stack. Restore rechecks the active board or saved process profile.'):null,
+      el('div',{class:'actions'},action('Compare with current',safe(show)),action('Restore',safe(revert)),
+        action('Remove',safe(()=>{close();host.replace({...c,studio:{...c.studio,revisions:list.filter(q=>q!==entry)}},'Remove revision');})))));
+  }
+  body.append(status);
+  const {close}=host.modal('Design revisions',body,[{label:'Done',onClick:close=>close()},{label:'Keep revision',variant:'primary',onClick:safe(save)}]);
+  name.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();safe(save)();}};
+  name.focus();
 }
 
 export function workflow(panel, host) {
@@ -173,7 +211,8 @@ export function workflow(panel, host) {
     } catch(e) {host.toast(e.message,'warn');}
   }
   node.append(el('div',{class:'workflow-row'},basic,advanced,...(kind==='transformer'?[]:[undo,redo])),
-    settings,el('div',{class:'workflow-row'},pin,diff,action('Verify',verify)));
+    settings,el('div',{class:'workflow-row'},pin,diff,action('Verify',verify)),
+    el('button',{type:'button',class:'btn small',id:'design-revisions',text:'Revisions'+(host.config().studio?.revisions?.length?' · '+host.config().studio.revisions.length:''),onClick:()=>manageRevisions(host)}));
   panel.host.prepend(node);
   change(modes.has(kind));
   panel.fields.set('_workflow',{node,set(){
