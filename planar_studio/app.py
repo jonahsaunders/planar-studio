@@ -10,6 +10,7 @@ list of things the page is allowed to make the plugin do.
 from __future__ import annotations
 
 import hashlib
+import re
 import json
 import os
 import sys
@@ -20,7 +21,7 @@ from typing import Any, Dict, List, Optional
 from .kicad_link import BoardEditError, KiCadLink, LinkError, Placement
 from . import library
 from .solvers import SolverJobs, tools as solver_tools
-from .drc import compare_placement, current_rules_revision
+from .drc import compare_placement, current_rules_revision, check_generated
 from .server import Api, RpcError, UiServer
 from .store import Store, UNSPECIFIED, atomic_output
 from .window import Shell, report
@@ -189,6 +190,46 @@ class Application:
             # the page on every poll is pure weight.
             ctx.pop("selectionIds", None)
             return ctx
+
+        @api.method("board.generatedDRC")
+        @_require_link
+        def _generated(params):
+            return check_generated(params.get("text"))
+
+        @api.method("board.highlight")
+        @_require_link
+        def _highlight(params):
+            with placement_lock:
+                snapshot, _ = reviewed_snapshot(params.get("designId"))
+                if params.get("revision") != snapshot["revision"]:
+                    raise RpcError("Read the board again before selecting conflicts.", kind="stale-board")
+                ids = params.get("ids", [])
+                if not isinstance(ids, list) or len(ids) > 100 or not all(isinstance(i, str) for i in ids):
+                    raise RpcError("Select up to 100 conflicts.", kind="invalid")
+                return {"selected": self.link.select(ids)}
+
+        @api.method("board.bind")
+        @_require_link
+        def _bind(params):
+            """Recover association only when all live item messages match exactly."""
+            with placement_lock:
+                record = params.get("placement") or {}
+                ids = record.get("ids", [])
+                meta = record.get("meta") or {}
+                design_id = record.get("designId")
+                if (not isinstance(design_id, str) or not re.fullmatch(r"[a-zA-Z0-9:_-]{1,100}", design_id)
+                        or not isinstance(ids, list) or not ids or not all(isinstance(i, str) for i in ids)
+                        or len(set(ids)) != len(ids) or not isinstance(meta, dict)
+                        or not isinstance(meta.get("designConfig"), dict)):
+                    raise RpcError("The project lacks placement parameters.", kind="invalid")
+                board = board_key(self.link.board_context())
+                if not meta.get("itemDigest") or self.link.placement_digest(ids) != meta["itemDigest"]:
+                    raise RpcError("The selected board and recorded copper differ.", kind="stale-board")
+                for live, _ in owned_placements(board):
+                    if live["designId"] == design_id or set(ids).intersection(live["ids"]):
+                        raise RpcError("The board already has an association. Use Edit KiCad selection.", kind="conflict")
+                self.store.record_placement(design_id, board, ids, meta)
+                return {"designId": design_id, "count": len(ids)}
 
         @api.method("board.drc")
         @_require_link

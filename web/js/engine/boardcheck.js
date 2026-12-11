@@ -3,7 +3,7 @@
    Pads use enclosing circles; arcs are sampled at <= 0.025 mm sagitta. */
 import { artwork, decimate, track, toKicad } from './artwork.js';
 
-export function sexpr(text) {
+export function sexpr(text, type = 'kicad_pcb') {
   if (text.length > 40e6) throw new Error('Board exceeds 40 MB. Use a smaller board snapshot.');
   const tokens = text.match(/"(?:\\.|[^"\\])*"|[()]|[^\s()]+/g) || [];
   const root = [], stack = [root];
@@ -12,7 +12,7 @@ export function sexpr(text) {
     else if (t === ')') { if (stack.length === 1) throw new Error('Unbalanced board file.'); stack.pop(); }
     else stack.at(-1).push(t.startsWith('"') ? JSON.parse(t) : t);
   }
-  if (stack.length !== 1 || root[0]?.[0] !== 'kicad_pcb') throw new Error('Expected a complete .kicad_pcb file.');
+  if (stack.length !== 1 || root[0]?.[0] !== type) throw new Error('Expected a complete .'+type+' file.');
   return root[0];
 }
 const all = (a, key) => a.filter((x) => Array.isArray(x) && x[0] === key);

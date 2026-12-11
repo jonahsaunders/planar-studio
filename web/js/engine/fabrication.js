@@ -33,6 +33,13 @@ export const fabricationTemplates = [
     rfHeight:Number((centers[1]-0.035-stack[1].thicknessMm/2).toFixed(6)) };
 });
 
+// These conservative screening settings use the general-purpose example stack.
+// Supplier capability depends on service, finish, layer count and copper weight.
+export const supplierProfiles = [
+  ['JLCPCB','https://jlcpcb.com/capabilities/Capabilities?type=1'],
+  ['PCBWay','https://www.pcbway.com/capabilities.html'],
+].map(([supplier,source])=>({...fabricationTemplates[0],name:supplier+' · 2 layer screening',source,supplier}));
+
 export function captureFabricationStack(board) {
   const names = layerNames(board?.copperLayers?.length || 2);
   const stack = board?.copperLayers;

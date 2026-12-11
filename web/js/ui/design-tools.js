@@ -611,7 +611,7 @@ export function openDesignTools(host, initial = 'optimize') {
     title.textContent = `Design tools · ${host.name()}`;
     for (const b of nav.children) b.setAttribute('aria-pressed', String(b.dataset.tool === id));
     status.textContent = 'Settings are included when you save the design.';
-    if (['antenna', 'transformer'].includes(kind()) && id !== 'board') {
+    if (!['filter', 'inductor', 'motor'].includes(kind()) && id !== 'board') {
       body.append(note('This study supports the Inductor, PCB motor or Filter workspace. Antenna and Transformer calculations are shown in their main workspace.'));
       return;
     }

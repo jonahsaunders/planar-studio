@@ -91,7 +91,7 @@ export function currentPickup(c) {
       if(i===c.turns-1) a.pads.push(pad(...next,{net,w:land,layer:'B.Cu',number:String(2*group+2)}));
     }
   }
-  const rh=ri-land/2-c.traceS;
+  const rh=ri-land/2-Math.max(.6,c.traceS);
   if(rh<=0) throw new Error('No space remains for the aperture.');
   a.outline.push({layer:'Edge.Cuts',pts:rect(-ro-2,-ro-2,ro+2,ro+2)},
     {layer:'Edge.Cuts',pts:seq(97,i=>polar(rh,tau*(i%96)/96))});
@@ -151,12 +151,22 @@ export function transmission(c) {
   else for(const face of buried?['F.Cu','B.Cu']:['B.Cu'])
     a.pads.push(pad(0,0,{w:l+w+2*h,h:span+8*h,shape:'rect',net:'GND',layer:face,role:'ground',mask:false,number:String(a.pads.length+1)}));
   if(buried)a.meta.boardLayers=['F.Cu','In1.Cu','In2.Cu','B.Cu'];
+  // Tie both reference conductors together at the ports. Unbacked CPW has
+  // local bridges on the reverse face only, with no plane below the line.
+  if(cpw||buried){
+    if(h<.2||l<1.5)throw Error('Allow 0.2 mm stack thickness and 1.5 mm length for ground stitching.');
+    const y=w/2+(cpw?g:0)+2*h;
+    for(const x of [-l/2+.4,l/2-.4]){
+      for(const s of [-1,1])a.vias.push(via(x,s*y,{net:'GND',from:0,to:buried?3:1,role:'ground'}));
+      if(cpw)a.tracks.push(track('B.Cu',.3,[[x,-y],[x,y]],{net:'GND',role:'ground'}));
+    }
+  }
   const delay=l/1000*Math.sqrt(eff)/299792458,fs=seq(61,i=>c.freq*(.5+i/60));
   return out(a,[['Impedance',z,'Ω'],['Target error',100*(z/c.impedance-1),'%'],['Delay',delay*1e12,'ps'],
     ['Phase',360*delay*c.freq,'°'],['Effective εr',eff,'']], 'Quasi-static line · '+c.line,
     'Frequency (Hz)','Phase (°)',fs,[{name:'Electrical length',values:fs.map(f=>360*f*delay)}],
     buried?'Thin centered strip between reference planes. Use a symmetric custom stack, confirm In1.Cu is centered and route launches separately.':
-    cpw?'Unbacked coplanar approximation with wide side grounds. Connect both grounds and validate the launch.':
+    cpw?'Unbacked coplanar approximation with wide side grounds. End bridges and launches need separate validation.':
     'Continuous back reference assumed. Verify actual signal-to-ground spacing, launch and stack. The pair uses twice the odd-mode impedance.');
 }
 
