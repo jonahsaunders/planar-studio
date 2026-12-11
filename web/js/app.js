@@ -1,3 +1,7 @@
+import {pullTracks} from './engine/sync.js';
+import {recovery} from './ui/drafts.js';
+let drafts;
+import {objects,hit,inspect} from './ui/selection.js';
 import {stackConfig} from './engine/stack.js';
 /* ============================================================================
    PLANAR STUDIO — application shell.
@@ -130,6 +134,8 @@ let fullTimer = 0;
 let lastSolveMs = 0;
 
 function scheduleQuick() {
+  drafts?.update();
+  $('side').querySelector('.object-inspector')?.remove();
   if (quickTimer) return;
   quickTimer = requestAnimationFrame(() => {
     quickTimer = 0;
@@ -138,6 +144,7 @@ function scheduleQuick() {
 }
 
 function scheduleFull(delay = 130) {
+  drafts?.update();
   clearTimeout(fullTimer);
   fullTimer = setTimeout(() => runCompute(false), delay);
 }
@@ -200,6 +207,7 @@ function runCompute(quick) {
   res.configSignature=JSON.stringify(cfg());
   if(!quick)ws.updateWorkflow?.(cfg(),res);
 
+  app.view.selection=null;
   app.view.setArtwork(res.art, ws.layerList(cfg(), res));
   renderLayerChips(ws.layerList(cfg(), res));
   refreshHandles();
@@ -234,6 +242,11 @@ const api = {
   historyState: () => history(),
   designId: () => app.designIds[app.ws],
   openExport,
+  forkPlacement(){
+    const kind=app.ws;
+    activateDesign({kind,name:api.designName()+' copy',config:structuredClone(cfg())},newDesignId(),false);
+    api.reviewPlacement();
+  },
   saveFile: bridge.saveFile,
   reviewPlacement() {
     if (app.ws === 'transformer' && !['verify', 'export'].includes(transformerStep)) api.navigateTransformer('export');
@@ -376,7 +389,8 @@ function renderRail() {
   stopWorkflow = workflow(app.panel,{
     kind:app.ws, ws:current(), id:api.designId, name:api.designName, config:cfg, env:environment, modal, toast,
     solve:()=>current().compute(cfg(),environment()), history, undo:api.undo, redo:api.redo,
-    liveBoard:()=>bridge.state.context,
+    liveBoard:()=>bridge.state.context,tools:showDesignTools,reveal:revealField,
+    manufacture:()=>openInspector(manufacturing),simulate:()=>openInspector(simulations),
     replace(next,label){
       history();app.configs[app.ws]=next;record(label);app.fitPending=true;
       app.dirtyWorkspaces.add(app.ws);renderRail();scheduleQuick();
@@ -397,6 +411,7 @@ function renderLayerChips(layers) {
     chip.querySelector('.sw').style.background = colour;
     chip.addEventListener('click', () => {
       app.view.toggleLayer(name);
+      pick(null);
       chip.setAttribute('aria-pressed', String(app.view.layerVisible.get(name) !== false));
     });
     host.append(chip);
@@ -414,6 +429,27 @@ function renderStatus(res, quick) {
   $('st-solve').textContent = quick ? 'solving…' : `${st.summary} · ${lastSolveMs.toFixed(0)} ms`;
 }
 
+function pick(item) {
+  if(item&&$('app').dataset.side==='off')$('t-side').click();
+  inspect(app.view,$('side'),item,revealField);
+}
+function revealField(key,help){
+  if($('app').dataset.rail==='off')$('t-rail').click();
+  if($('stage').dataset.scene!=='Layout')document.querySelector('.view-switch button')?.click();
+  const node=app.panel.fields.get(key)?.node;
+  if(node){
+    const group=node.closest('details');
+    if(group)group.open=true;
+    node.scrollIntoView?.({block:'center'});
+    node.querySelector('input,select,button')?.focus();
+  }
+  const art=app.result?.art;
+  if(art){
+    const items=/via/i.test(key)?art.vias:/pad/i.test(key)?art.pads:art.tracks;
+    if(items.length)pick(items.reduce((a,b)=>(a.pts?.length||0)>=(b.pts?.length||0)?a:b));
+  }
+  if(help)toast(help,'info');
+}
 function renderSide(res) {
   const ws = current();
   const host = $('side');
@@ -423,7 +459,7 @@ function renderSide(res) {
 
   const preview=ws.preview?.(cfg(),res,api);
   if(preview && app.ws==='transformer')host.append(preview);
-  const effective = app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : cfg();
+  const effective = app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : app.ws==='inductor'?stackConfig(cfg(),designBoard()):cfg();
   const evidence = modelEvidence(app.ws,cfg(),res,effective);
   host.append(el('div',{class:'model-evidence'},evidence.map(text=>el('span',{text}))));
   const check=cfg().studio?.measuredSRF;
@@ -448,7 +484,11 @@ function renderSide(res) {
   if (notes.length) {
     host.append(el('div', { class: 'side-section' },
       el('h3', { text: 'Notes' }),
-      noteList(notes)));
+      noteList(notes.map(n=>({...n,onClick:()=>{
+        const field=/via|drill/i.test(n.text)?'viaDrill':/gap|clearance|reson/i.test(n.text)?'traceS':
+          /width|resistance/i.test(n.text)?'traceW':/layer/i.test(n.text)?'layers':'turns';
+        revealField(field,n.text);
+      }})))));
   }
 
   const chartSpecs = withMeasurements(ws.charts(cfg(), res), cfg(), app.ws, effective);
@@ -531,7 +571,7 @@ function showDesignTools(tab = 'optimize') {
       runCompute(false);
     },
     designId: api.designId,
-    dirty: () => { app.dirtyWorkspaces.add(app.ws); },
+    dirty: () => { app.dirtyWorkspaces.add(app.ws);drafts?.update(); },
     apply(patch) {
       history();
       Object.assign(cfg(), patch); app.dirtyWorkspaces.add(app.ws);
@@ -577,7 +617,7 @@ async function placeIntoBoard(review = null) {
       origin: review.origin,
       ...review.payload,
     }, {
-      replace: true,
+      replace: true,replaceEdited:review.replaceEdited===true,
       expectedSnapshot: review.revision,
       expectedRules: review.rulesRevision,
       windingTerminals: review.windingTerminals,
@@ -778,7 +818,7 @@ function activateDesign({ kind, name, config }, id, saved) {
   app.names[kind] = name;
   app.designIds[kind] = id;
   if (saved) app.dirtyWorkspaces.delete(kind);
-  else app.dirtyWorkspaces.add(kind);
+  else { app.dirtyWorkspaces.add(kind);drafts?.update(); }
   histories.delete(kind);
   app.view.windingSelection = null;
   if (kind === 'transformer') transformerStep = 'requirements';
@@ -831,7 +871,7 @@ function saveDesign() {
     try {
       await bridge.api.saveDesign(id, name, kind, portable);
       if (app.designIds[kind] === id && app.names[kind] === name && JSON.stringify(app.configs[kind]) === snapshot) {
-        app.dirtyWorkspaces.delete(kind);
+        app.dirtyWorkspaces.delete(kind);drafts?.saved(id);
       }
       toast(bridge.STANDALONE ? `Saved “${name}” in this browser.` : `Saved “${name}”.`, 'ok');
     } catch (err) {
@@ -858,7 +898,7 @@ function saveDesignCopy() {
           if (app.designIds[kind] === source && JSON.stringify(app.configs[kind]) === snapshot) {
             app.designIds[kind] = id;
             app.names[kind] = name;
-            app.dirtyWorkspaces.delete(kind);
+            app.dirtyWorkspaces.delete(kind);drafts?.saved(source);
             if (app.ws === kind) { $('design-name').value = name; scheduleQuick(); }
           }
           toast(`Saved copy “${name}”.`, 'ok');
@@ -915,6 +955,32 @@ async function editSelection() {
     if (!canReplaceDesign(entry.kind)) return;
     if (placed && saved && JSON.stringify(saved.config) !== JSON.stringify(placed.config)) {
       if (!window.confirm('The library has a different revision. Open the placed parameters? Saving them will update the library.')) return;
+    }
+    if(live.editState!=='unchanged'){
+      const body=el('div',{class:'studio-section'},el('p',{text:'KiCad items have changed or cannot be verified. Open a copy to preserve the original placement.'}));
+      const copy=()=>activateDesign({...entry,name:entry.name+' copy'},newDesignId(),false);
+      const choices=[{label:'Cancel',onClick:close=>close()},{label:'Open separate copy',onClick:close=>{close();copy();}}];
+      try{
+        const c=entry.config,ws=WORKSPACES[entry.kind];
+        const result=ws.compute(c,{board:snapshot,name:entry.name,net:netNameFor()});
+        const {payload}=buildPlacementReview(entry.kind,c,result,snapshot);
+        const pull=pullTracks(snapshot,payload);
+        const config={...c,placementOrigin:pull.origin};
+        if(pull.traceW!=null){
+          if(entry.kind!=='inductor')throw Error('Only inductor width changes can be imported.');
+          config.traceS=Number((c.traceW+c.traceS-pull.traceW).toFixed(6));
+          if(config.traceS<=0)throw Error('Changed width leaves no winding gap.');
+          config.traceW=pull.traceW;
+          const check=buildPlacementReview(entry.kind,config,ws.compute(config,{board:snapshot,name:entry.name}),snapshot);
+          if(pullTracks(snapshot,check.payload).traceW!=null)throw Error('New width changes the generated path.');
+        }
+        body.append(specTable([['Matched track segments',String(pull.segments)],['KiCad origin',pull.origin.join(', ')+' mm'],
+          ['Trace width',pull.traceW==null?'Unchanged':pull.traceW+' mm']]),
+          el('p',{text:'Only the displayed parameters can be imported. Review pads, vias, nets, text and other manual edits in KiCad.'}));
+        choices.push({label:'Import track settings',variant:'primary',onClick:close=>{close();activateDesign({...entry,config},id,false);}});
+      }catch(error){body.append(el('p',{text:error.message}));}
+      choices.push({label:'Open placed parameters',onClick:close=>{close();activateDesign(entry,id,false);}});
+      modal('Review KiCad changes',body,choices);return;
     }
     activateDesign(entry, id, !placed || !!saved && JSON.stringify(saved.config) === JSON.stringify(placed.config));
     toast(live.editState === 'changed' ? 'Board edits detected. Review the old copper before replacing it.'
@@ -1077,7 +1143,7 @@ function wireChrome() {
 
   $('design-name').addEventListener('input', (e) => {
     app.names[app.ws] = e.target.value || 'design';
-    app.dirtyWorkspaces.add(app.ws);
+    app.dirtyWorkspaces.add(app.ws);drafts?.update();
   });
 
   $('btn-theme').addEventListener('click', () => {
@@ -1159,6 +1225,7 @@ function boot() {
   $('version').textContent = ` ${bridge.state.version}`;
 
   app.view = new Viewport($('view'), {
+    onPick:(x,y)=>pick(hit(objects(app.view.art,app.view),x,y,app.view.scale)),
     onHover: (info) => {
       const r = $('readout');
       if (!info) { r.textContent = '—'; return; }
@@ -1169,9 +1236,24 @@ function boot() {
     onHandleDone: () => scheduleFull(30),
   });
 
+  $('view').addEventListener('keydown',e=>{
+    if(e.key==='Escape')pick(null);
+    const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(!step)return;
+    e.preventDefault();
+    const items=objects(app.view.art,app.view),i=items.indexOf(app.view.selection?.[0]);
+    if(items.length)pick(items[i===-1?(step>0?0:items.length-1):(i+step+items.length)%items.length]);
+  });
   bridge.onBusy((busy) => { $('busy').hidden = !busy; });
   bridge.onStatus(renderLink);
 
+  drafts=recovery({app,modal,toast,portable:()=>portableConfig(app.ws,cfg(),designBoard()),
+    restore:entry=>{
+      const design=prepareDesign(entry,app.ws);
+      if(!canReplaceDesign(design.kind))return false;
+      activateDesign({...design,name:design.name+' recovered'},newDesignId(),false);
+      return true;
+    }});
   wireChrome();
   renderRail();
   app.fitPending = true;
