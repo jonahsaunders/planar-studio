@@ -1,6 +1,6 @@
 {
   "name": "planar-studio",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "Engine and validation suite for the Planar Studio KiCad extension.",

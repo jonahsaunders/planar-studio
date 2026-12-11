@@ -4,11 +4,12 @@
 [![KiCad 9.0.1+](https://img.shields.io/badge/KiCad-9.0.1%2B-314CB0)](https://www.kicad.org/)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Design planar inductors, transformers, PCB motors, filters and antennas.
+Design inductors, transformers, PCB motors, filters, antennas, wireless power links,
+current and position sensors, transmission lines and PCB heaters.
 Compare electrical estimates and copper layouts, then place tracks, pads and
 vias into an open KiCad board in one undoable step.
 
-**[Try the 1.7.0 preview or offline demo](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml?query=branch%3Aexperimental+is%3Asuccess)**
+**[Try the 2.0.0 preview or offline demo](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml?query=branch%3Aexperimental+is%3Asuccess)**
 · [Download the published 1.6.0 prerelease](https://github.com/jonahsaunders/planar-studio/releases/download/v1.6.0/planar-studio-1.6.0.zip)
 · [Workspace tour](docs/workspace-tour.md) · [Gallery](docs/gallery.md)
 
@@ -22,6 +23,8 @@ and download an artifact while signed in to GitHub. Extract the outer archive.
 | Artifact | How to use it |
 | --- | --- |
 | `planar-studio-demo-…` | Open `planar-studio-demo.html` locally. Design and export offline. Live board actions require the plugin. |
+| `validation-…` | Open the JSON for published inductance comparisons and the separate unmeasured process matrix. |
+| `studio-views-…` | Inspect the desktop and compact layout screenshots from the Chromium checks. |
 | `planar-studio-kicad-9-…` or `planar-studio-kicad-10-…` | Choose the tested KiCad major version and keep the inner `planar-studio-experimental.zip` zipped. |
 
 In KiCad's **Plugin and Content Manager**, choose **Install from File**,
@@ -44,6 +47,11 @@ menu ZIP contains source files. PCM needs the packaged installer.
 
 ## Features on experimental
 
+Open the [2.0 desktop guide](docs/studio.md) for the five additional workspaces,
+3D and section views, simulation, process limits and board review. Press
+**⌘K** or **Ctrl K** to find a command. Use **Revisions** to keep named
+snapshots in a saved design.
+
 1. Open **Starter projects → Square impedance coupon**. Select **Basic** and
    generate candidates for **0.88 µH** within **40 mm**.
 2. Choose **Overlay** to compare copper and electrical estimates. Apply a
@@ -51,7 +59,7 @@ menu ZIP contains source files. PCM needs the packaged installer.
 3. Choose **Verify** to review assumptions and process limits. Export files
    or review placement in KiCad. Run KiCad DRC before fabrication.
 
-[Preview guide](docs/experimental.md) · [Development notes](docs/releases/1.7.0.md)
+[Preview guide](docs/experimental.md) · [Development notes](docs/releases/2.0.0.md)
 · [Changes](CHANGELOG.md)
 
 ## Guides

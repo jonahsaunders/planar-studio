@@ -148,8 +148,7 @@ interpret the open-circuit voltage as delivered power.
 
 ## Manufacturing tolerances
 
-Available for standalone inductors and distributed filters. Specify independent
-uniform ± bounds for total etched width (mm), dielectric thickness (%), copper
+Available for standalone inductors and distributed filters. Specify uniform ± bounds for total etched width (mm), dielectric thickness (%), copper
 thickness (%), and dielectric constant (%), with 2–500 samples and a seed.
 Width changes are paired with opposite gap changes to preserve centerlines.
 Distributed filter geometry is synthesized once and then held fixed across the
@@ -165,9 +164,11 @@ change in dB across the sweep. Coil studies use a 1,400-segment cap to make batc
 practical; check promising designs in the main solver.
 
 Yield is a finite Monte Carlo estimate conditional on the input distributions
-and model. Samples are independent; process correlations and statistical
-confidence intervals are not modeled. Percentile curves are not simultaneous
-worst-case bounds.
+and model. Set **Etch / copper correlation** from −1 to 1. A Gaussian copula
+couples those two uniform variations. Zero leaves them independent. Each
+trial uses a fresh draw. A 95% Wilson interval reports sampling uncertainty
+for the pass rate. It cannot bound model bias, process drift or uncertainty
+in the user-supplied tolerances. Percentiles describe each frequency separately.
 
 ## Filter tuning
 

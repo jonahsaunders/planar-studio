@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0 — Development preview on experimental
+
+- Add wireless power, Rogowski and position pickups, impedance matching and PCB heater design.
+- Compare saved revisions, move between layout, 3D and section views, and inspect projected fields and plate-temperature rise.
+- Add adaptive parallel candidate search, correlated tolerance sampling, distributed impedance and a local solver queue.
+- Review existing copper, alternative placements, supplier limits, Gerber layers, schematic links and portable placement records. Export drawings, reports and process coupons.
+- Add 21 external measurement comparisons, a separate 16-case prediction matrix and automated KiCad 9 and 10 board checks.
+- Introduce a typed sampling module and an optional benchmark-gated Rust/WebAssembly integral for the offline build.
+
+See [the guide and limitations](docs/studio.md).
+
 ## 1.7.0 — Development preview on experimental
 
 - Start from requirements in all five workspaces, rank candidates, overlay

@@ -1,14 +1,16 @@
 # Working with the development preview
 
 [Install or open the offline demo](../README.md#install) ·
-[Workspace tour](workspace-tour.md) · [Model references](engineering-models.md)
+[2.0 desktop guide](studio.md) · [Workspace tour](workspace-tour.md) · [Model references](engineering-models.md)
 
 ## Start with a target
 
 Open **Starter projects**. Each example carries a starting geometry. Select
 **Basic**, edit the requirements and choose **Generate candidates**. The
-search runs in a worker and can be canceled. It tries up to five variations,
-checks the copper span and fabrication findings, and ranks viable solutions.
+search runs in the background and can be canceled. **Quick** uses up to five
+variations. **Adaptive** splits 24 or 80 trials across two workers, uses
+feasible designs to propose new candidates, and ranks the combined results.
+Choose the objective, locked parameters and bounds in **Search settings**.
 A star means no other evaluated candidate matches or beats the option on
 every metric while improving at least one. These searches sample a small
 neighborhood. A failed search leaves the original geometry intact.
@@ -30,8 +32,8 @@ tuning and extracted data. Save a copy to preserve your original work.
 **Overlay** draws the original and candidate copper at the same origin. Toggle
 either layer and inspect the changed rows. **Apply candidate** pins the
 original and opens Advanced. Use **Pin revision** and **Compare** for manual
-edits as well. Each workspace keeps one pin in memory. Export or save designs
-for later sessions. Undo and Redo apply to the current design. Switching workspaces
+edits as well. Each workspace keeps one pin in memory. Use **Revisions** to
+name a snapshot, then save or export the design to keep it across sessions. Undo and Redo apply to the current design. Switching workspaces
 preserves history. Opening a different design resets that workspace's history.
 
 Under **Designs → Fabrication profiles…**, choose an editable two-, four-

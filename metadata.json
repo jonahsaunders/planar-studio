@@ -2,7 +2,7 @@
   "$schema": "https://go.kicad.org/pcm/schemas/v1",
   "name": "Planar Studio",
   "description": "Create planar inductors, PCB motors, filters, antenna families and planar transformers in KiCad.",
-  "description_full": "Design inductors, planar transformers, motor windings, filters and antennas alongside KiCad. Start with editable requirements, compare copper and electrical estimates, then review and place tracks, pads and vias as one undoable board edit. Select placed artwork to reopen its parameters and check for subsequent board edits.\n\nUse board stack dimensions or a saved fabrication profile. Review model assumptions, compare inductor impedance with measurements and export geometry or solver inputs for supported designs. Verify the result with KiCad DRC and appropriate simulation and measurement before fabrication.\n\nThis development preview includes guided searches for selected constructions in all five workspaces. Advanced controls remain available for the full set of geometries.",
+  "description_full": "Design inductors, planar transformers, motor windings, filters and antennas alongside KiCad. Start with editable requirements, compare copper and electrical estimates, then review and place tracks, pads and vias as one undoable board edit. Select placed artwork to reopen its parameters and check for subsequent board edits.\n\nUse board stack dimensions or a saved fabrication profile. Review model assumptions, compare inductor impedance with measurements and export geometry or solver inputs for supported designs. Verify the result with KiCad DRC and appropriate simulation and measurement before fabrication.\n\nThis development preview adds wireless power, current and position pickups, transmission lines and PCB heaters. Inspect copper in 3D, compare revisions and prepare a manufacturing review. Guided searches cover selected constructions in the original five workspaces.",
   "identifier": "com.jonahsaunders.planarstudio",
   "type": "plugin",
   "author": {
@@ -30,7 +30,7 @@
   ],
   "versions": [
     {
-      "version": "1.7.0",
+      "version": "2.0.0",
       "status": "development",
       "kicad_version": "9.0.1",
       "platforms": [

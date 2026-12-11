@@ -63,7 +63,7 @@ jobs:
           npm ci --ignore-scripts
           npm install --prefix "$RUNNER_TEMP/build-tools" --ignore-scripts --no-save esbuild@0.25.12 typescript@5.9.3
           echo "$RUNNER_TEMP/build-tools/node_modules/.bin" >> "$GITHUB_PATH"
-          npx playwright install --with-deps chromium
+          bash scripts/ci_browser.sh
       - name: Check typed models and build offline demo
         run: |
           npm run test:types
@@ -95,7 +95,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/ci_browser.sh
       - run: npm run ${{ matrix.script }}
       - if: matrix.script == 'test:studio' && always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
