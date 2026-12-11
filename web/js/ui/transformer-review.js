@@ -140,8 +140,10 @@ export function openPlacementReview(api, kind, makeReview) {
   let snapshot, review, view, fitted = false, request = 0, checking = false;
   const place = button(`Place reviewed ${kind}`, () => {
     if (!review?.ready || !review.revision || checking || review.nativeErrors) return;
-    if (snapshot.previousPlacement?.editState === 'changed' &&
-        !window.confirm('KiCad items changed or were deleted. Replace the remaining generated items and discard those edits?')) return;
+    if(snapshot.previousPlacement && snapshot.previousPlacement.editState!=='unchanged'){
+      if(!window.confirm('Replace the recorded KiCad items and discard their manual edits? Use Place a copy to preserve them.'))return;
+      review.replaceEdited=true;
+    }
     d.close();
     api.placeReviewed(review);
   });
@@ -225,6 +227,10 @@ export function openPlacementReview(api, kind, makeReview) {
       } else if (previous) {
         details.append(hint(previous.editState === 'unchanged' ? 'Recorded items match the placed revision.'
           : 'No comparable item fingerprint. Check for manual edits before replacing.'));
+      }
+      if(previous&&previous.editState!=='unchanged'&&api.forkPlacement){
+        details.append(button('Place a copy',()=>{d.close();api.forkPlacement();}),
+          hint('Keeps the original board items. Move the new copy to clear occupied copper.'));
       }
       if (review.replacement.removed) details.append(hint('Gray copper will be replaced, including edits to previously generated items.'));
       if (transformer) {

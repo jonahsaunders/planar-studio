@@ -13,7 +13,7 @@ try {
   assert.ok(await page.locator('#btn-place').isDisabled());
   await page.locator('#btn-starters').click();
   await page.getByText('Square impedance coupon',{exact:true}).first().click();
-  await page.locator('.workflow').getByText('Basic',{exact:true}).click();
+  await page.locator('.workflow').getByText('Guided',{exact:true}).click();
   assert.equal(Number(await page.getByLabel('Inductance (µH)',{exact:true}).inputValue()),.88);
   await page.getByText(/Generate candidates/).click();
   await page.waitForFunction(()=>document.querySelector('.workflow [role=status]').textContent!=='Evaluating candidates…');

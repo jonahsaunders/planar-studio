@@ -136,13 +136,13 @@ async function main() {
     await page.click('.shape[data-value="circle"]');
     await setRange(page, 'Copper layers', 2);
     const flow = page.locator('.workflow');
-    await flow.getByText('Basic',{exact:true}).click();
+    await flow.getByText('Guided',{exact:true}).click();
     await flow.getByText(/Generate candidates/).click();
     await flow.getByText('Overlay',{exact:true}).first().click({timeout:30000});
     const compare = page.getByRole('dialog',{name:'Compare revisions'});
     record('candidate overlay', await compare.locator('canvas').isVisible());
     await compare.getByText('Apply candidate').click();
-    await page.waitForFunction(()=>document.querySelector('.workflow [aria-pressed=true]').textContent==='Advanced');
+    await page.waitForFunction(()=>document.querySelector('.workflow [aria-pressed=true]').textContent==='Expert');
     await flow.getByText('Undo',{exact:true}).click();
     await flow.getByText('Redo',{exact:true}).click();
     await flow.getByText('Compare',{exact:true}).click();
