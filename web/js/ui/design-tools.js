@@ -352,15 +352,16 @@ export function openDesignTools(host, initial = 'optimize') {
     if(config().obstacleEnabled){body.append(note('Fixed-copper tolerance studies are not yet supported for obstacle contours.'));return;}
     if (kind() === 'motor') { body.append(note('Tolerance studies operate on one winding or a distributed filter.'), button('Open inductor', () => { close(); host.switch('inductor', active); })); return; }
     if (kind() === 'filter' && !requireDistributed()) return;
-    body.append(note('Independent uniform variations within ± limits, with a repeatable seed. Etch is total width change: centerlines stay fixed and gaps change oppositely. The curves show pointwise 5th–95th percentiles; yield is conditional on these tolerances and the model. Invalid samples count as failures.'));
-    const s = settings('tolerance', { samples: 50, seed: 42, etch: 0.025, thickness: 5, copper: 10, er: 5, target: host.result()?.analysis?.L * 1e6 || 10, errorPct: 10, minQ: 1 });
+    body.append(note('Uniform variations within ± limits. Correlate etch width with copper thickness if process data supports it. Other inputs vary independently. Curves show pointwise percentiles. Yield depends on these assumptions. Invalid samples count as failures.'));
+    const s = settings('tolerance', { samples: 50, seed: 42, correlation:0, etch: 0.025, thickness: 5, copper: 10, er: 5, target: host.result()?.analysis?.L * 1e6 || 10, errorPct: 10, minQ: 1 });
     if (config().fabricationProfile) body.append(note(`Tolerance starting values come from ${config().fabricationProfile.name}.`));
     const f = form(); field(f, s, 'samples', 'Samples', 2, 500, 1); field(f, s, 'seed', 'Random seed', 1, 4294967295, 1);
     field(f, s, 'etch', 'Etch width ± (mm)', 0, 1); field(f, s, 'thickness', 'Dielectric thickness ± (%)', 0, 99); field(f, s, 'copper', 'Copper thickness ± (%)', 0, 99); field(f, s, 'er', 'Dielectric εr ± (%)', 0, 99);
+    field(f,s,'correlation','Etch / copper correlation',-1,1,.05);
     if (kind() === 'filter') maskEditor(body, s);
     else { field(f, s, 'target', 'Target inductance (µH)', 0.0001); field(f, s, 'errorPct', 'Allowed inductance error (%)', 0.1, 99); field(f, s, 'minQ', 'Minimum Q at operating frequency', 0); }
     const out = output(); runButton('Run tolerance study', () => run('tolerance', { kind: kind(), cfg: analysisConfig(), opt: { ...s, targetL: s.target * 1e-6, ranges: { etch: s.etch, thickness: s.thickness, copper: s.copper, er: s.er } } }, (r) => {
-      out.replaceChildren(el('h3', { text: `${num(r.yield * 100, 1)}% estimated yield · ${r.passed}/${r.samples} pass` }), note(`${r.invalid} invalid samples. Seed ${r.seed}. Finite-sample estimate; increase the sample count to assess stability.`));
+      out.replaceChildren(el('h3', { text: `${num(r.yield * 100, 1)}% estimated yield · ${r.passed}/${r.samples} pass` }), note(`${r.invalid} invalid samples. Seed ${r.seed}. 95% Wilson interval ${r.interval.map(v=>num(100*v,1)+'%').join(' – ')}. This describes sampling uncertainty only.`));
       chart(out, r.nominal.x, [{ name: 'Nominal', values: r.nominal.y }, { name: '5th percentile', values: r.low, dash: [4, 3] }, { name: '95th percentile', values: r.high, dash: [4, 3] }], kind() === 'filter' ? 'S21 dB' : '|Z| Ω');
       out.append(el('h3', { text: 'Sensitivity ranking' }), note(kind() === 'filter' ? 'RMS response change (dB) from the negative to positive tolerance bound, one parameter at a time.' : 'Inductance change (%) from the negative to positive tolerance bound, one parameter at a time.'), specTable(r.sensitivity.map((p) => [p.key, p.impact == null ? 'Invalid endpoint geometry' : num(p.impact, 3)]))); exportReport(out, 'tolerance', r);
     }));

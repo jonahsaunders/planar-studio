@@ -96,6 +96,26 @@ export function maskScore(curve, mask) {
   return { loss: loss / count, passes: failed === 0 };
 }
 
+// 95% Wilson interval on the sampled success probability, conditional on
+// this fixed design, tolerance model and independent trials.
+export function yieldInterval(k,n) {
+  const z=1.95996398454,p=k/n,den=1+z*z/n,mid=(p+z*z/(2*n))/den;
+  const d=z*Math.sqrt((p*(1-p)+z*z/(4*n))/n)/den;
+  return [k===0?0:mid-d,k===n?1:mid+d];
+}
+function normalCdf(x) {
+  const t=1/(1+.2316419*Math.abs(x));
+  const q=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+  return x>=0?1-q:q;
+}
+export function correlatedUniforms(rng,rho) {
+  if(!Number.isFinite(rho)||Math.abs(rho)>1)throw new Error('Use a correlation between −1 and 1.');
+  const mag=Math.sqrt(-2*Math.log(1-rng())),angle=2*Math.PI*rng();
+  const a=mag*Math.cos(angle),b=mag*Math.sin(angle);
+  const r=2*Math.sin(Math.PI*rho/6);
+  return [normalCdf(a),normalCdf(r*a+Math.sqrt(Math.max(0,1-r*r))*b)];
+}
+
 export function toleranceStudy(kind, cfg, opt, progress = () => {}) {
   if(cfg.obstacleEnabled)throw new Error('Fixed-copper tolerance studies are not yet supported for obstacle contours.');
   const samples = Math.round(opt.samples || 50);
@@ -110,7 +130,11 @@ export function toleranceStudy(kind, cfg, opt, progress = () => {}) {
     Math.abs(r.analysis.L / positive(opt.targetL, 'Target inductance') - 1) <= opt.errorPct / 100 && r.analysis.Q >= opt.minQ;
   if (kind === 'filter') maskScore(nominal, opt.mask);
   for (let i = 0; i < samples; i++) {
-    const deltas = Object.entries(opt.ranges).map(([key, range]) => [key, (2 * rng() - 1) * range]);
+    const pair=opt.correlation?correlatedUniforms(rng,opt.correlation):null;
+    const deltas = Object.entries(opt.ranges).map(([key, range]) => {
+      const p=pair && key==='etch'?pair[0]:pair && key==='copper'?pair[1]:rng();
+      return [key,(2*p-1)*range];
+    });
     try {
       let c = { ...cfg }, v = {};
       for (const [key, delta] of deltas) {
@@ -133,7 +157,7 @@ export function toleranceStudy(kind, cfg, opt, progress = () => {}) {
       return { key, impact };
     } catch { return { key, impact: null }; }
   }).sort((a, b) => (b.impact ?? Infinity) - (a.impact ?? Infinity));
-  return { nominal, low: nominal.x.map((_, i) => percentile(curves.map((c) => c[i]), 0.05)), high: nominal.x.map((_, i) => percentile(curves.map((c) => c[i]), 0.95)), samples, passed, invalid, yield: passed / samples, seed: opt.seed || 1, sensitivity, scalars };
+  return { nominal, low: nominal.x.map((_, i) => percentile(curves.map((c) => c[i]), 0.05)), high: nominal.x.map((_, i) => percentile(curves.map((c) => c[i]), 0.95)), samples, passed, invalid, yield: passed / samples, interval:yieldInterval(passed,samples), correlation:opt.correlation||0, seed: opt.seed || 1, sensitivity, scalars };
 }
 
 export function fitMeasurement(kind, cfg, data, opt, progress = () => {}) {

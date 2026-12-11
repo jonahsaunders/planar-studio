@@ -978,7 +978,7 @@ export function analyse(cfg, coil, opts = {}) {
   const cuMass = cuVol * DENS_CU;
 
   /* ---- inductance ---- */
-  const segTarget = clamp(pitch * 0.6, 0.12, 0.8);
+  const segTarget = clamp(opts.segmentLengthMM || pitch * 0.6, 0.035, 0.8);
   const corr = discretisationCorrection(segTarget * 1e-3, w * 1e-3, tCu * 1e-3);
   const cap = opts.segmentCap || 3600;
 

@@ -1,5 +1,6 @@
 import { el, num, noteList } from './controls.js';
 import { boundsCopper, artwork } from '../engine/artwork.js';
+import {runSearch,searchOptions,scatter} from './search.js';
 import { requirements } from '../engine/guided.js';
 import { fabricationFindings } from '../engine/fabrication.js';
 import { Viewport } from './canvas.js';
@@ -66,7 +67,7 @@ export function workflow(panel, host) {
   const settings = el('div',{class:'workflow-inputs'});
   const status = el('div',{class:'hint',role:'status'});
   const cards = el('div',{class:'workflow-options'});
-  let job;
+  let job,options;
   const stop = () => { job?.terminate(); job = null; };
   const dirty = () => { stop(); cards.replaceChildren(); status.textContent = ''; };
   const basic = action('Basic',()=>change(true)), advanced = action('Advanced',()=>change(false));
@@ -94,7 +95,7 @@ export function workflow(panel, host) {
       settings.append(note('Use Advanced for this construction. Its dedicated controls and design tools retain the current layout.'));
       return;
     }
-    const saved = drafts.get(host.id()) || {};
+    const saved = drafts.get(host.id()) || {...c.studio?.goal};
     settings.append(el('h3',{text:'1 · Requirements'}));
     for (const [key,label,initial] of specs) {
       const input=el('input',{type:'number',step:'any',min:0,value:saved[key] ?? initial,'aria-label':label});
@@ -102,13 +103,15 @@ export function workflow(panel, host) {
       input.addEventListener('input',()=>{dirty();saved[key]=input.value;drafts.set(host.id(),saved);});
       settings.append(el('label',{class:'tools-field'},label,input));
     }
-    settings.append(action('2 · Generate candidates',generate,true),status,cards);
+    options=searchOptions(kind,c,dirty);
+    settings.append(options.box,action('2 · Generate candidates',generate,true),status,cards);
   }
-  const apply = candidate => {
+  const apply = (candidate,goal,search) => {
     pins.set(kind,capture(host));
     change(false);
     if (kind==='transformer') host.windings();
-    host.apply(candidate.patch);
+    const c=host.config();
+    host.apply({...candidate.patch,studio:{...c.studio,goal,search,family:c.family||c.motorFamily||kind}});
     host.toast('Candidate applied. Refine the design or compare it with the pinned original.','info');
   };
   function generate() {
@@ -116,12 +119,11 @@ export function workflow(panel, host) {
     const config = host.config(), env=host.env();
     const signature = JSON.stringify([config,env.board?.copperLayers]);
     const settings = Object.fromEntries([...inputs].map(([k,v])=>[k,v.valueAsNumber]));
-    const worker = job = new Worker(new URL('../study-worker.js',import.meta.url),{type:'module'});
+    const search=options.read();
     status.textContent = 'Evaluating candidates…';
     cards.append(action('Cancel search',dirty));
-    worker.onerror = () => { if (worker===job) {dirty(); status.textContent = 'The design worker could not start.';} };
-    worker.onmessage = ({data}) => {
-      if (worker!==job || data.progress) return;
+    const worker=job=runSearch({kind,cfg:config,settings,env,options:search},data=>{
+      if(worker!==job)return;
       dirty();
       if (data.error) { status.textContent=data.error; return; }
       const {candidates,rejected} = data.result;
@@ -134,13 +136,17 @@ export function workflow(panel, host) {
         if (JSON.stringify([host.config(),host.env().board?.copperLayers]) === signature) return true;
         dirty(); status.textContent='Design or stack changed. Generate again.'; return false;
       };
+      if(candidates.length>1)cards.append(scatter(candidates,cards));
+      if(candidates.length&&rejected.length)cards.append(el('details',{},el('summary',{text:'Excluded options'}),...rejected.map(note)));
+      if(search.objective==='yield')cards.append(note('12 repeatable samples, Q ≥ 1 and inductance tolerance. 95% Wilson interval. Rerun finalists in Manufacturing tolerances.'));
       for (const [index,p] of candidates.entries()) {
         const measure = (kind==='filter'?'Edge error ':'Error ')+num(100*p.error,2)+'%';
         const metric = num(p.cost,4);
-        const choose = () => { if (valid()) apply(p); };
+        const choose = () => { if (valid()) apply(p,settings,search); };
         cards.append(el('article',{},
           el('strong',{text:`${p.pareto?'★ ':''}Option ${index+1} · ${measure}`}),
-          note(p.description),note(`${p.label} ${metric} · ${num(p.width,1)} × ${num(p.height,1)} mm · ${p.primitives} items`),
+          ...(p.interval?[note('Estimated yield '+num(p.yield*100,1)+'% · '+p.interval.map(x=>num(x*100,1)+'%').join('–'))]:[]),
+          note('Copper volume ≈ '+num(p.material,3)+' mm³'),note(p.description),note(`${p.label} ${metric} · ${num(p.width,1)} × ${num(p.height,1)} mm · ${p.primitives} items`),
           action('Overlay',()=>{
             if (!valid()) return;
             try {
@@ -149,8 +155,7 @@ export function workflow(panel, host) {
             } catch(e) { status.textContent=e.message; }
           }), action('Apply & refine',choose)));
       }
-    };
-    worker.postMessage({task:'guided',args:{kind,cfg:config,settings,env}});
+    },(n,total)=>{if(total>5)status.textContent='Evaluating candidates… '+n+' / '+total;});
   }
   function verify() {
     try {

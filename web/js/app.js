@@ -14,6 +14,7 @@
 
 import { simulationPackage } from './engine/simulation.js';
 import { modelEvidence } from './engine/evidence.js';
+import { requirementStatus } from './engine/guided.js';
 import { workflow } from './ui/workflow.js';
 import { designFile, portableConfig, readDesign } from './engine/design-file.js';
 import * as bridge from './bridge.js';
@@ -417,6 +418,8 @@ function renderSide(res) {
   const effective = app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : cfg();
   const evidence = modelEvidence(app.ws,cfg(),res,effective);
   host.append(el('div',{class:'model-evidence'},evidence.map(text=>el('span',{text}))));
+  const goals=requirementStatus(app.ws,cfg(),res);
+  if(goals.length)host.append(el('div',{class:'model-evidence'},goals.map(([ok,text])=>el('span',{class:ok?'met':'miss',text:(ok?'✓ ':'Check · ')+text}))));
   const tilesData = ws.tiles(cfg(), res);
   if (tilesData.length) {
     const grid = el('div', { class: 'tiles' });

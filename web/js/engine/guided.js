@@ -1,3 +1,5 @@
+import { toleranceStudy, random } from './studies.js';
+import { copperArea } from './artwork.js';
 import { solveCoilForL } from './coil.js';
 import { sizeNfcLoop } from './antenna.js';
 import { boundsCopper } from './artwork.js';
@@ -33,6 +35,7 @@ export function requirements(kind, c) {
 }
 
 function trials(kind, c, s) {
+
   const shifts = [-2,-1,0,1,2];
   switch (kind) {
     case 'inductor': return [0.65,0.8,1,1.2,1.45].map(factor => () => {
@@ -59,12 +62,12 @@ function trials(kind, c, s) {
   }
 }
 
-function metrics(kind, c, r, target) {
+function metrics(kind, c, r, target,guard=true) {
   const a = r.analysis;
   const rel = value => Math.abs(value/target-1);
   switch (kind) {
     case 'inductor':
-      if (!a.drc.turnsOK || !a.drc.clearanceOK || a.srf < 3*c.freq || rel(a.L*1e6) > .05)
+      if (guard && (!a.drc.turnsOK || !a.drc.clearanceOK || a.srf < 3*c.freq || rel(a.L*1e6) > .05))
         throw new Error('Allow more room or reduce the target. Search requires ±5% and 3× resonance margin.');
       return [rel(a.L*1e6),a.Ploss,'Copper loss (W)'];
     case 'motor':
@@ -92,7 +95,42 @@ function metrics(kind, c, r, target) {
   }
 }
 
-export function guidedSearch(kind, config, settings, env = {}, progress = () => {}) {
+export function requirementStatus(kind,c,r) {
+  const goal=c.studio?.goal;
+  if(!goal)return [];
+  const {target,limit,...operating}=goal;
+  const b=boundsCopper(r.art),span=Math.max(b.w,b.h);
+  const result=[[span<=limit,'Copper span '+span.toFixed(2)+' / '+limit+' mm']];
+  for(const [key,label] of requirements(kind,c)){
+    if(key in operating && c[key]!==operating[key])result.push([false,label+' changed from '+operating[key]]);
+  }
+  try{
+    if(!requirements(kind,c).length || c.studio.family!==(c.family||c.motorFamily||kind))throw Error();
+    const [error,cost,label]=metrics(kind,c,r,target,false);
+    const options=c.studio.search||{};
+    result.push([error<=(options.maxError||5)/100,'Target deviation '+(100*error).toFixed(2)+'%']);
+    if(options.maxCost)result.push([cost<=options.maxCost,label+' ≤ '+options.maxCost]);
+    if(kind==='inductor'){
+      result.push([r.analysis.srf>=3*c.freq,'Modeled resonance margin '+(r.analysis.srf/c.freq).toFixed(2)+'×']);
+      if(options.maxRise)result.push([r.analysis.rise<=options.maxRise,'Trace rise ≤ '+options.maxRise+' K']);
+    }
+  }catch{result.push([false,'Update the requirements for this construction.']);}
+  return result;
+}
+export function rankDesigns(candidates,objective='error'){
+  const value=(p,k)=>k==='yield'?-(p.yield||0):k==='returnLoss'?-p.returnLoss:p[k];
+  const keys=['error','cost','area','returnLoss','yield','material'];
+  for(const a of candidates)a.pareto=!candidates.some(b=>keys.every(k=>value(b,k)<=value(a,k)) &&
+    keys.some(k=>value(b,k)<value(a,k)));
+  return candidates.sort((a,b)=>Number(b.pareto)-Number(a.pareto)||value(a,objective)-value(b,objective)||a.error-b.error||a.area-b.area);
+}
+export const tunable={
+  inductor:['traceW','traceS','dOuter','turns'],filter:['order','zRes','feedLength'],
+  motor:['turns','traceW','traceS'],antenna:['lengthScale','loopTurns','loopDiameter'],
+  transformer:['primaryTurns','secondaryTurns','traceW'],
+};
+
+export function guidedSearch(kind, config, settings, env = {}, progress = () => {}, options={}) {
   const fields = requirements(kind,config);
   if (!fields.length) throw new Error('Use the family-specific tools in Advanced mode.');
   const inputs = Object.fromEntries(fields.map(([key]) => [key,settings[key]]));
@@ -102,9 +140,43 @@ export function guidedSearch(kind, config, settings, env = {}, progress = () => 
   const {target,limit,...operating} = inputs;
   const base = {...config,...operating};
   const candidates = [], rejected = [], seen = new Set();
-  for (const trial of trials(kind,base,inputs)) {
+  const rng=random(37+(options.lane||0)),budget=options.adaptive?Math.min(120,options.budget||20):5;
+  const queue=trials(kind,base,inputs).filter((_,i)=>i%(options.lanes||1)===(options.lane||0));
+  const locks=options.locks||[];
+  const evolve=()=>{
+    // Breed from a feasible frontier, then shrink the mutation radius.
+    const pool=rankDesigns(candidates,options.objective).filter(p=>p.pareto);
+    const parent=()=>pool[Math.floor(rng()*pool.length)]?.patch||{};
+    const a=parent(),b=parent(),child={...a};
+    const jitter=()=>1+(rng()-.5)*(.62-.45*index/budget);
+    for(const key of tunable[kind])if(b[key]!=null&&rng()<.5)child[key]=b[key];
+    if(kind==='inductor'){
+      const traceW=Math.max(base.fabricationProfile?.minTrace||.05,(child.traceW||base.traceW)*jitter());
+      const traceS=Math.max(base.fabricationProfile?.minGap||.05,(child.traceS||base.traceS)*jitter());
+      const x={...base,traceW,traceS};
+      for(const k of locks)x[k]=base[k];
+      const fit=solveCoilForL(x,target*1e-6,{dMax:(limit-base.padSize)*(.78+.22*rng()),segmentCap:2400});
+      return {traceW,traceS,dOuter:fit.cfg.dOuter,dInner:fit.cfg.dInner,turns:fit.cfg.turns};
+    }
+    if(kind==='filter')return {order:Math.min(12,Math.max(1,Math.round((child.order||base.order)*jitter()))),
+      zRes:Math.max(15,Math.min(130,(child.zRes||base.zRes)*jitter())),feedLength:Math.max(.5,(child.feedLength||base.feedLength)*jitter()),fixedDesign:null,tuning:{},hairpinExtraction:null};
+    if(kind==='antenna'&&base.family!=='nfc')return {lengthScale:Math.max(.6,Math.min(1.4,(child.lengthScale||base.lengthScale)*jitter()))};
+    const x={...base,...child};
+    if(kind!=='antenna')x.traceW=Math.max(.075,x.traceW*jitter());
+    if(kind==='motor')x.traceS=Math.max(.075,x.traceS*jitter());
+    if(kind==='antenna')x.loopTurns=Math.max(1,Math.round(x.loopTurns*jitter()));
+    return { ...trials(kind,x,inputs)[Math.floor(rng()*5)](),...(kind==='motor'?{traceS:x.traceS}:{}),
+      ...(kind==='transformer'?{traceW:x.traceW}:{}) };
+  };
+  let index=0;
+  const total=options.adaptive?budget:queue.length;
+  for(;index<total;index++){
+    const trial=queue[index]||evolve;
     try {
-      const patch = {...operating,...trial()}, key = JSON.stringify(patch);
+      const patch = {...operating,...trial()};
+      for(const k of locks)if(tunable[kind].includes(k))patch[k]=base[k];
+      if(locks.includes('dOuter'))patch.dInner=base.dInner;
+      const key = JSON.stringify(patch);
       if (seen.has(key)) continue;
       seen.add(key);
       const c = {...config,...patch}, ws = workspaces[kind], r = ws.compute(c,env);
@@ -115,16 +187,21 @@ export function guidedSearch(kind, config, settings, env = {}, progress = () => 
       if (Math.max(box.w,box.h)>limit) throw new Error('Increase the maximum copper span.');
       const [error, cost, label, returnLoss = 0] = metrics(kind,c,r,target);
       if (![error,cost,returnLoss,box.w,box.h].every(Number.isFinite)) throw new Error('No finite performance estimate.');
-      const area=box.w*box.h;
-      candidates.push({patch,error,cost,area,label,returnLoss,width:box.w,height:box.h,
+      if(options.maxCost && cost>options.maxCost)throw new Error(label+' exceeds limit.');
+      if(options.maxError && error*100>options.maxError)throw new Error('Target deviation exceeds the requested limit.');
+      if(kind==='inductor'&&options.maxRise&&r.analysis.rise>options.maxRise)throw new Error('Estimated temperature rise exceeds limit.');
+      const area=box.w*box.h,material=[...copperArea(r.art).values()].reduce((a,b)=>a+b,0)*(c.copperOz||1)*.0348;
+      let yieldResult;
+      if(kind==='inductor' && options.objective==='yield'){
+        const f=c.fabricationProfile||{};
+        const mc=toleranceStudy(kind,c,{samples:Math.min(options.samples||12,60),seed:42,targetL:target*1e-6,errorPct:options.maxError||5,minQ:1,
+          ranges:{etch:f.etch??.025,thickness:f.thickness??5,copper:f.copper??10,er:f.er??5}});
+        yieldResult={yield:mc.yield,interval:mc.interval};
+      }
+      candidates.push({patch,error,cost,area,label,returnLoss,material,...yieldResult,width:box.w,height:box.h,
         description:ws.status(c,r).summary, primitives:r.art.tracks.reduce((n,t)=>n+t.pts.length-1,0)+r.art.vias.length+r.art.arcs.length+r.art.pads.length});
     } catch (e) { rejected.push(e.message); }
-    progress({done:candidates.length+rejected.length,total:5});
+    progress({done:index+1,total});
   }
-  for (const a of candidates) {
-    a.pareto = !candidates.some(b=>b.error<=a.error && b.cost<=a.cost && b.area<=a.area && b.returnLoss>=a.returnLoss &&
-      (b.error<a.error || b.cost<a.cost || b.area<a.area || b.returnLoss>a.returnLoss));
-  }
-  candidates.sort((a,b)=>Number(b.pareto)-Number(a.pareto)||a.error-b.error||a.area-b.area);
-  return { candidates, rejected:[...new Set(rejected)] };
+  return { candidates:rankDesigns(candidates,options.objective),rejected:[...new Set(rejected)] };
 }
