@@ -4,10 +4,11 @@ import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 const read = path => readFileSync(path,'utf8');
 const build = entry => execFileSync(process.env.ESBUILD || 'esbuild',
-  [entry,'--bundle','--format=esm','--target=es2022','--legal-comments=inline'],
+  [entry,'--bundle',entry.endsWith('study-worker.js')?'--format=iife':'--format=esm','--target=es2022','--legal-comments=inline'],
   {encoding:'utf8', maxBuffer:16*1024*1024});
 const worker = Buffer.from(build('web/js/study-worker.js')).toString('base64');
-const js=build('web/js/app.js').replace(/new URL\(["']\.\.\/study-worker\.js["'],\s*import\.meta\.url\)/g,'studyUrl');
+const js=build('web/js/app.js').replace(/new URL\(["']\.\.\/study-worker\.js["'],\s*import\.meta\.url\)/g,'studyUrl')
+  .replace(/new Worker\(studyUrl,\s*\{\s*type: "module"\s*\}\)/g,'new Worker(studyUrl)');
 if (!js.includes('new Worker(studyUrl') || /new URL\(.{0,40}study-worker/.test(js))
   throw new Error('Verify all worker URLs in the offline build.');
 const script = 'const studyUrl=URL.createObjectURL(new Blob([Uint8Array.from(atob("'+worker+'"),c=>c.charCodeAt(0))],{type:"text/javascript"}));\n'+js;

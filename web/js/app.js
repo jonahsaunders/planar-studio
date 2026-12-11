@@ -12,6 +12,7 @@
    they are approximations.
    ========================================================================= */
 
+import { simulationPackage } from './engine/simulation.js';
 import { modelEvidence } from './engine/evidence.js';
 import { workflow } from './ui/workflow.js';
 import { designFile, portableConfig, readDesign } from './engine/design-file.js';
@@ -692,7 +693,20 @@ function openExport() {
     });
     grid.append(card);
   }
-  const { close } = modal('Export', grid, [{ label: 'Close', onClick: () => close() }]);
+  const buttons = [{label:'Close',onClick:close=>close()}];
+  if ((app.ws==='inductor' && (cfg().layers===1 || cfg().connection==='series'))
+      || (app.ws==='antenna' && cfg().family==='patch')) {
+    const label=app.ws==='antenna'?'openEMS':cfg().layers===1 && cfg().shape==='circle' && !cfg().obstacleEnabled && Number.isInteger(app.result.coil.spiral.turnsUsed) ? 'FastHenry + FEMM':'FastHenry';
+    buttons.unshift({label:label+' simulation ZIP',onClick:async close=>{
+      try {
+        const files=simulationPackage(app.ws,cfg(),app.result);
+        const saved=await bridge.saveBytes(app.names[app.ws]+'-simulation.zip',zipTextFiles(files));
+        close();
+        toast(saved.local?'Downloaded solver files.':'Saved solver files.','ok',{path:saved.path});
+      } catch(error) {toast(error.message,'error');}
+    }});
+  }
+  const { close } = modal('Export',grid,buttons);
 }
 
 function modal(title, body, buttons, onClose) {

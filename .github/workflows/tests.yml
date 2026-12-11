@@ -63,18 +63,30 @@ jobs:
           npm run test:types
           npm run demo
           node tests/demo.mjs
-      - name: Exercise the packaged UI workflows
-        run: |
-          npm run test:ui
-          npm run test:creators:browser
-          npm run test:design-layout:browser
-          npm run test:browser
-          npm run test:filter:browser
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: planar-studio-demo-${{ github.sha }}
           path: dist/planar-studio-demo.html
           if-no-files-found: error
+
+  interactions:
+    name: Chromium ${{ matrix.script }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        script: ['test:ui', 'test:creators:browser', 'test:design-layout:browser', 'test:browser', 'test:filter:browser']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run ${{ matrix.script }}
 
   live-kicad:
     name: KiCad ${{ matrix.major }} installer
