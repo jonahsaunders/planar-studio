@@ -579,6 +579,7 @@ function showDesignTools(tab = 'optimize') {
     apply(patch) {
       history();
       Object.assign(cfg(), patch); app.dirtyWorkspaces.add(app.ws);
+      drafts?.update();
       record();
       renderRail(); runCompute(false);
     },

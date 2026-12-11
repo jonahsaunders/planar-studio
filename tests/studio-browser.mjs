@@ -132,6 +132,38 @@ try{
   await p.keyboard.press('Control+k');await p.getByRole('searchbox').fill('Open Inductor');
   await p.keyboard.press('Enter');await solve();
   assert.equal(await p.locator('[aria-modal=true]').count(),0);
+  // Simulate a calibrated measurement with fixture standards. A tools-only
+  // edit must be recoverable without adjusting a geometry control afterward.
+  const measurements=async()=>{
+    await p.locator('.workflow').getByText('Verify',{exact:true}).click();
+    await review.getByRole('button',{name:'Measurements',exact:true}).click();
+  };
+  await measurements();
+  const sample=async(label,point)=>{
+    const lines=Array.from({length:16},(_,i)=>{
+      const f=(i+1)*10000;
+      return [f,...point(f)].join(',');
+    });
+    await p.getByLabel(label,{exact:true}).setInputFiles({
+      name:label+'.csv',mimeType:'text/csv',buffer:Buffer.from('frequencyHz,R,X\n'+lines.join('\n'))});
+  };
+  await sample('Open standard',()=>[5000,-5000]);
+  await sample('Short standard',()=>[.01,.005]);
+  await sample('Measurement file',f=>[1,2*Math.PI*f*1.2e-6]);
+  await p.getByText(/Prototype calibration ·/).click();
+  const calibration=p.locator('details.review-group').filter({hasText:'Prototype calibration'});
+  assert.match(await calibration.textContent(),/Withheld points4/);
+  await p.keyboard.press('Escape');
+  await p.click('#projects');
+  await p.getByRole('dialog',{name:'Projects'}).getByText('Recover drafts').click();
+  const recover=p.getByRole('dialog',{name:'Recover drafts'});
+  p.once('dialog',dialog=>dialog.accept());
+  await recover.getByRole('button',{name:'Open copy'}).first().click();
+  await solve();
+  await measurements();
+  await p.getByText(/Prototype calibration ·/).waitFor();
+  assert.match(await p.getByLabel('Saved measurement').textContent(),/compensated/);
+  await p.keyboard.press('Escape');
   await p.setViewportSize({width:1120,height:760});
   await p.click('#more-actions');
   await p.click('#drafts');
