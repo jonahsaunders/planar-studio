@@ -20,7 +20,9 @@ export function reference(A,B,g2){
 
 export function compile(bytes) {
   const instance=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(bytes)));
-  const k=  function pack(f,offset){
+  const k=instance.exports                         ;
+  const view=new Float64Array(k.memory.buffer,k.buffer(),16384*6);
+  function pack(f,offset){
     for(let i=0;i<f.n;i++){
       view[offset++]=f.mx[i];view[offset++]=f.my[i];view[offset++]=f.mz[i];
       view[offset++]=f.dx[i];view[offset++]=f.dy[i];view[offset++]=f.dz[i];

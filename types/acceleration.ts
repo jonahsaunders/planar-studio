@@ -19,7 +19,9 @@ export function reference(A:Filaments,B:Filaments|null,g2:number){
 
 export function compile(bytes:Uint8Array):NeumannSum{
   const instance=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(bytes)));
-  const k=  function pack(f:Filaments,offset:number){
+  const k=instance.exports as unknown as RustKernel;
+  const view=new Float64Array(k.memory.buffer,k.buffer(),16384*6);
+  function pack(f:Filaments,offset:number){
     for(let i=0;i<f.n;i++){
       view[offset++]=f.mx[i];view[offset++]=f.my[i];view[offset++]=f.mz[i];
       view[offset++]=f.dx[i];view[offset++]=f.dy[i];view[offset++]=f.dz[i];
