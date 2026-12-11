@@ -429,7 +429,7 @@ export function noteList(notes) {
     const path = { warn: ICONS.warn, error: ICONS.err, ok: ICONS.ok }[level] || ICONS.info;
     const mark = icon(path, 13);
     mark.classList.add('ic');
-    wrap.append(el('div', { class: 'note', dataset: { level } }, mark, el('span', { text: n.text })));
+    wrap.append(el(n.onClick?'button':'div', { class: 'note', type:n.onClick?'button':null, onClick:n.onClick, dataset: { level } }, mark, el('span', { text: n.text })));
   }
   return wrap;
 }

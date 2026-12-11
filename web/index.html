@@ -53,8 +53,13 @@
     </button>
 
     <button class="btn" id="btn-tools" title="Optimize, measure, and explore your design">Design tools</button>
+    <button class="btn" id="more-actions" aria-label="More actions" aria-expanded="false" aria-controls="extras" title="More actions">•••</button>
+    <div id="extras">
     <button class="btn" id="btn-starters">Starter projects</button>
     <button class="btn" id="btn-library" title="Write a .kicad_mod into the project library">Library</button>
+    <button class="btn" id="focus-layout" title="Toggle canvas focus (Shift F)">Focus canvas</button>
+    <button class="btn" id="drafts">Recover drafts</button>
+    </div>
     <button class="btn" id="btn-export">Export</button>
     <button class="btn primary" id="btn-place" title="Place this design into the open board">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v9M4.5 7.5 8 11l3.5-3.5M2.5 13.5h11"/></svg>
@@ -71,7 +76,7 @@
   <!-- -------------------------------------------------------------- stage -->
   <main class="stage" id="stage">
     <div class="busy" id="busy" hidden></div>
-    <canvas id="view"></canvas>
+    <canvas id="view" tabindex="0" aria-label="Copper layout. Use arrow keys to inspect objects and Escape to clear selection."></canvas>
 
     <div class="stage-tools">
       <div class="toolgroup">

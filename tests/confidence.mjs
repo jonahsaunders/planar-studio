@@ -1,3 +1,4 @@
+import {pullTracks} from '../web/js/engine/sync.js';
 import assert from 'node:assert/strict';
 import {defaults,compute} from '../web/js/ws/inductor.js';
 import {responseOf,toleranceStudy} from '../web/js/engine/studies.js';
@@ -41,3 +42,7 @@ const standard=r=>({name:'std',rows:[{f:100,zRe:r,zIm:0}]});
 assert.ok(Math.abs(compensate(standard(6),standard(11),standard(1)).rows[0].Z-10)<1e-12);
 assert.throws(()=>compensate(standard(6),standard(1),standard(1)),/Singular/);
 console.log('Stack, losses, fixture and cost checks passed. Borderline coil',report.passed,'of 50 pass',report.failures);
+const snapshot={excludedIds:['track'],text:'(kicad_pcb (segment (start 11 18) (end 10 20) (layer "F.Cu") (width 0.3) (uuid track)))'};
+const payload={tracks:[{layer:'F.Cu',width:.2,pts:[[0,0],[1,-2]]}]};
+assert.deepEqual(pullTracks(snapshot,payload),{origin:[10,20],segments:1,traceW:.3});
+assert.throws(()=>pullTracks({...snapshot,text:snapshot.text.replace('18','17')},payload),/rerouted/);

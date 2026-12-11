@@ -8,7 +8,35 @@ const button=(text,onClick)=>el('button',{type:'button',class:'btn small',text,o
 const modes=['Layout','3D','Section','Fields','Thermal'];
 export function desktop(host) {
   const viewer=sceneViewer($('#stage')),picker=$('#more-ws'),views=$('.view-switch'),root=$('#app');
-  let active='Layout',previous;
+  let active='Layout',previous,panels;
+  const extras=$('#extras'),more=$('#more-actions');
+  function toggle(open){
+    extras.classList.toggle('open',open);more.setAttribute('aria-expanded',String(open));
+    if(open)extras.querySelector('button:not(:disabled)')?.focus();
+  }
+  more.onclick=()=>toggle(!extras.classList.contains('open'));
+  document.addEventListener('click',e=>{if(!more.contains(e.target))toggle(false);});
+  document.addEventListener('focusin',e=>{if(!extras.contains(e.target)&&e.target!==more)toggle(false);});
+  function focusCanvas(){
+    if(!panels){
+      panels={rail:root.dataset.rail,side:root.dataset.side};
+      for(const key in panels)if(root.dataset[key]==='on')$('#t-'+key).click();
+      $('#focus-layout').textContent='Restore panels';
+      $('#view').focus();
+    }else{
+      for(const key in panels)if(root.dataset[key]!==panels[key])$('#t-'+key).click();
+      panels=null;$('#focus-layout').textContent='Focus canvas';
+    }
+  }
+  $('#focus-layout').onclick=focusCanvas;
+  document.addEventListener('keydown',e=>{
+    if(document.querySelector('[aria-modal=true]'))return;
+    if(e.key==='Escape'&&extras.classList.contains('open')){toggle(false);more.focus();return;}
+    if(e.target.matches('input,select,textarea'))return;
+    if((e.shiftKey&&e.key==='F')||(panels&&e.key==='Escape')){
+      e.preventDefault();focusCanvas();
+    }
+  });
   for(const [id,w] of Object.entries(instruments))picker.append(el('option',{value:id,text:w.title}));
   picker.onchange=()=>{if(picker.value)host.change(picker.value);else picker.value=instruments[host.kind()]?host.kind():'';};
   function mode(name){
@@ -49,7 +77,7 @@ export function desktop(host) {
     const actions=[
       ...Object.entries(host.workspaces).map(([id,w])=>['Open '+w.title,()=>host.change(id)]),
       ...modes.filter((_,i)=>!views.children[i].disabled).map(m=>['View '+m,()=>mode(m)]),
-      ...Object.entries(host.actions),
+      ...Object.entries(host.actions),['Verify design',()=>[...document.querySelectorAll('.workflow button')].find(b=>b.textContent==='Verify')?.click()],['Focus or restore canvas',focusCanvas],['Recover drafts',()=>$('#drafts').click()],
       ...['projects','btn-starters','btn-export','btn-place','btn-tools','simulation','review','btn-theme','t-side','t-rail'].map(id=>{
         const el=$('#'+id);return [el.textContent.trim()||el.title,()=>el.click()];
       }),

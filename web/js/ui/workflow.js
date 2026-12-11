@@ -1,3 +1,5 @@
+import {comparisonPlots,thermalPreview} from './compare.js';
+import {verification} from './verification.js';
 import { el, num, noteList } from './controls.js';
 import { boundsCopper, artwork } from '../engine/artwork.js';
 import {runSearch,searchOptions,scatter} from './search.js';
@@ -15,7 +17,8 @@ function capture(host) {
   const r = host.solve();
   const box = boundsCopper(r.art);
   return {
-    name:host.name(), art:r.art,
+    name:host.name(), art:r.art,charts:host.ws.charts(host.config(),r),
+    thermal:host.kind==='inductor'?thermalPreview(host.config(),r):null,
     values: new Map([
       ['Copper span', `${num(box.w,2)} × ${num(box.h,2)} mm`],
       ['Vias / pads', `${r.art.vias.length} / ${r.art.pads.length}`],
@@ -55,7 +58,10 @@ function compare(host, before, after, apply) {
   }
   const buttons = [{label:'Close',onClick:close=>close()}];
   if (apply) buttons.push({label:'Apply candidate',variant:'primary',onClick:close=>{close();apply();}});
-  const {box} = host.modal('Compare revisions',el('div',{},legend,canvas,table),buttons,()=>view?.destroy());
+  const plots=el('div',{class:'comparison-plots'});
+  let dispose;
+  const {box} = host.modal('Compare revisions',el('div',{},legend,canvas,table,plots),buttons,()=>{view?.destroy();dispose?.();});
+  dispose=comparisonPlots(plots,[before,after]);
   box.classList.add('revision-modal');
   view = new Viewport(canvas);
   view.setArtwork(over,colors);
@@ -93,7 +99,33 @@ function manageRevisions(host){
       el('div',{class:'actions'},action('Compare with current',safe(show)),action('Restore',safe(revert)),
         action('Remove',safe(()=>{close();host.replace({...c,studio:{...c.studio,revisions:list.filter(q=>q!==entry)}},'Remove revision');})))));
   }
-  body.append(status);
+  const timeline=el('details',{class:'parameter-history'},el('summary',{text:'Parameter history'}));
+  const past=host.history().past;
+  for(let i=past.length-1;i>=0;i--){
+    const {state,label}=past[i],next=past[i+1]?.state||c;
+    const keys=Object.keys(next).filter(k=>['string','number','boolean'].includes(typeof state[k])&&state[k]!==next[k]&&typeof state[k]===typeof next[k]);
+    if(!keys.length)continue;
+    const group=el('article',{class:'review-group'},el('strong',{text:label}));
+    for(const key of keys){
+      const a=state[key],b=next[key],field=el('input',{type:'number',step:'any',value:a,'aria-label':'Earlier '+key});
+      group.append(el('div',{class:'actions'},el('span',{text:key+' · '+String(a).slice(0,35)+' → '+String(b).slice(0,35)}),
+        typeof a==='number'?field:null,
+        action('Reapply '+key,safe(()=>{
+          const value=typeof a==='number'?field.valueAsNumber:a;
+          if(typeof a==='number'&&!Number.isFinite(value))throw Error('Enter a number.');
+          const updated={...c,[key]:value};
+          host.ws.compute(updated,host.env());
+          close();host.replace(updated,'Reapply '+key);
+        }))));
+    }
+    group.append(action('Restore prior step',safe(()=>{
+      const prior={...state,studio:{...state.studio,revisions:list,results:c.studio?.results}};
+      host.ws.compute(prior,host.env());close();host.replace(prior,'Restore prior step');
+    })));
+    timeline.append(group);
+  }
+  if(timeline.children.length===1)timeline.append(note('Changes to individual parameters appear here during this session.'));
+  body.append(timeline,status);
   const {close}=host.modal('Design revisions',body,[{label:'Done',onClick:close=>close()},{label:'Keep revision',variant:'primary',onClick:safe(save)}]);
   name.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();safe(save)();}};
   name.focus();
@@ -108,7 +140,7 @@ export function workflow(panel, host) {
   let job,options;
   const stop = () => { job?.terminate(); job = null; };
   const dirty = () => { stop(); cards.replaceChildren(); status.textContent = ''; };
-  const basic = action('Basic',()=>change(true)), advanced = action('Advanced',()=>change(false));
+  const basic = action('Guided',()=>change(true)), advanced = action('Expert',()=>change(false));
   const undo = action('Undo',host.undo), redo = action('Redo',host.redo);
   const pin = action('Pin revision',()=>{
     try { pins.set(kind,capture(host)); diff.disabled=false; host.toast('Pinned the current design for comparison in this session.','info'); }
@@ -130,10 +162,10 @@ export function workflow(panel, host) {
     const c = host.config(), specs = requirements(kind,c);
     settings.replaceChildren(); inputs.clear();
     if (!specs.length) {
-      settings.append(note('Use Advanced for this construction. Its dedicated controls and design tools retain the current layout.'));
+      settings.append(note('Use Expert for this construction. Its dedicated controls and design tools retain the current layout.'));
       return;
     }
-    const saved = drafts.get(host.id()) || {...c.studio?.goal};
+    const saved = {...c.studio?.goal,...drafts.get(host.id())};
     settings.append(el('h3',{text:'1 · Requirements'}));
     for (const [key,label,initial] of specs) {
       const input=el('input',{type:'number',step:'any',min:0,value:saved[key] ?? initial,'aria-label':label});
@@ -146,7 +178,7 @@ export function workflow(panel, host) {
   }
   const apply = (candidate,goal,search) => {
     pins.set(kind,capture(host));
-    change(false);
+    change(false);drafts.delete(host.id());
     if (kind==='transformer') host.windings();
     const c=host.config();
     host.apply({...candidate.patch,studio:{...c.studio,goal,search,family:c.family||c.motorFamily||kind}});
@@ -201,13 +233,15 @@ export function workflow(panel, host) {
       const notes = [...host.ws.notes(c,r), ...fabricationFindings(r.art,c.fabricationProfile).map(text=>({level:'warn',text}))];
       const reason=r.art.meta.routingError || r.art.meta.placementError;
       if (reason) notes.unshift({level:'error',text:reason});
-      const body = el('div',{},el('strong',{text:host.ws.status(c,r).summary}),
-        note('Review model limits and fabrication constraints. Placement checks the destination separately. Run final DRC in KiCad.'),
-        noteList(notes));
+
       const buttons=[{label:'Close',onClick:close=>close()},
         {label:'Export files',onClick:close=>{close();host.exportFiles();}}];
       if (host.canPlace() && !reason) buttons.push({label:'Review placement',variant:'primary',onClick:close=>{close();host.place();}});
-      host.modal('Verify design',body,buttons);
+      verification(host,r,notes,buttons,(field,help)=>{change(false);host.reveal(field,help);},(best,goal,search)=>{
+        const next={...c,...best.patch};
+        const preview={...host,config:()=>next,name:()=>'Alternative',solve:()=>host.ws.compute(next,host.env())};
+        compare(host,capture(host),capture(preview),()=>apply(best,goal,search));
+      });
     } catch(e) {host.toast(e.message,'warn');}
   }
   const guided=['inductor','motor','filter','antenna','transformer'].includes(kind);
