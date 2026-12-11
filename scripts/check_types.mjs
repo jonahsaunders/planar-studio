@@ -1,10 +1,12 @@
-// Native Node 24 erasure keeps the shipped engine dependency-free.
+// Node 24 strips erasable types for a dependency-free browser build.
 import {stripTypeScriptTypes} from 'node:module';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
-const file='web/js/engine/uncertainty.js';
-const emitted='// Generated from types/uncertainty.ts by npm run emit:types.\n'+
-  stripTypeScriptTypes(readFileSync('types/uncertainty.ts','utf8')).replace(/ +(?=[,)])/g,'').replace(/\) +\{/g,') {');
-if(process.argv.includes('--write'))writeFileSync(file,emitted);
-else assert.equal(readFileSync(file,'utf8').replaceAll('\r',''),emitted.replaceAll('\r',''),'Run npm run emit:types to update '+file);
+for(const name of readdirSync('types').filter(n=>n.endsWith('.ts') && n!=='engineering.ts')){
+  const src='types/'+name, file='web/js/engine/'+name.replace(/\.ts$/,'.js');
+  const emitted='// Generated from '+src+' by npm run emit:types.\n'+
+    stripTypeScriptTypes(readFileSync(src,'utf8').replaceAll('\r','')).replace(/ +(?=[,)])/g,'').replace(/\) +\{/g,') {').replace(/ +$/gm,'');
+  if(process.argv.includes('--write'))writeFileSync(file,emitted);
+  else assert.equal(readFileSync(file,'utf8').replaceAll('\r',''),emitted,'Run npm run emit:types to update '+file);
+}

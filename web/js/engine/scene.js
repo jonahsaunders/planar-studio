@@ -1,3 +1,4 @@
+import {planes} from './stack.js';
 import {transformerMode} from './transformer-config.js';
 import {CORE_CATALOG} from './transformer-cores.js';
 import { boundsCopper } from './artwork.js';
@@ -14,13 +15,7 @@ export function geometry(c,r,board) {
   const rank=n=>n==='F.Cu'?0:n==='B.Cu'?99:parseInt(n.slice(2),10);
   names.sort((a,b)=>rank(a)-rank(b));
   const t=c.subT&&a.meta.kind==='filter'?c.subT:(c.copperOz||1)*OZ_MM, thickness=c.boardT||1.6;
-  const stack=board?.copperLayers||[];
-  const layers=names.map((name,i)=>{
-    const physical=stack.find(l=>l.name===name);
-    const z=physical && Number.isFinite(physical.centerHeightMm)
-      ? thickness/2-physical.centerHeightMm : (thickness-t)*(.5-i/(names.length-1));
-    return {name,z,t:physical?.thicknessMm||t};
-  });
+  const layers=planes({...c,boardT:thickness},names,t,board);
   const layer=name=>layers.find(l=>l.name===name)||layers[0];
   const tracks=[...a.tracks,...a.arcs.map(arc=>({...arc,pts:arcPath(arc)}))];
   const assembly=r.receiver?{x:c.offset,z:c.separation,receiver:geometry(c,{art:r.receiver},board)}:undefined;

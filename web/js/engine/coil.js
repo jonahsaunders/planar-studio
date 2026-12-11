@@ -1,3 +1,4 @@
+import {planes} from './stack.js';
 /* ============================================================================
    COIL ENGINE — geometry generators, stack-up, electromagnetic solver.
 
@@ -569,7 +570,8 @@ export function buildCoil(cfg) {
   }
   const nL = cfg.layers;
   const names = cfg.layerNames && cfg.layerNames.length === nL ? cfg.layerNames.slice() : layerNames(nL);
-  const zPitch = nL > 1 ? cfg.boardT / (nL - 1) : cfg.boardT;   // mm between copper planes
+  const stack = planes(cfg,names,cfg.copperOz * OZ_MM);
+  const zPitch = nL > 1 ? (stack[0].z-stack.at(-1).z)/(nL-1) : cfg.boardT;
   const layers = [];
   const vias = [];
   const links = [];                                   // short arcs onto the via
@@ -585,7 +587,7 @@ export function buildCoil(cfg) {
     layers.push({
       index: k, name: names[k],
       color: KICAD_COLORS[k % KICAD_COLORS.length],
-      z: nL === 1 ? 0 : -cfg.boardT / 2 + k * zPitch,
+      ...stack[k],
       pts, reversed,
     });
   }
@@ -939,7 +941,8 @@ function squareSpiralCapacitance(w, s, t, h, er, length, turns) {
 export function analyse(cfg, coil, opts = {}) {
   const nL = cfg.layers;
   const series = cfg.connection === 'series';
-  const tCu = cfg.copperOz * OZ_MM;                 // mm
+  const foils = coil.layers.map(layer => layer.t ?? cfg.copperOz * OZ_MM);
+  const tCu = foils.reduce((a,b)=>a+b,0) / nL; // effective foil for AC and filament self terms
   const w = cfg.traceW, s = cfg.traceS, pitch = coil.obstacleRegions ? coil.pitch : w + s;
   const rho = RHO_CU20 * (1 + ALPHA_CU * (cfg.tempC - 20));
 
@@ -948,7 +951,11 @@ export function analyse(cfg, coil, opts = {}) {
   const lenLayer = coil.lenPerLayer * 1e-3;         // m
   const lenTotal = coil.lenTotal * 1e-3;            // m, links included
   const cuArea = w * tCu * 1e-6;                    // m^2 cross-section
-  const cuVol = cuArea * lenTotal;
+  const lengths = coil.layers.map((layer,k) => (polyLength(layer.pts,false) +
+    [...(coil.links||[]),...(coil.leads||[])].filter(q=>q.layer===k)
+      .reduce((total,path)=>total+polyLength(path.pts,false),0))*1e-3);
+  const mixed = foils.some(t=>t!==foils[0]);
+  const cuVol = mixed ? lengths.reduce((sum,len,i)=>sum+len*w*foils[i]*1e-6,0) : cuArea * lenTotal;
   const cuMass = cuVol * DENS_CU;
 
   /* ---- inductance ---- */
@@ -1013,7 +1020,7 @@ export function analyse(cfg, coil, opts = {}) {
     : coil.vias.length;
   const viaR = viaResistance(cfg) * barrelFraction;
   const Rdc = series
-    ? rho * lenTotal / cuArea + viaR
+    ? (mixed ? lengths.reduce((sum,len,i)=>sum+rho*len/(w*foils[i]*1e-6),0) : rho * lenTotal / cuArea) + viaR
     : Rlayer / nL + viaR;
 
   const fOp = cfg.freq;
@@ -1024,12 +1031,14 @@ export function analyse(cfg, coil, opts = {}) {
 
   /* ---- capacitance & SRF ---- */
   const epsR = cfg.epsR;
-  const hDiel = nL > 1 ? cfg.boardT / (nL - 1) : cfg.boardT;   // mm
   let Cinter = 0;
-  if (nL > 1) {
-    const Aov = w * 1e-3 * lenLayer;                            // m^2 overlap
-    const Cpair = EPS0 * epsR * Aov / (hDiel * 1e-3);
-    Cinter = series ? Cpair / (3 * Math.max(1, nL - 1)) : 0;
+  const dielectricGaps = [];
+  for(let i=1;i<nL;i++){
+    const gap = Math.abs(coil.layers[i].z-coil.layers[i-1].z)-(foils[i]+foils[i-1])/2;
+    if(!(gap>0))throw Error('Copper planes overlap. Review the winding stack.');
+    dielectricGaps.push(gap);
+    // Adjacent series layers share the total voltage. Sum pair energies.
+    if(series)Cinter += EPS0*epsR*w*lenLayer/gap/(3*(nL-1)**2);
   }
   const epsEff = (1 + epsR) / 2;
   const Ctt = EPS0 * epsEff * ((tCu / s) + (2 / Math.PI) * Math.log(1 + 2 * w / s)) * lenLayer;
@@ -1052,7 +1061,7 @@ export function analyse(cfg, coil, opts = {}) {
   const I20 = ipcCurrent(w, tCu, 20, external);
   const I40 = ipcCurrent(w, tCu, 40, external);
   const Iop = cfg.current;
-  const rise = ipcRise(Iop, w, tCu, external);
+  const rise = ipcRise(Iop, w, series ? Math.min(...foils) : tCu, external);
   const Ploss = Iop * Iop * Rac;
 
   /* ---- fill / DRC ---- */
@@ -1068,7 +1077,7 @@ export function analyse(cfg, coil, opts = {}) {
   };
 
   return {
-    turns, nL, series, tCu, pitch, rho, delta,
+    turns, nL, series, tCu, foils, dielectricGaps, pitch, rho, delta,
     lenLayer, lenTotal, cuVol, cuMass, cuArea, fill,
     L: Lnum, Lsingle, Lcs, Lwh, k: kCouple,
     Rdc, Rac, Fr, viaR,
