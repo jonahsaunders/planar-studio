@@ -1,3 +1,4 @@
+import {stackConfig} from './engine/stack.js';
 /* ============================================================================
    PLANAR STUDIO — application shell.
 
@@ -512,7 +513,7 @@ function showDesignTools(tab = 'optimize') {
   openDesignTools({
     config: cfg, kind: () => app.ws, name: () => app.names[app.ws], result: () => app.result,
     environment,
-    analysisConfig: () => app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : cfg(),
+    analysisConfig: () => app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : app.ws==='inductor' ? stackConfig(cfg(),designBoard()) : cfg(),
     defaults: () => current().defaults(),
     solveMeasurement: configuration => current().compute(configuration, { name: app.names[app.ws] }),
     restoreMeasurement(configuration) {

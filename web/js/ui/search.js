@@ -12,13 +12,20 @@ export function searchOptions(kind,c,dirty) {
   };
   const effort=control('Trials',[[5,'Quick · 5'],[24,'Adaptive · 24'],[80,'Adaptive · 80']],'trials');
   const objective=control('Prioritize',[['error','Target accuracy'],['area','Area'],['cost','Secondary metric'],
-    ['material','Copper volume'],...(kind==='inductor'?[['yield','Estimated yield']]:[])],'objective');
+    ['material','Copper volume'],['price','Fabrication cost'],...(kind==='inductor'?[['yield','Estimated yield']]:[])],'objective');
   const limits={};
   for(const [key,name] of [['maxCost',({filter:'Max insertion loss (dB)',antenna:c.family==='nfc'?'Max DC resistance (Ω)':'Max feed error (Ω)'})[kind]||'Max winding loss (W)'],
-    ['maxError','Max target deviation (%)'],...(kind==='inductor'?[['maxRise','Max trace rise (K)']]:[])]){
+    ['maxError','Max target deviation (%)'],...(kind==='inductor'?[['maxRise','Max trace rise (K)'],['srfMargin','Min resonance ratio (default 3)'],['minQ','Min Q (default 1)'],['minYield','Min estimated yield (%)']]:[])]){
     const input=limits[key]=el('input',{type:'number',min:0,step:'any',placeholder:'Optional',value:saved[key]||'','aria-label':name});
     box.append(el('label',{class:'tools-field'},name,input));
   }
+  const rates=el('details',{},el('summary',{text:'Fabrication rates'}));
+  rates.append(el('p',{class:'hint',text:'Use one currency. Estimate uses copper bounding area. Add panel, shipping and tax costs separately.'}));
+  for(const [key,name] of [['batch','Batch size (default 10)'],['setup','Setup per batch'],['areaRate','Base per cm²'],['layerRate','Per extra layer per cm²'],['viaRate','Per via']]){
+    const input=limits[key]=el('input',{type:'number',min:0,step:'any',value:saved[key]||'','aria-label':name});
+    rates.append(el('label',{class:'tools-field'},name,input));
+  }
+  box.append(rates);
   const locks=new Map();
   box.append(el('p',{class:'hint',text:'Hold these parameters fixed'}));
   for(const k of tunable[kind]){
@@ -29,7 +36,7 @@ export function searchOptions(kind,c,dirty) {
   }
   box.addEventListener('input',dirty);box.addEventListener('change',dirty);
   return {box,read:()=>({trials:+effort.value,objective:objective.value,
-    ...Object.fromEntries(Object.entries(limits).map(([k,v])=>[k,v.valueAsNumber||0])),
+    ...Object.fromEntries(Object.entries(limits).map(([k,v])=>[k,v.valueAsNumber||(k==='batch'?10:0)])),
     locks:[...locks].filter(([,v])=>v.checked).map(([k])=>k)})};
 }
 export function runSearch(args,done,progress){
