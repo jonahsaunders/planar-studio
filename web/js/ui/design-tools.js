@@ -1,3 +1,4 @@
+import {compensate} from '../engine/fixture.js';
 /* Design Tools: explicitly run studies, inspect results, then apply a candidate.
    Workers are terminated on Cancel, tab change, or close. Settings and imported
    measurements live in the normal design JSON; board snapshots stay transient. */
@@ -206,6 +207,16 @@ export function openDesignTools(host, initial = 'optimize') {
       field(metadata, conditions, 'measuredOn', 'Measurement date', null, null, undefined, 'date');
       body.append(el('details', { class: 'measurement-details' }, el('summary', { text: 'Measurement details' }), metadata));
     }
+    const standards={};
+    if(kind()==='inductor'){
+      const group=el('details',{class:'measurement-details'},el('summary',{text:'VNA fixture compensation'}),
+        note('Optional one-port correction for series impedance followed by shunt admittance. Select open and short sweeps before the device file. Use identical frequencies and reference impedance. Keep the source files.'));
+      for(const label of ['Open','Short']){
+        standards[label]=el('input',{type:'file',accept:'.s1p,.csv,.tsv','aria-label':label+' standard'});
+        group.append(el('label',{class:'tools-field'},label+' standard',standards[label]));
+      }
+      body.append(group);
+    }
     const file = el('input', { type: 'file', multiple: true, accept: '.s1p,.s2p,.csv,.tsv,.json', 'aria-label': 'Measurement file' });
     const drop = el('label', { class: 'tools-drop' }, el('span', { text: 'Choose or drop measurement files' }), file); body.append(drop);
     async function load(files) {
@@ -222,6 +233,13 @@ export function openDesignTools(host, initial = 'optimize') {
         const entry = manifest
           ? readCouponMeasurement(JSON.parse(await manifest.text()), raw, sweep.name, host.defaults?.() || inputConfig)
           : { data: parseMeasurement(raw, sweep.name), configuration: inputConfig, conditions: inputConditions };
+        const refs=Object.values(standards).map(input=>input.files?.[0]);
+        if(refs.some(Boolean)){
+          if(!refs.every(Boolean))throw Error('Select both fixture standards.');
+          const [open,short]=await Promise.all(refs.map(async ref=>parseMeasurement(await ref.text(),ref.name)));
+          entry.data=compensate(entry.data,open,short);
+          entry.conditions={...entry.conditions,fixture:[entry.conditions.fixture,'Open '+open.name,'Short '+short.name].filter(Boolean).join(' · ')};
+        }
         if (disposed || destination !== host.designId?.() || ws !== kind()) return;
         if (recordMode) {
           const result = host.solveMeasurement?.(entry.configuration) || host.result();
@@ -309,6 +327,10 @@ export function openDesignTools(host, initial = 'optimize') {
         out.replaceChildren();
         chart(out, fit.curve.x, [{ name: 'Original', values: fit.original.y }, { name: 'Fitted', values: fit.curve.y }, { name: 'Measured', values: measurementValues(data, metric, fit.curve.x), dash: [3, 3] }], metric === 'Z' ? '|Z| Ω' : 'S21 dB');
         out.append(specTable([['RMS residual before → after', `${num(Math.sqrt(fit.originalLoss), 4)} → ${num(Math.sqrt(fit.loss), 4)} ${metric === 'Z' ? '(log magnitude)' : 'dB'}`], ...chosen.map((p) => [p.key, String(fit.config[p.key])])]));
+        if(fit.validationCount){
+          out.append(note(fit.validationCount+' withheld frequencies · RMS '+num(Math.sqrt(fit.validationBefore),4)+' → '+num(Math.sqrt(fit.validationLoss),4)+'. Validate on a separate prototype before generalizing.'));
+          if(fit.validationLoss>fit.validationBefore)out.append(note('Error increased on withheld data. Review the model before applying.'));
+        }
         if (fit.boundary.length) out.append(note(`Fit reached a bound: ${fit.boundary.join(', ')}. Inspect residuals before applying.`));
         out.append(button('Apply fitted parameters', () => {
           if (inputSignature !== measurementSignature(analysisConfig()) || recordId !== (config().activeMeasurementId ?? null)) {
@@ -353,16 +375,28 @@ export function openDesignTools(host, initial = 'optimize') {
     if (kind() === 'motor') { body.append(note('Tolerance studies operate on one winding or a distributed filter.'), button('Open inductor', () => { close(); host.switch('inductor', active); })); return; }
     if (kind() === 'filter' && !requireDistributed()) return;
     body.append(note('Uniform variations within ± limits. Correlate etch width with copper thickness if process data supports it. Other inputs vary independently. Curves show pointwise percentiles. Yield depends on these assumptions. Invalid samples count as failures.'));
-    const s = settings('tolerance', { samples: 50, seed: 42, correlation:0, etch: 0.025, thickness: 5, copper: 10, er: 5, target: host.result()?.analysis?.L * 1e6 || 10, errorPct: 10, minQ: 1 });
+    const s = settings('tolerance', { samples: 50, seed: 42, correlation:0, etch: 0.025, thickness: 5, copper: 10, er: 5, target:config().studio?.goal?.target||host.result()?.analysis?.L*1e6||10,errorPct:config().studio?.search?.maxError||5,minQ:config().studio?.search?.minQ||1,srfMargin:config().studio?.search?.srfMargin||3,maxRise:config().studio?.search?.maxRise||0,maxCost:config().studio?.search?.maxCost||0,limit:config().studio?.goal?.limit||0 });
     if (config().fabricationProfile) body.append(note(`Tolerance starting values come from ${config().fabricationProfile.name}.`));
     const f = form(); field(f, s, 'samples', 'Samples', 2, 500, 1); field(f, s, 'seed', 'Random seed', 1, 4294967295, 1);
     field(f, s, 'etch', 'Etch width ± (mm)', 0, 1); field(f, s, 'thickness', 'Dielectric thickness ± (%)', 0, 99); field(f, s, 'copper', 'Copper thickness ± (%)', 0, 99); field(f, s, 'er', 'Dielectric εr ± (%)', 0, 99);
     field(f,s,'correlation','Etch / copper correlation',-1,1,.05);
     if (kind() === 'filter') maskEditor(body, s);
-    else { field(f, s, 'target', 'Target inductance (µH)', 0.0001); field(f, s, 'errorPct', 'Allowed inductance error (%)', 0.1, 99); field(f, s, 'minQ', 'Minimum Q at operating frequency', 0); }
+    else { field(f, s, 'target', 'Target inductance (µH)', 0.0001); field(f, s, 'errorPct', 'Allowed inductance error (%)', 0.1, 99); field(f, s, 'minQ', 'Minimum Q at operating frequency', 0); field(f,s,'srfMargin','Minimum resonance ratio',1);field(f,s,'maxRise','Max rise in K (0 disables)',0);field(f,s,'maxCost','Max loss in W (0 disables)',0);field(f,s,'limit','Max span in mm (0 disables)',0); }
     const out = output(); runButton('Run tolerance study', () => run('tolerance', { kind: kind(), cfg: analysisConfig(), opt: { ...s, targetL: s.target * 1e-6, ranges: { etch: s.etch, thickness: s.thickness, copper: s.copper, er: s.er } } }, (r) => {
       out.replaceChildren(el('h3', { text: `${num(r.yield * 100, 1)}% estimated yield · ${r.passed}/${r.samples} pass` }), note(`${r.invalid} invalid samples. Seed ${r.seed}. 95% Wilson interval ${r.interval.map(v=>num(100*v,1)+'%').join(' – ')}. This describes sampling uncertainty only.`));
       chart(out, r.nominal.x, [{ name: 'Nominal', values: r.nominal.y }, { name: '5th percentile', values: r.low, dash: [4, 3] }, { name: '95th percentile', values: r.high, dash: [4, 3] }], kind() === 'filter' ? 'S21 dB' : '|Z| Ω');
+      if(Object.keys(r.failures).length)out.append(note('Samples missing each limit. A sample may miss several.'),specTable(Object.entries(r.failures)));
+      if(kind()==='inductor'){
+        const metric=el('select',{'aria-label':'Sensitivity metric'},Object.entries({L:'Inductance (µH)',Q:'Q',margin:'Resonance margin',rise:'Rise (K)',loss:'Copper loss (W)'}).map(([value,text])=>el('option',{value,text})));
+        const table=el('div');
+        const refresh=()=>{
+          const rows=r.sensitivity.filter(p=>p.endpoints).map(p=>[p.key,...p.endpoints.map(v=>v[metric.value])]);
+          rows.sort((a,b)=>Math.abs(b[2]-b[1])-Math.abs(a[2]-a[1]));
+          table.replaceChildren(specTable(rows.map(([k,a,b])=>[k,num(a,4)+' → '+num(b,4)])));
+        };
+        metric.onchange=refresh; refresh();
+        out.append(note('Compare low and high process limits, ordered by effect.'),metric,table);
+      }
       out.append(el('h3', { text: 'Sensitivity ranking' }), note(kind() === 'filter' ? 'RMS response change (dB) from the negative to positive tolerance bound, one parameter at a time.' : 'Inductance change (%) from the negative to positive tolerance bound, one parameter at a time.'), specTable(r.sensitivity.map((p) => [p.key, p.impact == null ? 'Invalid endpoint geometry' : num(p.impact, 3)]))); exportReport(out, 'tolerance', r);
     }));
   }
