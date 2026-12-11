@@ -265,10 +265,18 @@ class Application:
                                        kind="stale-board")
                     board = board_key(snapshot)
                     ids = snapshot["excludedIds"] if params.get("replace") else []
+                    if ids and snapshot["previousPlacement"]["editState"] != "unchanged":
+                        if params.get("replaceEdited") is not True:
+                            raise RpcError("Manual edits are protected. Review the board or place a copy.",
+                                           kind="edited-placement")
                 else:
                     board = board_key(self.link.board_context())
                     live, previous = placement_for(design_id, board) if params.get("replace") else (None, None)
                     ids = live["ids"] if live else []
+                    if ids and live["meta"].get("itemDigest"):
+                        if live["missingCount"] or self.link.placement_digest(ids) != live["meta"]["itemDigest"]:
+                            raise RpcError("Review the changed placement before replacing it.",
+                                           kind="edited-placement")
 
                 def remember(created, item_digest):
                     meta = {
@@ -386,6 +394,15 @@ class Application:
         @api.method("prefs.set")
         def _prefs_set(params: Dict[str, Any]) -> Dict[str, Any]:
             return self.store.set_prefs(params.get("prefs") or {})
+
+        @api.method("drafts.list")
+        def _drafts(_params):
+            return {"entries": self.store.drafts()}
+
+        @api.method("drafts.update")
+        def _draft(params):
+            self.store.update_draft(params.get("id"), params.get("entry"))
+            return {"saved": True}
 
         @api.method("designs.list")
         def _designs_list(_params: Dict[str, Any]) -> Dict[str, Any]:

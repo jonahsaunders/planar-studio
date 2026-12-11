@@ -1,3 +1,4 @@
+import {stackConfig} from '../engine/stack.js';
 import {inspector,section,heading,hint,row,fields,el,num,specTable} from './inspector.js';
 import {call,STANDALONE,saveFile} from '../bridge.js';
 import {stamp,solverPayload,parseResult} from '../engine/analysis-results.js';
@@ -57,7 +58,7 @@ export function simulations(host){
       const x=s.curve.map(p=>p.f);
       const active=c.measurementRecords?.find(q=>q.id===c.activeMeasurementId);
       if(valid&&c.measurement?.rows?.some(p=>Number.isFinite(p.Z))){
-        if(active?.signature===measurementSignature(c))series.push({name:'Measured',values:measurementValues(c.measurement,'Z',x),dash:[4,3]});
+        if(active?.signature===measurementSignature(stackConfig(c,host.board)))series.push({name:'Measured',values:measurementValues(c.measurement,'Z',x),dash:[4,3]});
         else result.append(hint('Measurement belongs to another or unknown configuration. Check the measurement record before comparing.'));
       }
       result.append(specTable([['Series AC resistance',num(s.at.resistance,5)+' Ω'],['Via share',num(s.at.via,5)+' Ω'],
@@ -117,7 +118,7 @@ export function simulations(host){
         save('Distributed',data.result,'Internal model',opt);
       };
       worker.onerror=()=>{finish();log.textContent='Could not run this study.';};
-      worker.postMessage({task:'spectrum',args:{cfg:c,opt}});
+      worker.postMessage({task:'spectrum',args:{cfg:stackConfig(c,host.board),opt}});
     },true)));
     body.append(el('details',{class:'review-group'},el('summary',{text:'Published comparisons and model limits'}),
       hint('In the Olivo study, the three reconstructed square coils overpredicted self-resonance by 2.17–70.57%. At 25 MHz, TxB gives 3.42× predicted and 2.82× measured. Three examples from one study cannot establish an uncertainty interval for another design.'),

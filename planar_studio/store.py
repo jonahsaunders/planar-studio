@@ -128,6 +128,22 @@ class Store:
 
     # -------------------------------------------------------------- prefs
 
+    def drafts(self):
+        with self._lock:
+            return self._read_state().get("drafts", {})
+
+    def update_draft(self, key, entry):
+        if not isinstance(key, str) or not key or len(key) > 128:
+            raise ValueError("Invalid draft identifier")
+        with self._edit() as state:
+            drafts = state.setdefault("drafts", {})
+            if entry is None:
+                drafts.pop(key, None)
+            else:
+                if not isinstance(entry, dict) or not isinstance(entry.get("config"), dict):
+                    raise ValueError("Invalid draft")
+                drafts[key] = entry
+
     def get_prefs(self) -> Dict[str, Any]:
         with self._lock:
             return self._read_state()["prefs"]

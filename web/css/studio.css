@@ -114,3 +114,56 @@
   .studio-form {grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));}
   .studio-section .strip-profile {font-size:10px;}
 }
+/* Keep infrequent commands in one keyboard-accessible overflow group. */
+#extras {display:contents}
+#more-actions {display:none}
+#view:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
+.topbar {position:relative}
+.topbar .btn {white-space:nowrap}
+#extras :is(#focus-layout,#drafts) {display:none}
+@media(max-width:1320px) {
+  #more-actions {display:inline-flex; min-width:32px;justify-content:center}
+  #extras {display:none}
+  #extras.open {display:grid;gap:3px;padding:6px;background:var(--panel);position:absolute;
+    border:1px solid var(--line);box-shadow:0 12px 34px #0003;z-index:8;right:clamp(8px,14%,170px);top:42px;border-radius:12px}
+  #extras.open .btn {display:flex;justify-content:flex-start;background:transparent;border:none;padding:7px 12px}
+  #extras.open .btn:hover {background:var(--accent-soft)}
+}
+.object-inspector {background:var(--panel-2);border-bottom:1px solid var(--line);padding:12px}
+.selection-head,.verification .actions,.object-inspector .actions {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.selection-head {justify-content:space-between}
+.object-inspector .spec {margin:7px 0}
+button.note {font:inherit;text-align:left;width:100%;cursor:pointer;color:inherit}
+button.note:hover {border-color:var(--accent)}
+.modal.verify-dialog {width:min(770px,96vw)}
+.verification {display:grid;gap:10px;min-width:0}
+.verification .hint {margin:2px 0;text-wrap:pretty}
+.verification .tools-form {padding:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.verify-settings {padding:10px 12px;border-radius:10px;background:var(--panel-2)}
+.verify-settings summary {cursor:pointer;font-weight:550}
+.verify-settings .btn {margin-top:8px}
+.verify-settings input {width:100%;max-width:100%;min-width:0}
+.review-limits {width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.review-limits :is(th,td) {font-weight:450;padding:8px;text-align:right;border-bottom:1px solid var(--line-soft)}
+.review-limits th:first-child {text-align:left}
+.review-limits thead th {font-size:12px;color:var(--text-dim);font-weight:550;background:var(--panel-2)}
+.review-limits .btn {color:var(--accent);background:none;border:none;padding:0;text-align:left;white-space:normal}
+.review-limits .btn:hover {text-decoration:underline}
+.review-limits .verdict {font-weight:600}
+.review-limits .pass {color:var(--good)}
+.review-limits .fail {color:var(--bad,#d34b44)}
+.review-limits .review {color:var(--text-dim)}
+.review-limits .hint {max-width:28ch}
+@media(max-width:540px){
+ .review-limits :is(th,td){padding:5px 2px;font-size:11px}
+ .review-limits .btn{font-size:11px}
+ .verification {gap:6px}
+}
+.thermal-overlay {max-width:330px;margin:12px auto;display:grid;gap:10px}
+.thermal-overlay canvas,.thermal-overlay input {width:100%}
+.parameter-history .actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.parameter-history input {max-width:110px}
+#extras :is(#focus-layout,#drafts) {display:flex}
+@media(min-width:1321px){
+  #extras :is(#focus-layout,#drafts) {display:none}
+}

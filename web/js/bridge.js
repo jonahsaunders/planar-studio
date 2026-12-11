@@ -165,6 +165,13 @@ export const api = {
   writeLibrary: (name, text) => call('library.write', { name, text }),
   listLibrary: () => call('library.list'),
   saveFile: (name, text) => call('file.save', { name, text }, { timeout: 60000 }),
+  drafts:async()=>STANDALONE ? Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('planar.draft.')).map(k=>[k.slice(13),JSON.parse(localStorage.getItem(k))])) : (await call('drafts.list')).entries,
+  updateDraft:async(id,entry)=>{
+    if(!STANDALONE)return call('drafts.update',{id,entry});
+    const key='planar.draft.'+id;
+    if(entry===null)localStorage.removeItem(key);
+    else localStorage.setItem(key,JSON.stringify(entry));
+  },
   getPrefs: async () => STANDALONE ? JSON.parse(localStorage.getItem('planar.prefs') || '{}') : call('prefs.get'),
   setPrefs: async (prefs) => {
     if (!STANDALONE) return call('prefs.set', { prefs });

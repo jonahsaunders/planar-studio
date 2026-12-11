@@ -33,6 +33,14 @@ class RoundTrip(unittest.TestCase):
     def live(self):
         return self.app.api.call("board.snapshot", {"designId": "coil"})["previousPlacement"]
 
+    def test_manual_edit_cannot_be_replaced_as_an_ordinary_update(self):
+        self.items[0] = item("a", "moved")
+        snap = self.app.api.call("board.snapshot", {"designId": "coil"})
+        request = {"placement": {"designId": "coil", "vias": [{"x": 2, "y": 3}]},
+                   "expectedSnapshot": snap["revision"], "replace": True}
+        with self.assertRaisesRegex(RpcError, "protected"):
+            self.app.api.call("board.place", request)
+
     def test_changed_missing_and_undo(self):
         self.items.reverse()
         self.assertEqual(self.live()["editState"], "unchanged")
