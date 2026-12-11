@@ -1,0 +1,56 @@
+"""Selection, edit detection and Undo without requiring a running editor."""
+import tempfile
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+from planar_studio.app import Application
+from planar_studio.kicad_link import KiCadLink, item_digest
+
+
+def item(identifier, body):
+    return SimpleNamespace(id=identifier, proto=SimpleNamespace(
+        SerializeToString=lambda deterministic: body.encode()))
+
+
+class RoundTrip(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        with patch.object(KiCadLink, "settings_dir", return_value=directory.name):
+            self.app = Application()
+        self.items = [item("a", "original"), item("b", "via")]
+        link = self.app.link
+        link.board_context = lambda: {"name": "demo", "selectionIds": ["a", "b"]}
+        link.board_snapshot = lambda: {"name": "demo", "text": "board"}
+        link.placement_item_ids = lambda: {x.id for x in self.items}
+        link._board = lambda: None
+        link._placement_items = lambda _, ids: [x for x in self.items if x.id in ids]
+        self.app.store.record_placement("coil", "demo", ["a", "b"], {
+            "designConfig": {"turns": 7}, "itemDigest": item_digest(self.items)})
+
+    def live(self):
+        return self.app.api.call("board.snapshot", {"designId": "coil"})["previousPlacement"]
+
+    def test_changed_missing_and_undo(self):
+        self.items.reverse()
+        self.assertEqual(self.live()["editState"], "unchanged")
+        context = self.app.api.call("board.context", {})
+        self.assertEqual(context["selectedDesign"], "coil")
+        self.assertNotIn("designConfig", context["placements"][0]["meta"])
+        self.items[1] = item("a", "changed width")
+        self.assertEqual(self.live()["editState"], "changed")
+        self.items.pop()
+        self.assertEqual(self.live()["missingCount"], 1)
+        self.app.store.record_placement("coil", "demo", ["new"], {"designConfig": {"turns": 9}})
+        self.assertEqual(self.live()["meta"]["designConfig"]["turns"], 7)
+        self.items = [item("new", "new")]
+        self.assertEqual(self.live()["editState"], "unknown")
+        self.assertEqual(self.live()["meta"]["designConfig"]["turns"], 9)
+
+    def test_mixed_selection(self):
+        self.items.append(item("other", "x"))
+        self.app.store.record_placement("other", "demo", ["other"])
+        self.app.link.board_context = lambda: {"name":"demo", "selectionIds":["a", "other"]}
+        context = self.app.api.call("board.context", {})
+        self.assertTrue(context["ambiguousSelection"])
+        self.assertIsNone(context["selectedDesign"])

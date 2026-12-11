@@ -343,6 +343,11 @@ function renderRail() {
           { label: 'Import…', hint: 'Load a design JSON exported from here', onClick: importDesignJson },
         ],
       },
+      { type: 'row', buttons: [{ label: 'Edit KiCad selection', onClick: editSelection },
+        { label: 'Select on board', onClick: async () => {
+          try { await bridge.api.selectPlacement(api.designId()); }
+          catch (err) { toast(err.message, 'warn'); }
+        } }] },
       { type: 'row', buttons: [{ label: 'Fabrication profiles…', onClick: openFabrication }] },
       { type: 'note', text: 'Saved designs live with the plugin, not with the board, so they follow you between projects.' },
     ],
@@ -497,7 +502,10 @@ function showDesignTools(tab = 'optimize') {
 }
 
 function makePlacementReview(config, result, snapshot) {
-  return buildPlacementReview(app.ws, config, result, snapshot);
+  const review = buildPlacementReview(app.ws, config, result, snapshot);
+  const board = app.ws === 'filter' ? snapshot : designBoard();
+  review.designConfig = portableConfig(app.ws, config, board);
+  return review;
 }
 
 async function placeIntoBoard(review = null) {
@@ -532,6 +540,7 @@ async function placeIntoBoard(review = null) {
       expectedSnapshot: review.revision,
       expectedRules: review.rulesRevision,
       windingTerminals: review.windingTerminals,
+      designConfig: review.designConfig,
       select: true,
       kind: app.ws,
       summary: current().status(cfg(), res).summary,
@@ -824,6 +833,34 @@ function importDesignJson() {
     }
   });
   input.click();
+}
+
+async function editSelection() {
+  try {
+    if (bridge.STANDALONE) throw new Error('Open this tool in KiCad to edit placed copper.');
+    const context = await bridge.api.context();
+    if (context.ambiguousSelection) throw new Error('Select items belonging to a single design.');
+    const id = context.selectedDesign;
+    if (!id) throw new Error('Select a generated track, via, footprint or label in KiCad first.');
+    const snapshot = await bridge.api.snapshot(id);
+    const live = snapshot.previousPlacement;
+    if (!live || (snapshot.boardId || snapshot.name) !== (context.boardId || context.name))
+      throw new Error('The board or selection changed. Select the design again.');
+    let saved;
+    try { saved = await bridge.api.loadDesign(id); }
+    catch (error) { if (error.kind !== 'notfound') throw error; }
+    const meta = live.meta;
+    if (!saved && !meta.designConfig) throw new Error('This older placement has no saved design. Open its original JSON as a new design.');
+    const placed = meta.designConfig && { kind: meta.kind, name: meta.name, config: meta.designConfig };
+    const entry = prepareDesign(placed || saved, meta.kind);
+    if (!canReplaceDesign(entry.kind)) return;
+    if (placed && saved && JSON.stringify(saved.config) !== JSON.stringify(placed.config)) {
+      if (!window.confirm('The library has a different revision. Open the placed parameters? Saving them will update the library.')) return;
+    }
+    activateDesign(entry, id, !placed || !!saved && JSON.stringify(saved.config) === JSON.stringify(placed.config));
+    toast(live.editState === 'changed' ? 'Board edits detected. Review the old copper before replacing it.'
+      : placed ? 'Opened the placed revision.' : 'Opened the saved design for this older placement.', 'info');
+  } catch (err) { toast(err.message, 'warn'); }
 }
 
 async function openDesignPicker() {

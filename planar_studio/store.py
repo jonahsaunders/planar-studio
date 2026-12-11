@@ -227,5 +227,6 @@ class Store:
             ids = [item for item in revision["ids"] if item in board_ids]
             if ids:
                 return {"designId": entry["designId"], "ids": ids,
-                        "placed": revision.get("placed"), "meta": revision.get("meta", {})}
+                        "placed": revision.get("placed"), "meta": revision.get("meta", {}),
+                        "missingCount": len(revision["ids"]) - len(ids)}
         return None

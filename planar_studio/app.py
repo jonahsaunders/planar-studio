@@ -138,6 +138,12 @@ class Application:
             result = self.link.board_snapshot()
             live, record = placement_for(design_id, board_key(result))
             excluded = live["ids"] if live else []
+            if live:
+                expected_digest = live["meta"].get("itemDigest")
+                current_digest = self.link.placement_digest(excluded) if expected_digest else None
+                live["editState"] = ("changed" if live["missingCount"] else
+                                     "unknown" if not current_digest else
+                                     "unchanged" if current_digest == expected_digest else "changed")
             identity = json.dumps([board_key(result), sorted(excluded), result.get("nets"),
                                    result.get("copperLayers"), live])
             digest = hashlib.sha256(identity.encode("utf-8"))
@@ -162,14 +168,16 @@ class Application:
                     "designId": p["designId"],
                     "count": len(p.get("ids", [])),
                     "placed": p.get("placed"),
-                    "meta": p.get("meta", {}),
+                    "meta": {k: v for k, v in p.get("meta", {}).items()
+                             if k in ("name", "kind", "summary")},
                 }
                 for p in placements
             ]
             selected = set(ctx.get("selectionIds") or [])
             hits = [(len(selected.intersection(p["ids"])), p["designId"]) for p in placements] if selected else []
-            count, design = max(hits, default=(0, None))
-            ctx["selectedDesign"] = design if count else None
+            selected_designs = [design for count, design in hits if count]
+            ctx["selectedDesign"] = selected_designs[0] if len(selected_designs) == 1 else None
+            ctx["ambiguousSelection"] = len(selected_designs) > 1
             # The id list is only useful to us; sending thousands of UUIDs to
             # the page on every poll is pure weight.
             ctx.pop("selectionIds", None)
@@ -214,12 +222,16 @@ class Application:
                     live, previous = placement_for(design_id, board) if params.get("replace") else (None, None)
                     ids = live["ids"] if live else []
 
-                def remember(created):
+                def remember(created, item_digest):
                     meta = {
                         "name": placement.name,
                         "kind": params.get("kind", ""),
                         "summary": params.get("summary", ""),
                     }
+                    if item_digest:
+                        meta["itemDigest"] = item_digest
+                    if isinstance(params.get("designConfig"), dict):
+                        meta["designConfig"] = params["designConfig"]
                     if params.get("windingTerminals"):
                         meta["windingTerminals"] = params["windingTerminals"]
                     self.store.record_placement(design_id, board, created, meta, previous)

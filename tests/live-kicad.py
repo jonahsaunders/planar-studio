@@ -101,7 +101,8 @@ def check_placement(editor, board, rpc):
 
     def place(name, x, layer="F.Cu", error=None):
         snapshot = rpc("board.snapshot", {"designId": name})
-        return rpc("board.place", {"replace": True, "expectedSnapshot": snapshot["revision"], "placement": {
+        return rpc("board.place", {"replace": True, "designConfig": {"originX": x},
+                                   "expectedSnapshot": snapshot["revision"], "placement": {
             "name": name, "designId": name, "tracks": [{"layer": layer, "pts": [[x, 5], [x, 10]]}],
             "vias": [{"x": x, "y": 10}], "texts": [{"x": x, "y": 12, "value": name}],
         }}, error=error)
@@ -133,7 +134,11 @@ def check_placement(editor, board, rpc):
 
     def visible(ids):
         assert contents() == untouched | ids
-        assert set(rpc("board.snapshot", {"designId": "Coil"})["excludedIds"]) == ids
+        snapshot = rpc("board.snapshot", {"designId": "Coil"})
+        assert set(snapshot["excludedIds"]) == ids
+        live = snapshot["previousPlacement"]
+        assert live["meta"]["designConfig"]["originX"] == (10 if ids == original else 15)
+        assert live["editState"] == "unchanged", live
 
     editor.run_action("common.Interactive.undo")
     await_result(lambda: visible(original), timeout=10)
