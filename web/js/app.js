@@ -350,7 +350,11 @@ function renderRail() {
       },
       { type: 'row', buttons: [{ label: 'Edit KiCad selection', onClick: editSelection },
         { label: 'Select on board', onClick: async () => {
-          try { await bridge.api.selectPlacement(api.designId()); }
+          try {
+            const {selected,available}=await bridge.api.selectPlacement(api.designId());
+            if (!available) toast('This design has no live placement on the open board.','info');
+            else toast(`Selected ${selected} of ${available} placed items in KiCad.`,selected===available?'ok':'warn');
+          }
           catch (err) { toast(err.message, 'warn'); }
         } }] },
       { type: 'row', buttons: [{ label: 'Fabrication profiles…', onClick: openFabrication }] },
@@ -561,6 +565,7 @@ async function placeIntoBoard(review = null) {
     const bits = [`${out.created.toLocaleString()} items placed`];
     if (out.replaced) bits.push(`${out.replaced.toLocaleString()} replaced`);
     toast(`${bits.join(', ')}. One Ctrl+Z undoes all of it.`, 'ok');
+    if (out.selectionWarning) toast(out.selectionWarning, 'warn');
     if (out.skipped && out.skipped.length) {
       toast(`Some items were skipped: ${out.skipped.slice(0, 3).join('; ')}`, 'warn');
     }

@@ -1,9 +1,11 @@
 """Selection, edit detection and Undo without requiring a running editor."""
+from pathlib import Path
 import tempfile
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 from planar_studio.app import Application
+from planar_studio.server import RpcError
 from planar_studio.kicad_link import KiCadLink, item_digest
 
 
@@ -46,6 +48,25 @@ class RoundTrip(unittest.TestCase):
         self.items = [item("new", "new")]
         self.assertEqual(self.live()["editState"], "unknown")
         self.assertEqual(self.live()["meta"]["designConfig"]["turns"], 9)
+
+    def test_failed_export_keeps_last_complete_file(self):
+        self.app.link.project_dir = lambda: None
+        save = lambda text: self.app.api.call("file.save", {"name": "design.json", "text": text})
+        output = Path(save('{"revision": 1}')["path"])
+
+        def fail(tmp, target):
+            self.assertEqual(Path(target), output)
+            self.assertEqual(output.read_text(), '{"revision": 1}')
+            self.assertEqual(Path(tmp).read_text(), '{"revision": 2}')
+            raise OSError("disk full")
+
+        with patch("planar_studio.store.os.replace", side_effect=fail):
+            with self.assertRaisesRegex(RpcError, "disk full"):
+                save('{"revision": 2}')
+        self.assertEqual(list(output.parent.iterdir()), [output])
+        self.assertEqual(output.read_text(), '{"revision": 1}')
+        save('{"revision": 3}')
+        self.assertEqual(output.read_text(), '{"revision": 3}')
 
     def test_mixed_selection(self):
         self.items.append(item("other", "x"))

@@ -21,7 +21,7 @@ from .kicad_link import BoardEditError, KiCadLink, LinkError, Placement
 from . import library
 from .drc import compare_placement, current_rules_revision
 from .server import Api, RpcError, UiServer
-from .store import Store, UNSPECIFIED
+from .store import Store, UNSPECIFIED, atomic_output
 from .window import Shell, report
 
 from . import __version__ as VERSION
@@ -240,7 +240,12 @@ class Application:
                     placement, net_name=params.get("net"), replace_ids=ids, remember=remember,
                 )
                 if params.get("select"):
-                    self.link.select(result["ids"])
+                    # The placement has already committed. A selection issue
+                    # must never make a successful board transaction look lost.
+                    try:
+                        result["selected"] = self.link.select(result["ids"])
+                    except (BoardEditError, LinkError) as exc:
+                        result["selectionWarning"] = str(exc)
                 if params.get("refill"):
                     self.link.refill_zones()
             result["designId"] = design_id
@@ -261,8 +266,7 @@ class Application:
             design_id = str(params.get("designId") or "")
             live, _ = placement_for(design_id, board_key(self.link.board_context()))
             ids = live["ids"] if live else []
-            self.link.select(ids)
-            return {"selected": len(ids)}
+            return {"selected": self.link.select(ids), "available": len(ids)}
 
         # ---- footprint library --------------------------------------------
 
@@ -314,17 +318,13 @@ class Application:
                     raise RpcError("invalid binary export", kind="invalid") from exc
             if binary is None and not isinstance(text, str):
                 raise RpcError("nothing to save", kind="empty")
-            base = self.link.project_dir() or os.path.join(self.store.dir, "exports")
-            outdir = os.path.join(base, "planar-studio-exports") if self.link.project_dir() else base
+            project = self.link.project_dir()
+            outdir = os.path.join(project, "planar-studio-exports") if project else os.path.join(self.store.dir, "exports")
             try:
                 os.makedirs(outdir, exist_ok=True)
                 path = os.path.join(outdir, name)
-                if binary is not None:
-                    with open(path, "wb") as fh:
-                        fh.write(binary)
-                else:
-                    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-                        fh.write(text)
+                with atomic_output(path, binary=binary is not None) as fh:
+                    fh.write(binary if binary is not None else text)
             except OSError as exc:
                 raise RpcError(f"could not write {name}: {exc}", kind="io") from exc
             return {"path": path, "bytes": len(binary) if binary is not None else len(text.encode("utf-8"))}

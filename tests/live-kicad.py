@@ -144,7 +144,13 @@ def check_placement(editor, board, rpc):
     await_result(lambda: visible(original), timeout=10)
     editor.run_action("common.Interactive.redo")
     await_result(lambda: visible(new), timeout=10)
-    print("Packaged plugin placed, replaced, undid and redid copper and labels.", flush=True)
+    selection = rpc("board.select", {"designId": "Coil"})
+    assert selection["selected"] == len(new), selection
+    assert rpc("board.context")["selectedDesign"] == "Coil"
+    assert rpc("board.select", {"designId": "Absent"})["selected"] == 0
+    assert rpc("board.context")["selectedDesign"] == "Coil"
+    board.clear_selection()
+    print("Packaged plugin placed, replaced, undid, redid and reselected copper and labels.", flush=True)
 
 
 def check_series_placement(board, rpc, payload):

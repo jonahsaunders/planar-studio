@@ -54,6 +54,27 @@ def default_dir() -> str:
     return os.path.join(base, "planar-studio")
 
 
+@contextmanager
+def atomic_output(path: str, *, binary: bool = False):
+    """Make the completed file visible in a single same-directory rename."""
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb" if binary else "w", **({} if binary else {"encoding": "utf-8", "newline": "\n"})) as stream:
+            yield stream
+        # Windows readers can briefly hold a file without delete sharing.
+        for attempt in range(6):
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError as exc:
+                if getattr(exc, "winerror", None) not in (5, 32) or attempt == 5:
+                    raise
+                time.sleep(0.02 * (attempt + 1))
+    finally:
+        with suppress(OSError):
+            os.unlink(tmp)
+
+
 class Store:
     def __init__(self, directory: Optional[str] = None) -> None:
         self.dir = directory or default_dir()
@@ -102,24 +123,8 @@ class Store:
                 raise StoreError(f"Could not save Planar Studio data to {self.path}: {exc}") from exc
 
     def _write(self, data: Dict[str, Any]) -> None:
-        tmp = None
-        try:
-            fd, tmp = tempfile.mkstemp(dir=self.dir, suffix=".tmp")
-            with os.fdopen(fd, "w", encoding="utf-8") as fh:
-                json.dump(data, fh, indent=1)
-            # A Windows reader can briefly hold the destination without delete sharing.
-            for attempt in range(6):
-                try:
-                    os.replace(tmp, self.path)
-                    break
-                except PermissionError as exc:
-                    if getattr(exc, "winerror", None) not in (5, 32) or attempt == 5:
-                        raise
-                    time.sleep(0.02 * (attempt + 1))
-        finally:
-            if tmp:
-                with suppress(OSError):
-                    os.unlink(tmp)
+        with atomic_output(self.path) as fh:
+            json.dump(data, fh, indent=1)
 
     # -------------------------------------------------------------- prefs
 

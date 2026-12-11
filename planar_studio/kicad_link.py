@@ -331,7 +331,7 @@ class KiCadLink:
         try:
             sel = board.get_selection()
             ctx["selectionCount"] = len(sel)
-            ctx["selectionIds"] = [_kiid(i) for i in sel][:2000]
+            ctx["selectionIds"] = [_kiid(i) for i in sel]
         except Exception:
             ctx["selectionCount"] = 0
             ctx["selectionIds"] = []
@@ -626,20 +626,21 @@ class KiCadLink:
         except Exception:
             return None
 
-    def select(self, ids: Sequence[str]) -> None:
-        try:
-            board = self._board()
-            board.clear_selection()
-        except Exception:
-            return
+    def select(self, ids: Sequence[str]) -> int:
+        """Leave the current selection alone when no placed items remain."""
         if not ids:
-            return
+            return 0
+        board = self._board()
+        hits = self._placement_items(board, ids)
+        if not hits:
+            return 0
         try:
-            hits = self._placement_items(board, ids)
-            if hits:
-                board.add_to_selection(hits)
-        except Exception:
-            pass
+            board.clear_selection()
+            board.add_to_selection(hits)
+            actual = {_kiid(i) for i in board.get_selection()}
+            return len(actual.intersection(ids))
+        except Exception as exc:
+            raise BoardEditError(f"Could not confirm the KiCad selection: {exc}") from exc
 
     def refill_zones(self) -> None:
         try:
