@@ -71,7 +71,7 @@ An excluded option reports its reason. Cancellation stops both workers.
 Rank by target deviation, area, a workspace metric, copper volume or estimated
 fabrication cost. Enter batch, setup, area, layer and via rates in one currency.
 Inductors can also rank by the fraction passing a 12-sample tolerance screen.
-Use **Design tools → Manufacturing tolerances** for larger seeded trials. The
+Use **Design tools → Tolerances** for larger seeded trials. The
 95% Wilson interval quantifies sampling uncertainty conditional on the model
 and process inputs. See [correlated tolerances](design-tools.md#manufacturing-tolerances).
 

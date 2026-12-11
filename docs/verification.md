@@ -31,7 +31,8 @@ Results depend on the assumed dielectric and return path.
 
 ## Check variation and compare changes
 
-Set process ranges in **Design tools → Manufacturing tolerances**. Use
+Set process ranges in **Design tools → Tolerances**. Choose **Use saved
+requirements** if the study has different limits. Use
 **Run yield study** in Verify. A sample must satisfy all active design checks.
 A single sample can miss more than one requirement. The minimum yield applies
 to the aggregate pass rate. The Wilson interval describes finite sampling

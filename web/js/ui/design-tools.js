@@ -1,3 +1,4 @@
+import {processVariation} from '../engine/limits.js';
 import {prototypeFit} from '../engine/prototype.js';
 import {sweep as referenceSweep} from '../engine/coil.js';
 import {readNanoVNA} from '../engine/nanovna.js';
@@ -410,13 +411,22 @@ export function openDesignTools(host, initial = 'optimize') {
     if (kind() === 'motor') { body.append(note('Tolerance studies operate on one winding or a distributed filter.'), button('Open inductor', () => { close(); host.switch('inductor', active); })); return; }
     if (kind() === 'filter' && !requireDistributed()) return;
     body.append(note('Uniform variations within ± limits. Correlate etch width with copper thickness if process data supports it. Other inputs vary independently. Curves show pointwise percentiles. Yield depends on these assumptions. Invalid samples count as failures.'));
-    const s = settings('tolerance', { samples: 50, seed: 42, correlation:0, etch: 0.025, thickness: 5, copper: 10, er: 5, target:config().studio?.goal?.target||host.result()?.analysis?.L*1e6||10,errorPct:config().studio?.search?.maxError||5,minQ:config().studio?.search?.minQ||1,srfMargin:config().studio?.search?.srfMargin||3,maxRise:config().studio?.search?.maxRise||0,maxCost:config().studio?.search?.maxCost||0,limit:config().studio?.goal?.limit||0 });
+    const {samples,seed,correlation,ranges}=processVariation(config());
+    const {goal,search}=config().studio||{};
+    const designLimits={target:goal?.target||host.result()?.analysis?.L*1e6||10,
+      errorPct:search?.maxError||5,minQ:search?.minQ||1,srfMargin:search?.srfMargin||3,
+      maxRise:search?.maxRise||0,maxCost:search?.maxCost||0,limit:goal?.limit||0};
+    const s=settings('tolerance',{samples,seed,correlation,...ranges,...designLimits});
+    if(kind()==='inductor'&&goal?.target&&Object.keys(designLimits).some(k=>s[k]!==designLimits[k])){
+      body.append(note('This study has limits that differ from the saved requirements.'),
+        button('Use saved requirements',()=>{Object.assign(s,designLimits);changed();render('tolerance');}));
+    }
     if (config().fabricationProfile) body.append(note(`Tolerance starting values come from ${config().fabricationProfile.name}.`));
     const f = form(); field(f, s, 'samples', 'Samples', 2, 500, 1); field(f, s, 'seed', 'Random seed', 1, 4294967295, 1);
     field(f, s, 'etch', 'Etch width ± (mm)', 0, 1); field(f, s, 'thickness', 'Dielectric thickness ± (%)', 0, 99); field(f, s, 'copper', 'Copper thickness ± (%)', 0, 99); field(f, s, 'er', 'Dielectric εr ± (%)', 0, 99);
     field(f,s,'correlation','Etch / copper correlation',-1,1,.05);
     if (kind() === 'filter') maskEditor(body, s);
-    else { field(f, s, 'target', 'Target inductance (µH)', 0.0001); field(f, s, 'errorPct', 'Allowed inductance error (%)', 0.1, 99); field(f, s, 'minQ', 'Minimum Q at operating frequency', 0); field(f,s,'srfMargin','Minimum resonance ratio',1);field(f,s,'maxRise','Max rise in K (0 disables)',0);field(f,s,'maxCost','Max loss in W (0 disables)',0);field(f,s,'limit','Max span in mm (0 disables)',0); }
+    else { field(f, s, 'target', 'Target inductance (µH)', 0.000001); field(f, s, 'errorPct', 'Allowed inductance error (%)', 0.01, 100); field(f, s, 'minQ', 'Minimum Q at operating frequency', 0); field(f,s,'srfMargin','Minimum resonance ratio',1);field(f,s,'maxRise','Max rise in K (0 disables)',0);field(f,s,'maxCost','Max loss in W (0 disables)',0);field(f,s,'limit','Max span in mm (0 disables)',0); }
     const out = output(); runButton('Run tolerance study', () => run('tolerance', { kind: kind(), cfg: analysisConfig(), opt: { ...s, targetL: s.target * 1e-6, ranges: { etch: s.etch, thickness: s.thickness, copper: s.copper, er: s.er } } }, (r) => {
       out.replaceChildren(el('h3', { text: `${num(r.yield * 100, 1)}% estimated yield · ${r.passed}/${r.samples} pass` }), note(`${r.invalid} invalid samples. Seed ${r.seed}. 95% Wilson interval ${r.interval.map(v=>num(100*v,1)+'%').join(' – ')}. This describes sampling uncertainty only.`));
       chart(out, r.nominal.x, [{ name: 'Nominal', values: r.nominal.y }, { name: '5th percentile', values: r.low, dash: [4, 3] }, { name: '95th percentile', values: r.high, dash: [4, 3] }], kind() === 'filter' ? 'S21 dB' : '|Z| Ω');

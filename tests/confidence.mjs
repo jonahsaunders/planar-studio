@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {defaults,compute} from '../web/js/ws/inductor.js';
 import {responseOf,toleranceStudy} from '../web/js/engine/studies.js';
 import {planes} from '../web/js/engine/stack.js';
-import {unitCost} from '../web/js/engine/limits.js';
+import {unitCost,processVariation} from '../web/js/engine/limits.js';
 import {compensate} from '../web/js/engine/fixture.js';
 import {geometry} from '../web/js/engine/scene.js';
 import {fastHenry} from '../web/js/engine/simulation.js';
@@ -17,6 +17,10 @@ const c={...defaults(),layers:4,turns:5};
 const targets={target:5,current:1,freq:1e5,limit:40};
 for(const [options,error] of [[{minYield:101},/100%/],[{maxRise:-1},/nonnegative/],[{srfMargin:.5},/ratio/]])
   assert.throws(()=>guidedSearch('inductor',c,targets,{},undefined,options),error);
+const custom={tools:{tolerance:{samples:100,seed:123,correlation:.5,etch:0,copper:3}},
+  fabricationProfile:{etch:.15,thickness:7,copper:8}};
+assert.deepEqual(processVariation(custom),{samples:100,seed:123,correlation:.5,
+  ranges:{etch:0,thickness:7,copper:3,er:5}});
 const names=['F.Cu','In1.Cu','In2.Cu','B.Cu'];
 function solve(depth,inner=.035){
   const board={copperLayers:[.0175,depth,1.6-depth,1.5825].map((centerHeightMm,i)=>({

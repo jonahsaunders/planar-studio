@@ -1,5 +1,5 @@
 import {el,num,noteList} from './controls.js';
-import {checks} from '../engine/limits.js';
+import {checks,processVariation} from '../engine/limits.js';
 import {boundsCopper} from '../engine/artwork.js';
 import {stackConfig} from '../engine/stack.js';
 import {stamp} from '../engine/analysis-results.js';
@@ -81,8 +81,7 @@ export function verification(host,r,notes,buttons,showField,compare){
   function runStudy(){
     stop();output.replaceChildren();
     try{
-      const {spec}=read(),t=c.tools?.tolerance||{},p=c.fabricationProfile||{};
-      const ranges=Object.fromEntries(Object.entries({etch:.025,thickness:5,copper:10,er:5}).map(([k,v])=>[k,t[k]??p[k]??v]));
+      const {spec}=read();
       const worker=job=new Worker(new URL('../study-worker.js',import.meta.url),{type:'module'});
       worker.onerror=()=>{stop();status.textContent='Unable to start the study.';};
       worker.onmessage=({data})=>{
@@ -95,7 +94,7 @@ export function verification(host,r,notes,buttons,showField,compare){
         output.append(hint('Misses can overlap. Invalid samples '+study.invalid+'. '+Object.entries(study.failures).map(([name,n])=>name+' '+n).join(' · ')));
       };
       worker.postMessage({task:'tolerance',args:{kind,cfg:stackConfig(c,board),
-        opt:{...spec,samples:t.samples||50,seed:t.seed||42,correlation:t.correlation||0,ranges}}});
+        opt:{...spec,...processVariation(c)}}});
     }catch(e){status.textContent=e.message;}
   }
   function improve(){

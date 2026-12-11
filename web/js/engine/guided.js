@@ -1,8 +1,8 @@
 import {stackConfig} from './stack.js';
-import {unitCost,checks} from './limits.js';
+import {unitCost,checks,processVariation} from './limits.js';
 import { toleranceStudy, random } from './studies.js';
 import { copperArea } from './artwork.js';
-import { solveCoilForL } from './coil.js';
+import { solveCoilForL, OZ_MM } from './coil.js';
 import { sizeNfcLoop } from './antenna.js';
 import { boundsCopper } from './artwork.js';
 import { fabricationFindings } from './fabrication.js';
@@ -87,7 +87,7 @@ function metrics(kind, c, r, target,guard=true,options={}) {
       // low-order response even when it misses both requested band edges.
       const band = c.band==='bandpass' || c.band==='bandstop';
       if (band ? !m.edges3.every(Number.isFinite) : !Number.isFinite(m.cutoff))
-        throw new Error('No −3 dB crossing in the sweep. Adjust the span in Advanced.');
+        throw new Error('No −3 dB crossing in the sweep. Adjust the span in Expert.');
       const edgeError = band
         ? Math.max(Math.abs(m.edges3[0]-c.f1), Math.abs(m.edges3[1]-c.f2))/(c.f2-c.f1)
         : Math.abs(m.cutoff/c.fc-1);
@@ -204,16 +204,20 @@ export function guidedSearch(kind, config, settings, env = {}, progress = (_upda
       if(options.maxCost && cost>options.maxCost)throw new Error(label+' exceeds limit.');
       if(options.maxError && error*100>options.maxError)throw new Error('Target deviation exceeds the requested limit.');
       if(kind==='inductor'&&options.maxRise&&r.analysis.rise>options.maxRise)throw new Error('Estimated temperature rise exceeds limit.');
-      const area=box.w*box.h,material=[...copperArea(r.art).values()].reduce((a,b)=>a+b,0)*(c.copperOz||1)*.0348;
-      const price=unitCost(area,r.art.vias.length,c.fabricationProfile?.layers||env.board?.layerCount||c.layers||2,options);
+      const area=box.w*box.h;
+      const stack=c.fabricationProfile?.stack||env.board?.copperLayers||c.physicalStack||[];
+      const material=[...copperArea(r.art)].reduce((sum,[name,mm2])=>{
+        const t=stack.find(p=>p.name===name)?.thicknessMm;
+        return sum+mm2*(t>0?t:(c.copperOz||1)*OZ_MM);
+      },0);
+      const price=unitCost(area,r.art.vias.length,c.fabricationProfile?.layers||stack.length||env.board?.layerCount||c.layers||2,options);
       if(options.objective==='price' && !(options.areaRate>0 || options.viaRate>0 || options.layerRate>0))
         throw Error('Enter your fabricator’s area, layer or via rate.');
       let yieldResult;
       if(kind==='inductor' && (options.objective==='yield'||options.minYield)){
-        const f=c.fabricationProfile||{};
-        const mc=toleranceStudy(kind,c,{samples:Math.min(options.samples||12,60),correlation:c.tools?.tolerance?.correlation||0,seed:42,targetL:target*1e-6,errorPct:options.maxError||5,minQ:options.minQ||1,
-          limit,maxRise:options.maxRise,maxCost:options.maxCost,srfMargin:options.srfMargin||3,
-          ranges:{etch:f.etch??.025,thickness:f.thickness??5,copper:f.copper??10,er:f.er??5}});
+        const mc=toleranceStudy(kind,c,{...processVariation(c),samples:Math.min(options.samples||12,60),
+          targetL:target*1e-6,errorPct:options.maxError||5,minQ:options.minQ||1,
+          limit,maxRise:options.maxRise,maxCost:options.maxCost,srfMargin:options.srfMargin||3});
         if(mc.yield*100<options.minYield)throw Error('Estimated yield is below the requested minimum.');
         yieldResult={yield:mc.yield,interval:mc.interval,failures:mc.failures};
       }

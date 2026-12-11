@@ -208,7 +208,7 @@ export function workflow(panel, host) {
       };
       if(candidates.length>1)cards.append(scatter(candidates,cards));
       if(candidates.length&&rejected.length)cards.append(el('details',{},el('summary',{text:'Excluded options'}),...rejected.map(note)));
-      if(search.objective==='yield')cards.append(note('12 repeatable samples across all specified coil limits. 95% Wilson interval. Rerun finalists in Manufacturing tolerances.'));
+      if(search.objective==='yield')cards.append(note('12 repeatable samples across all specified coil limits. 95% Wilson interval. Rerun finalists in Design tools → Tolerances.'));
       for (const [index,p] of candidates.entries()) {
         const measure = (kind==='filter'?'Edge error ':'Error ')+num(100*p.error,2)+'%';
         const metric = num(p.cost,4);

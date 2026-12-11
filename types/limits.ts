@@ -34,3 +34,12 @@ export function unitCost(areaMm2:number,vias:number,layers:number,rates:Rates) {
     throw Error('Use nonnegative cost rates and a whole batch size.');
   return setup/batch+areaMm2/100*(areaRate+Math.max(0,layers-2)*layerRate)+vias*viaRate;
 }
+
+type Variation = {etch?:number,thickness?:number,copper?:number,er?:number};
+type Sampling = Variation & {correlation?:number,seed?:number,samples?:number};
+export function processVariation(c:{tools?:{tolerance?:Sampling},fabricationProfile?:Variation}) {
+  const t=c.tools?.tolerance||{},p=c.fabricationProfile||{};
+  return {samples:t.samples??50,seed:t.seed??42,correlation:t.correlation??0,
+    ranges:{etch:t.etch??p.etch??.025,thickness:t.thickness??p.thickness??5,
+      copper:t.copper??p.copper??10,er:t.er??p.er??5}};
+}
