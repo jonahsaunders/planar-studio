@@ -29,6 +29,7 @@
     "web/js/engine/limits.js",
     "web/js/engine/measurements.js",
     "web/js/engine/nanovna.js",
+    "web/js/engine/prototype.js",
     "web/js/engine/uncertainty.js"
   ]
 }

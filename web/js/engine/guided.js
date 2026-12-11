@@ -139,11 +139,17 @@ export const tunable={
 
 export function guidedSearch(kind, config, settings, env = {}, progress = (_update) => {}, options={}) {
   const fields = requirements(kind,config);
-  if (!fields.length) throw new Error('Use the family-specific tools in Advanced mode.');
+  if (!fields.length) throw new Error('Use the family-specific tools in Expert mode.');
   const inputs = Object.fromEntries(fields.map(([key]) => [key,settings[key]]));
   if ((kind==='inductor' && inputs.limit<=config.padSize) || Object.values(inputs).some(value=>!Number.isFinite(value)||value<=0) ||
       inputs.limit > 2000 || inputs.limit < 2 || inputs.f2 <= inputs.f1)
     throw new Error('Enter positive values, ordered band edges and a 2–2000 mm span.');
+  for(const k of ['maxCost','maxError','maxRise','minQ','minYield','srfMargin']){
+    const value=options[k];
+    if(value!=null&&(!Number.isFinite(value)||value<0))throw Error('Limits must be finite and nonnegative.');
+  }
+  if(options.minYield>100)throw Error('Minimum yield cannot exceed 100%.');
+  if(options.srfMargin && options.srfMargin<1)throw Error('Use a resonance ratio of at least 1.');
   const {target,limit,...operating} = inputs;
   if(kind==='inductor')config=stackConfig(config,env.board);
   const base = {...config,...operating};

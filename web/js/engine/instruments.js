@@ -1,3 +1,4 @@
+import {stackConfig,planes} from './stack.js';
 // SI for electrical quantities, mm for artwork. Each generator returns the same
 // geometry used by the renderer, review, manufacturing checks and export.
 import { artwork, track, pad, via, rect, boundsCopper, copperLength } from './artwork.js';
@@ -20,7 +21,7 @@ const out=(art,metrics,model,xLabel,yLabel,xs,series,note,extra={})=>{
 };
 
 export function wireless(c,env,opt={}) {
-  const tx={...coilDefaults(),...c,connection:'series',layers:2,shape:'circle',padDrill:0};
+  const tx=stackConfig({...coilDefaults(),...c,connection:'series',layers:2,shape:'circle',padDrill:0},env?.board);
   const rx={...tx,dOuter:c.rxDiameter,turns:c.rxTurns};
   const a=winding(tx,{...env,net:'TX'},opt);
   if(opt.quick) return {...a,metrics:[],model:'Coupled windings'};
@@ -72,7 +73,8 @@ export function heater(c) {
     {analysis:{Ploss:p,Rdc:r,viaR:0},length:len});
 }
 
-export function currentPickup(c) {
+export function currentPickup(c,env={}) {
+  const [top,bottom]=planes(c,['F.Cu','B.Cu'],c.copperOz*OZ_MM,env.board);
   const a=artwork({kind:'current'}), ri=c.bore/2, ro=c.dOuter/2;
   const groups=c.pickup==='differential'?2:1, d=c.turns*groups;
   const t=tau/(d+2*groups);
@@ -95,7 +97,7 @@ export function currentPickup(c) {
   if(rh<=0) throw new Error('No space remains for the aperture.');
   a.outline.push({layer:'Edge.Cuts',pts:rect(-ro-2,-ro-2,ro+2,ro+2)},
     {layer:'Edge.Cuts',pts:seq(97,i=>polar(rh,tau*(i%96)/96))});
-  const M=MU0*c.turns*(c.boardT-c.copperOz*OZ_MM)*.001*Math.log(ro/ri)/tau;
+  const M=MU0*c.turns*(top.z-bottom.z)*.001*Math.log(ro/ri)/tau;
   if(M<=0) throw new Error('Check copper thickness against board thickness.');
   const freqs=seq(61,i=>c.freq*10**(i/30-1)), gain=f=>tau*f*M*1000;
   return out(a,[['Sensitivity',gain(c.freq),'mV/A'],['Signal',gain(c.freq)*c.current,'mV RMS'],
@@ -132,10 +134,12 @@ export function positionPickup(c) {
     'Normalized Gaussian footprint of a circular target. Relative sensitivity only. Calibrate actual amplitude and position with the target material, excitation and readout.');
 }
 
-export function transmission(c) {
-  const a=artwork({kind:'transmission'}), w=c.traceW, h=c.boardT, er=c.epsR, g=c.traceS, l=c.length;
+export function transmission(c,env={}) {
+  const [top,bottom]=planes(c,['F.Cu','B.Cu'],c.copperOz*OZ_MM,env.board);
+  const clearance=top.z-bottom.z-(top.t+bottom.t)/2;
+  const a=artwork({kind:'transmission'}), w=c.traceW, h=c.line==='cpw'?c.boardT:clearance, er=c.epsR, g=c.traceS, l=c.length;
   const diff=c.line==='pair', buried=c.line==='stripline', cpw=c.line==='cpw';
-  const opts={f:c.freq,t:c.copperOz*OZ_MM};
+  const opts={f:c.freq,t:top.t};
   const ms=microstrip(w,h,er,opts), pair=coupledMicrostrip(w,g,h,er,opts);
   const eff=cpw?(1+er)/2:buried?er:diff?pair.epsEffOdd:ms.epsEff;
   const z=diff?2*pair.Z0o:buried?30*Math.PI/Math.sqrt(er)/ellipticRatio(Math.tanh(Math.PI*w/(2*h))):
@@ -170,7 +174,8 @@ export function transmission(c) {
     'Continuous back reference assumed. Verify actual signal-to-ground spacing, launch and stack. The pair uses twice the odd-mode impedance.');
 }
 
-export function matchDimension(kind,c) {
+export function matchDimension(kind,c,board=null) {
+  c=stackConfig(c,board);
   if(kind==='heater'){
     const length=(c.targetR/ohms(c,1)-(c.rows-1)*(c.traceW+c.traceS))/c.rows;
     if(length<2||length>500) throw new Error('Resistance needs a run outside 2–500 mm. Adjust width or row count.');

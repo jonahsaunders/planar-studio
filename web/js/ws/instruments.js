@@ -49,7 +49,7 @@ for(const [id,[title,prefix,solve,fields]] of Object.entries(families)){
     rail(panel,api) {
       const actions=['heater','transmission'].includes(id)?[{type:'row',buttons:[{
         label:id==='heater'?'Solve run length':'Match impedance',
-        onClick:()=>{try{api.setMany(matchDimension(id,api.config()));}catch(err){api.toast(err.message,'warn');}}
+        onClick:()=>{try{api.setMany(matchDimension(id,api.config(),api.boardContext?.()));}catch(err){api.toast(err.message,'warn');}}
       }]}]:[];
       panel.group({key:'instrument',title,open:true,fields:[...fields,...actions]});
       panel.group({key:'construction',title:'Copper and stack',open:true,fields:settings});
@@ -60,7 +60,7 @@ for(const [id,[title,prefix,solve,fields]] of Object.entries(families)){
         if('options' in f?!f.options.some(o=>o.value===x):(!Number.isFinite(x)||x<f.min||x>f.max||f.step===1&&f.key!=='freq'&&!Number.isInteger(x)))
           throw new Error('Check '+f.label+' and its range.');
       }
-      const r=solve(c,env,opt);
+      const r=solve===wireless?wireless(c,env,opt):solve(c,env);
       r.art.meta.name=env.name||prefix;
       return {...r,bounds:bounds(r.art)};
     },

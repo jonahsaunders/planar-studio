@@ -11,7 +11,7 @@ vias into an open KiCad board in one undoable step.
 
 **[Try the 2.0.0 preview or offline demo](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml?query=branch%3Aexperimental+is%3Asuccess)**
 · [Download the published 1.6.0 prerelease](https://github.com/jonahsaunders/planar-studio/releases/download/v1.6.0/planar-studio-1.6.0.zip)
-· [Workspace tour](docs/workspace-tour.md) · [Gallery](docs/gallery.md)
+· [Verification walkthrough](docs/verification.md) · [Workspace tour](docs/workspace-tour.md) · [Gallery](docs/gallery.md)
 
 [![Inductors, transformers, PCB motors, filters and antennas](docs/feature-overview.svg)](docs/gallery.md)
 
@@ -23,6 +23,7 @@ and download an artifact while signed in to GitHub. Extract the outer archive.
 | Artifact | How to use it |
 | --- | --- |
 | `planar-studio-demo-…` | Open `planar-studio-demo.html` locally. Design and export offline. Live board actions require the plugin. |
+| `patch-fdtd-…` | Inspect the generated patch, S11 sweep and openEMS benchmark result. |
 | `validation-…` | Open the JSON for published inductance comparisons and the separate unmeasured process matrix. |
 | `studio-views-…` | Inspect the desktop and compact layout screenshots from the Chromium checks. |
 | `planar-studio-kicad-9-…` or `planar-studio-kicad-10-…` | Choose the tested KiCad major version and keep the inner `planar-studio-experimental.zip` zipped. |
@@ -52,12 +53,13 @@ Open the [2.0 desktop guide](docs/studio.md) for the five additional workspaces,
 **⌘K** or **Ctrl K** to find a command. Use **Revisions** to keep named
 snapshots in a saved design.
 
-1. Open **Starter projects → Square impedance coupon**. Select **Basic** and
+1. Open **Starter projects → Square impedance coupon**. Select **Guided** and
    generate candidates for **0.88 µH** within **40 mm**.
 2. Choose **Overlay** to compare copper and electrical estimates. Apply a
-   candidate, adjust it in **Advanced** and compare with the pinned original.
-3. Choose **Verify** to review assumptions and process limits. Export files
-   or review placement in KiCad. Run KiCad DRC before fabrication.
+   candidate, adjust it in **Expert** and compare with the pinned original.
+3. In **Verify → Requirements**, set the limits and run a yield study.
+   Choose a failed check to edit the relevant setting or compare an alternative.
+   Review placement in KiCad and run DRC before fabrication.
 
 [Preview guide](docs/experimental.md) · [Development notes](docs/releases/2.0.0.md)
 · [Changes](CHANGELOG.md)

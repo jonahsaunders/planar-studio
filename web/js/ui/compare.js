@@ -12,9 +12,11 @@ export function comparisonPlots(container,pair){
     if(!other||!spec.x?.values||!other.x?.values||other.y?.label!==spec.y?.label)continue;
     const traces=[spec,other];
     if(traces.some(q=>q.x.values.length<2||!q.series?.[0]?.values))continue;
-    const lo=Math.max(...traces.map(q=>q.x.values[0])),hi=Math.min(...traces.map(q=>q.x.values.at(-1)));
+    const valid=traces.map(q=>q.x.values.filter((v,i)=>Number.isFinite(q.series[0].values[i])));
+    if(valid.some(xs=>xs.length<2))continue;
+    const lo=Math.max(...valid.map(xs=>xs[0])),hi=Math.min(...valid.map(xs=>xs.at(-1)));
     if(hi<=lo||lo<=0)continue;
-    const x=Array.from({length:161},(_,i)=>lo*(hi/lo)**(i/160));
+    const x=Array.from({length:161},(_,i)=>lo*(hi/lo)**(i/161));
     const series=traces.map((q,i)=>({name:(i?'New · ':'Pinned · ')+q.series[0].name,
       values:x.map(f=>interpolate(q.x.values,q.series[0].values,f)),dash:i?[5,3]:undefined}));
     if(!series.every(s=>s.values.every(Number.isFinite)))continue;

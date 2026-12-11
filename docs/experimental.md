@@ -6,7 +6,7 @@
 ## Start with a target
 
 Open **Starter projects**. Each example carries a starting geometry. Select
-**Basic**, edit the requirements and choose **Generate candidates**. The
+**Guided**, edit the requirements and choose **Generate candidates**. The
 search runs in the background and can be canceled. **Quick** uses up to five
 variations. **Adaptive** splits 24 or 80 trials across two workers, uses
 feasible designs to propose new candidates, and ranks the combined results.
@@ -15,15 +15,15 @@ A star means no other evaluated candidate matches or beats the option on
 every metric while improving at least one. These searches sample a small
 neighborhood. A failed search leaves the original geometry intact.
 
-| Workspace | Basic search | What to compare alongside footprint area |
+| Workspace | Guided search | What to compare alongside footprint area |
 | --- | --- | --- |
-| Inductor | Vary width and solve for turns and diameter without obstacles | Inductance error and copper loss. Requires ±5% and resonance at least 3× operating frequency. |
+| Inductor | Vary width and solve for turns and diameter without obstacles | Inductance error and copper loss. Defaults to ±5% and resonance at least 3× operating frequency. |
 | Motor | Vary turns and width on spiral rotary and dual-rotor stators | Torque error and copper loss at the specified peak current. Check driver and speed limits in Motor sizing. |
 | Filter | Vary order for LC and distributed filters | Actual −3 dB edge error, insertion loss and worst return loss. Two-edge error uses the largest deviation divided by target bandwidth. |
 | Transformer | Vary primary and secondary turns on an air-core pair | Ratio error and DC winding loss. Verify loading in the transformer workspace. |
 | Antenna | Vary rectangular patch length or size an NFC loop | Resonance and feed impedance errors for edge or inset patches. Inductance error and DC resistance for loops. |
 
-Use **Advanced** for the other constructions and finer parameter control.
+Use **Expert** for the other constructions and finer parameter control.
 For distributed filters, applying a synthesized candidate resets previous
 tuning and extracted data. Save a copy to preserve your original work.
 
@@ -31,7 +31,7 @@ tuning and extracted data. Save a copy to preserve your original work.
 
 **Overlay** draws the original and candidate copper at the same origin. Toggle
 either layer and inspect the changed rows. **Apply candidate** pins the
-original and opens Advanced. Use **Pin revision** and **Compare** for manual
+original and opens Expert. Use **Pin revision** and **Compare** for manual
 edits as well. Each workspace keeps one pin in memory. Use **Revisions** to
 name a snapshot, then save or export the design to keep it across sessions. Undo and Redo apply to the current design. Switching workspaces
 preserves history. Opening a different design resets that workspace's history.
@@ -59,8 +59,11 @@ the placed items. Keep the local settings directory with your saved work.
 If the library has a different revision, review the prompt before opening.
 Check warnings about missing or edited board items before replacing them.
 An older placement may lack an edit fingerprint or parameters. A saved
-design can provide a fallback. Manual board edits cannot be converted back
-into parametric changes. Use **Save a copy…** for a separate design.
+design can provide a fallback. **Import track settings** can recover an origin shift
+and a consistent inductor trace width when regenerated paths match. Choose
+**Open separate copy** to preserve manual reroutes, net edits and other
+changes that cannot be described by those parameters. See the
+[verification walkthrough](verification.md).
 KiCad Undo and Redo control board transactions independently of editor history.
 
 **Design JSON** uses schema 2. It freezes effective RF dielectric height and

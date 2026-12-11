@@ -154,7 +154,9 @@ Width changes are paired with opposite gap changes to preserve centerlines.
 Distributed filter geometry is synthesized once and then held fixed across the
 study; altered materials are not allowed to resynthesize away the variation.
 
-Coil yield uses inductance error and minimum Q at the operating frequency.
+Coil yield checks winding geometry, inductance, Q, resonance margin and any
+active limits on span, loss, rise, trace width and gap. See
+[Verify](verification.md) to set goals and inspect the causes of failures.
 Filter yield uses editable S21 mask bands. The chart shows nominal and pointwise
 5th–95th percentiles from valid samples. Invalid geometries count as yield
 failures and are reported separately. Sensitivity ranks the response change

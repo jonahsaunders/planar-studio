@@ -26,10 +26,10 @@ export function verification(host,r,notes,buttons,showField,compare){
   const current=()=>revision===stamp(host.config(),host.env().board)&&host.config()===c;
   const {close,box:dialog}=host.modal('Verify design',body,buttons,stop);
   dialog.classList.add('verify-dialog');
-  function read(){
+  function read(report=true){
     const values={target:0,limit:0,maxError:5,minQ:1,srfMargin:3,minYield:0,maxRise:0,maxCost:0};
     for(const [k,input] of Object.entries(fields)){
-      if(!input.checkValidity()||input.value===''){input.reportValidity();throw Error('Check the requirements.');}
+      if(!input.checkValidity()||input.value===''){if(report)input.reportValidity();throw Error('Check the requirements.');}
       values[k]=Number(input.value);
     }
     const {target,limit,...options}=values;
@@ -46,7 +46,7 @@ export function verification(host,r,notes,buttons,showField,compare){
         el('td',{text:target}),el('td',{text:value}),el('td',{class:'verdict '+state.toLowerCase(),text:state})));
     };
     if(isCoil){
-      const {spec}=read();
+      const {spec}=read(false);
       const missed=notes.some(n=>n.level==='error');
       for(const q of checks(c,r.analysis,spec,span,!missed)){
         const target=q.label==='Inductance'?format(q.bound)+' '+q.unit+' '+q.rule:q.rule+' '+format(q.bound)+' '+q.unit;
@@ -66,6 +66,14 @@ export function verification(host,r,notes,buttons,showField,compare){
     }else{
       for(const [ok,text] of requirementStatus(kind,c,r))add(text,'Saved goal',ok?'Met':'Missed',ok);
       for(const t of host.ws.tiles(c,r))add(t.k,'—',[t.v,t.u].filter(Boolean).join(' '),null);
+    }
+    for(const record of (c.studio?.results||[]).slice(-3).reverse()){
+      const {solver,data}=record,valid=record.revision===revision;
+      const sample=solver==='FastHenry'?data?.rows?.[0]:data;
+      const value=solver==='openEMS'?format(data?.minimum?.f/1e6)+' MHz · '+format(data?.minimum?.s11db)+' dB'
+        :solver==='Distributed'?(data?.srf?format(data.srf/1e6)+' MHz':'No crossing')
+        :format(sample?.L*1e6)+' µH'+(sample?.f?' at '+format(sample.f)+' Hz':'');
+      add(solver,valid?'Current inputs':'Stale',valid?value:'Previous design',null,()=>{close();host.simulate();});
     }
     add('Fabrication',c.fabricationProfile?.name||'Board DRC',notes.some(n=>n.level==='error')?'Blocked':'Review',
       notes.some(n=>n.level==='error')?false:null,()=>{close();host.manufacture();});

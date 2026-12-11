@@ -1,3 +1,5 @@
+import {guidedSearch} from '../web/js/engine/guided.js';
+import {prototypeFit} from '../web/js/engine/prototype.js';
 import {readNanoVNA,decodeSweep} from '../web/js/engine/nanovna.js';
 import {parseMeasurement} from '../web/js/engine/measurements.js';
 import {pullTracks} from '../web/js/engine/sync.js';
@@ -12,6 +14,9 @@ import {fastHenry} from '../web/js/engine/simulation.js';
 import {portableConfig} from '../web/js/engine/design-file.js';
 
 const c={...defaults(),layers:4,turns:5};
+const targets={target:5,current:1,freq:1e5,limit:40};
+for(const [options,error] of [[{minYield:101},/100%/],[{maxRise:-1},/nonnegative/],[{srfMargin:.5},/ratio/]])
+  assert.throws(()=>guidedSearch('inductor',c,targets,{},undefined,options),error);
 const names=['F.Cu','In1.Cu','In2.Cu','B.Cu'];
 function solve(depth,inner=.035){
   const board={copperLayers:[.0175,depth,1.6-depth,1.5825].map((centerHeightMm,i)=>({
@@ -61,3 +66,12 @@ assert.ok(closed);
 assert.ok(Math.abs(parseMeasurement(capture).rows[0].s21db+6.0206)<1e-4);
 assert.equal(parseMeasurement(decodeSweep(responses.frequencies,responses['data 0']),'capture.s1p').rows[0].Z,50);
 assert.throws(()=>decodeSweep('1\n2','0 0'),/Incomplete/);
+const measured=Array.from({length:16},(_,i)=>{
+  const f=1e4*(1+i),w=2*Math.PI*f,x=1.1e-6*w,r=1.25,b=w*1e-12,d=(1-b*x)**2+(b*r)**2;
+  return {f,zRe:r/d,zIm:(x-b*(x*x+r*r))/d};
+});
+const fit=prototypeFit({L:1e-6,Ctot:1e-12,srf:1e8},measured,()=>1);
+assert.equal(fit.withheld,4);
+assert.ok(Math.abs(fit.L-1.1)<1e-9&&Math.abs(fit.loss-1.25)<1e-9);
+assert.ok(fit.before>0 && fit.after<1e-9);
+assert.equal(prototypeFit({srf:1},measured,()=>1),null);

@@ -1,3 +1,5 @@
+import {prototypeFit} from '../engine/prototype.js';
+import {sweep as referenceSweep} from '../engine/coil.js';
 import {readNanoVNA} from '../engine/nanovna.js';
 import {compensate} from '../engine/fixture.js';
 /* Design Tools: explicitly run studies, inspect results, then apply a candidate.
@@ -329,6 +331,20 @@ export function openDesignTools(host, initial = 'optimize') {
     if (activeRecord?.conditions?.role === 'held-out') {
       body.append(note('This sample is held out for evaluation. Fit a separate development sample.'));
       return;
+    }
+    if(kind()==='inductor'&&activeRecord?.signature===measurementSignature(analysisConfig())&&r?.analysis){
+      const a=r.analysis,base=analysisConfig();
+      const fit=prototypeFit(a,data.rows,f=>referenceSweep(base,a,f,f,2)[0].R);
+      if(fit){
+        const panel=el('details',{class:'review-group'},el('summary',{text:'Prototype calibration · '+num(fit.after,2)+'% withheld error'}));
+        body.append(panel);
+        panel.append(note('Uses '+fit.training+' complex impedance points below one fifth of the predicted resonance. Every fourth frequency is withheld. The correction can include fixture losses. It applies only to this sweep.'),
+          specTable([['Inductance multiplier',num(fit.L,4)],['Loss multiplier',num(fit.loss,4)],
+            ['Withheld points',String(fit.withheld)],['Relative RMS error',num(fit.before,2)+'% → '+num(fit.after,2)+'%']]));
+        if(fit.after>=fit.before)panel.append(note('No improvement on withheld frequencies. Check the fixture and reference plane.'));
+        chart(panel,fit.curve.map(p=>p.f),['base','fit','measured'].map((k,i)=>({name:['Original','Calibrated','Measured'][i],values:fit.curve.map(p=>p[k])})),'|Z| Ω');
+        exportReport(panel,'prototype-calibration',{...fit,recordId:activeRecord.id,signature:activeRecord.signature});
+      }else body.append(note('Automatic calibration needs at least eight positive R and X readings below one fifth of the predicted resonance.'));
     }
     if (kind() === 'filter' && !DISTRIBUTED.includes(config().family)) { body.append(note('Parameter fitting currently supports coils and distributed filters. The imported overlay works for all filter families.')); return; }
     body.append(el('h3', { text: 'Fit selected parameters' }), note('Bounded least-squares fit. A fitted material value can also absorb fixture or model error; it is not a unique material measurement. The original prediction is retained.'));

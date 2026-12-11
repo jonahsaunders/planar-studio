@@ -78,6 +78,23 @@ adapted from these papers under [CC BY 4.0](https://creativecommons.org/licenses
 No comparison here is used to fit a correction factor. No confidence interval
 for a new design follows from these examples.
 
+## Interpreting the residuals
+
+All 18 complete oval reconstructions underestimate the measured inductance.
+Their mean signed error is −13.59%. The median absolute difference is 14.21%
+against the measurements and 5.67% against the Q3D simulations reported in
+the same paper. Two incomplete windings stay in the report but do not enter
+these statistics. The comparison cannot separate artwork, fixture and solver
+effects. The engine applies no global correction.
+
+The [four-layer reconstruction](holdout.mjs) uses Tables 1–3 in
+[Sensors 22 (2022), 3815](https://doi.org/10.3390/s22103815). The study
+reports a 54.2 µH average inferred from resonance across 15 coils. The model
+predicts 52.47 µH (−3.19%) assuming 35 µm foil, series windings and the
+reported layer distances as center spacings. This is one geometry. It stays
+separate from training data and oval statistics. The regression check allows
+5% absolute error for this particular reconstruction.
+
 ## Planned process matrix
 
 The same command writes 16 screening cases to `dist/validation.json`. Two

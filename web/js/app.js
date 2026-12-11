@@ -569,6 +569,7 @@ function showDesignTools(tab = 'optimize') {
       Object.assign(cfg(), restored);
       record('Restore tested design');
       app.dirtyWorkspaces.add(app.ws);
+      drafts?.update();
       app.fitPending = true;
       renderRail();
       runCompute(false);
@@ -1039,7 +1040,7 @@ async function openDesignPicker(dashboard=false) {
     });
   }
   const {close,box}=modal(dashboard?'Projects':'Open a design',list,[
-    ...(dashboard?[{label:'Starter projects',onClick:c=>{c();openStarterProjects();}},{label:'Import…',onClick:c=>{c();importDesignJson();}},
+    ...(dashboard?[{label:'Recover drafts',onClick:c=>{c();drafts.open();}},{label:'Starter projects',onClick:c=>{c();openStarterProjects();}},{label:'Import…',onClick:c=>{c();importDesignJson();}},
       {label:'Save current',onClick:c=>{c();saveDesign();}}]:[]),{label:'Close',onClick:c=>c()}]);
   if(dashboard)box.classList.add('studio-modal');
 }

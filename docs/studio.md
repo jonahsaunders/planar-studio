@@ -1,12 +1,12 @@
 # Planar Studio 2.0 desktop guide
 
-[Install a preview](../README.md#install) · [Guided design](experimental.md) · [Validation data](../examples/validation/README.md)
+[Install a preview](../README.md#install) · [Guided design](experimental.md) · [Verification walkthrough](verification.md) · [Validation data](../examples/validation/README.md)
 
 ## Compare two designs in a few minutes
 
 1. Open **Starter projects** and choose **Square impedance coupon**.
 2. Open **Revisions**, name the starting point and choose **Keep revision**.
-3. In **Basic**, set a target and span. In **Search settings**, choose 24 adaptive trials and lock any parameters the board fixes. Generate candidates. Select a point on the plot to find its card, then compare the copper and apply one candidate.
+3. In **Guided**, set a target and span. In **Search settings**, choose 24 adaptive trials and lock any parameters the board fixes. Generate candidates. Select a point on the plot to find its card, then compare the copper and apply one candidate.
 4. Press **D** to display live dimensions. Drag the outside handle or enter an exact dimension. Use **Revisions → Compare with current** to inspect both the copper and the changed electrical values. Save the design to persist its revisions.
 5. Open **Simulation → Run impedance sweep**. Inspect mesh refinement, AC current distribution, and the two impedance models. Choose **Keep with design** to retain a record and save the project.
 6. Open **Manufacturing**. Review fabrication constraints, run DRC on a temporary copy and choose **Build package**. Review placement against the actual destination separately.
@@ -28,6 +28,8 @@ thumbnails and **More designs** for the additional workspaces.
 | Resize a wide desktop sidebar | Drag the divider or focus it and use the arrow keys |
 | Collapse or reopen a panel | Chevron in Layout or the command palette |
 | Fit, grid, handles, labels, copper dimensions | F, G, H, L, D |
+| Focus the canvas / restore the panels | Shift F |
+| Recover an autosaved copy | Projects → Recover drafts |
 | Navigate 3D | Drag or use arrow keys, wheel or + and −, Reset |
 | Undo, redo, save | ⌘Z, ⇧⌘Z, ⌘S or the corresponding Ctrl shortcuts |
 
@@ -66,7 +68,8 @@ and perturbs feasible candidates, honors locks and merges the resulting
 Pareto sets. Stars describe tradeoffs among the trials actually evaluated.
 An excluded option reports its reason. Cancellation stops both workers.
 
-Rank by target deviation, area, a workspace metric or estimated copper volume.
+Rank by target deviation, area, a workspace metric, copper volume or estimated
+fabrication cost. Enter batch, setup, area, layer and via rates in one currency.
 Inductors can also rank by the fraction passing a 12-sample tolerance screen.
 Use **Design tools → Manufacturing tolerances** for larger seeded trials. The
 95% Wilson interval quantifies sampling uncertainty conditional on the model
@@ -110,8 +113,9 @@ worker. Native solver execution and KiCad operations require the plugin.
 | [openEMS](https://docs.openems.de/en/latest/python/openEMS/Tutorials/Simple_Patch_Antenna.html) | Edge-fed rectangular patch with ideal conductors and dielectric | openEMS, CSXCAD and NumPy importable by the plugin interpreter, S11 CSV or Touchstone |
 
 Detection only indicates local availability. Review ports, mesh, materials and
-boundary convergence independently. CI exercises templates, parsers and job
-handling using fixtures. It does not certify a particular solver installation.
+boundary convergence independently. CI runs an actual [openEMS patch benchmark](verification.md#reproduce-the-checks).
+FastHenry and FEMM integration tests use fixtures. Check your local installation
+and settings independently.
 
 ## Board review and handoff
 
@@ -152,5 +156,5 @@ and existing associations before recording the link. It does not edit copper.
 - Run `npm test`, `npm run test:types`, `npm run test:studio` and `node tests/instrument-drc.mjs` with Node 24 and the [development dependencies](development.md). The DRC suite uses kicad-cli. CI exercises KiCad 9 and 10.
 - Run `node examples/validation/matrix.mjs` to write the comparisons and 16 unmeasured designs to `dist/validation.json`. CI publishes the JSON separately from the demo.
 - Use `npm run demo` for a JavaScript-only offline file. For the optional kernel, add the Rust target with `rustup target add wasm32-unknown-unknown`, run `npm run benchmark`, then `npm run demo -- --wasm`. The runtime checks self and mutual sums against JavaScript and uses the module only if its local median time improves by more than 5%. The benchmark includes input packing. Installer builds retain JavaScript and the existing content security policy.
-- Edit [uncertainty.ts](../types/uncertainty.ts), then run `npm run emit:types`. Type checks verify the shipped JS against the TypeScript source. [Engineering types](../types/engineering.ts) describe the workspace and geometry boundaries.
+- Edit generated engine modules in [types](../types), then run `npm run emit:types`. CI verifies the emitted JavaScript, checks the TypeScript sources in strict mode and checks the remaining app JavaScript with TypeScript. [Engineering types](../types/engineering.ts) describe the workspace and geometry boundaries.
 - Register an internal workspace with `registerWorkspace(instruments, adapter)` in [instruments.js](../web/js/ws/instruments.js) during module initialization. Use a unique lowercase ID. Implement the workspace interface with a pure compute function returning artwork, panel declarations, handles, metrics, charts, notes and status. The registry supplies navigation and the command palette. Provide quick and full computations, export checks and meaningful validation messages. There is no runtime loader for third-party scripts.
