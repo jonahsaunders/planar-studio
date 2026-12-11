@@ -6,6 +6,9 @@ import { mountModal } from './modal-focus.js';
 import { LineChart, legendFor } from './charts.js';
 import { Viewport } from './canvas.js';
 import { artwork, track, bounds } from '../engine/artwork.js';
+import { placementClearance } from '../engine/boardcheck.js';
+import { placementArtwork } from '../engine/transformer-handoff.js';
+import { mapPlacementNets } from '../engine/placement-nets.js';
 import { parseMeasurement, measurementValues, interpolate } from '../engine/measurements.js';
 import { makeMeasurementRecord, measurementConfiguration, measurementSignature, hasStaleFit, readCouponMeasurement } from '../engine/measurement-records.js';
 import { DISTRIBUTED, plain } from '../engine/filtertune.js';
@@ -479,18 +482,22 @@ export function openDesignTools(host, initial = 'optimize') {
   function board() {
     if (host.result()?.art.meta.placementError) { body.append(note(host.result().art.meta.placementError)); return; }
     body.append(note('Read the live board or import .kicad_pcb. Preview conflicts with copper, keepouts, drills, and edges, plus ground overlap and missing reference planes. Pads use conservative bounding circles. Run KiCad DRC after placement for authoritative netclass and shape checks.'));
-    const s = settings('board', { x: config().placementOrigin?.[0] || 0, y: config().placementOrigin?.[1] || 0, clearance: 0.2, groundNet: 'GND', groundLayer: 'B.Cu' }), f = form();
+    const s = settings('board', { x: config().placementOrigin?.[0] || 0, y: config().placementOrigin?.[1] || 0, clearance: placementClearance(config()), groundNet: 'GND', groundLayer: 'B.Cu' }), f = form();
     field(f, s, 'x', 'Placement X (KiCad mm)', -10000, 10000); field(f, s, 'y', 'Placement Y (KiCad mm)', -10000, 10000); field(f, s, 'clearance', 'Clearance (mm)', 0, 10);
     field(f, s, 'groundNet', 'Ground net', null, null, 'any', 'text');
     if (!host.result()?.rfStack) field(f, s, 'groundLayer', 'Reference copper layer', null, null, 'any', 'text');
     const input = el('input', { type: 'file', accept: '.kicad_pcb', 'aria-label': 'Board file' }); body.append(input);
     const out = output();
+    let boardScope;
     function inspect() {
       if (!boardText) { status.textContent = 'Read a live board or import a board file first.'; return; }
       const result = host.result(), stack = result.rfStack;
       const seriesWinding = kind() === 'inductor' && result.art.meta.kind === 'coil' && config().connection === 'series';
-      run('board', { art: result.art, text: boardText, excluded, opt: { kind: kind(), distributed: !!stack, seriesWinding, origin: [s.x, s.y], clearance: s.clearance, groundNet: s.groundNet, signalLayer: stack?.signal, groundLayer: stack?.reference ?? s.groundLayer } }, (r) => {
-        out.replaceChildren(el('h3', { text: `${r.total} findings · ${boardSource}` }));
+      const cfg = config();
+      const mapped = mapPlacementNets(placementArtwork(cfg, result.art), cfg.placementNets?.[boardScope] || {}, stack ? 'GND' : null, s.groundNet);
+      const clearance = placementClearance(cfg, s.clearance);
+      run('board', { art: mapped.art, text: boardText, excluded, opt: { kind: kind(), distributed: !!stack, seriesWinding, origin: [s.x, s.y], clearance, groundNet: mapped.referenceNet || s.groundNet, signalLayer: stack?.signal, groundLayer: stack?.reference ?? s.groundLayer } }, (r) => {
+        out.replaceChildren(el('h3', { text: `${r.total} findings · ${clearance} mm clearance · ${boardSource}` }));
         view(out, r.preview, [['Board', '#526276'], ['Edge', '#c7d2dd'], ['Design', '#ee9c48'], ['Conflict', '#fb4d66']]);
         for (const warning of r.warnings) out.append(note(warning));
         if (!r.total) out.append(note('No conflicts found by the supported geometric checks. This is not a KiCad DRC pass.'));
@@ -499,14 +506,14 @@ export function openDesignTools(host, initial = 'optimize') {
       });
     }
     input.addEventListener('change', async () => {
-      try { const file = input.files[0]; if (!file) return; boardText = await file.text(); excluded = []; boardSource = `${file.name} (imported file)`; inspect(); }
+      try { const file = input.files[0]; if (!file) return; boardText = await file.text(); boardScope = file.name; excluded = []; boardSource = `${file.name} (imported file)`; inspect(); }
       catch (e) { status.textContent = e.message; }
     });
     runButton('Read live KiCad board', async () => {
       try {
         status.textContent = 'Reading live board…'; const snapshot = await bridge.call('board.snapshot', { designId: host.designId() });
         if (disposed || active !== 'board') return;
-        boardText = snapshot.text; excluded = snapshot.excludedIds; boardSource = `${snapshot.name} (live snapshot)`; inspect();
+        boardText = snapshot.text; boardScope = snapshot.boardId || snapshot.name; excluded = snapshot.excludedIds; boardSource = `${snapshot.name} (live snapshot)`; inspect();
       } catch (e) { status.textContent = e.message; }
     }); runButton('Check placement', inspect);
   }

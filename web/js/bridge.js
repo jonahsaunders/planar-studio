@@ -12,7 +12,7 @@
    ========================================================================= */
 
 const TOKEN = document.body.dataset.token || '';
-const VERSION = document.body.dataset.version || 'dev';
+const VERSION = document.body.dataset.version?.startsWith('__') ? 'preview' : document.body.dataset.version || 'dev';
 
 /* When the token was never substituted, the page is being served by something
    other than the plugin. Say so once rather than failing on every call. */

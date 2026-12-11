@@ -95,7 +95,7 @@ export function defaults() {
 
     // Process
     traceW: 0.3, clearance: 0.2,
-    viaDrill: 0.3, viaPad: 0.6, padSize: 1.4, padDrill: 0.7,
+    viaDrill: 0.3, viaPad: 0.6, padSize: 1.4, padDrill: 0.7, rfTerminal: 'surface',
     feedLength: 3,
     boardT: 1.6, copperOz: 1,
 
@@ -298,6 +298,11 @@ export function rail(panel, app) {
       { key: 'coilLayers', type: 'range', label: 'Inductor layers', min: 1, max: 8, step: 1, when: hasPlanarCapacitors },
       { key: 'traceW', type: 'range', label: 'Routing width', unit: 'mm', min: 0.1, max: 2, step: 0.01 },
       { key: 'clearance', type: 'range', label: 'Clearance', unit: 'mm', min: 0.08, max: 2, step: 0.01 },
+      { key: 'rfTerminal', type: 'select', label: 'Feed terminals', when: isDistributed,
+        options: [{ value: 'surface', label: 'Surface pads' }, { value: 'drilled', label: 'Through hole' }],
+        hint: 'Drilled feeds need local clearance openings in the reference plane.' },
+      { key: 'padDrill', type: 'range', label: 'Feed drill', unit: 'mm', min: 0.15, max: 1.2, step: 0.05,
+        when: c => isDistributed(c) && c.rfTerminal === 'drilled' },
       { key: 'feedLength', type: 'range', label: 'Feed length', unit: 'mm', min: 0, max: 20, step: 0.5, when: (c) => !isCommonMode(c) },
     ],
   });
@@ -400,6 +405,9 @@ function realisedNetwork(design, art) {
 export function compute(cfg, env, opt = {}) {
   const rfStack = isDistributed(cfg) ? resolveRfStack(cfg, env.board) : null;
   if (rfStack) cfg = { ...cfg, subH: rfStack.h, subT: rfStack.t };
+  if (rfStack && cfg.rfTerminal === 'drilled' && !(cfg.padDrill > 0 && cfg.padDrill < cfg.padSize)) {
+    throw new Error('The feed drill must be positive and smaller than the pad.');
+  }
   const layers = chooseLayers({ layers: Math.max(2, cfg.coilLayers) }, env.board);
   const nominal = opt.fixedDesign || (cfg.fixedDesign?.kind === cfg.family ? cfg.fixedDesign : null) || synth(cfg);
   const design = DISTRIBUTED.includes(cfg.family)
@@ -415,7 +423,7 @@ export function compute(cfg, env, opt = {}) {
     clearance: cfg.clearance,
     minTrace: cfg.minTrace,
     viaDrill: cfg.viaDrill, viaPad: cfg.viaPad,
-    padSize: cfg.padSize, padDrill: cfg.padDrill,
+    padSize: cfg.padSize, padDrill: rfStack && cfg.rfTerminal === 'surface' ? 0 : cfg.padDrill,
     feedLength: cfg.feedLength,
     capStyle: cfg.capStyle,
     fingerW: cfg.fingerW, fingerG: cfg.fingerG, capOverlap: cfg.capOverlap,

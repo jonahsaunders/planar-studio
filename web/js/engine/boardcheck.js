@@ -283,6 +283,30 @@ function windingContinuity(items, previous) {
     message: 'The existing generated winding path is open between its terminals. Replacement will restore the generated copper.' }];
 }
 
+/** Preview and commit must agree. A preview may increase, never relax, the design minimum. */
+export function placementClearance(config, requested = config.tools?.board?.clearance) {
+  const minimum = config.traceS ?? config.clearance ?? 0.2;
+  const gap = Math.max(minimum, config.fabricationProfile?.minGap ?? 0, requested ?? 0);
+  if (!Number.isFinite(gap) || gap < 0) throw new Error('Invalid placement clearance.');
+  return gap;
+}
+
+// A drilled port must clear the plane. Check coverage up to the local opening,
+// while still checking the entire barrel for real copper collisions above.
+function feedSpan(t, a, b, pads, move, margin, radius) {
+  if (t.role !== 'feed') return [a, b];
+  const len = distance(a, b);
+  if (!len) return [a, b];
+  const trim = (end, other) => {
+    const pad = pads.find(q => q.role === 'port' && q.drill > 0 && q.net === t.net
+      && distance(end, move([q.x, q.y])) < 1e-6);
+    if (!pad) return end;
+    const fraction = Math.min(0.49, (pad.w / 2 + margin + radius) / len);
+    return end.map((v, i) => v + fraction * (other[i] - v));
+  };
+  return [trim(a, b), trim(b, a)];
+}
+
 export function checkPlacement(art, board, opt = {}) {
   const clearance = opt.clearance ?? 0.2, origin = opt.origin || [0, 0];
   if (!Number.isFinite(clearance) || clearance < 0 || !origin.every(Number.isFinite)) throw new Error('Invalid clearance or placement origin.');
@@ -341,7 +365,10 @@ export function checkPlacement(art, board, opt = {}) {
       if (opt.distributed && t.layer === (opt.signalLayer ?? art.tracks[0]?.layer)
           && (t.net !== (opt.groundNet || 'GND') || t.referenceSignal)) {
         const groundLayer = opt.groundLayer || 'B.Cu';
-        const covered = planes.filter((o) => o.layer === groundLayer).some((o) => inside(a, o.polygon) && inside(b, o.polygon) && !edgesOf(o.polygon).some(([c, d]) => segmentDistance(a, b, c, d) < radius));
+        const [start, end] = feedSpan(t, a, b, art.pads, p, edgeMargin + 0.025, radius);
+        const covered = planes.filter(o => o.layer === groundLayer).some(o =>
+          inside(start, o.polygon) && inside(end, o.polygon)
+          && !edgesOf(o.polygon).some(([c, d]) => segmentDistance(start, end, c, d) < radius));
         if (!covered) add('reference-ground', { id: 'ground' }, a, `Continuous reference ground on ${groundLayer} was not confirmed beneath the signal.`);
       }
       along += distance(a, b);
@@ -378,7 +405,7 @@ export function reviewBoardPlacement(art, config, text, excluded, options = {}) 
   } : art;
   const board = parseBoard(text, excluded);
   const origin = config.placementOrigin || [0, 0];
-  const checked = checkPlacement(prepared, board, { origin, clearance: config.traceS, ...options, allFindings: true });
+  const checked = checkPlacement(prepared, board, { origin, ...options, clearance: Math.max(placementClearance(config), options.clearance ?? 0), allFindings: true });
   const payload = toKicad(prepared);
   const copper = [...payload.tracks, ...payload.arcs, ...payload.pads];
   const layers = new Set([...copper, ...payload.texts].map(p => p.layer));

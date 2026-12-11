@@ -12,6 +12,7 @@
    they are approximations.
    ========================================================================= */
 
+import { designFile, portableConfig, readDesign } from './engine/design-file.js';
 import * as bridge from './bridge.js';
 import { Panel, el, icon, ICONS, tile, specTable, noteList, num } from './ui/controls.js';
 import { mountModal } from './ui/modal-focus.js';
@@ -20,13 +21,12 @@ import { Viewport } from './ui/canvas.js';
 import { LineChart, legendFor } from './ui/charts.js';
 import { openDesignTools, withMeasurements } from './ui/design-tools.js';
 import { DesignHistory, checkpoint } from './engine/design-history.js';
-import { reviewBoardPlacement } from './engine/boardcheck.js';
-import { mapPlacementNets } from './engine/placement-nets.js';
+import { buildPlacementReview } from './engine/placement-review.js';
 import { enforceFabrication, fabricationFindings, fabricationPatch } from './engine/fabrication.js';
 import { starterProjects } from './engine/starter-projects.js';
 import { windingSetup } from './engine/winding-stack.js';
 import { openPlacementReview } from './ui/transformer-review.js';
-import { transformerDossier, placementArtwork, transformerPreflight } from './engine/transformer-handoff.js';
+import { transformerDossier } from './engine/transformer-handoff.js';
 import { zipTextFiles } from './engine/zip-text.js';
 import { applyBoardContext } from './ws/common.js';
 import { boundsCopper } from './engine/artwork.js';
@@ -38,7 +38,6 @@ import { constructionFiles } from './engine/planar-constructions.js';
 import * as wsFilter from './ws/filter.js';
 import * as wsAntenna from './ws/antenna.js';
 import * as wsTransformer from './ws/transformer.js';
-import { DISTRIBUTED as DISTRIBUTED_FILTERS } from './engine/filtertune.js';
 
 const WORKSPACES = { inductor: wsInductor, motor: wsMotor, filter: wsFilter, antenna: wsAntenna, transformer: wsTransformer };
 const newDesignId = () => crypto.randomUUID();
@@ -498,48 +497,7 @@ function showDesignTools(tab = 'optimize') {
 }
 
 function makePlacementReview(config, result, snapshot) {
-  const kind = app.ws;
-  const excluded = snapshot.excludedIds || [];
-  if (kind === 'transformer') {
-    const review = transformerPreflight(config, result, snapshot.text, { name: snapshot.name, nets: snapshot.nets }, excluded);
-    appendFabricationFindings(review, result.art, config.fabricationProfile);
-    return review;
-  }
-  const boardSettings = config.tools?.board;
-  const distributed = kind === 'filter' && DISTRIBUTED_FILTERS.includes(config.family);
-  const scope = snapshot.boardId || snapshot.name;
-  const saved = config.placementNets?.[scope] || {};
-  const { art, groups, floating, referenceNet } = mapPlacementNets(
-    placementArtwork(config, result.art), saved, distributed ? 'GND' : null, boardSettings?.groundNet || 'GND',
-  );
-  const seriesWinding = kind === 'inductor' && art.meta.kind === 'coil' && config.connection === 'series';
-  const checked = reviewBoardPlacement(art, config, snapshot.text, excluded, {
-    kind, requireNets: true, nets: snapshot.nets,
-    seriesWinding, previousPlacement: seriesWinding ? snapshot.previousPlacement : null,
-    distributed, groundNet: referenceNet || boardSettings?.groundNet,
-    ...(config.fabricationProfile ? { clearance: Math.max(config.traceS || config.clearance || 0.2, config.fabricationProfile.minGap) } : {}),
-    signalLayer: result.rfStack?.signal, groundLayer: result.rfStack?.reference ?? boardSettings?.groundLayer,
-  });
-  if (distributed && !checked.nets.includes(referenceNet)) {
-    checked.issues.push({ type: 'net', message: 'Map the reference plane to an existing KiCad net.' });
-    checked.ready = false;
-  }
-  if (kind === 'filter' || kind === 'motor') {
-    const assigned = groups.filter(group => group.net).map(group => group.net);
-    if (new Set(assigned).size !== assigned.length) {
-      checked.issues.push({ type: 'net', message: 'Assign different destination nets to the separate conductor groups.' });
-      checked.ready = false;
-    }
-  }
-  appendFabricationFindings(checked, art, config.fabricationProfile);
-  return { ...checked, netGroups: groups, floating };
-}
-
-function appendFabricationFindings(review, art, profile) {
-  const findings = fabricationFindings(art, profile);
-  if (!findings.length) return;
-  review.issues.push(...findings.map(message => ({ type: 'fabrication', message })));
-  review.ready = false;
+  return buildPlacementReview(app.ws, config, result, snapshot);
 }
 
 async function placeIntoBoard(review = null) {
@@ -669,10 +627,8 @@ function exportOptions() {
       desc: 'Every parameter and the computed results. Reload it here, or diff two revisions.',
       file: `${name}.json`,
       mime: 'application/json',
-      make: () => exportJson({
-        kind: app.ws, name, config: cfg(),
-        summary: current().status(cfg(), res).summary,
-      }),
+      make: () => exportJson(designFile(app.ws, name, cfg(), designBoard(), bridge.state.version,
+        current().status(cfg(), res).summary, current().spec(cfg(), res))),
     },
     {
       title: 'Specification sheet',
@@ -740,16 +696,7 @@ function modal(title, body, buttons) {
 let pendingSave = Promise.resolve();
 
 function prepareDesign(entry, fallback) {
-  if (!entry?.config || typeof entry.config !== 'object' || Array.isArray(entry.config)) {
-    throw new Error('Expected a design configuration object.');
-  }
-  const kind = entry.kind || fallback;
-  if (!Object.hasOwn(WORKSPACES, kind)) throw new Error('Unknown design workspace.');
-  const config = { ...WORKSPACES[kind].defaults(), ...entry.config };
-  if (kind === 'transformer' && entry.config.operatingLinked === undefined) config.operatingLinked = false;
-  if (kind === 'filter' && entry.config.rfStackSource === undefined) config.rfStackSource = 'manual';
-  const name = typeof entry.name === 'string' && entry.name.trim() ? entry.name : app.names[kind];
-  return { kind, name, config };
+  return readDesign(entry, fallback, WORKSPACES, app.names);
 }
 
 function canReplaceDesign(kind) {
@@ -810,10 +757,11 @@ function openStarterProjects() {
 function saveDesign() {
   const kind = app.ws, name = app.names[kind], id = app.designIds[kind];
   const snapshot = JSON.stringify(cfg());
+  const portable = portableConfig(kind, JSON.parse(snapshot), designBoard());
   app.dirtyWorkspaces.add(kind);
   pendingSave = pendingSave.then(async () => {
     try {
-      await bridge.api.saveDesign(id, name, kind, JSON.parse(snapshot));
+      await bridge.api.saveDesign(id, name, kind, portable);
       if (app.designIds[kind] === id && app.names[kind] === name && JSON.stringify(app.configs[kind]) === snapshot) {
         app.dirtyWorkspaces.delete(kind);
       }
@@ -834,10 +782,11 @@ function saveDesignCopy() {
       const name = input.value.trim();
       if (!name) { input.focus(); return; }
       const id = newDesignId(), snapshot = JSON.stringify(app.configs[kind]);
+      const portable = portableConfig(kind, JSON.parse(snapshot), designBoard());
       close();
       pendingSave = pendingSave.then(async () => {
         try {
-          await bridge.api.saveDesign(id, name, kind, JSON.parse(snapshot));
+          await bridge.api.saveDesign(id, name, kind, portable);
           if (app.designIds[kind] === source && JSON.stringify(app.configs[kind]) === snapshot) {
             app.designIds[kind] = id;
             app.names[kind] = name;
@@ -1055,7 +1004,7 @@ function wireChrome() {
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
     if (e.target.matches('input, select, textarea')) return;
-    if(app.ws==='transformer'&&(e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();restoreHistory(e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo');return;}
+    if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();restoreHistory(e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo');return;}
     if (e.key === 'f' || e.key === 'F') { if (app.result) app.view.fit(app.result.bounds); }
     if (e.key === 'g' || e.key === 'G') $('t-grid').click();
     if (e.key === 'h' || e.key === 'H') $('t-handles').click();

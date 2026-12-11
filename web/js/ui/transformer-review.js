@@ -206,6 +206,7 @@ export function openPlacementReview(api, kind, makeReview) {
       const count = review.issues.length;
       status.textContent = `${snapshot.name || 'Live KiCad board'} · ${count ? `${count} findings` : 'Supported checks passed'} · ${review.warnings.length} warnings`;
       const rows = [
+        ['Effective clearance', `${num(review.clearance, 4)} mm`],
         ['Origin (KiCad mm)', origin.join(', ')],
         ['Rotation (clockwise)', `${api.config().placementRotation || 0}°`],
         ['Destination copper layers', review.layers.filter(l => l.endsWith('.Cu')).join(', ')],
