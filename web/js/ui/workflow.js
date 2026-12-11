@@ -126,16 +126,17 @@ export function workflow(panel, host) {
       if (data.error) { status.textContent=data.error; return; }
       const {candidates,rejected} = data.result;
       status.textContent = candidates.length
-        ? '3 · Compare. Stars mark options without a better alternative across target error, cost and area.'
+        ? '3 · Compare. ★ marks options where improving one metric would worsen another among these trials.'
         : 'No candidate fits. '+rejected.join(' ');
+      if (kind==='filter') cards.append(note('Edge error uses the −3 dB cutoff or the largest edge deviation as a percentage of target bandwidth. Compare insertion loss, return loss and area.'));
       if (kind==='motor') cards.append(note('Imposed peak current. Check the requested speed and voltage in Motor sizing before building.'));
       const valid = () => {
         if (JSON.stringify([host.config(),host.env().board?.copperLayers]) === signature) return true;
         dirty(); status.textContent='Design or stack changed. Generate again.'; return false;
       };
       for (const [index,p] of candidates.entries()) {
-        const measure = p.filterLoss ? `IL ${num(p.error,2)} dB` : `Error ${num(100*p.error,2)}%`;
-        const metric = num(p.filterLoss ? -p.cost : p.cost,4);
+        const measure = (kind==='filter'?'Edge error ':'Error ')+num(100*p.error,2)+'%';
+        const metric = num(p.cost,4);
         const choose = () => { if (valid()) apply(p); };
         cards.append(el('article',{},
           el('strong',{text:`${p.pareto?'★ ':''}Option ${index+1} · ${measure}`}),
