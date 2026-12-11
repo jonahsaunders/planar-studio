@@ -39,6 +39,10 @@ try{
   await solve();
   await p.locator('#btn-theme').click();
   await p.locator('#btn-theme').click();
+  await p.click('#simulation');
+  await p.getByText('Run impedance sweep',{exact:true}).click();
+  await p.getByText('Keep with design',{exact:true}).waitFor();
+  await p.getByRole('button',{name:'Done',exact:true}).click();
   await mode('3D');
   await p.getByLabel('Explode',{exact:true}).waitFor();
   assert.ok(await p.locator('.scene canvas:visible').evaluate(c=>c.width>200));

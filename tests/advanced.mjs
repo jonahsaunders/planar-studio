@@ -29,3 +29,10 @@ const txb={...c,...JSON.parse(readFileSync('examples/measured-inductor/design.js
 const margin=resonanceMargin(compute(txb,{}).analysis.srf,txb.freq,70.4e6);
 assert.ok(margin.modeled>3&&margin.measured<3&&!margin.passes);
 console.log('Adaptive candidates, locks, requirements, uncertainty and network limits passed.');
+
+import {stamp,parseResult} from '../web/js/engine/analysis-results.js';
+assert.equal(stamp(c),stamp({...c,studio:{results:[{}]}}));
+assert.notEqual(stamp(c),stamp({...c,turns:c.turns+1}));
+assert.equal(parseResult('FastHenry','Impedance matrix for frequency = 1e+6 1 x 1\n0.046 +2.32j\n').rows[0].im,2.32);
+assert.equal(parseResult('FEMM','1.01e-6').L,1.01e-6);
+assert.equal(parseResult('openEMS','Frequency (Hz),S11 (dB)\n2000000000,-8\n2300000000,-23').minimum.s11db,-23);

@@ -79,12 +79,17 @@ export function femmRings(c,r) {
   return [...rows,'mi_zoomnatural()',''].join('\n');
 }
 
-export function patchPython(c,r) {
+export function patchDimensions(c,r) {
   if (c.family!=='patch') throw new Error('Choose the edge-fed rectangular patch.');
   const {W,L,feedW}=r.analysis;
   const g=r.art.pads.find(p=>p.role==='ground');
   const y=r.art.ports[0].y, b=bounds(r.art);
   const inputs=[c.freq,c.boardT,c.epsR,c.feedZ,W,L,feedW,y,g.w,g.y-g.h/2,g.y+g.h/2,b.x0,b.x1,b.y0,b.y1].map(number);
+  return inputs;
+}
+
+export function patchPython(c,r) {
+  const inputs=patchDimensions(c,r);
   return `"""Planar Studio edge-fed patch. Ideal copper and lossless uniform dielectric."""
 import tempfile
 from pathlib import Path

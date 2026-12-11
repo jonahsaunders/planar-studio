@@ -44,7 +44,8 @@ import * as wsAntenna from './ws/antenna.js';
 import * as wsTransformer from './ws/transformer.js';
 
 import { desktop,thumbnail } from './ui/desktop.js';
-import { geometry } from './engine/scene.js';
+import { simulations } from './ui/simulation.js';
+import { stamp } from './engine/analysis-results.js';
 import { instruments } from './ws/instruments.js';
 const WORKSPACES = { ...instruments, inductor: wsInductor, motor: wsMotor, filter: wsFilter, antenna: wsAntenna, transformer: wsTransformer };
 const newDesignId = () => crypto.randomUUID();
@@ -418,6 +419,12 @@ function renderSide(res) {
   const effective = app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : cfg();
   const evidence = modelEvidence(app.ws,cfg(),res,effective);
   host.append(el('div',{class:'model-evidence'},evidence.map(text=>el('span',{text}))));
+  const check=cfg().studio?.measuredSRF;
+  if(check){
+    const valid=check.revision===stamp(cfg(),designBoard());
+    const message=!valid?'Measured resonance · previous revision':'Measured margin '+num(check.hz/cfg().freq,2)+'×'+(check.hz<3*cfg().freq?' · below 3×':'');
+    host.append(el('div',{class:'model-evidence'},el('span',{class:valid&&check.hz>=3*cfg().freq?'met':'miss',text:message})));
+  }
   const goals=requirementStatus(app.ws,cfg(),res);
   if(goals.length)host.append(el('div',{class:'model-evidence'},goals.map(([ok,text])=>el('span',{class:ok?'met':'miss',text:(ok?'✓ ':'Check · ')+text}))));
   const tilesData = ws.tiles(cfg(), res);
@@ -1039,11 +1046,20 @@ function adoptBoard(ctx) {
 
 /* ------------------------------------------------------------------ boot */
 
+function openInspector(fn){
+  if(!runCompute(false))return;
+  const c=cfg();
+  fn({kind:app.ws,c,r:app.result,board:designBoard(),current:cfg,boardNow:designBoard,name:api.designName(),id:api.designId(),
+    modal,toast,exportFiles:openExport,place:api.reviewPlacement,tools:showDesignTools,
+    update:patch=>api.applyDesign({studio:{...cfg().studio,...patch}},'Update project'),
+    apply:patch=>api.applyDesign(patch,'Apply project changes')});
+}
+
 function wireChrome() {
   studio=desktop({
     kind:()=>app.ws, workspaces:WORKSPACES, modal,change:switchWorkspace, projects:()=>openDesignPicker(true),
     windings:()=>api.navigateTransformer('windings'),
-    simulation:()=>openExport(),review:()=>showDesignTools('board'),
+    simulation:()=>openInspector(simulations),review:()=>showDesignTools('board'),
     actions:{'Save current design':saveDesign,'Save a copy':saveDesignCopy,'Import design JSON':importDesignJson,
       'Fabrication profiles':openFabrication,'Edit KiCad selection':editSelection,'Fit layout':()=>$('t-fit').click(),
       'Toggle analysis':()=>$('t-side').click(),'Toggle parameters':()=>$('t-rail').click()},

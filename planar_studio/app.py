@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional
 
 from .kicad_link import BoardEditError, KiCadLink, LinkError, Placement
 from . import library
+from .solvers import SolverJobs, tools as solver_tools
 from .drc import compare_placement, current_rules_revision
 from .server import Api, RpcError, UiServer
 from .store import Store, UNSPECIFIED, atomic_output
@@ -67,6 +68,7 @@ class Application:
         except KeyboardInterrupt:
             pass
         finally:
+            self.solvers.shutdown()
             self.server.stop()
 
     # -------------------------------------------------------------- methods
@@ -75,6 +77,11 @@ class Application:
         api = self.api
         # Two HTTP requests must not replace the same recorded IDs concurrently.
         placement_lock = threading.Lock()
+
+        self.solvers = SolverJobs()
+        api.method("solver.detect")(lambda _: {k: bool(v) for k, v in solver_tools().items()})
+        api.method("solver.run")(self.solvers.start)
+        api.method("solver.poll")(self.solvers.poll)
 
         # ---- status -------------------------------------------------------
 
