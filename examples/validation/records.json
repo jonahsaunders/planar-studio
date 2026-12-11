@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "source": "Olivo, Carrara and De Micheli, 2011. See ../measured-inductor/README.md for paper and reconstruction.",
+  "conditions": "TxA, TxB and TxC use published data with an unspecified calibration plane. Only the TxB impedance at 1 MHz is tabulated. Other points are approximate graph readings. Error is predicted minus measured. The held-out coil is from the same study.",
+  "records": [
+    {
+      "id": "TxA",
+      "role": "development",
+      "status": "published",
+      "geometry": {
+        "shape": "polygon",
+        "sides": 4,
+        "fillet": 3.8,
+        "turns": 5,
+        "dOuter": 52.04305909532989,
+        "traceW": 1.2,
+        "traceS": 2.5,
+        "layers": 1,
+        "boardT": 1.2,
+        "epsR": 4.4,
+        "copperOz": 1.0057471264,
+        "freq": 1000000,
+        "tempC": 25,
+        "ppt": 128,
+        "cExtra": 0
+      },
+      "generatedTurns": 4.5,
+      "measuredMHz": 112.2,
+      "predictedMHz": 191.3755,
+      "errorPercent": 70.57
+    },
+    {
+      "id": "TxB",
+      "role": "development",
+      "status": "published",
+      "geometry": {
+        "shape": "polygon",
+        "sides": 4,
+        "fillet": 2,
+        "turns": 8,
+        "dOuter": 52.32590180780451,
+        "traceW": 1,
+        "traceS": 1,
+        "layers": 1,
+        "boardT": 1.2,
+        "epsR": 4.4,
+        "copperOz": 1.0057471264,
+        "freq": 1000000,
+        "tempC": 25,
+        "ppt": 128,
+        "cExtra": 0
+      },
+      "generatedTurns": 8,
+      "measuredMHz": 70.4,
+      "predictedMHz": 85.4843,
+      "errorPercent": 21.43,
+      "impedance": [
+        {
+          "frequencyHz": 1000000,
+          "resistanceOhm": 0.56,
+          "modelResistanceOhm": 0.3262254,
+          "reactanceOhm": 9.76,
+          "modelReactanceOhm": 8.395937,
+          "phaseDeg": 86.71614,
+          "modelPhaseDeg": 87.77488,
+          "errorR": -0.2337746,
+          "errorX": -1.364063,
+          "errorPhaseDeg": 1.058745
+        },
+        {
+          "frequencyHz": 2000000,
+          "resistanceOhm": 0.6,
+          "modelResistanceOhm": 0.3281322,
+          "reactanceOhm": 15,
+          "modelReactanceOhm": 16.79877,
+          "phaseDeg": 87.70939,
+          "modelPhaseDeg": 88.88098,
+          "errorR": -0.2718678,
+          "errorX": 1.798772,
+          "errorPhaseDeg": 1.171588
+        },
+        {
+          "frequencyHz": 3000000,
+          "resistanceOhm": 0.66,
+          "modelResistanceOhm": 0.3313012,
+          "reactanceOhm": 24,
+          "modelReactanceOhm": 25.21542,
+          "phaseDeg": 88.42476,
+          "modelPhaseDeg": 89.24724,
+          "errorR": -0.3286988,
+          "errorX": 1.21542,
+          "errorPhaseDeg": 0.8224805
+        },
+        {
+          "frequencyHz": 4000000,
+          "resistanceOhm": 0.76,
+          "modelResistanceOhm": 0.3357194,
+          "reactanceOhm": 35,
+          "modelReactanceOhm": 33.65284,
+          "phaseDeg": 88.75606,
+          "modelPhaseDeg": 89.42844,
+          "errorR": -0.4242806,
+          "errorX": -1.347164,
+          "errorPhaseDeg": 0.6723799
+        },
+        {
+          "frequencyHz": 4900000,
+          "resistanceOhm": 0.84,
+          "modelResistanceOhm": 0.3407491,
+          "reactanceOhm": 43,
+          "modelReactanceOhm": 41.27006,
+          "phaseDeg": 88.88088,
+          "modelPhaseDeg": 89.52694,
+          "errorR": -0.4992509,
+          "errorX": -1.72994,
+          "errorPhaseDeg": 0.6460682
+        }
+      ]
+    },
+    {
+      "id": "TxC",
+      "role": "held-out",
+      "status": "published",
+      "geometry": {
+        "shape": "polygon",
+        "sides": 4,
+        "fillet": 0,
+        "turns": 29,
+        "dOuter": 34.00617932082344,
+        "traceW": 0.254,
+        "traceS": 0.146,
+        "layers": 1,
+        "boardT": 0.8,
+        "epsR": 4.4,
+        "copperOz": 1.0057471264,
+        "freq": 1000000,
+        "tempC": 25,
+        "ppt": 128,
+        "cExtra": 0
+      },
+      "generatedTurns": 29,
+      "measuredMHz": 32.6,
+      "predictedMHz": 33.3079,
+      "errorPercent": 2.17
+    },
+    {
+      "id": "coupon-A",
+      "status": "awaiting hardware",
+      "geometryFile": "../inductor-coupons/coupons.json",
+      "boardSHA256": "91519936c748e795dc0844d2524060a7ee0703b903bb9f9057e16fc1df8bcabf",
+      "predictions": {
+        "role": "development",
+        "turns": 6,
+        "terminalsKiCadMm": [
+          [
+            44.378,
+            23.15
+          ],
+          [
+            29.965,
+            22
+          ]
+        ],
+        "inductance_H": 8.831182565e-7,
+        "resistanceAt1MHz_ohm": 0.2954646845,
+        "reactanceAt1MHz_ohm": 5.549311369,
+        "selfResonance_Hz": 103585306.6
+      },
+      "measurements": null
+    },
+    {
+      "id": "coupon-B",
+      "status": "awaiting hardware",
+      "geometryFile": "../inductor-coupons/coupons.json",
+      "boardSHA256": "91519936c748e795dc0844d2524060a7ee0703b903bb9f9057e16fc1df8bcabf",
+      "predictions": {
+        "role": "held-out",
+        "turns": 9,
+        "terminalsKiCadMm": [
+          [
+            92.382,
+            23.025
+          ],
+          [
+            79.697,
+            22
+          ]
+        ],
+        "inductance_H": 0.000002337578212,
+        "resistanceAt1MHz_ohm": 0.8925472749,
+        "reactanceAt1MHz_ohm": 14.69135334,
+        "selfResonance_Hz": 61135356.84
+      },
+      "measurements": null
+    },
+    {
+      "id": "CoilTile-A3",
+      "status": "awaiting hardware",
+      "geometryFile": "../coil-tile/planar-studio/coil.planar.json",
+      "predictedCoilInductanceH": 0.0000055064603232452574,
+      "measurements": null
+    }
+  ]
+}
