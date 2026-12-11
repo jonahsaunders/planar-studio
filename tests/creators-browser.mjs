@@ -86,13 +86,21 @@ try {
     await showDesigns();
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await page.locator('#btn-export').click();
-    await page.locator('.export-card').filter({ hasText: 'Design JSON' }).click();
+    // The dialog closes only after this particular export finishes. A toast
+    // may still be visible from the previous revision of the same filename.
+    const card = page.locator('.export-card').filter({ hasText: 'Design JSON' });
     const filename = kind === 'antenna' ? 'ANT1' : 'T1';
-    const target = path.join(stateDir, 'exports', `${filename}.json`);
-    await page.waitForFunction(n => document.querySelector('#toasts').textContent.includes(`Wrote ${n}.json`), filename);
-    // The toast can survive a previous export; poll the actual output revision.
-    const deadline = Date.now() + 5000;
-    while ((!fs.existsSync(target) || JSON.parse(fs.readFileSync(target, 'utf8')).config.family !== family) && Date.now() < deadline) await page.waitForTimeout(20);
+    const target = path.join(stateDir, 'exports', filename+'.json');
+    const saved = page.waitForResponse(response => {
+      const req=response.request();
+      if (!response.url().endsWith('/api') || req.method()!=='POST') return false;
+      const payload=req.postDataJSON();
+      return payload.method==='file.save' && payload.params.name===filename+'.json';
+    });
+    await card.click();
+    const reply=await (await saved).json();
+    assert.ok(reply.ok,reply.error);
+    await card.waitFor({state:'hidden'});
     const config = JSON.parse(fs.readFileSync(target, 'utf8')).config;
     assert.equal(config.family, family);
     await page.screenshot({ path: path.join(root, 'dist', `${kind}-${family}.png`) });

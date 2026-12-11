@@ -29,6 +29,10 @@ Profile edits in the library take effect on a design when reapplied. Clearing
 an active profile releases its limits and keeps the entered dimensions. Use the
 fabricator's specific rules and final KiCad DRC to verify the complete board.
 
+The [preview](experimental.md) also provides editable two-, four- and
+six-layer examples under **Example stacks**. Verify the dimensions and
+limits against the intended process before applying them.
+
 ## Optimizer
 
 In **Inductor → Design tools → Optimize**, enter a target inductance and maximum
@@ -97,6 +101,32 @@ synthesis target or resetting geometry tuning releases that frozen layout.
 Fitted values can absorb fixture and model errors and are not unique material
 measurements. The fit is a local bounded search, not an uncertainty estimate.
 
+For inductor sweeps containing complex impedance, the preview adds R, X and
+phase plots evaluated at the measured frequencies, RMS residuals and a JSON
+table. Phase differences wrap into the interval [−180°, 180°). See the
+[benchmark records](../examples/validation/README.md) for a worked example.
+
+## Copper loss and temperature rise
+
+The inductor view distributes the modeled copper loss by trace length
+divided by width, with a separate modeled share split among vias. It bins
+all layers into a single 56 × 56 grid, assuming uniform foil and equal
+parallel currents. The square is centered on the copper bounds. The loss
+map uses a square-root color scale.
+
+**Estimate rise** uses this fixed power distribution on a homogeneous plate
+of the design thickness with insulated edges and uniform cooling. Enter
+effective in-plane conductivity and the sum of the heat transfer coefficients
+at the two faces. Use measured or independently established values for your
+assembly. Each cell loses heat to ambient through its area and exchanges
+heat with its neighbors. The steady solution uses a discrete cosine transform
+and checks total heat removal against the input power. The rise map uses a
+linear color scale. The trace-rise estimate above it is a separate calculation.
+
+The plate model excludes detailed copper spreading, supports, variable
+airflow, nearby heat sources and changes in resistance with temperature.
+Validate the boundary conditions and operating temperature on hardware.
+
 ## Coupled coils
 
 The active inductor is the transmitter. Set receiver diameter, turns, layer
@@ -118,14 +148,15 @@ interpret the open-circuit voltage as delivered power.
 
 ## Manufacturing tolerances
 
-Available for standalone inductors and distributed filters. Specify independent
-uniform ± bounds for total etched width (mm), dielectric thickness (%), copper
+Available for standalone inductors and distributed filters. Specify uniform ± bounds for total etched width (mm), dielectric thickness (%), copper
 thickness (%), and dielectric constant (%), with 2–500 samples and a seed.
 Width changes are paired with opposite gap changes to preserve centerlines.
 Distributed filter geometry is synthesized once and then held fixed across the
 study; altered materials are not allowed to resynthesize away the variation.
 
-Coil yield uses inductance error and minimum Q at the operating frequency.
+Coil yield checks winding geometry, inductance, Q, resonance margin and any
+active limits on span, loss, rise, trace width and gap. See
+[Verify](verification.md) to set goals and inspect the causes of failures.
 Filter yield uses editable S21 mask bands. The chart shows nominal and pointwise
 5th–95th percentiles from valid samples. Invalid geometries count as yield
 failures and are reported separately. Sensitivity ranks the response change
@@ -135,9 +166,11 @@ change in dB across the sweep. Coil studies use a 1,400-segment cap to make batc
 practical; check promising designs in the main solver.
 
 Yield is a finite Monte Carlo estimate conditional on the input distributions
-and model. Samples are independent; process correlations and statistical
-confidence intervals are not modeled. Percentile curves are not simultaneous
-worst-case bounds.
+and model. Set **Etch / copper correlation** from −1 to 1. A Gaussian copula
+couples those two uniform variations. Zero leaves them independent. Each
+trial uses a fresh draw. A 95% Wilson interval reports sampling uncertainty
+for the pass rate. It cannot bound model bias, process drift or uncertainty
+in the user-supplied tolerances. Percentiles describe each frequency separately.
 
 ## Filter tuning
 
@@ -393,7 +426,7 @@ npm test                 # existing numerics + new studies + RPC + snapshot cont
 npm run test:dom         # actual DOM events + real workers; stubbed canvas
 npx playwright install chromium
 npm run test:ui          # existing browser workspace smoke test
-npm run test:browser     # all eight Design Tools flows under actual browser CSP
+npm run test:browser     # Design tools under the browser content security policy
 ./build.sh              # installable PCM archive in dist/
 ```
 

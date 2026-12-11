@@ -266,3 +266,17 @@ def compare_placement(snapshot, placement: Placement):
             "refilledZones": refill_zones,
             "customRules": board.with_suffix(".kicad_dru").name in rules,
             "projectSettings": board.with_suffix(".kicad_pro").name in rules}
+
+
+def check_generated(text):
+    if not isinstance(text, str) or len(text) > 24000000 or not text.lstrip().startswith("(kicad_pcb"):
+        raise BoardEditError("Expected one generated board up to 24 MB.")
+    cli = find_cli()
+    if not cli:
+        raise BoardEditError("Install KiCad with kicad-cli to check the exported board.")
+    with tempfile.TemporaryDirectory(prefix="planar-review-") as temp:
+        board = Path(temp, "review.kicad_pcb")
+        board.write_text(text, encoding="utf-8")
+        items = _report(cli, board, _can_refill_zones(cli))
+    return {"total": len(items), "errors": sum(i.get("severity") == "error" for i in items),
+            "items": items[:200]}

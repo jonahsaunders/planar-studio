@@ -111,7 +111,9 @@ check('Simulation fixtures preserve reused copper, ports and stack, with geometr
   const input = manifest.fixtures.find(f => f.id === 'input-feed');
   assert.deepEqual(input.copper.pads, [base.art.pads[0]]);
   assert.equal(input.ports[0].x, base.art.ports[0].x);
-  assert.equal(input.referencePlane.antipads.length, 1);
+  assert.equal(input.referencePlane.antipads.length, 0);
+  const drilled = hairpinFixtures(compute({ ...cfg, rfTerminal: 'drilled' }, {}), 'Drilled fixture');
+  assert.equal(drilled.manifest.fixtures.find(f => f.id === 'input-feed').referencePlane.antipads.length, 1);
   const pair = manifest.fixtures.find(f => f.id === 'pair-1-2');
   assert.deepEqual(pair.copper.tracks, base.art.tracks.filter(track => [0, 1].includes(track.index))
     .map(track => ({ ...track, net: null })));

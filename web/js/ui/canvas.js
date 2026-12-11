@@ -12,6 +12,7 @@
    and the workspace decides which ones exist.
    ========================================================================= */
 
+import {boundsCopper} from '../engine/artwork.js';
 const DPR = () => Math.min(window.devicePixelRatio || 1, 2.5);
 
 export class Viewport {
@@ -26,8 +27,10 @@ export class Viewport {
     this.layerVisible = new Map();
     this.layerColor = new Map();
     this.show = { grid: true, vias: true, labels: false, handles: true, outline: true, ports: true };
+    this.selection = null;
     this.hover = null;
     this.dragging = null;
+    this.onPick = opts.onPick;
     this.onHover = opts.onHover || (() => {});
     this.onHandleDrag = opts.onHandleDrag || (() => {});
     this.onHandleDone = opts.onHandleDone || (() => {});
@@ -44,7 +47,8 @@ export class Viewport {
   toScreen(x, y) { return [x * this.scale + this.tx, -y * this.scale + this.ty]; }
   toWorld(px, py) { return [(px - this.tx) / this.scale, -(py - this.ty) / this.scale]; }
 
-  fit(box, pad = 24) {
+  fit(box, pad = 32) {
+    this.fitted={box,pad};
     const r = this.canvas.getBoundingClientRect();
     if (!box || !isFinite(box.w) || box.w <= 0 || box.h <= 0) {
       this.scale = 8;
@@ -62,6 +66,7 @@ export class Viewport {
   }
 
   zoomBy(factor, cx, cy) {
+    this.fitted=null;
     const r = this.canvas.getBoundingClientRect();
     const px = cx != null ? cx : r.width / 2;
     const py = cy != null ? cy : r.height / 2;
@@ -106,6 +111,7 @@ export class Viewport {
 
       if (this.dragging && this.dragging.id === e.pointerId) {
         if (this.dragging.kind === 'pan') {
+          this.fitted=null;
           this.tx = this.dragging.tx + (px - this.dragging.px);
           this.ty = this.dragging.ty + (py - this.dragging.py);
           this.draw();
@@ -124,6 +130,10 @@ export class Viewport {
     const end = (e) => {
       if (this.dragging && this.dragging.id === e.pointerId) {
         if (this.dragging.kind === 'handle') this.onHandleDone(this.dragging.handle);
+        if(e.type==='pointerup' && this.dragging.kind==='pan' && e.button===0 && this.onPick){
+          const d=this.dragging,r=c.getBoundingClientRect();
+          if(Math.hypot(e.clientX-r.left-d.px,e.clientY-r.top-d.py)<4)this.onPick(...this.toWorld(d.px,d.py));
+        }
         this.dragging = null;
         c.style.cursor = this.hover ? 'pointer' : 'default';
       }
@@ -154,6 +164,7 @@ export class Viewport {
     if (this.canvas.width !== w || this.canvas.height !== h) {
       this.canvas.width = w;
       this.canvas.height = h;
+      if(this.fitted&&r.width>0&&r.height>0)this.fit(this.fitted.box,this.fitted.pad);
     }
     this.draw();
   }
@@ -230,6 +241,20 @@ export class Viewport {
       if (this.show.vias) this.drawVias(ctx);
       if (this.show.labels) this.drawLabels(ctx);
       if (this.show.ports) this.drawPorts(ctx);
+      if(this.selection){
+        ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+        for(const item of this.selection){
+          if(item.layer&&this.layerVisible.get(item.layer)===false)continue;
+          const shape=item.pts||item.start&&[item.start,item.mid,item.end];
+          ctx.beginPath();
+          if(shape)shape.forEach(([x,y])=>ctx.lineTo(...this.toScreen(x,y)));
+          else ctx.arc(...this.toScreen(item.x,item.y),Math.max(6,(item.size||item.w||item.drill||.5)*this.scale/2),0,Math.PI*2);
+          ctx.lineWidth=(shape?item.width*this.scale:1)+5;ctx.strokeStyle='#102644';ctx.stroke();
+          ctx.lineWidth-=3;ctx.strokeStyle='#ffdc68';ctx.stroke();
+        }
+        ctx.restore();
+      }
+      if (this.show.dimensions) this.drawSize(ctx,W,H);
     }
     if (this.show.handles) this.drawHandles(ctx);
     this.drawScale(ctx, W, H);
@@ -429,6 +454,25 @@ export class Viewport {
         ctx.textAlign = 'center';
         ctx.fillText(p.name, x, y - 11);
       }
+    }
+  }
+
+  drawSize(ctx,W,H) {
+    const b=boundsCopper(this.art);
+    const [x,y]=this.toScreen(b.x0,b.y1),[r,d]=this.toScreen(b.x1,b.y0);
+    const line=(u,v,span,value,angle)=>{
+      ctx.save();ctx.translate(u,v);ctx.rotate(angle);ctx.lineWidth=1;
+      ctx.strokeStyle=this.theme.accent;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(span,0);
+      for(const t of [0,span]){ctx.moveTo(t,-5);ctx.lineTo(t,5);}ctx.stroke();
+      ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+      const label=value.toFixed(2)+' mm',width=ctx.measureText(label).width+12;
+      ctx.fillStyle=this.theme.bg;ctx.fillRect((span-width)/2,-10,width,20);
+      ctx.fillStyle=this.theme.text;ctx.fillText(label,span/2,0);ctx.restore();
+    };
+    if([x,y,r,d].every(Number.isFinite)&&r>x&&d>y){
+      line(x,Math.max(44,Math.min(H-38,y-18)),r-x,b.w,0);
+      line(Math.max(15,Math.min(W-15,x-18)),d,d-y,b.h,-Math.PI/2);
     }
   }
 

@@ -1,3 +1,4 @@
+import {stackConfig} from '../engine/stack.js';
 /* ============================================================================
    INDUCTOR WORKSPACE
 
@@ -154,6 +155,7 @@ export function rail(panel, app) {
    ----------------------------------------------------------------------- */
 
 export function compute(cfg, env, opt = {}) {
+  cfg = stackConfig(cfg,env.board);
   const layers = chooseLayers(cfg, env.board);
   const coil = buildCoil({ ...cfg, layerNames: layers });
   const art = buildArtwork({ ...cfg, layerNames: layers }, coil, {
@@ -253,7 +255,7 @@ export function tiles(cfg, res) {
   const srfTone = a.srf < cfg.freq * 3 ? 'warn' : '';
   const riseTone = a.rise > 40 ? 'bad' : a.rise > 20 ? 'warn' : 'good';
   return [
-    { k: 'Inductance', v: eng(a.L, 'H', 4), sub: a.Lcs ? `closed form ${eng(a.Lcs, 'H', 3)}` : `${a.turns.toFixed(2)} turns × ${a.nL}`, wide: false },
+    { k: 'Inductance', v: eng(a.L, 'H', 4), sub: a.Lcs && a.nL===1 ? `closed form ${eng(a.Lcs, 'H', 3)}` : `${a.turns.toFixed(2)} turns × ${a.nL}`, wide: false },
     { k: 'Q', v: num(a.Q, 1), sub: `at ${fmtHz(cfg.freq)}Hz` },
     { k: 'R dc', v: eng(a.Rdc, 'Ω', 3) },
     { k: 'R ac', v: eng(a.Rac, 'Ω', 3), sub: `Fr ${a.Fr.toFixed(2)}` },
@@ -287,8 +289,8 @@ export function spec(cfg, res) {
       note: res.algorithm ? res.algorithm.note : '',
       rows: [
         ['Numerical (partial inductance)', eng(a.L, 'H', 4)],
-        a.Lcs ? ['Mohan current sheet', eng(a.Lcs, 'H', 4)] : null,
-        a.Lwh ? ['Modified Wheeler', eng(a.Lwh, 'H', 4)] : null,
+        a.Lcs ? ['Mohan current sheet (one layer)', eng(a.Lcs, 'H', 4)] : null,
+        a.Lwh ? ['Modified Wheeler (one layer)', eng(a.Lwh, 'H', 4)] : null,
         a.Lsingle != null && a.nL > 1 ? ['Single layer', eng(a.Lsingle, 'H', 4)] : null,
         a.k != null ? ['Interlayer coupling k', num(a.k, 3)] : null,
       ].filter(Boolean),
@@ -363,7 +365,7 @@ export function notes(cfg, res) {
         + 'unless you add stitching along the winding.',
     });
   }
-  if (a.Lcs) {
+  if (a.Lcs && a.nL===1) {
     const delta = Math.abs(a.L - a.Lcs) / a.Lcs * 100;
     if (delta > 20) {
       out.push({

@@ -27,7 +27,7 @@ function rotorCandidates(config, limit) {
   return unique([...choices.slice(0, 2), choices.find(candidate => candidate.polePairs === config.polePairs) || slow].filter(Boolean));
 }
 
-export function optimizeMotor(base, settings, env = {}, progress = () => {}) {
+export function optimizeMotor(base, settings, env = {}, progress = (_update) => {}) {
   if (!['rotary', 'dual-rotor'].includes(base.motorFamily ?? 'rotary') || base.phases !== 3) {
     throw new Error('Select a three-phase rotary or dual-rotor stator before running the optimizer.');
   }

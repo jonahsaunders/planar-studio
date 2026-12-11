@@ -2,7 +2,8 @@
    electrical calculations consume the actual continuous, checked paths.
    The search follows one connected pocket, never bridges disconnected copper. */
 import Clipper from '../vendor/clipper.js';
-import { polyLength, layerNames, KICAD_COLORS, bboxOf } from './coil.js';
+import {planes} from './stack.js';
+import { OZ_MM, polyLength, layerNames, KICAD_COLORS, bboxOf } from './coil.js';
 const SCALE = 10000, EPS = 0.002;
 const xy = path => path.map(p => [p.X / SCALE, p.Y / SCALE]);
 const ints = path => path.map(([x, y]) => ({ X: Math.round(x * SCALE), Y: Math.round(y * SCALE) }));
@@ -160,14 +161,15 @@ function assemble(cfg,contours,seed,angle,regions,pitch) {
   forward.unshift(padA);backward.unshift(padB);
   const series=cfg.connection==='series',names=cfg.layerNames||layerNames(cfg.layers);
   const paths=Array.from({length:cfg.layers},(_,k)=>series&&k%2?backward.slice().reverse():forward);
-  const layers=paths.map((pts,index)=>({index,name:names[index],color:KICAD_COLORS[index%KICAD_COLORS.length],z:cfg.layers===1?0:-cfg.boardT/2+index*cfg.boardT/(cfg.layers-1),pts:pts.map(world),reversed:series&&index%2===1}));
+  const stack=planes(cfg,names,cfg.copperOz*OZ_MM);
+  const layers=paths.map((pts,index)=>({index,name:names[index],color:KICAD_COLORS[index%KICAD_COLORS.length],...stack[index],pts:pts.map(world),reversed:series&&index%2===1}));
   const vias=cfg.layers>1?(series?[{x:seed[0],y:seed[1],from:0,to:1,kind:'inner'}]:[]):[];
   const terminals=[world(padA),series&&cfg.layers===2?world(padB):seed.slice()];
   // Through-hole terminal pads stitch parallel layers at both ends.
   const lenTotal=layers.reduce((sum,l)=>sum+polyLength(l.pts,false),0),all=layers.flatMap(l=>l.pts),box=bboxOf(all);
   const outerR=Math.max(...all.map(p=>Math.hypot(...p))),innerR=Math.max(cfg.viaPad,Math.min(box.w,box.h)/2-contours.length*pitch);
   const coil={spiral:{path:layers[0].pts,base:contours[0],turnsUsed:contours.length,maxTurns:contours.length,minClearance:cfg.traceS,algorithm:{name:'Obstacle-aware contour spiral',note:'Nested offsets of the available board area with checked connections.'}},
-    layers,vias,links:[],leads:[],names,pitch,zPitch:cfg.layers>1?cfg.boardT/(cfg.layers-1):cfg.boardT,enclosed:!(series&&cfg.layers===2),terminals,
+    layers,vias,links:[],leads:[],names,pitch,zPitch:cfg.layers>1?(stack[0].z-stack.at(-1).z)/(cfg.layers-1):cfg.boardT,enclosed:!(series&&cfg.layers===2),terminals,
     lenPerLayer:lenTotal/cfg.layers,lenTotal,linkLen:0,leadLen:0,bbox:box,outerR,innerR,dOutFlat:Math.min(box.w,box.h),dInFlat:Math.max(0,Math.min(box.w,box.h)-2*contours.length*pitch),obstacleRegions:regions,obstacleSeed:seed};
   checkObstacleCopper(coil,cfg,regions);return coil;
 }

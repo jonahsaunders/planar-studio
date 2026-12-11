@@ -1,3 +1,4 @@
+import {planes} from './stack.js';
 /* ============================================================================
    COIL ENGINE — geometry generators, stack-up, electromagnetic solver.
 
@@ -9,6 +10,7 @@
    Geometry is carried in millimetres. Physics converts to SI at the boundary.
    ========================================================================= */
 
+import { integral } from './acceleration.js';
 import { buildObstacleCoil, offsetContours } from './obstacles.js';
 import { windingPhasors } from './winding-design.js';
 import { ellipticRatio } from './microstrip.js';
@@ -511,6 +513,7 @@ export function startOnPlusX(pts) {
 }
 
 export function generateSpiral(g) {
+  /** @type {ReturnType<typeof genCircle> & {algorithm?:string,exactPaths?:boolean,routingError?:string}} */
   let r;
   switch (g.shape) {
     case 'circle':    r = genCircle(g); break;
@@ -568,7 +571,8 @@ export function buildCoil(cfg) {
   }
   const nL = cfg.layers;
   const names = cfg.layerNames && cfg.layerNames.length === nL ? cfg.layerNames.slice() : layerNames(nL);
-  const zPitch = nL > 1 ? cfg.boardT / (nL - 1) : cfg.boardT;   // mm between copper planes
+  const stack = planes(cfg,names,cfg.copperOz * OZ_MM);
+  const zPitch = nL > 1 ? (stack[0].z-stack.at(-1).z)/(nL-1) : cfg.boardT;
   const layers = [];
   const vias = [];
   const links = [];                                   // short arcs onto the via
@@ -584,7 +588,7 @@ export function buildCoil(cfg) {
     layers.push({
       index: k, name: names[k],
       color: KICAD_COLORS[k % KICAD_COLORS.length],
-      z: nL === 1 ? 0 : -cfg.boardT / 2 + k * zPitch,
+      ...stack[k],
       pts, reversed,
     });
   }
@@ -798,7 +802,7 @@ export function toFilaments(polys, targetLenMM, capSegments) {
         const take = Math.min(step - carry, L - s);
         const p0 = [a[0] + vx * (s / L), a[1] + vy * (s / L), a[2] + vz * (s / L)];
         const p1 = [a[0] + vx * ((s + take) / L), a[1] + vy * ((s + take) / L), a[2] + vz * ((s + take) / L)];
-        if (!acc) acc = { x0: p0[0], y0: p0[1], z0: p0[2] };
+        if (!acc) acc = { x0: p0[0], y0: p0[1], z0: p0[2], x1:p1[0], y1:p1[1], z1:p1[2] };
         carry += take; s += take;
         if (carry >= step - 1e-12) {
           push(acc.x0, acc.y0, acc.z0, p1[0], p1[1], p1[2]);
@@ -840,43 +844,16 @@ export function discretisationCorrection(segLen, w, t, m = 256) {
 
 /* Numerical partial inductance of a filament set. */
 export function inductanceOf(F, w, t, corrPerM) {
-  const { n, mx, my, mz, dx, dy, dz, ln } = F;
-  const gmd = 0.2235 * (w + t), g2 = gmd * gmd;
+  const gmd = 0.2235 * (w + t);
   let L = 0;
-  for (let i = 0; i < n; i++) L += barSelf(ln[i], w, t);
-  const c = MU0 / (4 * Math.PI);
-  let M = 0;
-  for (let i = 0; i < n; i++) {
-    const xi = mx[i], yi = my[i], zi = mz[i], ax = dx[i], ay = dy[i], az = dz[i];
-    let acc = 0;
-    for (let j = i + 1; j < n; j++) {
-      const dot = ax * dx[j] + ay * dy[j] + az * dz[j];
-      if (dot === 0) continue;
-      const rx = xi - mx[j], ry = yi - my[j], rz = zi - mz[j];
-      acc += dot / Math.sqrt(rx * rx + ry * ry + rz * rz + g2);
-    }
-    M += acc;
-  }
-  L += 2 * c * M;
+  for (let i = 0; i < F.n; i++) L += barSelf(F.ln[i], w, t);
+  L += 2 * (MU0 / (4 * Math.PI)) * integral(F,null,gmd*gmd);
   return L + corrPerM * F.totalLen;
 }
 
 /* Mutual inductance between two filament sets (SI). */
 export function mutualOf(A, B, gmd2) {
-  const c = MU0 / (4 * Math.PI);
-  let M = 0;
-  for (let i = 0; i < A.n; i++) {
-    const xi = A.mx[i], yi = A.my[i], zi = A.mz[i], ax = A.dx[i], ay = A.dy[i], az = A.dz[i];
-    let acc = 0;
-    for (let j = 0; j < B.n; j++) {
-      const dot = ax * B.dx[j] + ay * B.dy[j] + az * B.dz[j];
-      if (dot === 0) continue;
-      const rx = xi - B.mx[j], ry = yi - B.my[j], rz = zi - B.mz[j];
-      acc += dot / Math.sqrt(rx * rx + ry * ry + rz * rz + gmd2);
-    }
-    M += acc;
-  }
-  return c * M;          // full double sum over distinct sets — no factor 2
+  return (MU0 / (4 * Math.PI)) * integral(A,B,gmd2);
 }
 
 /* Mohan current-sheet closed form + modified Wheeler, single layer. */
@@ -965,7 +942,8 @@ function squareSpiralCapacitance(w, s, t, h, er, length, turns) {
 export function analyse(cfg, coil, opts = {}) {
   const nL = cfg.layers;
   const series = cfg.connection === 'series';
-  const tCu = cfg.copperOz * OZ_MM;                 // mm
+  const foils = coil.layers.map(layer => layer.t ?? cfg.copperOz * OZ_MM);
+  const tCu = foils.reduce((a,b)=>a+b,0) / nL; // effective foil for AC and filament self terms
   const w = cfg.traceW, s = cfg.traceS, pitch = coil.obstacleRegions ? coil.pitch : w + s;
   const rho = RHO_CU20 * (1 + ALPHA_CU * (cfg.tempC - 20));
 
@@ -974,11 +952,15 @@ export function analyse(cfg, coil, opts = {}) {
   const lenLayer = coil.lenPerLayer * 1e-3;         // m
   const lenTotal = coil.lenTotal * 1e-3;            // m, links included
   const cuArea = w * tCu * 1e-6;                    // m^2 cross-section
-  const cuVol = cuArea * lenTotal;
+  const lengths = coil.layers.map((layer,k) => (polyLength(layer.pts,false) +
+    [...(coil.links||[]),...(coil.leads||[])].filter(q=>q.layer===k)
+      .reduce((total,path)=>total+polyLength(path.pts,false),0))*1e-3);
+  const mixed = foils.some(t=>t!==foils[0]);
+  const cuVol = mixed ? lengths.reduce((sum,len,i)=>sum+len*w*foils[i]*1e-6,0) : cuArea * lenTotal;
   const cuMass = cuVol * DENS_CU;
 
   /* ---- inductance ---- */
-  const segTarget = clamp(pitch * 0.6, 0.12, 0.8);
+  const segTarget = clamp(opts.segmentLengthMM || pitch * 0.6, 0.035, 0.8);
   const corr = discretisationCorrection(segTarget * 1e-3, w * 1e-3, tCu * 1e-3);
   const cap = opts.segmentCap || 3600;
 
@@ -1039,7 +1021,7 @@ export function analyse(cfg, coil, opts = {}) {
     : coil.vias.length;
   const viaR = viaResistance(cfg) * barrelFraction;
   const Rdc = series
-    ? rho * lenTotal / cuArea + viaR
+    ? (mixed ? lengths.reduce((sum,len,i)=>sum+rho*len/(w*foils[i]*1e-6),0) : rho * lenTotal / cuArea) + viaR
     : Rlayer / nL + viaR;
 
   const fOp = cfg.freq;
@@ -1050,12 +1032,14 @@ export function analyse(cfg, coil, opts = {}) {
 
   /* ---- capacitance & SRF ---- */
   const epsR = cfg.epsR;
-  const hDiel = nL > 1 ? cfg.boardT / (nL - 1) : cfg.boardT;   // mm
   let Cinter = 0;
-  if (nL > 1) {
-    const Aov = w * 1e-3 * lenLayer;                            // m^2 overlap
-    const Cpair = EPS0 * epsR * Aov / (hDiel * 1e-3);
-    Cinter = series ? Cpair / (3 * Math.max(1, nL - 1)) : 0;
+  const dielectricGaps = [];
+  for(let i=1;i<nL;i++){
+    const gap = Math.abs(coil.layers[i].z-coil.layers[i-1].z)-(foils[i]+foils[i-1])/2;
+    if(!(gap>0))throw Error('Copper planes overlap. Review the winding stack.');
+    dielectricGaps.push(gap);
+    // Adjacent series layers share the total voltage. Sum pair energies.
+    if(series)Cinter += EPS0*epsR*w*lenLayer/gap/(3*(nL-1)**2);
   }
   const epsEff = (1 + epsR) / 2;
   const Ctt = EPS0 * epsEff * ((tCu / s) + (2 / Math.PI) * Math.log(1 + 2 * w / s)) * lenLayer;
@@ -1078,7 +1062,7 @@ export function analyse(cfg, coil, opts = {}) {
   const I20 = ipcCurrent(w, tCu, 20, external);
   const I40 = ipcCurrent(w, tCu, 40, external);
   const Iop = cfg.current;
-  const rise = ipcRise(Iop, w, tCu, external);
+  const rise = ipcRise(Iop, w, series ? Math.min(...foils) : tCu, external);
   const Ploss = Iop * Iop * Rac;
 
   /* ---- fill / DRC ---- */
@@ -1094,7 +1078,7 @@ export function analyse(cfg, coil, opts = {}) {
   };
 
   return {
-    turns, nL, series, tCu, pitch, rho, delta,
+    turns, nL, series, tCu, foils, dielectricGaps, pitch, rho, delta,
     lenLayer, lenTotal, cuVol, cuMass, cuArea, fill,
     L: Lnum, Lsingle, Lcs, Lwh, k: kCouple,
     Rdc, Rac, Fr, viaR,

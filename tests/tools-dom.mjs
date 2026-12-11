@@ -53,7 +53,7 @@ let checks = 0;
 async function check(name, fn) { await fn(); checks++; console.log(`  ok ${name}`); }
 try {
   reset('inductor'); openDesignTools(host);
-  await check('All eight tool tabs render', () => assert.equal(document.querySelectorAll('.tools-tabs button').length, 8));
+  await check('All nine inductor tool tabs render', () => assert.equal(document.querySelectorAll('.tools-tabs button').length, 9));
   await check('Optimizer runs and applying a candidate updates the active design', async () => {
     set('Target inductance (µH)', 1); set('Minimum trace width (mm)', 0.3); set('Maximum trace width (mm)', 0.3); set('Minimum gap (mm)', 0.2); set('Maximum gap (mm)', 0.2);
     await calculate('Find designs'); assert.equal(document.querySelectorAll('.tools-card').length, 3); click('Apply design'); assert.ok(Math.abs(result.analysis.L / 1e-6 - 1) < 0.04);

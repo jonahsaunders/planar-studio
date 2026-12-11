@@ -1,3 +1,8 @@
+import {processVariation} from '../engine/limits.js';
+import {prototypeFit} from '../engine/prototype.js';
+import {sweep as referenceSweep} from '../engine/coil.js';
+import {readNanoVNA} from '../engine/nanovna.js';
+import {compensate} from '../engine/fixture.js';
 /* Design Tools: explicitly run studies, inspect results, then apply a candidate.
    Workers are terminated on Cancel, tab change, or close. Settings and imported
    measurements live in the normal design JSON; board snapshots stay transient. */
@@ -6,6 +11,10 @@ import { mountModal } from './modal-focus.js';
 import { LineChart, legendFor } from './charts.js';
 import { Viewport } from './canvas.js';
 import { artwork, track, bounds } from '../engine/artwork.js';
+import { impedancePlots, heatPanel } from './evidence.js';
+import { placementClearance } from '../engine/boardcheck.js';
+import { placementArtwork } from '../engine/transformer-handoff.js';
+import { mapPlacementNets } from '../engine/placement-nets.js';
 import { parseMeasurement, measurementValues, interpolate } from '../engine/measurements.js';
 import { makeMeasurementRecord, measurementConfiguration, measurementSignature, hasStaleFit, readCouponMeasurement } from '../engine/measurement-records.js';
 import { DISTRIBUTED, plain } from '../engine/filtertune.js';
@@ -66,6 +75,7 @@ export function openDesignTools(host, initial = 'optimize') {
     if (worker) stop('Settings changed; run the calculation again.');
     else if (body.querySelector('.tools-results')?.children.length) status.textContent = 'Settings changed; displayed results are from the previous calculation.';
   }
+  /** @param {number|string} step */
   function field(parent, state, key, label, min, max, step = 'any', type = 'number') {
     const input = el('input', { type, value: state[key], min, max, step, 'aria-label': label });
     input.addEventListener('change', () => {
@@ -155,7 +165,7 @@ export function openDesignTools(host, initial = 'optimize') {
     if (!requireKind('inductor', 'The optimizer searches standalone coil geometry.')) return;
     if(config().obstacleEnabled){body.append(note('Use Design around obstacles in the main parameter rail to size this winding. The diameter optimizer does not support constrained contours.'));return;}
     body.append(note('Search whole turns and diameter across three trace widths, three gaps, and your chosen layer counts. Candidates must fit including terminals, meet the inductance tolerance, and stay below self-resonance. This bounded search does not guarantee a global optimum.'));
-    const c = config(), s = settings('optimize', { target: host.result()?.analysis?.L * 1e6 || 10, maxWidth: 30, maxHeight: 30, frequency: c.freq, minWidth: 0.2, maxTrace: 0.6, minGap: 0.15, maxGap: 0.35, layerList: `${c.layers}`, errorPct: 3, srfMargin: 3 });
+    const c = analysisConfig(), s = settings('optimize', { target: host.result()?.analysis?.L * 1e6 || 10, maxWidth: 30, maxHeight: 30, frequency: c.freq, minWidth: 0.2, maxTrace: 0.6, minGap: 0.15, maxGap: 0.35, layerList: `${c.layers}`, errorPct: 3, srfMargin: 3 });
     const trackFloor = c.fabricationProfile?.minTrace || 0.02, gapFloor = c.fabricationProfile?.minGap || 0.02;
     s.minWidth = Math.max(s.minWidth, trackFloor); s.maxTrace = Math.max(s.maxTrace, s.minWidth);
     s.minGap = Math.max(s.minGap, gapFloor); s.maxGap = Math.max(s.maxGap, s.minGap);
@@ -202,8 +212,35 @@ export function openDesignTools(host, initial = 'optimize') {
       field(metadata, conditions, 'measuredOn', 'Measurement date', null, null, undefined, 'date');
       body.append(el('details', { class: 'measurement-details' }, el('summary', { text: 'Measurement details' }), metadata));
     }
+    const standards={};
+    if(kind()==='inductor'){
+      const group=el('details',{class:'measurement-details'},el('summary',{text:'VNA fixture compensation'}),
+        note('Optional one-port correction for series impedance followed by shunt admittance. Select open and short sweeps before the device file. Use identical frequencies and reference impedance. Keep the source files.'));
+      for(const label of ['Open','Short']){
+        standards[label]=el('input',{type:'file',accept:'.s1p,.csv,.tsv','aria-label':label+' standard'});
+        group.append(el('label',{class:'tools-field'},label+' standard',standards[label]));
+      }
+      body.append(group);
+    }
     const file = el('input', { type: 'file', multiple: true, accept: '.s1p,.s2p,.csv,.tsv,.json', 'aria-label': 'Measurement file' });
     const drop = el('label', { class: 'tools-drop' }, el('span', { text: 'Choose or drop measurement files' }), file); body.append(drop);
+    const serial=/** @type {Navigator & {serial?:{requestPort():Promise<import('../engine/nanovna').SerialPort>}}} */(navigator).serial;
+    if(recordMode && serial){
+      const capture=button('Read NanoVNA-H sweep',async()=>{
+        const ws=kind(),dest=host.designId?.(),signature=measurementSignature(analysisConfig());
+        capture.disabled=true;
+        try{
+          const port=await serial.requestPort();
+          status.textContent='Reading analyzer…';
+          const raw=await readNanoVNA(port,ws==='filter');
+          if(disposed||ws!==kind()||dest!==host.designId?.()||signature!==measurementSignature(analysisConfig()))
+            throw Error('Design changed. Read the sweep again.');
+          await load([new File([raw],'NanoVNA-'+Date.now()+(ws==='filter'?'.csv':'.s1p'))]);
+        }catch(e){status.textContent=e.message;}
+        finally{capture.disabled=false;}
+      });
+      body.append(capture,note('Calibrate and pause the sweep on the analyzer first. Select its serial port. The reader assumes a 50 Ω reference.'));
+    }
     async function load(files) {
       if (!files?.length) return;
       const ws = kind(), destination = host.designId?.();
@@ -218,6 +255,13 @@ export function openDesignTools(host, initial = 'optimize') {
         const entry = manifest
           ? readCouponMeasurement(JSON.parse(await manifest.text()), raw, sweep.name, host.defaults?.() || inputConfig)
           : { data: parseMeasurement(raw, sweep.name), configuration: inputConfig, conditions: inputConditions };
+        const refs=Object.values(standards).map(input=>input.files?.[0]);
+        if(refs.some(Boolean)){
+          if(!refs.every(Boolean))throw Error('Select both fixture standards.');
+          const [open,short]=await Promise.all(refs.map(async ref=>parseMeasurement(await ref.text(),ref.name)));
+          entry.data=compensate(entry.data,open,short);
+          entry.conditions={...entry.conditions,fixture:[entry.conditions.fixture,'Open '+open.name,'Short '+short.name].filter(Boolean).join(' · ')};
+        }
         if (disposed || destination !== host.designId?.() || ws !== kind()) return;
         if (recordMode) {
           const result = host.solveMeasurement?.(entry.configuration) || host.result();
@@ -284,6 +328,25 @@ export function openDesignTools(host, initial = 'optimize') {
       if (kind() === 'filter' && data.rows.some((p) => p.s11db != null)) chart(body, x, [{ name: 'Simulated S11', values: r.response.s11db }, { name: 'Measured S11', values: measurementValues(data, 's11db', x), dash: [4, 3] }], 'S11 dB');
       if (!measurementValues(data, metric, x).some(Number.isFinite)) body.append(note(`No ${metric} data overlaps this sweep. Adjust the frequency range or import a matching measurement.`));
     }
+    if (kind() === 'inductor') impedancePlots(body,analysisConfig(),r,data,chart,exportReport);
+    if (activeRecord?.conditions?.role === 'held-out') {
+      body.append(note('This sample is held out for evaluation. Fit a separate development sample.'));
+      return;
+    }
+    if(kind()==='inductor'&&activeRecord?.signature===measurementSignature(analysisConfig())&&r?.analysis){
+      const a=r.analysis,base=analysisConfig();
+      const fit=prototypeFit(a,data.rows,f=>referenceSweep(base,a,f,f,2)[0].R);
+      if(fit){
+        const panel=el('details',{class:'review-group'},el('summary',{text:'Prototype calibration · '+num(fit.after,2)+'% withheld error'}));
+        body.append(panel);
+        panel.append(note('Uses '+fit.training+' complex impedance points below one fifth of the predicted resonance. Every fourth frequency is withheld. The correction can include fixture losses. It applies only to this sweep.'),
+          specTable([['Inductance multiplier',num(fit.L,4)],['Loss multiplier',num(fit.loss,4)],
+            ['Withheld points',String(fit.withheld)],['Relative RMS error',num(fit.before,2)+'% → '+num(fit.after,2)+'%']]));
+        if(fit.after>=fit.before)panel.append(note('No improvement on withheld frequencies. Check the fixture and reference plane.'));
+        chart(panel,fit.curve.map(p=>p.f),['base','fit','measured'].map((k,i)=>({name:['Original','Calibrated','Measured'][i],values:fit.curve.map(p=>p[k])})),'|Z| Ω');
+        exportReport(panel,'prototype-calibration',{...fit,recordId:activeRecord.id,signature:activeRecord.signature});
+      }else body.append(note('Automatic calibration needs at least eight positive R and X readings below one fifth of the predicted resonance.'));
+    }
     if (kind() === 'filter' && !DISTRIBUTED.includes(config().family)) { body.append(note('Parameter fitting currently supports coils and distributed filters. The imported overlay works for all filter families.')); return; }
     body.append(el('h3', { text: 'Fit selected parameters' }), note('Bounded least-squares fit. A fitted material value can also absorb fixture or model error; it is not a unique material measurement. The original prediction is retained.'));
     const s = settings('fit', { aMin: 2, aMax: 7, bMin: 0, bMax: kind() === 'filter' ? 0.08 : 100, fitA: 'yes', fitB: 'yes' }), f = form();
@@ -300,6 +363,10 @@ export function openDesignTools(host, initial = 'optimize') {
         out.replaceChildren();
         chart(out, fit.curve.x, [{ name: 'Original', values: fit.original.y }, { name: 'Fitted', values: fit.curve.y }, { name: 'Measured', values: measurementValues(data, metric, fit.curve.x), dash: [3, 3] }], metric === 'Z' ? '|Z| Ω' : 'S21 dB');
         out.append(specTable([['RMS residual before → after', `${num(Math.sqrt(fit.originalLoss), 4)} → ${num(Math.sqrt(fit.loss), 4)} ${metric === 'Z' ? '(log magnitude)' : 'dB'}`], ...chosen.map((p) => [p.key, String(fit.config[p.key])])]));
+        if(fit.validationCount){
+          out.append(note(fit.validationCount+' withheld frequencies · RMS '+num(Math.sqrt(fit.validationBefore),4)+' → '+num(Math.sqrt(fit.validationLoss),4)+'. Validate on a separate prototype before generalizing.'));
+          if(fit.validationLoss>fit.validationBefore)out.append(note('Error increased on withheld data. Review the model before applying.'));
+        }
         if (fit.boundary.length) out.append(note(`Fit reached a bound: ${fit.boundary.join(', ')}. Inspect residuals before applying.`));
         out.append(button('Apply fitted parameters', () => {
           if (inputSignature !== measurementSignature(analysisConfig()) || recordId !== (config().activeMeasurementId ?? null)) {
@@ -318,11 +385,11 @@ export function openDesignTools(host, initial = 'optimize') {
     if (!requireKind('inductor', 'Use the inductor workspace as the transmitter, then design and position its receiver here.')) return;
     if(config().obstacleEnabled){body.append(note('The receiver editor currently sizes standard coil shapes. Coupled obstacle-contour designs are not supported in this panel.'));return;}
     body.append(note('Air-core Neumann mutual inductance, including winding layers and series vias. Parallel layers assume equal current sharing. The voltage is the open-circuit sinusoidal receiver voltage; load, resonance, ferrite, and shielding are excluded. Drag the receiver in the top view to change offset.'));
-    const c = config(), s = settings('coupling', { diameter: c.dOuter, turns: c.turns, layers: c.layers, traceW: c.traceW, traceS: c.traceS, boardT: c.boardT, x: 0, y: 0, z: 5, tilt: 0 });
+    const c = analysisConfig(), s = settings('coupling', { diameter: c.dOuter, turns: c.turns, layers: c.layers, traceW: c.traceW, traceS: c.traceS, boardT: c.boardT, x: 0, y: 0, z: 5, tilt: 0 });
     const f = form();
-    for (const [key, label, min, max] of [['diameter', 'Receiver diameter (mm)', 1, 300], ['turns', 'Receiver turns', 1, 60], ['layers', 'Receiver layers', 1, 16], ['traceW', 'Receiver trace width (mm)', 0.02, 5], ['traceS', 'Receiver clearance (mm)', 0.02, 5], ['boardT', 'Receiver board thickness (mm)', 0.1, 10], ['x', 'Receiver X offset (mm)', -300, 300], ['y', 'Receiver Y offset (mm)', -300, 300], ['z', 'Center-plane separation (mm)', 0.1, 300], ['tilt', 'Receiver tilt (degrees)', -80, 80]]) field(f, s, key, label, min, max, ['turns', 'layers'].includes(key) ? 1 : 'any');
+    for (const [key, label, min, max] of [['diameter', 'Receiver diameter (mm)', 1, 300], ['turns', 'Receiver turns', 1, 60], ['layers', 'Receiver layers', 1, 16], ['traceW', 'Receiver trace width (mm)', 0.02, 5], ['traceS', 'Receiver clearance (mm)', 0.02, 5], ['boardT', 'Receiver board thickness (mm)', 0.1, 10], ['x', 'Receiver X offset (mm)', -300, 300], ['y', 'Receiver Y offset (mm)', -300, 300], ['z', 'Center-plane separation (mm)', 0.1, 300], ['tilt', 'Receiver tilt (degrees)', -80, 80]]) field(f, s, key, label, min, max, ['turns', 'layers'].includes(String(key)) ? 1 : 'any');
     const preview = el('div'); body.append(preview); let viewport;
-    const receiver = () => ({ ...c, dOuter: s.diameter, turns: Math.round(s.turns), layers: Math.round(s.layers), traceW: s.traceW, traceS: s.traceS, boardT: s.boardT });
+    const receiver = () => ({ ...c, physicalStack:undefined, fabricationProfile:undefined, dOuter: s.diameter, turns: Math.round(s.turns), layers: Math.round(s.layers), traceW: s.traceW, traceS: s.traceS, boardT: s.boardT });
     function draw() {
       const A = artwork();
       for (const [layer, polys] of [['Tx', windingPolys(c)], ['Rx', transformPolys(windingPolys(receiver()), s)]]) for (const p of polys) A.tracks.push(track(layer, layer === 'Tx' ? c.traceW : s.traceW, p.map(([x, y]) => [x, y])));
@@ -343,16 +410,38 @@ export function openDesignTools(host, initial = 'optimize') {
     if(config().obstacleEnabled){body.append(note('Fixed-copper tolerance studies are not yet supported for obstacle contours.'));return;}
     if (kind() === 'motor') { body.append(note('Tolerance studies operate on one winding or a distributed filter.'), button('Open inductor', () => { close(); host.switch('inductor', active); })); return; }
     if (kind() === 'filter' && !requireDistributed()) return;
-    body.append(note('Independent uniform variations within ± limits, with a repeatable seed. Etch is total width change: centerlines stay fixed and gaps change oppositely. The curves show pointwise 5th–95th percentiles; yield is conditional on these tolerances and the model. Invalid samples count as failures.'));
-    const s = settings('tolerance', { samples: 50, seed: 42, etch: 0.025, thickness: 5, copper: 10, er: 5, target: host.result()?.analysis?.L * 1e6 || 10, errorPct: 10, minQ: 1 });
+    body.append(note('Uniform variations within ± limits. Correlate etch width with copper thickness if process data supports it. Other inputs vary independently. Curves show pointwise percentiles. Yield depends on these assumptions. Invalid samples count as failures.'));
+    const {samples,seed,correlation,ranges}=processVariation(config());
+    const {goal,search}=config().studio||{};
+    const designLimits={target:goal?.target||host.result()?.analysis?.L*1e6||10,
+      errorPct:search?.maxError||5,minQ:search?.minQ||1,srfMargin:search?.srfMargin||3,
+      maxRise:search?.maxRise||0,maxCost:search?.maxCost||0,limit:goal?.limit||0};
+    const s=settings('tolerance',{samples,seed,correlation,...ranges,...designLimits});
+    if(kind()==='inductor'&&goal?.target&&Object.keys(designLimits).some(k=>s[k]!==designLimits[k])){
+      body.append(note('This study has limits that differ from the saved requirements.'),
+        button('Use saved requirements',()=>{Object.assign(s,designLimits);changed();render('tolerance');}));
+    }
     if (config().fabricationProfile) body.append(note(`Tolerance starting values come from ${config().fabricationProfile.name}.`));
     const f = form(); field(f, s, 'samples', 'Samples', 2, 500, 1); field(f, s, 'seed', 'Random seed', 1, 4294967295, 1);
     field(f, s, 'etch', 'Etch width ± (mm)', 0, 1); field(f, s, 'thickness', 'Dielectric thickness ± (%)', 0, 99); field(f, s, 'copper', 'Copper thickness ± (%)', 0, 99); field(f, s, 'er', 'Dielectric εr ± (%)', 0, 99);
+    field(f,s,'correlation','Etch / copper correlation',-1,1,.05);
     if (kind() === 'filter') maskEditor(body, s);
-    else { field(f, s, 'target', 'Target inductance (µH)', 0.0001); field(f, s, 'errorPct', 'Allowed inductance error (%)', 0.1, 99); field(f, s, 'minQ', 'Minimum Q at operating frequency', 0); }
+    else { field(f, s, 'target', 'Target inductance (µH)', 0.000001); field(f, s, 'errorPct', 'Allowed inductance error (%)', 0.01, 100); field(f, s, 'minQ', 'Minimum Q at operating frequency', 0); field(f,s,'srfMargin','Minimum resonance ratio',1);field(f,s,'maxRise','Max rise in K (0 disables)',0);field(f,s,'maxCost','Max loss in W (0 disables)',0);field(f,s,'limit','Max span in mm (0 disables)',0); }
     const out = output(); runButton('Run tolerance study', () => run('tolerance', { kind: kind(), cfg: analysisConfig(), opt: { ...s, targetL: s.target * 1e-6, ranges: { etch: s.etch, thickness: s.thickness, copper: s.copper, er: s.er } } }, (r) => {
-      out.replaceChildren(el('h3', { text: `${num(r.yield * 100, 1)}% estimated yield · ${r.passed}/${r.samples} pass` }), note(`${r.invalid} invalid samples. Seed ${r.seed}. Finite-sample estimate; increase the sample count to assess stability.`));
+      out.replaceChildren(el('h3', { text: `${num(r.yield * 100, 1)}% estimated yield · ${r.passed}/${r.samples} pass` }), note(`${r.invalid} invalid samples. Seed ${r.seed}. 95% Wilson interval ${r.interval.map(v=>num(100*v,1)+'%').join(' – ')}. This describes sampling uncertainty only.`));
       chart(out, r.nominal.x, [{ name: 'Nominal', values: r.nominal.y }, { name: '5th percentile', values: r.low, dash: [4, 3] }, { name: '95th percentile', values: r.high, dash: [4, 3] }], kind() === 'filter' ? 'S21 dB' : '|Z| Ω');
+      if(Object.keys(r.failures).length)out.append(note('Samples missing each limit. A sample may miss several.'),specTable(Object.entries(r.failures)));
+      if(kind()==='inductor'){
+        const metric=el('select',{'aria-label':'Sensitivity metric'},Object.entries({L:'Inductance (µH)',Q:'Q',margin:'Resonance margin',rise:'Rise (K)',loss:'Copper loss (W)'}).map(([value,text])=>el('option',{value,text})));
+        const table=el('div');
+        const refresh=()=>{
+          const rows=r.sensitivity.filter(p=>p.endpoints).map(p=>[p.key,...p.endpoints.map(v=>v[metric.value])]);
+          rows.sort((a,b)=>Math.abs(b[2]-b[1])-Math.abs(a[2]-a[1]));
+          table.replaceChildren(specTable(rows.map(([k,a,b])=>[k,num(a,4)+' → '+num(b,4)])));
+        };
+        metric.onchange=refresh; refresh();
+        out.append(note('Compare low and high process limits, ordered by effect.'),metric,table);
+      }
       out.append(el('h3', { text: 'Sensitivity ranking' }), note(kind() === 'filter' ? 'RMS response change (dB) from the negative to positive tolerance bound, one parameter at a time.' : 'Inductance change (%) from the negative to positive tolerance bound, one parameter at a time.'), specTable(r.sensitivity.map((p) => [p.key, p.impact == null ? 'Invalid endpoint geometry' : num(p.impact, 3)]))); exportReport(out, 'tolerance', r);
     }));
   }
@@ -428,7 +517,7 @@ export function openDesignTools(host, initial = 'optimize') {
     if(kind()==='motor' && ['stepper','linear','planar'].includes(config().motorFamily)) { body.append(note('This field-slice tool assumes a rotary polyphase ring. Use the selected family’s force/torque charts and drive preview; export its geometry for a full magnetic field solve.')); return; }
     if (kind() === 'filter') { body.append(note('The magnetic field tool needs a winding current path.'), button('Open inductor', () => { close(); host.switch('inductor', active); })); return; }
     body.append(note('Biot–Savart field above the upper copper plane, in free space. Motors combine the actual winding paths with sinusoidal phase currents; the phase buses, external return wiring, rotor magnets, and induced currents are excluded. The animation is slowed for inspection.'));
-    const c = config(), s = settings('field', { height: 2, resolution: 31, component: 'Bz' }), f = form();
+    const c = analysisConfig(), s = settings('field', { height: 2, resolution: 31, component: 'Bz' }), f = form();
     field(f, s, 'height', 'Height above top copper (mm)', 0.1, 100); field(f, s, 'resolution', 'Grid resolution', 9, 61, 2);
     select(f, s, 'component', 'Field component', [['Bz', 'Signed Bz'], ['magnitude', '|B|']]);
     const out = output(); runButton('Calculate field slice', () => run('field', { cfg: c, opt: { ...s, motor: kind() === 'motor' } }, (r) => {
@@ -479,18 +568,22 @@ export function openDesignTools(host, initial = 'optimize') {
   function board() {
     if (host.result()?.art.meta.placementError) { body.append(note(host.result().art.meta.placementError)); return; }
     body.append(note('Read the live board or import .kicad_pcb. Preview conflicts with copper, keepouts, drills, and edges, plus ground overlap and missing reference planes. Pads use conservative bounding circles. Run KiCad DRC after placement for authoritative netclass and shape checks.'));
-    const s = settings('board', { x: config().placementOrigin?.[0] || 0, y: config().placementOrigin?.[1] || 0, clearance: 0.2, groundNet: 'GND', groundLayer: 'B.Cu' }), f = form();
+    const s = settings('board', { x: config().placementOrigin?.[0] || 0, y: config().placementOrigin?.[1] || 0, clearance: placementClearance(config()), groundNet: 'GND', groundLayer: 'B.Cu' }), f = form();
     field(f, s, 'x', 'Placement X (KiCad mm)', -10000, 10000); field(f, s, 'y', 'Placement Y (KiCad mm)', -10000, 10000); field(f, s, 'clearance', 'Clearance (mm)', 0, 10);
     field(f, s, 'groundNet', 'Ground net', null, null, 'any', 'text');
     if (!host.result()?.rfStack) field(f, s, 'groundLayer', 'Reference copper layer', null, null, 'any', 'text');
     const input = el('input', { type: 'file', accept: '.kicad_pcb', 'aria-label': 'Board file' }); body.append(input);
     const out = output();
+    let boardScope;
     function inspect() {
       if (!boardText) { status.textContent = 'Read a live board or import a board file first.'; return; }
       const result = host.result(), stack = result.rfStack;
       const seriesWinding = kind() === 'inductor' && result.art.meta.kind === 'coil' && config().connection === 'series';
-      run('board', { art: result.art, text: boardText, excluded, opt: { kind: kind(), distributed: !!stack, seriesWinding, origin: [s.x, s.y], clearance: s.clearance, groundNet: s.groundNet, signalLayer: stack?.signal, groundLayer: stack?.reference ?? s.groundLayer } }, (r) => {
-        out.replaceChildren(el('h3', { text: `${r.total} findings · ${boardSource}` }));
+      const cfg = config();
+      const mapped = mapPlacementNets(placementArtwork(cfg, result.art), cfg.placementNets?.[boardScope] || {}, stack ? 'GND' : null, s.groundNet);
+      const clearance = placementClearance(cfg, s.clearance);
+      run('board', { art: mapped.art, text: boardText, excluded, opt: { kind: kind(), distributed: !!stack, seriesWinding, origin: [s.x, s.y], clearance, groundNet: mapped.referenceNet || s.groundNet, signalLayer: stack?.signal, groundLayer: stack?.reference ?? s.groundLayer } }, (r) => {
+        out.replaceChildren(el('h3', { text: `${r.total} findings · ${clearance} mm clearance · ${boardSource}` }));
         view(out, r.preview, [['Board', '#526276'], ['Edge', '#c7d2dd'], ['Design', '#ee9c48'], ['Conflict', '#fb4d66']]);
         for (const warning of r.warnings) out.append(note(warning));
         if (!r.total) out.append(note('No conflicts found by the supported geometric checks. This is not a KiCad DRC pass.'));
@@ -499,14 +592,14 @@ export function openDesignTools(host, initial = 'optimize') {
       });
     }
     input.addEventListener('change', async () => {
-      try { const file = input.files[0]; if (!file) return; boardText = await file.text(); excluded = []; boardSource = `${file.name} (imported file)`; inspect(); }
+      try { const file = input.files[0]; if (!file) return; boardText = await file.text(); boardScope = file.name; excluded = []; boardSource = `${file.name} (imported file)`; inspect(); }
       catch (e) { status.textContent = e.message; }
     });
     runButton('Read live KiCad board', async () => {
       try {
         status.textContent = 'Reading live board…'; const snapshot = await bridge.call('board.snapshot', { designId: host.designId() });
         if (disposed || active !== 'board') return;
-        boardText = snapshot.text; excluded = snapshot.excludedIds; boardSource = `${snapshot.name} (live snapshot)`; inspect();
+        boardText = snapshot.text; boardScope = snapshot.boardId || snapshot.name; excluded = snapshot.excludedIds; boardSource = `${snapshot.name} (live snapshot)`; inspect();
       } catch (e) { status.textContent = e.message; }
     }); runButton('Check placement', inspect);
   }
@@ -590,20 +683,20 @@ export function openDesignTools(host, initial = 'optimize') {
   }
   const studyApi = { body, config, host, settings, form, field, select, button, runButton, run, output, note, chart, status,
     exportReport, changed, pruneViews };
-  const renderers = { optimize, measurements, coupling, tolerance, tune, field: fieldTool, board, rotor,
+  const renderers = { heat:()=>heatPanel(host,body,exportReport), optimize, measurements, coupling, tolerance, tune, field: fieldTool, board, rotor,
     ...motorStudies(studyApi), ...stepperStudies(studyApi) };
   function render(id) {
     stop(); clearViews(); body.replaceChildren(); active = id;
     title.textContent = `Design tools · ${host.name()}`;
     for (const b of nav.children) b.setAttribute('aria-pressed', String(b.dataset.tool === id));
     status.textContent = 'Settings are included when you save the design.';
-    if (['antenna', 'transformer'].includes(kind()) && id !== 'board') {
+    if (!['filter', 'inductor', 'motor'].includes(kind()) && id !== 'board') {
       body.append(note('This study supports the Inductor, PCB motor or Filter workspace. Antenna and Transformer calculations are shown in their main workspace.'));
       return;
     }
     try { renderers[id](); } catch (e) { status.textContent = e.message; }
   }
-  const tabs = kind() === 'motor' ? [...TABS, ...MOTOR_TABS, ...(config().motorFamily === 'stepper' ? STEPPER_TABS : [])] : TABS;
+  const tabs = kind() === 'motor' ? [...TABS, ...MOTOR_TABS, ...(config().motorFamily === 'stepper' ? STEPPER_TABS : [])] : kind()==='inductor' ? [...TABS,['heat','Copper loss']] : TABS;
   for (const [id, label] of tabs) { const b = button(label, () => render(id)); b.dataset.tool = id; nav.append(b); }
   render(initial);
 }

@@ -1,6 +1,31 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 — Development preview on experimental
+
+- Add wireless power, Rogowski and position pickups, impedance matching and PCB heater design.
+- Compare saved revisions, move between layout, 3D and section views, and inspect projected fields and plate-temperature rise.
+- Add adaptive parallel candidate search, correlated tolerance sampling, distributed impedance and a local solver queue.
+- Review existing copper, alternative placements, supplier limits, Gerber layers, schematic links and portable placement records. Export drawings, reports and process coupons.
+- Add 21 external measurement comparisons, a separate 16-case prediction matrix and automated KiCad 9 and 10 board checks.
+- Introduce a typed sampling module and an optional benchmark-gated Rust/WebAssembly integral for the offline build.
+
+See [the guide and limitations](docs/studio.md).
+
+## 1.7.0 — Development preview on experimental
+
+- Start from requirements in all five workspaces, rank candidates, overlay
+  copper, pin a revision and review the design before placement or export.
+- Add workspace undo and redo, editable example stacks, schema 2 design
+  files and shared placement review. Preserve the RF stack across exports
+  and check drilled feed relief and clearance consistently.
+- Select a placement in either editor, reopen placed parameters and check
+  for missing or edited board items before replacement.
+- Show model and measurement provenance, complex residuals, winding loss
+  and a steady plate temperature estimate. Track reference data and
+  support four-channel CoilTile bench comparisons.
+- Generate FastHenry, FEMM and openEMS inputs for selected designs. Build
+  and exercise an offline HTML demo. Run typed model checks, five Chromium
+  suites and live KiCad 9 and 10 round trips on the branch.
 
 - Preserve design and placement identity across renames and project copies.
   Save a copy creates a separate design without taking over existing copper.

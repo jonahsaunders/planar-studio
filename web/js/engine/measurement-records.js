@@ -5,7 +5,7 @@ const recordKeys = ['measurement', 'measurementFit', 'measurementRecords', 'acti
 
 export function measurementConfiguration(config) {
   const snapshot = { ...config };
-  for (const key of [...recordKeys, 'tools', 'placementOrigin', 'placementRotation', 'placementGrid', 'placementNets']) {
+  for (const key of [...recordKeys, 'studio', 'tools', 'placementOrigin', 'placementRotation', 'placementGrid', 'placementNets']) {
     delete snapshot[key];
   }
   return clone(snapshot);

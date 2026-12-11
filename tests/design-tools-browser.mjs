@@ -61,7 +61,7 @@ try {
   await page.getByRole('button', { name: 'Design tools', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Design tools' })).toBeFocused();
   await expect(page.locator('#app')).toHaveAttribute('inert', '');
-  await expect(page.locator('.tools-tabs button')).toHaveCount(8);
+  await expect(page.locator('.tools-tabs button')).toHaveCount(9);
   const set = async (label, value) => { await page.getByLabel(label, { exact: true }).fill(String(value)); await page.getByLabel(label, { exact: true }).press('Tab'); };
   const calculate = async (name) => {
     await page.getByRole('button', { name, exact: true }).click();

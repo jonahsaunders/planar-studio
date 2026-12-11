@@ -251,6 +251,10 @@ class PlacementTests(unittest.TestCase):
         approval = snapshot()
         self.assertEqual(approval["excludedIds"], ["original"])
         self.params["expectedSnapshot"] = approval["revision"]
+        # This legacy placement has no stored fingerprint. Review is required.
+        with self.assertRaisesRegex(RpcError, "protected"):
+            self.replace()
+        self.params["replaceEdited"] = True
         self.assertEqual(self.replace()["replaced"], 1)
         self.assertEqual(self.app.store.get_placement("L1", origin)["ids"], ["original"])
         self.assertEqual(self.app.store.get_placement("L1", other)["ids"], ["other"])

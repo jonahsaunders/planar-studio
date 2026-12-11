@@ -104,7 +104,7 @@ export function routeSeriesLayers(layers, cfg) {
       const [x, y] = path[0];
       ends.push({ path, escape: outer ? [outerEscape, y] : [(x + centerX) / 2, y / 2] });
     }
-    return { i, ends, radius: (i === 0 || i === count ? cfg.padSize : cfg.viaPad) / 2 };
+    return { i, ends, routes:[], point:[], radius: (i === 0 || i === count ? cfg.padSize : cfg.viaPad) / 2 };
   });
   const outer = nodes.filter(node => node.i % 2 === 0);
   const inner = nodes.filter(node => node.i % 2 === 1);

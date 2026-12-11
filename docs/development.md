@@ -15,6 +15,26 @@ file exports work without KiCad; actions on an open board require a KiCad
 connection. The optional native-window backend is described in
 [requirements.txt](../requirements.txt).
 
+## Build the offline demo
+
+Use Node 24 and a local install of the build tools. The commands below leave
+the package manifest and lockfile unchanged.
+
+```sh
+npm ci
+npm install --no-save --package-lock=false esbuild@0.25.12 typescript@5.9.3
+npm run test:types
+npm run demo
+npx playwright install chromium
+node tests/demo.mjs
+```
+
+Open `dist/planar-studio-demo.html` in a browser. The styles, JavaScript
+and worker travel together in this file. The browser test rejects HTTP
+requests and exercises generation, comparison, heat maps and JSON export.
+The TypeScript check covers the engineering interfaces and annotated model
+modules. The rest of the runtime remains JavaScript.
+
 ## Build an installer
 
 ```sh

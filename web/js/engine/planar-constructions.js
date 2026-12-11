@@ -335,8 +335,8 @@ export function buildPlanarConstruction(input, names, env = {}, options = {}) {
     ? sawyerConstruction(cfg, options) : magnetConstruction(cfg, names, env, options, mode);
   const layers = [...new Set([...construction.art.tracks.map(t => t.layer), ...construction.art.outline.map(o => o.layer)])];
   Object.assign(construction, { mode, title });
-  const res = { family: 'planar', cfg, art: construction.art, layers, coil: construction.coil, instances: construction.instances,
-    bounds: bounds(construction.art), construction, analysis: construction.analysis };
+  const res = { family: 'planar', cfg, art: construction.art, layers, coil: 'coil' in construction?construction.coil:undefined, instances: construction.instances,
+    bounds: bounds(construction.art), construction, analysis: 'analysis' in construction?construction.analysis:undefined };
   if (options.quick) return res;
   const p = [cfg.moverX, cfg.moverY], command = evaluatePlanarDrive(construction, p, { x: cfg.current, y: cfg.currentY });
   const curve = options.skipCurve ? [] : Array.from({ length: 41 }, (_, i) => {

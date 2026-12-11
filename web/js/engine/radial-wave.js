@@ -78,7 +78,9 @@ export function buildRadialWave(c, layers, env, opt) {
     ];
     art.tracks.push(...paths);
     art.vias.push(via(...joint, { net, diameter: c.viaPad, drill: c.viaDrill, role: 'wave-transition' }));
-    for (const [point, suffix, angle] of [[source, '+', start + shift], [sink, '-', end - shift]]) {
+    /** @type {[number[],string,number][]} */
+    const terminals=[[source,'+',start+shift],[sink,'-',end-shift]];
+    for (const [point, suffix, angle] of terminals) {
       const number = name + suffix;
       art.pads.push(pad(...point, { w: c.padSize, drill: c.padDrill, number, net, role: 'wave-terminal' }));
       art.ports.push({ x: point[0], y: point[1], net, name: number });

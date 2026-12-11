@@ -75,7 +75,7 @@ for (const spec of cases) {
 
 const config = { ...base, layers: 4 };
 const { art, analysis } = compute(config, {});
-assert.ok(Math.abs(analysis.viaR - viaResistance(config)) < 1e-12, 'Use only the current-carrying barrel spans');
+assert.ok(Math.abs(analysis.viaR - viaResistance(config)*(1-analysis.tCu/config.boardT)) < 1e-12, 'Use only the current-carrying barrel spans');
 const empty = artwork();
 empty.meta.boardLayers = ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu'];
 empty.outline = [{ layer: 'Edge.Cuts', pts: rect(-25, -25, 25, 25) }];

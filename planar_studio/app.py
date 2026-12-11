@@ -10,6 +10,7 @@ list of things the page is allowed to make the plugin do.
 from __future__ import annotations
 
 import hashlib
+import re
 import json
 import os
 import sys
@@ -19,9 +20,10 @@ from typing import Any, Dict, List, Optional
 
 from .kicad_link import BoardEditError, KiCadLink, LinkError, Placement
 from . import library
-from .drc import compare_placement, current_rules_revision
+from .solvers import SolverJobs, tools as solver_tools
+from .drc import compare_placement, current_rules_revision, check_generated
 from .server import Api, RpcError, UiServer
-from .store import Store, UNSPECIFIED
+from .store import Store, UNSPECIFIED, atomic_output
 from .window import Shell, report
 
 from . import __version__ as VERSION
@@ -67,6 +69,7 @@ class Application:
         except KeyboardInterrupt:
             pass
         finally:
+            self.solvers.shutdown()
             self.server.stop()
 
     # -------------------------------------------------------------- methods
@@ -75,6 +78,11 @@ class Application:
         api = self.api
         # Two HTTP requests must not replace the same recorded IDs concurrently.
         placement_lock = threading.Lock()
+
+        self.solvers = SolverJobs()
+        api.method("solver.detect")(lambda _: {k: bool(v) for k, v in solver_tools().items()})
+        api.method("solver.run")(self.solvers.start)
+        api.method("solver.poll")(self.solvers.poll)
 
         # ---- status -------------------------------------------------------
 
@@ -138,6 +146,12 @@ class Application:
             result = self.link.board_snapshot()
             live, record = placement_for(design_id, board_key(result))
             excluded = live["ids"] if live else []
+            if live:
+                expected_digest = live["meta"].get("itemDigest")
+                current_digest = self.link.placement_digest(excluded) if expected_digest else None
+                live["editState"] = ("changed" if live["missingCount"] else
+                                     "unknown" if not current_digest else
+                                     "unchanged" if current_digest == expected_digest else "changed")
             identity = json.dumps([board_key(result), sorted(excluded), result.get("nets"),
                                    result.get("copperLayers"), live])
             digest = hashlib.sha256(identity.encode("utf-8"))
@@ -162,18 +176,60 @@ class Application:
                     "designId": p["designId"],
                     "count": len(p.get("ids", [])),
                     "placed": p.get("placed"),
-                    "meta": p.get("meta", {}),
+                    "meta": {k: v for k, v in p.get("meta", {}).items()
+                             if k in ("name", "kind", "summary")},
                 }
                 for p in placements
             ]
             selected = set(ctx.get("selectionIds") or [])
             hits = [(len(selected.intersection(p["ids"])), p["designId"]) for p in placements] if selected else []
-            count, design = max(hits, default=(0, None))
-            ctx["selectedDesign"] = design if count else None
+            selected_designs = [design for count, design in hits if count]
+            ctx["selectedDesign"] = selected_designs[0] if len(selected_designs) == 1 else None
+            ctx["ambiguousSelection"] = len(selected_designs) > 1
             # The id list is only useful to us; sending thousands of UUIDs to
             # the page on every poll is pure weight.
             ctx.pop("selectionIds", None)
             return ctx
+
+        @api.method("board.generatedDRC")
+        @_require_link
+        def _generated(params):
+            return check_generated(params.get("text"))
+
+        @api.method("board.highlight")
+        @_require_link
+        def _highlight(params):
+            with placement_lock:
+                snapshot, _ = reviewed_snapshot(params.get("designId"))
+                if params.get("revision") != snapshot["revision"]:
+                    raise RpcError("Read the board again before selecting conflicts.", kind="stale-board")
+                ids = params.get("ids", [])
+                if not isinstance(ids, list) or len(ids) > 100 or not all(isinstance(i, str) for i in ids):
+                    raise RpcError("Select up to 100 conflicts.", kind="invalid")
+                return {"selected": self.link.select(ids)}
+
+        @api.method("board.bind")
+        @_require_link
+        def _bind(params):
+            """Recover association only when all live item messages match exactly."""
+            with placement_lock:
+                record = params.get("placement") or {}
+                ids = record.get("ids", [])
+                meta = record.get("meta") or {}
+                design_id = record.get("designId")
+                if (not isinstance(design_id, str) or not re.fullmatch(r"[a-zA-Z0-9:_-]{1,100}", design_id)
+                        or not isinstance(ids, list) or not ids or not all(isinstance(i, str) for i in ids)
+                        or len(set(ids)) != len(ids) or not isinstance(meta, dict)
+                        or not isinstance(meta.get("designConfig"), dict)):
+                    raise RpcError("The project lacks placement parameters.", kind="invalid")
+                board = board_key(self.link.board_context())
+                if not meta.get("itemDigest") or self.link.placement_digest(ids) != meta["itemDigest"]:
+                    raise RpcError("The selected board and recorded copper differ.", kind="stale-board")
+                for live, _ in owned_placements(board):
+                    if live["designId"] == design_id or set(ids).intersection(live["ids"]):
+                        raise RpcError("The board already has an association. Use Edit KiCad selection.", kind="conflict")
+                self.store.record_placement(design_id, board, ids, meta)
+                return {"designId": design_id, "count": len(ids)}
 
         @api.method("board.drc")
         @_require_link
@@ -209,17 +265,29 @@ class Application:
                                        kind="stale-board")
                     board = board_key(snapshot)
                     ids = snapshot["excludedIds"] if params.get("replace") else []
+                    if ids and snapshot["previousPlacement"]["editState"] != "unchanged":
+                        if params.get("replaceEdited") is not True:
+                            raise RpcError("Manual edits are protected. Review the board or place a copy.",
+                                           kind="edited-placement")
                 else:
                     board = board_key(self.link.board_context())
                     live, previous = placement_for(design_id, board) if params.get("replace") else (None, None)
                     ids = live["ids"] if live else []
+                    if ids and live["meta"].get("itemDigest"):
+                        if live["missingCount"] or self.link.placement_digest(ids) != live["meta"]["itemDigest"]:
+                            raise RpcError("Review the changed placement before replacing it.",
+                                           kind="edited-placement")
 
-                def remember(created):
+                def remember(created, item_digest):
                     meta = {
                         "name": placement.name,
                         "kind": params.get("kind", ""),
                         "summary": params.get("summary", ""),
                     }
+                    if item_digest:
+                        meta["itemDigest"] = item_digest
+                    if isinstance(params.get("designConfig"), dict):
+                        meta["designConfig"] = params["designConfig"]
                     if params.get("windingTerminals"):
                         meta["windingTerminals"] = params["windingTerminals"]
                     self.store.record_placement(design_id, board, created, meta, previous)
@@ -228,7 +296,12 @@ class Application:
                     placement, net_name=params.get("net"), replace_ids=ids, remember=remember,
                 )
                 if params.get("select"):
-                    self.link.select(result["ids"])
+                    # The placement has already committed. A selection issue
+                    # must never make a successful board transaction look lost.
+                    try:
+                        result["selected"] = self.link.select(result["ids"])
+                    except (BoardEditError, LinkError) as exc:
+                        result["selectionWarning"] = str(exc)
                 if params.get("refill"):
                     self.link.refill_zones()
             result["designId"] = design_id
@@ -249,8 +322,7 @@ class Application:
             design_id = str(params.get("designId") or "")
             live, _ = placement_for(design_id, board_key(self.link.board_context()))
             ids = live["ids"] if live else []
-            self.link.select(ids)
-            return {"selected": len(ids)}
+            return {"selected": self.link.select(ids), "available": len(ids)}
 
         # ---- footprint library --------------------------------------------
 
@@ -302,17 +374,13 @@ class Application:
                     raise RpcError("invalid binary export", kind="invalid") from exc
             if binary is None and not isinstance(text, str):
                 raise RpcError("nothing to save", kind="empty")
-            base = self.link.project_dir() or os.path.join(self.store.dir, "exports")
-            outdir = os.path.join(base, "planar-studio-exports") if self.link.project_dir() else base
+            project = self.link.project_dir()
+            outdir = os.path.join(project, "planar-studio-exports") if project else os.path.join(self.store.dir, "exports")
             try:
                 os.makedirs(outdir, exist_ok=True)
                 path = os.path.join(outdir, name)
-                if binary is not None:
-                    with open(path, "wb") as fh:
-                        fh.write(binary)
-                else:
-                    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-                        fh.write(text)
+                with atomic_output(path, binary=binary is not None) as fh:
+                    fh.write(binary if binary is not None else text)
             except OSError as exc:
                 raise RpcError(f"could not write {name}: {exc}", kind="io") from exc
             return {"path": path, "bytes": len(binary) if binary is not None else len(text.encode("utf-8"))}
@@ -326,6 +394,15 @@ class Application:
         @api.method("prefs.set")
         def _prefs_set(params: Dict[str, Any]) -> Dict[str, Any]:
             return self.store.set_prefs(params.get("prefs") or {})
+
+        @api.method("drafts.list")
+        def _drafts(_params):
+            return {"entries": self.store.drafts()}
+
+        @api.method("drafts.update")
+        def _draft(params):
+            self.store.update_draft(params.get("id"), params.get("entry"))
+            return {"saved": True}
 
         @api.method("designs.list")
         def _designs_list(_params: Dict[str, Any]) -> Dict[str, Any]:

@@ -21,6 +21,7 @@ commit on any failure so a half-built winding is never left on the board.
 
 from __future__ import annotations
 
+import hashlib
 import math
 import os
 import platform
@@ -330,7 +331,7 @@ class KiCadLink:
         try:
             sel = board.get_selection()
             ctx["selectionCount"] = len(sel)
-            ctx["selectionIds"] = [_kiid(i) for i in sel][:2000]
+            ctx["selectionIds"] = [_kiid(i) for i in sel]
         except Exception:
             ctx["selectionCount"] = 0
             ctx["selectionIds"] = []
@@ -382,7 +383,7 @@ class KiCadLink:
 
     def place(
         self, placement: Placement, net_name: Optional[str] = None, replace_ids: Sequence[str] = (),
-        remember: Optional[Callable[[List[str]], None]] = None,
+        remember: Optional[Callable[[List[str], Optional[str]], None]] = None,
     ) -> Dict[str, Any]:
         """Create the new placement and retire its predecessor in one undo step."""
         board = self._board()
@@ -530,7 +531,7 @@ class KiCadLink:
                                  + ", ".join(sorted(missing)) + ". Check the board stack or export a file.")
         action = "replace" if victims else "place"
         with self._commit(board, f"Planar Studio: {action} {placement.name}"):
-            created = board.create_items(items)
+            created = list(board.create_items(items))
             ids = [_kiid(item) for item in created]
             if len(ids) != len(items) or not all(ids) or len(set(ids)) != len(ids):
                 raise ValueError("KiCad did not confirm a unique ID for every new item")
@@ -539,7 +540,7 @@ class KiCadLink:
             # Persist ownership while KiCad can still roll back a disk failure.
             # If push fails, only revisions actually present on the board resolve.
             if remember:
-                remember(ids)
+                remember(ids, item_digest(created))
         return {"created": len(ids), "ids": ids, "skipped": skipped, "replaced": len(victims)}
 
     # ---------------------------------------------------------------- delete
@@ -554,6 +555,12 @@ class KiCadLink:
 
     def placement_item_ids(self) -> set:
         return {_kiid(item) for item in self._placeable_board_items(self._board())}
+
+    def placement_digest(self, ids: Sequence[str]) -> Optional[str]:
+        items = self._placement_items(self._board(), ids)
+        if len(items) != len(ids):
+            return None
+        return item_digest(items)
 
     def _placement_items(self, board: Any, ids: Sequence[str]) -> List[Any]:
         wanted = set(ids)
@@ -619,20 +626,21 @@ class KiCadLink:
         except Exception:
             return None
 
-    def select(self, ids: Sequence[str]) -> None:
-        try:
-            board = self._board()
-            board.clear_selection()
-        except Exception:
-            return
+    def select(self, ids: Sequence[str]) -> int:
+        """Leave the current selection alone when no placed items remain."""
         if not ids:
-            return
+            return 0
+        board = self._board()
+        hits = self._placement_items(board, ids)
+        if not hits:
+            return 0
         try:
-            hits = self._placement_items(board, ids)
-            if hits:
-                board.add_to_selection(hits)
-        except Exception:
-            pass
+            board.clear_selection()
+            board.add_to_selection(hits)
+            actual = {_kiid(i) for i in board.get_selection()}
+            return len(actual.intersection(ids))
+        except Exception as exc:
+            raise BoardEditError(f"Could not confirm the KiCad selection: {exc}") from exc
 
     def refill_zones(self) -> None:
         try:
@@ -727,6 +735,26 @@ def _board_layer_names(board: Any, stackup: Any = None) -> set:
         except Exception:
             pass
     return names - {None, "", "Unknown"}
+
+
+def item_digest(items: Iterable[Any]) -> Optional[str]:
+    """Fingerprint just the generated IPC messages, independent of read order.
+
+    Unknown bindings remain explicitly unverified. A normalized IPC message
+    can also change across KiCad versions, so a difference requires review.
+    """
+    digest = hashlib.sha256()
+    try:
+        for item in sorted(items, key=_kiid):
+            message = item.proto
+            if callable(message):
+                message = message()
+            data = message.SerializeToString(deterministic=True)
+            digest.update(_kiid(item).encode("utf8") + b"\\0")
+            digest.update(hashlib.sha256(data).digest())
+    except (AttributeError, TypeError, ValueError, RuntimeError):
+        return None
+    return digest.hexdigest()
 
 
 def _kiid(item: Any) -> str:

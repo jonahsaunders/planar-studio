@@ -1,3 +1,8 @@
+import {pullTracks} from './engine/sync.js';
+import {recovery} from './ui/drafts.js';
+let drafts;
+import {objects,hit,inspect} from './ui/selection.js';
+import {stackConfig} from './engine/stack.js';
 /* ============================================================================
    PLANAR STUDIO — application shell.
 
@@ -12,6 +17,11 @@
    they are approximations.
    ========================================================================= */
 
+import { simulationPackage } from './engine/simulation.js';
+import { modelEvidence } from './engine/evidence.js';
+import { requirementStatus } from './engine/guided.js';
+import { workflow } from './ui/workflow.js';
+import { designFile, portableConfig, readDesign } from './engine/design-file.js';
 import * as bridge from './bridge.js';
 import { Panel, el, icon, ICONS, tile, specTable, noteList, num } from './ui/controls.js';
 import { mountModal } from './ui/modal-focus.js';
@@ -20,13 +30,12 @@ import { Viewport } from './ui/canvas.js';
 import { LineChart, legendFor } from './ui/charts.js';
 import { openDesignTools, withMeasurements } from './ui/design-tools.js';
 import { DesignHistory, checkpoint } from './engine/design-history.js';
-import { reviewBoardPlacement } from './engine/boardcheck.js';
-import { mapPlacementNets } from './engine/placement-nets.js';
+import { buildPlacementReview } from './engine/placement-review.js';
 import { enforceFabrication, fabricationFindings, fabricationPatch } from './engine/fabrication.js';
 import { starterProjects } from './engine/starter-projects.js';
 import { windingSetup } from './engine/winding-stack.js';
 import { openPlacementReview } from './ui/transformer-review.js';
-import { transformerDossier, placementArtwork, transformerPreflight } from './engine/transformer-handoff.js';
+import { transformerDossier } from './engine/transformer-handoff.js';
 import { zipTextFiles } from './engine/zip-text.js';
 import { applyBoardContext } from './ws/common.js';
 import { boundsCopper } from './engine/artwork.js';
@@ -38,9 +47,13 @@ import { constructionFiles } from './engine/planar-constructions.js';
 import * as wsFilter from './ws/filter.js';
 import * as wsAntenna from './ws/antenna.js';
 import * as wsTransformer from './ws/transformer.js';
-import { DISTRIBUTED as DISTRIBUTED_FILTERS } from './engine/filtertune.js';
 
-const WORKSPACES = { inductor: wsInductor, motor: wsMotor, filter: wsFilter, antenna: wsAntenna, transformer: wsTransformer };
+import { desktop,thumbnail } from './ui/desktop.js';
+import { manufacturing } from './ui/manufacturing.js';
+import { simulations } from './ui/simulation.js';
+import { stamp } from './engine/analysis-results.js';
+import { instruments } from './ws/instruments.js';
+const WORKSPACES = { ...instruments, inductor: wsInductor, motor: wsMotor, filter: wsFilter, antenna: wsAntenna, transformer: wsTransformer };
 const newDesignId = () => crypto.randomUUID();
 
 /* ------------------------------------------------------------------ state */
@@ -48,13 +61,14 @@ const newDesignId = () => crypto.randomUUID();
 const app = {
   ws: 'inductor',
   configs: {
+    ...Object.fromEntries(Object.entries(instruments).map(([key,w])=>[key,w.defaults()])),
     inductor: wsInductor.defaults(),
     motor: wsMotor.defaults(),
     filter: wsFilter.defaults(),
     antenna: wsAntenna.defaults(),
     transformer: wsTransformer.defaults(),
   },
-  names: { inductor: 'L1', motor: 'M1', filter: 'FL1', antenna: 'ANT1', transformer: 'T1' },
+  names: { ...Object.fromEntries(Object.entries(instruments).map(([key,w])=>[key,w.prefix])), inductor: 'L1', motor: 'M1', filter: 'FL1', antenna: 'ANT1', transformer: 'T1' },
   designIds: Object.fromEntries(Object.keys(WORKSPACES).map(kind => [kind, newDesignId()])),
   result: null,
   panel: null,
@@ -65,6 +79,8 @@ const app = {
 };
 
 const $ = (id) => document.getElementById(id);
+const buttonById=id=>/** @type {HTMLButtonElement} */($(id));
+const nameInput=()=>/** @type {HTMLInputElement} */($('design-name'));
 const current = () => WORKSPACES[app.ws];
 const cfg = () => app.configs[app.ws];
 const histories = new Map();
@@ -120,6 +136,8 @@ let fullTimer = 0;
 let lastSolveMs = 0;
 
 function scheduleQuick() {
+  drafts?.update();
+  $('side').querySelector('.object-inspector')?.remove();
   if (quickTimer) return;
   quickTimer = requestAnimationFrame(() => {
     quickTimer = 0;
@@ -128,8 +146,9 @@ function scheduleQuick() {
 }
 
 function scheduleFull(delay = 130) {
+  drafts?.update();
   clearTimeout(fullTimer);
-  fullTimer = setTimeout(() => runCompute(false), delay);
+  fullTimer = window.setTimeout(() => runCompute(false), delay);
 }
 
 function designBoard() {
@@ -171,6 +190,7 @@ function runCompute(quick) {
     res = ws.compute(cfg(), environment(), { quick });
   } catch (err) {
     app.result = null;
+    studio?.clear();
     syncKiCadActions();
     app.view.setArtwork(null, []);
     app.view.setHandles([]);
@@ -189,6 +209,7 @@ function runCompute(quick) {
   res.configSignature=JSON.stringify(cfg());
   if(!quick)ws.updateWorkflow?.(cfg(),res);
 
+  app.view.selection=null;
   app.view.setArtwork(res.art, ws.layerList(cfg(), res));
   renderLayerChips(ws.layerList(cfg(), res));
   refreshHandles();
@@ -199,6 +220,7 @@ function runCompute(quick) {
     scheduleFull();
   } else {
     renderSide(res);
+    studio?.update({kind:app.ws,c:cfg(),r:res,board:designBoard()});
     for(const key of ['_verification','_terminals'])app.panel.fields.get(key)?.set?.();
   }
   return true;
@@ -222,6 +244,11 @@ const api = {
   historyState: () => history(),
   designId: () => app.designIds[app.ws],
   openExport,
+  forkPlacement(){
+    const kind=app.ws;
+    activateDesign({kind,name:api.designName()+' copy',config:structuredClone(cfg())},newDesignId(),false);
+    api.reviewPlacement();
+  },
   saveFile: bridge.saveFile,
   reviewPlacement() {
     if (app.ws === 'transformer' && !['verify', 'export'].includes(transformerStep)) api.navigateTransformer('export');
@@ -248,7 +275,7 @@ const api = {
     if(app.ws!=='transformer')return;
     app.view.windingSelection=layer ? app.result?.art.tracks.find(t=>t.layer===layer) : null;
     app.view.draw();
-    document.querySelectorAll('[data-transformer-layer]').forEach(n=>{n.dataset.selected=String(n.dataset.transformerLayer===layer);});
+    document.querySelectorAll('[data-transformer-layer]').forEach(n=>{if(n instanceof window.HTMLElement)n.dataset.selected=String(n.dataset.transformerLayer===layer);});
   },
   boardContext: designBoard,
   canRefreshBoard: () => !bridge.state.standalone,
@@ -309,10 +336,13 @@ function reconcile(key, value) {
     || motorLayoutChanged) app.fitPending = true;
 }
 
+let stopWorkflow, studio;
 function renderRail() {
+  stopWorkflow?.();
   api.reviewHost?.dispose?.();api.reviewHost=null;api.overviewHost=null;
   document.getElementById('transformer-page')?.remove();
   $('app').dataset.workspace=app.ws;
+  studio?.workspace();
   history();
   app.panel = new Panel($('rail'), cfg(), (key, value) => {
     reconcile(key, value);
@@ -344,11 +374,32 @@ function renderRail() {
           { label: 'Import…', hint: 'Load a design JSON exported from here', onClick: importDesignJson },
         ],
       },
+      { type: 'row', buttons: [{ label: 'Edit KiCad selection', onClick: editSelection },
+        { label: 'Select on board', onClick: async () => {
+          try {
+            const {selected,available}=await bridge.api.selectPlacement(api.designId());
+            if (!available) toast('This design has no live placement on the open board.','info');
+            else toast(`Selected ${selected} of ${available} placed items in KiCad.`,selected===available?'ok':'warn');
+          }
+          catch (err) { toast(err.message, 'warn'); }
+        } }] },
       { type: 'row', buttons: [{ label: 'Fabrication profiles…', onClick: openFabrication }] },
       { type: 'note', text: 'Saved designs live with the plugin, not with the board, so they follow you between projects.' },
     ],
   });
   current().finishRail?.(app.panel,api);
+  stopWorkflow = workflow(app.panel,{
+    kind:app.ws, ws:current(), id:api.designId, name:api.designName, config:cfg, env:environment, modal, toast,
+    solve:()=>current().compute(cfg(),environment()), history, undo:api.undo, redo:api.redo,
+    liveBoard:()=>bridge.state.context,tools:showDesignTools,reveal:revealField,
+    manufacture:()=>openInspector(manufacturing),simulate:()=>openInspector(simulations),
+    replace(next,label){
+      history();app.configs[app.ws]=next;record(label);app.fitPending=true;
+      app.dirtyWorkspaces.add(app.ws);renderRail();scheduleQuick();
+    },
+    apply:patch=>api.applyDesign(patch,'Apply candidate'), windings:()=>{transformerStep='windings';},
+    exportFiles:openExport, place:api.reviewPlacement, canPlace:()=>bridge.state.hasBoard,
+  });
   app.panel.sync();
 }
 
@@ -362,6 +413,7 @@ function renderLayerChips(layers) {
     chip.querySelector('.sw').style.background = colour;
     chip.addEventListener('click', () => {
       app.view.toggleLayer(name);
+      pick(null);
       chip.setAttribute('aria-pressed', String(app.view.layerVisible.get(name) !== false));
     });
     host.append(chip);
@@ -379,6 +431,28 @@ function renderStatus(res, quick) {
   $('st-solve').textContent = quick ? 'solving…' : `${st.summary} · ${lastSolveMs.toFixed(0)} ms`;
 }
 
+function pick(item) {
+  if(item&&$('app').dataset.side==='off')$('t-side').click();
+  inspect(app.view,$('side'),item,revealField);
+}
+function revealField(key,help){
+  if($('app').dataset.rail==='off')$('t-rail').click();
+  const layout=document.querySelector('.view-switch button');
+  if($('stage').dataset.scene!=='Layout'&&layout instanceof window.HTMLButtonElement)layout.click();
+  const node=app.panel.fields.get(key)?.node;
+  if(node){
+    const group=node.closest('details');
+    if(group)group.open=true;
+    node.scrollIntoView?.({block:'center'});
+    node.querySelector('input,select,button')?.focus();
+  }
+  const art=app.result?.art;
+  if(art){
+    const items=/via/i.test(key)?art.vias:/pad/i.test(key)?art.pads:art.tracks;
+    if(items.length)pick(items.reduce((a,b)=>(a.pts?.length||0)>=(b.pts?.length||0)?a:b));
+  }
+  if(help)toast(help,'info');
+}
 function renderSide(res) {
   const ws = current();
   const host = $('side');
@@ -388,6 +462,17 @@ function renderSide(res) {
 
   const preview=ws.preview?.(cfg(),res,api);
   if(preview && app.ws==='transformer')host.append(preview);
+  const effective = app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : app.ws==='inductor'?stackConfig(cfg(),designBoard()):cfg();
+  const evidence = modelEvidence(app.ws,cfg(),res,effective);
+  host.append(el('div',{class:'model-evidence'},evidence.map(text=>el('span',{text}))));
+  const check=cfg().studio?.measuredSRF;
+  if(check){
+    const valid=check.revision===stamp(cfg(),designBoard());
+    const message=!valid?'Measured resonance · previous revision':'Measured margin '+num(check.hz/cfg().freq,2)+'×'+(check.hz<3*cfg().freq?' · below 3×':'');
+    host.append(el('div',{class:'model-evidence'},el('span',{class:valid&&check.hz>=3*cfg().freq?'met':'miss',text:message})));
+  }
+  const goals=requirementStatus(app.ws,cfg(),res);
+  if(goals.length)host.append(el('div',{class:'model-evidence'},goals.map(([ok,text])=>el('span',{class:ok?'met':'miss',text:(ok?'✓ ':'Check · ')+text}))));
   const tilesData = ws.tiles(cfg(), res);
   if (tilesData.length) {
     const grid = el('div', { class: 'tiles' });
@@ -402,10 +487,13 @@ function renderSide(res) {
   if (notes.length) {
     host.append(el('div', { class: 'side-section' },
       el('h3', { text: 'Notes' }),
-      noteList(notes)));
+      noteList(notes.map(n=>({...n,onClick:()=>{
+        const field=/via|drill/i.test(n.text)?'viaDrill':/gap|clearance|reson/i.test(n.text)?'traceS':
+          /width|resistance/i.test(n.text)?'traceW':/layer/i.test(n.text)?'layers':'turns';
+        revealField(field,n.text);
+      }})))));
   }
 
-  const effective = app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : cfg();
   const chartSpecs = withMeasurements(ws.charts(cfg(), res), cfg(), app.ws, effective);
   if (chartSpecs.length) {
     const sec = el('div', { class: 'side-section' }, el('h3', { text: 'Response' }));
@@ -445,8 +533,8 @@ function switchWorkspace(next) {
   if (next === app.ws) return;
   app.ws = next;
   app.view.windingSelection = null;
-  document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ws === next)));
-  $('design-name').value = app.names[next];
+  [...document.querySelectorAll('.tab')].filter(t=>t instanceof window.HTMLButtonElement).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ws === next)));
+  nameInput().value = app.names[next];
   app.charts.forEach((c) => c.destroy());
   app.charts.clear();
   renderRail();
@@ -461,14 +549,14 @@ function currentArtwork() {
 }
 
 function showDesignTools(tab = 'optimize') {
-  if (['antenna', 'transformer'].includes(app.ws)) tab = 'board';
+  if (instruments[app.ws] || ['antenna', 'transformer'].includes(app.ws)) tab = 'board';
   clearTimeout(fullTimer);
   if (quickTimer) { cancelAnimationFrame(quickTimer); quickTimer = 0; }
   if (!runCompute(false)) return;
   openDesignTools({
     config: cfg, kind: () => app.ws, name: () => app.names[app.ws], result: () => app.result,
     environment,
-    analysisConfig: () => app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : cfg(),
+    analysisConfig: () => app.ws === 'filter' ? wsFilter.filterStudyConfig(cfg(), designBoard()) : app.ws==='inductor' ? stackConfig(cfg(),designBoard()) : cfg(),
     defaults: () => current().defaults(),
     solveMeasurement: configuration => current().compute(configuration, { name: app.names[app.ws] }),
     restoreMeasurement(configuration) {
@@ -481,15 +569,17 @@ function showDesignTools(tab = 'optimize') {
       Object.assign(cfg(), restored);
       record('Restore tested design');
       app.dirtyWorkspaces.add(app.ws);
+      drafts?.update();
       app.fitPending = true;
       renderRail();
       runCompute(false);
     },
     designId: api.designId,
-    dirty: () => { app.dirtyWorkspaces.add(app.ws); },
+    dirty: () => { app.dirtyWorkspaces.add(app.ws);drafts?.update(); },
     apply(patch) {
       history();
       Object.assign(cfg(), patch); app.dirtyWorkspaces.add(app.ws);
+      drafts?.update();
       record();
       renderRail(); runCompute(false);
     },
@@ -498,48 +588,9 @@ function showDesignTools(tab = 'optimize') {
 }
 
 function makePlacementReview(config, result, snapshot) {
-  const kind = app.ws;
-  const excluded = snapshot.excludedIds || [];
-  if (kind === 'transformer') {
-    const review = transformerPreflight(config, result, snapshot.text, { name: snapshot.name, nets: snapshot.nets }, excluded);
-    appendFabricationFindings(review, result.art, config.fabricationProfile);
-    return review;
-  }
-  const boardSettings = config.tools?.board;
-  const distributed = kind === 'filter' && DISTRIBUTED_FILTERS.includes(config.family);
-  const scope = snapshot.boardId || snapshot.name;
-  const saved = config.placementNets?.[scope] || {};
-  const { art, groups, floating, referenceNet } = mapPlacementNets(
-    placementArtwork(config, result.art), saved, distributed ? 'GND' : null, boardSettings?.groundNet || 'GND',
-  );
-  const seriesWinding = kind === 'inductor' && art.meta.kind === 'coil' && config.connection === 'series';
-  const checked = reviewBoardPlacement(art, config, snapshot.text, excluded, {
-    kind, requireNets: true, nets: snapshot.nets,
-    seriesWinding, previousPlacement: seriesWinding ? snapshot.previousPlacement : null,
-    distributed, groundNet: referenceNet || boardSettings?.groundNet,
-    ...(config.fabricationProfile ? { clearance: Math.max(config.traceS || config.clearance || 0.2, config.fabricationProfile.minGap) } : {}),
-    signalLayer: result.rfStack?.signal, groundLayer: result.rfStack?.reference ?? boardSettings?.groundLayer,
-  });
-  if (distributed && !checked.nets.includes(referenceNet)) {
-    checked.issues.push({ type: 'net', message: 'Map the reference plane to an existing KiCad net.' });
-    checked.ready = false;
-  }
-  if (kind === 'filter' || kind === 'motor') {
-    const assigned = groups.filter(group => group.net).map(group => group.net);
-    if (new Set(assigned).size !== assigned.length) {
-      checked.issues.push({ type: 'net', message: 'Assign different destination nets to the separate conductor groups.' });
-      checked.ready = false;
-    }
-  }
-  appendFabricationFindings(checked, art, config.fabricationProfile);
-  return { ...checked, netGroups: groups, floating };
-}
-
-function appendFabricationFindings(review, art, profile) {
-  const findings = fabricationFindings(art, profile);
-  if (!findings.length) return;
-  review.issues.push(...findings.map(message => ({ type: 'fabrication', message })));
-  review.ready = false;
+  const review = buildPlacementReview(app.ws, config, result, snapshot);
+  const board = app.ws === 'filter' ? snapshot : designBoard();
+  return {...review,designConfig:portableConfig(app.ws,config,board)};
 }
 
 async function placeIntoBoard(review = null) {
@@ -561,7 +612,7 @@ async function placeIntoBoard(review = null) {
     if (!ok) return;
   }
 
-  const btn = $('btn-place');
+  const btn = buttonById('btn-place');
   btn.disabled = true;
   try {
     const out = await bridge.api.place({
@@ -570,10 +621,11 @@ async function placeIntoBoard(review = null) {
       origin: review.origin,
       ...review.payload,
     }, {
-      replace: true,
+      replace: true,replaceEdited:review.replaceEdited===true,
       expectedSnapshot: review.revision,
       expectedRules: review.rulesRevision,
       windingTerminals: review.windingTerminals,
+      designConfig: review.designConfig,
       select: true,
       kind: app.ws,
       summary: current().status(cfg(), res).summary,
@@ -581,6 +633,7 @@ async function placeIntoBoard(review = null) {
     const bits = [`${out.created.toLocaleString()} items placed`];
     if (out.replaced) bits.push(`${out.replaced.toLocaleString()} replaced`);
     toast(`${bits.join(', ')}. One Ctrl+Z undoes all of it.`, 'ok');
+    if (out.selectionWarning) toast(out.selectionWarning, 'warn');
     if (out.skipped && out.skipped.length) {
       toast(`Some items were skipped: ${out.skipped.slice(0, 3).join('; ')}`, 'warn');
     }
@@ -669,10 +722,8 @@ function exportOptions() {
       desc: 'Every parameter and the computed results. Reload it here, or diff two revisions.',
       file: `${name}.json`,
       mime: 'application/json',
-      make: () => exportJson({
-        kind: app.ws, name, config: cfg(),
-        summary: current().status(cfg(), res).summary,
-      }),
+      make: () => exportJson(designFile(app.ws, name, cfg(), designBoard(), bridge.state.version,
+        current().status(cfg(), res).summary, current().spec(cfg(), res))),
     },
     {
       title: 'Specification sheet',
@@ -715,10 +766,27 @@ function openExport() {
     });
     grid.append(card);
   }
-  const { close } = modal('Export', grid, [{ label: 'Close', onClick: () => close() }]);
+  const buttons = [{label:'Close',onClick:close=>close()}];
+  if(app.ws==='wireless')buttons.unshift({label:'Receiver board',onClick:async close=>{
+    await bridge.saveFile('RX1.kicad_pcb',exportKicadPcb(app.result.receiver,{boardThickness:cfg().boardT,tolerance:cfg().tolerance}));
+    close();
+  }});
+  if ((app.ws==='inductor' && (cfg().layers===1 || cfg().connection==='series'))
+      || (app.ws==='antenna' && cfg().family==='patch')) {
+    const label=app.ws==='antenna'?'openEMS':cfg().layers===1 && cfg().shape==='circle' && !cfg().obstacleEnabled && Number.isInteger(app.result.coil.spiral.turnsUsed) ? 'FastHenry + FEMM':'FastHenry';
+    buttons.unshift({label:label+' simulation ZIP',onClick:async close=>{
+      try {
+        const files=simulationPackage(app.ws,cfg(),app.result);
+        const saved=await bridge.saveBytes(app.names[app.ws]+'-simulation.zip',zipTextFiles(files));
+        close();
+        toast(saved.local?'Downloaded solver files.':'Saved solver files.','ok',{path:saved.path});
+      } catch(error) {toast(error.message,'error');}
+    }});
+  }
+  const { close } = modal('Export',grid,buttons);
 }
 
-function modal(title, body, buttons) {
+function modal(title, body, buttons, onClose) {
   const scrim = el('div', { class: 'scrim' });
   const footer = el('footer');
   const heading = el('h2', { text: title, tabindex: -1 });
@@ -730,7 +798,7 @@ function modal(title, body, buttons) {
     footer.append(el('button', { type:'button',class: `btn ${b.variant || ''}`, text: b.label, onClick: () => b.onClick(close) }));
   }
   scrim.append(box);
-  const close = mountModal(scrim, box, { initial: heading });
+  const close = mountModal(scrim, box, { initial: heading, onClose });
   scrim.addEventListener('pointerdown', (e) => { if (e.target === scrim) close(); });
   return { close, box };
 }
@@ -740,16 +808,7 @@ function modal(title, body, buttons) {
 let pendingSave = Promise.resolve();
 
 function prepareDesign(entry, fallback) {
-  if (!entry?.config || typeof entry.config !== 'object' || Array.isArray(entry.config)) {
-    throw new Error('Expected a design configuration object.');
-  }
-  const kind = entry.kind || fallback;
-  if (!Object.hasOwn(WORKSPACES, kind)) throw new Error('Unknown design workspace.');
-  const config = { ...WORKSPACES[kind].defaults(), ...entry.config };
-  if (kind === 'transformer' && entry.config.operatingLinked === undefined) config.operatingLinked = false;
-  if (kind === 'filter' && entry.config.rfStackSource === undefined) config.rfStackSource = 'manual';
-  const name = typeof entry.name === 'string' && entry.name.trim() ? entry.name : app.names[kind];
-  return { kind, name, config };
+  return readDesign(entry, fallback, WORKSPACES, app.names);
 }
 
 function canReplaceDesign(kind) {
@@ -763,12 +822,12 @@ function activateDesign({ kind, name, config }, id, saved) {
   app.names[kind] = name;
   app.designIds[kind] = id;
   if (saved) app.dirtyWorkspaces.delete(kind);
-  else app.dirtyWorkspaces.add(kind);
+  else { app.dirtyWorkspaces.add(kind);drafts?.update(); }
   histories.delete(kind);
   app.view.windingSelection = null;
   if (kind === 'transformer') transformerStep = 'requirements';
-  $('design-name').value = name;
-  document.querySelectorAll('.tab').forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.ws === kind)));
+  nameInput().value = name;
+  [...document.querySelectorAll('.tab')].filter(t=>t instanceof window.HTMLButtonElement).forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.ws === kind)));
   app.charts.forEach(chart => chart.destroy());
   app.charts.clear();
   renderRail();
@@ -810,12 +869,13 @@ function openStarterProjects() {
 function saveDesign() {
   const kind = app.ws, name = app.names[kind], id = app.designIds[kind];
   const snapshot = JSON.stringify(cfg());
+  const portable = portableConfig(kind, JSON.parse(snapshot), designBoard());
   app.dirtyWorkspaces.add(kind);
   pendingSave = pendingSave.then(async () => {
     try {
-      await bridge.api.saveDesign(id, name, kind, JSON.parse(snapshot));
+      await bridge.api.saveDesign(id, name, kind, portable);
       if (app.designIds[kind] === id && app.names[kind] === name && JSON.stringify(app.configs[kind]) === snapshot) {
-        app.dirtyWorkspaces.delete(kind);
+        app.dirtyWorkspaces.delete(kind);drafts?.saved(id);
       }
       toast(bridge.STANDALONE ? `Saved “${name}” in this browser.` : `Saved “${name}”.`, 'ok');
     } catch (err) {
@@ -834,15 +894,16 @@ function saveDesignCopy() {
       const name = input.value.trim();
       if (!name) { input.focus(); return; }
       const id = newDesignId(), snapshot = JSON.stringify(app.configs[kind]);
+      const portable = portableConfig(kind, JSON.parse(snapshot), designBoard());
       close();
       pendingSave = pendingSave.then(async () => {
         try {
-          await bridge.api.saveDesign(id, name, kind, JSON.parse(snapshot));
+          await bridge.api.saveDesign(id, name, kind, portable);
           if (app.designIds[kind] === source && JSON.stringify(app.configs[kind]) === snapshot) {
             app.designIds[kind] = id;
             app.names[kind] = name;
-            app.dirtyWorkspaces.delete(kind);
-            if (app.ws === kind) { $('design-name').value = name; scheduleQuick(); }
+            app.dirtyWorkspaces.delete(kind);drafts?.saved(source);
+            if (app.ws === kind) { nameInput().value = name; scheduleQuick(); }
           }
           toast(`Saved copy “${name}”.`, 'ok');
         } catch (err) {
@@ -877,7 +938,62 @@ function importDesignJson() {
   input.click();
 }
 
-async function openDesignPicker() {
+async function editSelection() {
+  try {
+    if (bridge.STANDALONE) throw new Error('Open this tool in KiCad to edit placed copper.');
+    const context = await bridge.api.context();
+    if (context.ambiguousSelection) throw new Error('Select items belonging to a single design.');
+    const id = context.selectedDesign;
+    if (!id) throw new Error('Select a generated track, via, footprint or label in KiCad first.');
+    const snapshot = await bridge.api.snapshot(id);
+    const live = snapshot.previousPlacement;
+    if (!live || (snapshot.boardId || snapshot.name) !== (context.boardId || context.name))
+      throw new Error('The board or selection changed. Select the design again.');
+    let saved;
+    try { saved = await bridge.api.loadDesign(id); }
+    catch (error) { if (error.kind !== 'notfound') throw error; }
+    const meta = live.meta;
+    if (!saved && !meta.designConfig) throw new Error('This older placement has no saved design. Open its original JSON as a new design.');
+    const placed = meta.designConfig && { kind: meta.kind, name: meta.name, config: meta.designConfig };
+    const entry = prepareDesign(placed || saved, meta.kind);
+    if (!canReplaceDesign(entry.kind)) return;
+    if (placed && saved && JSON.stringify(saved.config) !== JSON.stringify(placed.config)) {
+      if (!window.confirm('The library has a different revision. Open the placed parameters? Saving them will update the library.')) return;
+    }
+    if(live.editState!=='unchanged'){
+      const body=el('div',{class:'studio-section'},el('p',{text:'KiCad items have changed or cannot be verified. Open a copy to preserve the original placement.'}));
+      const copy=()=>activateDesign({...entry,name:entry.name+' copy'},newDesignId(),false);
+      const choices=[{label:'Cancel',onClick:close=>close()},{label:'Open separate copy',onClick:close=>{close();copy();}}];
+      try{
+        const c=entry.config,ws=WORKSPACES[entry.kind];
+        const result=ws.compute(c,{board:snapshot,name:entry.name,net:netNameFor()});
+        const {payload}=buildPlacementReview(entry.kind,c,result,snapshot);
+        const pull=pullTracks(snapshot,payload);
+        const config={...c,placementOrigin:pull.origin};
+        if(pull.traceW!=null){
+          if(entry.kind!=='inductor')throw Error('Only inductor width changes can be imported.');
+          config.traceS=Number((c.traceW+c.traceS-pull.traceW).toFixed(6));
+          if(config.traceS<=0)throw Error('Changed width leaves no winding gap.');
+          config.traceW=pull.traceW;
+          const check=buildPlacementReview(entry.kind,config,ws.compute(config,{board:snapshot,name:entry.name}),snapshot);
+          if(pullTracks(snapshot,check.payload).traceW!=null)throw Error('New width changes the generated path.');
+        }
+        body.append(specTable([['Matched track segments',String(pull.segments)],['KiCad origin',pull.origin.join(', ')+' mm'],
+          ['Trace width',pull.traceW==null?'Unchanged':pull.traceW+' mm']]),
+          el('p',{text:'Only the displayed parameters can be imported. Review pads, vias, nets, text and other manual edits in KiCad.'}));
+        choices.push({label:'Import track settings',variant:'primary',onClick:close=>{close();activateDesign({...entry,config},id,false);}});
+      }catch(error){body.append(el('p',{text:error.message}));}
+      choices.push({label:'Open placed parameters',onClick:close=>{close();activateDesign(entry,id,false);}});
+      modal('Review KiCad changes',body,choices);return;
+    }
+    activateDesign(entry, id, !placed || !!saved && JSON.stringify(saved.config) === JSON.stringify(placed.config));
+    toast(live.editState === 'changed' ? 'Board edits detected. Review the old copper before replacing it.'
+      : placed ? 'Opened the placed revision.' : 'Opened the saved design for this older placement.', 'info');
+  } catch (err) { toast(err.message, 'warn'); }
+}
+
+async function openDesignPicker(dashboard=false) {
+  dashboard=dashboard===true;
   let designs = [];
   try {
     designs = (await bridge.api.listDesigns()).designs || [];
@@ -885,11 +1001,12 @@ async function openDesignPicker() {
     toast(`Could not read the design library. ${err.message}`, 'error');
     return;
   }
-  if (!designs.length) {
+  if (!dashboard&&!designs.length) {
     toast('No saved designs yet.', 'info');
     return;
   }
-  const list = el('div', { style: 'display:flex; flex-direction:column; gap:6px' });
+  const list = el('div', dashboard?{class:'project-grid'}:{ style: 'display:flex; flex-direction:column; gap:6px' });
+  if(!designs.length)list.append(el('p',{text:'Use Save in Designs to add the current project here.'}));
   const fallback = app.ws;
   let loading = false;
   for (const d of designs) {
@@ -914,8 +1031,19 @@ async function openDesignPicker() {
       }
     });
     list.append(row);
+    if(dashboard)requestAnimationFrame(async()=>{
+      if(!row.isConnected)return;
+      try {
+        const entry=prepareDesign(await bridge.api.loadDesign(d.id),d.kind);
+        const r=WORKSPACES[entry.kind].compute(entry.config,{}, {quick:true});
+        if(row.isConnected)row.prepend(thumbnail(r.art));
+      }catch { /* Older projects retain their name even without a preview. */ }
+    });
   }
-  const { close } = modal('Open a design', list, [{ label: 'Close', onClick: (c) => c() }]);
+  const {close,box}=modal(dashboard?'Projects':'Open a design',list,[
+    ...(dashboard?[{label:'Recover drafts',onClick:c=>{c();drafts.open();}},{label:'Starter projects',onClick:c=>{c();openStarterProjects();}},{label:'Import…',onClick:c=>{c();importDesignJson();}},
+      {label:'Save current',onClick:c=>{c();saveDesign();}}]:[]),{label:'Close',onClick:c=>c()}]);
+  if(dashboard)box.classList.add('studio-modal');
 }
 
 /* ------------------------------------------------------------ link state */
@@ -964,9 +1092,9 @@ function renderLink(st) {
 
 function syncKiCadActions() {
   const reason = app.result?.art.meta.placementError;
-  $('btn-place').disabled = !bridge.state.hasBoard || !!reason;
+  buttonById('btn-place').disabled = !bridge.state.hasBoard || !!reason;
   $('btn-place').title = reason || 'Place this design into the open board';
-  $('btn-library').disabled = !!reason;
+  buttonById('btn-library').disabled = !!reason;
   $('btn-library').title = reason || 'Write a .kicad_mod into the project library';
 }
 
@@ -979,7 +1107,7 @@ function adoptBoard(ctx) {
     histories.get(key)?.record(app.configs[key],'Refresh board stackup');
     if (key === app.ws && applied.length) notes.push(...applied);
   }
-  if (ctx.epsR > 1.2 && !app.configs.transformer.fabricationProfile) {
+  if (ctx.epsR > 1.2 && !('fabricationProfile' in app.configs.transformer && app.configs.transformer.fabricationProfile)) {
     app.configs.transformer.dielectricEr = Number(ctx.epsR.toFixed(3));
   }
 
@@ -995,14 +1123,31 @@ function adoptBoard(ctx) {
 
 /* ------------------------------------------------------------------ boot */
 
+function openInspector(fn){
+  if(!runCompute(false))return;
+  const c=cfg();
+  fn({kind:app.ws,ws:current(),c,r:app.result,board:designBoard(),current:cfg,boardNow:designBoard,name:api.designName(),id:api.designId(),
+    modal,toast,exportFiles:openExport,place:api.reviewPlacement,tools:showDesignTools,
+    update:patch=>api.applyDesign({studio:{...cfg().studio,...patch}},'Update project'),
+    apply:patch=>api.applyDesign(patch,'Apply project changes')});
+}
+
 function wireChrome() {
-  document.querySelectorAll('.tab').forEach((t) => {
+  studio=desktop({
+    kind:()=>app.ws, workspaces:WORKSPACES, modal,change:switchWorkspace, projects:()=>openDesignPicker(true),
+    windings:()=>api.navigateTransformer('windings'),
+    simulation:()=>openInspector(simulations),review:()=>openInspector(manufacturing),
+    actions:{'Design revisions':()=>$('design-revisions')?.click(),'Toggle copper dimensions':()=>$('t-measure').click(),'Save current design':saveDesign,'Save a copy':saveDesignCopy,'Import design JSON':importDesignJson,
+      'Fabrication profiles':openFabrication,'Edit KiCad selection':editSelection,'Fit layout':()=>$('t-fit').click(),
+      'Toggle analysis':()=>$('t-side').click(),'Toggle parameters':()=>$('t-rail').click()},
+  });
+  [...document.querySelectorAll('.tab')].filter(t=>t instanceof window.HTMLButtonElement).forEach((t) => {
     t.addEventListener('click', () => switchWorkspace(t.dataset.ws));
   });
 
   $('design-name').addEventListener('input', (e) => {
-    app.names[app.ws] = e.target.value || 'design';
-    app.dirtyWorkspaces.add(app.ws);
+    app.names[app.ws] = nameInput().value || 'design';
+    app.dirtyWorkspaces.add(app.ws);drafts?.update();
   });
 
   $('btn-theme').addEventListener('click', () => {
@@ -1038,6 +1183,7 @@ function wireChrome() {
   toggle('t-grid', 'grid');
   toggle('t-vias', 'vias');
   toggle('t-labels', 'labels');
+  toggle('t-measure','dimensions');
   toggle('t-handles', 'handles', () => refreshHandles());
 
   $('t-rail').addEventListener('click', () => {
@@ -1054,14 +1200,16 @@ function wireChrome() {
 
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
-    if (e.target.matches('input, select, textarea')) return;
-    if(app.ws==='transformer'&&(e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();restoreHistory(e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo');return;}
+    if (e.target instanceof window.Element && e.target.matches('input, select, textarea')) return;
+    if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();restoreHistory(e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo');return;}
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveDesign(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); placeIntoBoard(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.toLowerCase()==='d') $('t-measure').click();
     if (e.key === 'f' || e.key === 'F') { if (app.result) app.view.fit(app.result.bounds); }
     if (e.key === 'g' || e.key === 'G') $('t-grid').click();
     if (e.key === 'h' || e.key === 'H') $('t-handles').click();
     if (e.key === 'l' || e.key === 'L') $('t-labels').click();
-    if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); saveDesign(); }
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); placeIntoBoard(); }
     if (e.key === '1') switchWorkspace('inductor');
     if (e.key === '2') switchWorkspace('motor');
     if (e.key === '3') switchWorkspace('filter');
@@ -1081,6 +1229,7 @@ function boot() {
   $('version').textContent = ` ${bridge.state.version}`;
 
   app.view = new Viewport($('view'), {
+    onPick:(x,y)=>pick(hit(objects(app.view.art,app.view),x,y,app.view.scale)),
     onHover: (info) => {
       const r = $('readout');
       if (!info) { r.textContent = '—'; return; }
@@ -1091,9 +1240,24 @@ function boot() {
     onHandleDone: () => scheduleFull(30),
   });
 
+  $('view').addEventListener('keydown',e=>{
+    if(e.key==='Escape')pick(null);
+    const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(!step)return;
+    e.preventDefault();
+    const items=objects(app.view.art,app.view),i=items.indexOf(app.view.selection?.[0]);
+    if(items.length)pick(items[i===-1?(step>0?0:items.length-1):(i+step+items.length)%items.length]);
+  });
   bridge.onBusy((busy) => { $('busy').hidden = !busy; });
   bridge.onStatus(renderLink);
 
+  drafts=recovery({app,modal,toast,portable:()=>portableConfig(app.ws,cfg(),designBoard()),
+    restore:entry=>{
+      const design=prepareDesign(entry,app.ws);
+      if(!canReplaceDesign(design.kind))return false;
+      activateDesign({...design,name:design.name+' recovered'},newDesignId(),false);
+      return true;
+    }});
   wireChrome();
   renderRail();
   app.fitPending = true;

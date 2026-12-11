@@ -1,7 +1,7 @@
 /* Saved project records and dependency-aware study validity. */
 export const clone = value => JSON.parse(JSON.stringify(value));
 export const recordId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-export const projectKeys = ['candidates','checkpoints','transformerTests','calibrations','calibration','studies','searchResults','scenarios','requirements','searchLocks','operatingRange','transformerTolerances','operatingLinked','prototypeName'];
+export const projectKeys = ['studio','candidates','checkpoints','transformerTests','calibrations','calibration','studies','searchResults','scenarios','requirements','searchLocks','operatingRange','transformerTolerances','operatingLinked','prototypeName'];
 export const pointKeys = ['freq','driveMode','sourceVoltage','sourceR','sourceX','loadMode','loadKind','loadR','loadX','loadL','loadC','load2Mode','load2Kind','load2R','load2X','load2L','load2C','load3Mode','load3Kind','load3R','load3X','load3L','load3C','tempC','ambientTemperature','coreTemperature'];
 const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])) : value;
 export const fingerprint = value => JSON.stringify(canonical(value));

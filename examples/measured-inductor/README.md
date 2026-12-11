@@ -41,7 +41,8 @@ Run `node examples/measured-inductor/resonance.mjs` to reproduce the table.
 
 1. In the Inductor workspace, choose **Import…** and open [design.json](design.json).
 2. In **Design tools → Measurements**, import [impedance.csv](impedance.csv)
-   to overlay measured impedance magnitude on the model.
+   to compare magnitude, resistance, reactance and phase. Export the residuals
+   to check signed errors at the measured frequencies.
 3. Run `node examples/measured-inductor/compare.mjs` from the repository root
    for the real and imaginary components at every sampled frequency.
    To redraw the figure, run `python examples/measured-inductor/plot.py` with

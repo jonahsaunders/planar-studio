@@ -140,6 +140,10 @@ export function openPlacementReview(api, kind, makeReview) {
   let snapshot, review, view, fitted = false, request = 0, checking = false;
   const place = button(`Place reviewed ${kind}`, () => {
     if (!review?.ready || !review.revision || checking || review.nativeErrors) return;
+    if(snapshot.previousPlacement && snapshot.previousPlacement.editState!=='unchanged'){
+      if(!window.confirm('Replace the recorded KiCad items and discard their manual edits? Use Place a copy to preserve them.'))return;
+      review.replaceEdited=true;
+    }
     d.close();
     api.placeReviewed(review);
   });
@@ -206,6 +210,7 @@ export function openPlacementReview(api, kind, makeReview) {
       const count = review.issues.length;
       status.textContent = `${snapshot.name || 'Live KiCad board'} · ${count ? `${count} findings` : 'Supported checks passed'} · ${review.warnings.length} warnings`;
       const rows = [
+        ['Effective clearance', `${num(review.clearance, 4)} mm`],
         ['Origin (KiCad mm)', origin.join(', ')],
         ['Rotation (clockwise)', `${api.config().placementRotation || 0}°`],
         ['Destination copper layers', review.layers.filter(l => l.endsWith('.Cu')).join(', ')],
@@ -215,6 +220,18 @@ export function openPlacementReview(api, kind, makeReview) {
       if (transformer) rows.push(['Core cutouts', `${review.cutouts.results.filter(q => q.found).length}/${review.cutouts.results.length} found`]);
       if (result.rfStack) rows.push(['RF reference', `${result.rfStack.signal} to ${result.rfStack.reference} · ${num(result.rfStack.h, 4)} mm · ${result.rfStack.source}`]);
       details.replaceChildren(specTable(rows));
+      const previous = snapshot.previousPlacement;
+      if (previous?.editState === 'changed') {
+        details.append(el('strong', { role: 'alert', text:
+          `Board edits detected · ${previous.missingCount || 0} missing items. Compare the gray copper before replacing.` }));
+      } else if (previous) {
+        details.append(hint(previous.editState === 'unchanged' ? 'Recorded items match the placed revision.'
+          : 'No comparable item fingerprint. Check for manual edits before replacing.'));
+      }
+      if(previous&&previous.editState!=='unchanged'&&api.forkPlacement){
+        details.append(button('Place a copy',()=>{d.close();api.forkPlacement();}),
+          hint('Keeps the original board items. Move the new copy to clear occupied copper.'));
+      }
       if (review.replacement.removed) details.append(hint('Gray copper will be replaced, including edits to previously generated items.'));
       if (transformer) {
         details.append(el('h3', { text: 'Terminal placement' }),
@@ -246,7 +263,7 @@ export function openPlacementReview(api, kind, makeReview) {
   }
 
   function mapConductorGroups() {
-    const focused = document.activeElement?.dataset?.conductorNet;
+    const focused = document.activeElement?.getAttribute('data-conductor-net');
     mapping.replaceChildren();
     if (review.netGroups?.length) {
       const fields = el('div', { class: 'transformer-placement-pose placement-net-fields' });

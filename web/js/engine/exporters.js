@@ -126,7 +126,7 @@ export function exportKicadPcb(A, opt = {}) {
       referencePlane = { layer: art.meta.rfReferenceLayer,
         polygon: rect(extent.x0 - inset, extent.y0 - inset, extent.x1 + inset, extent.y1 + inset),
         clearance: art.meta.rfPlaneClearance || 0.2 };
-      extent = { x0: extent.x0 - inset, y0: extent.y0 - inset, x1: extent.x1 + inset, y1: extent.y1 + inset };
+      extent = { ...extent, x0: extent.x0 - inset, y0: extent.y0 - inset, x1: extent.x1 + inset, y1: extent.y1 + inset };
     }
     art = { ...art, outline: [{ layer: 'Edge.Cuts', pts: rect(extent.x0 - 1, extent.y0 - 1, extent.x1 + 1, extent.y1 + 1) }] };
   }

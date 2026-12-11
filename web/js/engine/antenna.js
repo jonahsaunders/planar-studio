@@ -98,7 +98,7 @@ function wireAntenna(c, env) {
     const left = -span / 2, right = span / 2;
     if (c.family === 'dipole') {
       for (const [s, net] of [[-1, 'RF_P'], [1, 'RF_N']]) {
-        A.tracks.push(track('F.Cu', w, run(s * gap / 2, 0, s * span / 2, 0), { net, role: 'radiator' }));
+        A.tracks.push(track('F.Cu', w, run(Number(s) * gap / 2, 0, Number(s) * span / 2, 0), { net, role: 'radiator' }));
       }
       terminal(A, -gap / 2, 0, 1, 'RF_P', w, 'Balanced +');
       terminal(A, gap / 2, 0, 2, 'RF_N', w, 'Balanced −');

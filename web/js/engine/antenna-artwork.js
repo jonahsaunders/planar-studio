@@ -54,7 +54,8 @@ export function port(art, x, y, net, name, layer = 'F.Cu') {
   art.ports.push({ x, y, net, name, layer });
 }
 
-export function terminal(art, [x, y], width, number, net, name, layer = 'F.Cu') {
+export function terminal(art, point, width, number, net, name, layer = 'F.Cu') {
+  const [x,y]=point;
   art.pads.push(pad(x, y, { w: width, number, net, role: 'terminal', layer }));
   port(art, x, y, net, name, layer);
 }

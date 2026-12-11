@@ -1,6 +1,6 @@
-export function mountModal(scrim, dialog, { initial = dialog, onClose } = {}) {
+export function mountModal(scrim, dialog, { initial = dialog, onClose = undefined } = {}) {
   const previous = document.activeElement;
-  const background = [...document.body.children].filter(node => !node.inert);
+  const background = [...document.body.children].filter(node=>node instanceof window.HTMLElement).filter(node=>!node.inert);
   document.body.append(scrim);
   initial.focus();
   background.forEach(node => { node.inert = true; });
@@ -11,7 +11,7 @@ export function mountModal(scrim, dialog, { initial = dialog, onClose } = {}) {
     onClose?.();
     scrim.remove();
     background.forEach(node => { node.inert = false; });
-    if (previous?.isConnected) previous.focus();
+    if (previous instanceof window.HTMLElement && previous.isConnected) previous.focus();
   }
 
   function onKey(event) {

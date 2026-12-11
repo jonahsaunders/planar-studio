@@ -24,7 +24,9 @@ export function evaluateOperatingPoint(input, result, frequency = input.freq) {
   const network=result.network ? {...result.network,branches,resistanceMatrix:acResistance(c,branches,result.network.sheet,frequency).matrix} : null;
   const loaded=network ? loadedBranches(c,network) : loadedTransformer(c,a.matrix||[[a.L1,a.M],[a.M,a.L2]],resistances);
   const r={...result,temperature:c.tempC,network,analysis:{...a,R1:resistances[0],R2:resistances[1],resistances,loss:loaded.copperLoss,loaded},core:result.core?{...result.core}:null};
-  if(r.core){const flux=loaded.branchCurrents.reduce((sum,I,i)=>C.add(sum,C.scale(I,r.core.AL*network.branches[i].turns)),[0,0]);r.core.Bpeak=Math.SQRT2*C.abs(flux)/(c.coreAe*1e-6);r.core.fluxUtilization=r.core.Bpeak/c.coreFluxLimit;}
+  if(r.core){
+    if(!('branchCurrents' in loaded))throw Error('Flux calculation needs a branch network.');
+    const flux=loaded.branchCurrents.reduce((sum,I,i)=>C.add(sum,C.scale(I,r.core.AL*network.branches[i].turns)),[0,0]);r.core.Bpeak=Math.SQRT2*C.abs(flux)/(c.coreAe*1e-6);r.core.fluxUtilization=r.core.Bpeak/c.coreFluxLimit;}
   finishLosses(c,r);
   return r;
 }

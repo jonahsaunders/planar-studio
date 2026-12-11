@@ -81,7 +81,7 @@ export function fieldSlice(cfg, opt = {}) {
     groups[it.phase].push({polys:transformPolys(shaped,{rotation:it.angle*180/Math.PI}),weight});
   }
   const current = cfg.current / (cfg.connection === 'parallel' ? cfg.layers : 1);
-  const z = (cfg.layers > 1 ? cfg.boardT / 2 : 0) + height;
+  const z = Math.max(...polys.map(path=>path[0][2])) + height;
   const maps = groups.map(group => {
     const parts=group.map(g=>({F:toFilaments(g.polys,0.35,Math.max(256,Math.floor(8000/Math.max(1,group.length)))),weight:g.weight}));
     const values=[];

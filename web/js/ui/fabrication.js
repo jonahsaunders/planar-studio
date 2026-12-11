@@ -1,5 +1,5 @@
 import { el } from './controls.js';
-import { captureFabricationStack, fabricationDefaults, fabricationFields, validateFabrication } from '../engine/fabrication.js';
+import { captureFabricationStack, fabricationDefaults, fabricationFields, fabricationTemplates, supplierProfiles, validateFabrication } from '../engine/fabrication.js';
 import { OZ_MM } from '../engine/coil.js';
 import { api as bridge, state } from '../bridge.js';
 
@@ -7,6 +7,19 @@ export function fabricationEditor(current, apply) {
   const root = el('div', { class: 'tools-mask' });
   const status = el('p', { class: 'hint', role: 'status', text: 'Reading saved profiles…' });
   const picker = el('select', { 'aria-label': 'Saved fabrication profile' });
+  const starts=[...fabricationTemplates,...supplierProfiles];
+  let sourceInfo={};
+  const templates = el('select', { 'aria-label': 'Starting stack' },
+    el('option',{value:'',text:'Choose an example…'}),
+    starts.map((t,i)=>el('option',{value:i,text:t.name+' · v'+t.templateVersion})));
+  let templateVersion = null;
+  templates.addEventListener('change',()=>{
+    if (!templates.value) return;
+    picker.value='';
+    load(starts[Number(templates.value)]);
+    templates.value='';
+    status.textContent=(sourceInfo.scope||'')+' Editable nominal stack. Confirm limits with your manufacturer. For RF, select the reference layer under Substrate.';
+  });
   const name = el('input', { type: 'text', class: 'textin', 'aria-label': 'Fabrication profile name', maxlength: 100 });
   const form = el('div', { class: 'tools-form' });
   const inputs = {};
@@ -49,11 +62,13 @@ export function fabricationEditor(current, apply) {
   });
   function draft() {
     return validateFabrication({
-      id: picker.value || globalThis.crypto.randomUUID(), name: name.value.trim(), stack,
+      ...sourceInfo, id: picker.value || globalThis.crypto.randomUUID(), name: name.value.trim(), stack, templateVersion,
       ...Object.fromEntries(Object.entries(inputs).map(([key, input]) => [key, input.valueAsNumber])),
     });
   }
   function load(profile) {
+    sourceInfo=profile?.supplier?{source:profile.source,supplier:profile.supplier,scope:profile.scope,reviewed:profile.reviewed}:{};
+    templateVersion = profile?.templateVersion ?? null;
     name.value = profile?.name || '';
     for (const [key, input] of Object.entries(inputs)) input.value = profile?.[key] ?? fabricationDefaults[key];
     stack = profile?.stack || null;
@@ -95,7 +110,7 @@ export function fabricationEditor(current, apply) {
   save.disabled = true;
   load(current);
   options(current?.id);
-  root.append(el('label', {}, 'Saved profiles', picker),
+  root.append(el('label', {}, 'Saved profiles', picker), el('label', {}, 'Example stacks', templates),
     el('label', { class: 'tools-field' }, 'Profile name', name),
     el('div', { class: 'winding-actions' }, capture, clearStack), stackStatus,
     form, el('div', { class: 'winding-actions' }, save, use, detach), status);

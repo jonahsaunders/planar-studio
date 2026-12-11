@@ -1,6 +1,7 @@
 // UTF-8 store-only ZIP: portable handoffs without a compression dependency.
 export function zipTextFiles(files) {
   const encoder=new TextEncoder(),parts=[],central=[];let offset=0;
+  /** @returns {[Uint8Array,DataView]} */
   const header=n=>{const a=new Uint8Array(n);return [a,new DataView(a.buffer)];};
   for(const [name,text] of Object.entries(files)){
     const path=encoder.encode(name.replace(/[\\/]/g,'_')),data=encoder.encode(text);
