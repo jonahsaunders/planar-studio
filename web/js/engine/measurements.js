@@ -1,7 +1,9 @@
+// Generated from types/measurements.ts by npm run emit:types.
 /* Local measurement import. Frequency is always Hz; phase is degrees on input.
    Touchstone 1.x S1P/S2P, RI/MA/DB, including wrapped records. No extrapolation. */
-const units = { hz: 1, khz: 1e3, mhz: 1e6, ghz: 1e9 };
-const complex = (a, b, format) => {
+
+const units                       = { hz: 1, khz: 1e3, mhz: 1e6, ghz: 1e9 };
+const complex = (a, b, format)                 => {
   if (format === 'ri') return [a, b];
   const mag = format === 'db' ? 10 ** (a / 20) : a;
   return [mag * Math.cos(b * Math.PI / 180), mag * Math.sin(b * Math.PI / 180)];
@@ -14,7 +16,7 @@ export function parseMeasurement(text, name = 'measurement.csv') {
     ? parseTouchstone(text, name) : parseCSV(text, name);
 }
 
-function finish(name, rows, extra = {}) {
+function finish                  (name, rows, extra) {
   if (rows.length < 2) throw new Error('At least two measurement points are required.');
   rows.sort((a, b) => a.f - b.f);
   for (let i = 0; i < rows.length; i++) {
@@ -26,7 +28,7 @@ function finish(name, rows, extra = {}) {
 
 export function parseTouchstone(text, name = 'measurement.s2p') {
   let unit = 1e9, format = 'ma', z0 = 50, n = /\.s1p$/i.test(name) ? 1 : 2;
-  const data = [];
+  const data          = [];
   for (let raw of text.split(/\r?\n/)) {
     const line = raw.split('!')[0].trim();
     if (!line) continue;
@@ -46,10 +48,10 @@ export function parseTouchstone(text, name = 'measurement.s2p') {
   }
   const width = 1 + 2 * n * n;
   if (data.length % width) throw new Error(`Incomplete ${n}-port record. Noise blocks are not supported.`);
-  const rows = [];
+  const rows          = [];
   for (let i = 0; i < data.length; i += width) {
     const s11 = complex(data[i + 1], data[i + 2], format);
-    const row = { f: data[i] * unit, s11db: db(s11) };
+    const row        = { f: data[i] * unit, s11db: db(s11) };
     if (n === 2) row.s21db = db(complex(data[i + 3], data[i + 4], format));
     const [re, im] = s11, den = (1 - re) ** 2 + im ** 2;
     if (den > 1e-24) {
@@ -72,15 +74,15 @@ export function parseCSV(text, name = 'measurement.csv') {
   if (fi < 0) throw new Error('CSV needs a Frequency (Hz/kHz/MHz/GHz) column.');
   const mult = units[(h[fi].match(/(ghz|mhz|khz|hz)$/) || [])[1]] || 1;
   const aliases = { s21db: ['s21db', 's21_db'], s11db: ['s11db', 's11_db'], Z: ['z', 'zohm', 'zohms', 'zmag', 'zmagohm', 'impedanceohm'], zRe: ['r', 'rohm', 'real', 're', 'zre', 'zreohm'], zIm: ['x', 'xohm', 'imag', 'im', 'zim', 'zimohm'] };
-  const cols = Object.entries(aliases).map(([key, names]) => [key, h.findIndex((s) => names.includes(s))]).filter(([, i]) => i >= 0);
+  const cols = Object.entries(aliases).map(([key, names])                 => [key, h.findIndex((s) => names.includes(s))]).filter(([, i]) => i >= 0);
   if (!cols.length) throw new Error('CSV needs S21 (dB), S11 (dB), Z (ohm), or R and X columns.');
   const rows = lines.map((line, index) => {
     const t = split(line);
     if (t.length !== h.length || t.some((v) => !v.length)) throw new Error(`Missing cell on CSV row ${index + 2}.`);
-    const row = { f: Number(t[fi]) * mult };
+    const row        = { f: Number(t[fi]) * mult };
     for (const [key, i] of cols) row[key] = Number(t[i]);
     if (row.zRe != null && row.zIm != null) row.Z = Math.hypot(row.zRe, row.zIm);
-    if (row.Z < 0) throw new Error('Impedance magnitude cannot be negative.');
+    if (row.Z!=null && row.Z < 0) throw new Error('Impedance magnitude cannot be negative.');
     return row;
   });
   return finish(name, rows, { format: 'csv' });
@@ -96,6 +98,6 @@ export function interpolate(xs, ys, x) {
 }
 
 export function measurementValues(measurement, metric, frequencies) {
-  const xs = measurement.rows.map((r) => r.f), ys = measurement.rows.map((r) => r[metric]);
+  const xs = measurement.rows.map((r) => r.f), ys = measurement.rows.map((r) => r[metric]??NaN);
   return frequencies.map((f) => interpolate(xs, ys, f));
 }

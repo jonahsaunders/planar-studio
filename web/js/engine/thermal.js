@@ -1,12 +1,9 @@
-// @ts-check
+// Generated from types/thermal.ts by npm run emit:types.
+
 // Steady state of an isolated, uniform square plate with insulated edges.
 // For each square cell solve k*t*sum(T_i - T_neighbor) + h*area*T_i = P_i.
 // T is rise over ambient. The orthonormal cosine basis diagonalizes the
 // discrete no-flux operator. The constant mode carries total energy.
-/**
- * @param {Pick<import('../../../types/engineering').Grid,'n'|'stepMm'|'watts'>} grid
- * @param {{thicknessMm:number, conductivity:number, cooling:number}} conditions
- */
 export function plateRise(grid,conditions) {
   const {n,stepMm,watts}=grid;
   const {thicknessMm,conductivity,cooling}=conditions;
