@@ -1,3 +1,4 @@
+import { guidedSearch } from './engine/guided.js';
 import { optimizeCoil, toleranceStudy, fitMeasurement, tuneToMask } from './engine/studies.js';
 import { coupledCoils, fieldSlice, rotorDesign } from './engine/magnetics.js';
 import { parseBoard, checkPlacement } from './engine/boardcheck.js';
@@ -26,6 +27,7 @@ self.onmessage = ({ data: { task, args } }) => {
       transformerPrototypes: () => comparePrototypes(args.tests),
       transformerScenarios: () => assessConditions(args.cfg,buildTransformer(args.cfg,args.env),args.env),
       transformerRepairs: () => transformerRepairs(args.cfg,args.env,progress),
+      guided: () => guidedSearch(args.kind, args.cfg, args.settings, args.env, progress),
       optimize: () => optimizeCoil(args.cfg, args.opt, progress),
       tolerance: () => toleranceStudy(args.kind, args.cfg, args.opt, progress),
       fit: () => fitMeasurement(args.kind, args.cfg, args.data, args.opt, progress),

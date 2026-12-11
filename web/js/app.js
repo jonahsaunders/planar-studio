@@ -12,6 +12,7 @@
    they are approximations.
    ========================================================================= */
 
+import { workflow } from './ui/workflow.js';
 import { designFile, portableConfig, readDesign } from './engine/design-file.js';
 import * as bridge from './bridge.js';
 import { Panel, el, icon, ICONS, tile, specTable, noteList, num } from './ui/controls.js';
@@ -308,7 +309,9 @@ function reconcile(key, value) {
     || motorLayoutChanged) app.fitPending = true;
 }
 
+let stopWorkflow;
 function renderRail() {
+  stopWorkflow?.();
   api.reviewHost?.dispose?.();api.reviewHost=null;api.overviewHost=null;
   document.getElementById('transformer-page')?.remove();
   $('app').dataset.workspace=app.ws;
@@ -353,6 +356,12 @@ function renderRail() {
     ],
   });
   current().finishRail?.(app.panel,api);
+  stopWorkflow = workflow(app.panel,{
+    kind:app.ws, ws:current(), id:api.designId, name:api.designName, config:cfg, env:environment, modal, toast,
+    solve:()=>current().compute(cfg(),environment()), history, undo:api.undo, redo:api.redo,
+    apply:patch=>api.applyDesign(patch,'Apply candidate'), windings:()=>{transformerStep='windings';},
+    exportFiles:openExport, place:api.reviewPlacement, canPlace:()=>bridge.state.hasBoard,
+  });
   app.panel.sync();
 }
 
@@ -683,7 +692,7 @@ function openExport() {
   const { close } = modal('Export', grid, [{ label: 'Close', onClick: () => close() }]);
 }
 
-function modal(title, body, buttons) {
+function modal(title, body, buttons, onClose) {
   const scrim = el('div', { class: 'scrim' });
   const footer = el('footer');
   const heading = el('h2', { text: title, tabindex: -1 });
@@ -695,7 +704,7 @@ function modal(title, body, buttons) {
     footer.append(el('button', { type:'button',class: `btn ${b.variant || ''}`, text: b.label, onClick: () => b.onClick(close) }));
   }
   scrim.append(box);
-  const close = mountModal(scrim, box, { initial: heading });
+  const close = mountModal(scrim, box, { initial: heading, onClose });
   scrim.addEventListener('pointerdown', (e) => { if (e.target === scrim) close(); });
   return { close, box };
 }

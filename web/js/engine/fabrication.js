@@ -18,6 +18,21 @@ export const fabricationFields = [
 
 export const fabricationDefaults = Object.fromEntries(fabricationFields.map(([key, , , , , value]) => [key, value]));
 
+// Illustrative dimensions for exploration. No vendor, DFM or impedance guarantee.
+export const fabricationTemplates = [
+  ['2 layers · general purpose', 1.6, [0.0175,1.5825],0.15,0.3],
+  ['4 layers · adjacent reference', 1.6, [0.0175,0.244,1.356,1.5825],0.125,0.25],
+  ['6 layers · fine trace', 1.6, [0.0175,0.194,0.56,1.04,1.406,1.5825],0.1,0.2],
+].map(([name,boardT,centers,minimum,minDrill])=>{
+  const layers=centers.length, names=layerNames(layers);
+  const stack=centers.map((centerHeightMm,i)=>({
+    name:names[i],centerHeightMm,thicknessMm:i===0||i===layers-1?0.035:0.018,
+  }));
+  return { ...fabricationDefaults, name, boardT, layers, stack, templateVersion:1,
+    minDrill, minGap:minimum, minTrace:minimum, copperOz:0.035/OZ_MM,
+    rfHeight:Number((centers[1]-0.035-stack[1].thicknessMm/2).toFixed(6)) };
+});
+
 export function captureFabricationStack(board) {
   const names = layerNames(board?.copperLayers?.length || 2);
   const stack = board?.copperLayers;

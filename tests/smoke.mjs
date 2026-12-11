@@ -131,6 +131,25 @@ async function main() {
       record(`filter band "${band}"`, !/NaN|failed/.test(s), s.trim().slice(0, 56));
     }
 
+    // ---- guided workflow and session comparison -------------------------
+    await page.click('.tab[data-ws="inductor"]');
+    await page.click('.shape[data-value="circle"]');
+    await setRange(page, 'Copper layers', 2);
+    const flow = page.locator('.workflow');
+    await flow.getByText('Basic',{exact:true}).click();
+    await flow.getByText(/Generate candidates/).click();
+    await flow.getByText('Overlay',{exact:true}).first().click({timeout:30000});
+    const compare = page.getByRole('dialog',{name:'Compare revisions'});
+    record('candidate overlay', await compare.locator('canvas').isVisible());
+    await compare.getByText('Apply candidate').click();
+    await page.waitForFunction(()=>document.querySelector('.workflow [aria-pressed=true]').textContent==='Advanced');
+    await flow.getByText('Undo',{exact:true}).click();
+    await flow.getByText('Redo',{exact:true}).click();
+    await flow.getByText('Compare',{exact:true}).click();
+    record('session comparison', await compare.locator('tr.delta').count()>0);
+    await page.keyboard.press('Escape');
+    await flow.getByText('Undo',{exact:true}).click();
+
     // ---- exports ------------------------------------------------------
     await page.click('.tab[data-ws="inductor"]');
     await page.locator('.shape[data-value="circle"]').click();

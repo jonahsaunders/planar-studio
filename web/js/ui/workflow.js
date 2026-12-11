@@ -1,0 +1,177 @@
+import { el, num, noteList } from './controls.js';
+import { boundsCopper, artwork } from '../engine/artwork.js';
+import { requirements } from '../engine/guided.js';
+import { fabricationFindings } from '../engine/fabrication.js';
+import { Viewport } from './canvas.js';
+
+const pins = new Map(), drafts = new Map(), modes = new Set();
+const action = (text, onClick, primary = false) =>
+  el('button', { type:'button', class:'btn small' + (primary ? ' primary' : ''), text, onClick });
+const note = text => el('p', { class:'hint', text });
+
+function capture(host) {
+  const r = host.solve();
+  const box = boundsCopper(r.art);
+  return {
+    name:host.name(), art:r.art,
+    values: new Map([
+      ['Copper span', `${num(box.w,2)} × ${num(box.h,2)} mm`],
+      ['Vias / pads', `${r.art.vias.length} / ${r.art.pads.length}`],
+      ['Copper layers', [...new Set([...r.art.tracks,...r.art.pads].map(t=>t.layer))].join(', ')],
+      ...host.ws.tiles(host.config(),r).map(t=>[t.k,[t.v,t.u].filter(Boolean).join(' ')]),
+    ]),
+  };
+}
+
+function compare(host, before, after, apply) {
+  const colors = [['Pinned','#4c9aff'],['New','#f09b52']];
+  const canvas = el('canvas', { class:'revision-canvas', 'aria-label':'Copper overlay at a shared origin' });
+  const table = el('table', {class:'revision-table'},
+    el('thead',{},el('tr',{},['Quantity',before.name,after.name].map(text=>el('th',{text})))));
+  for (const key of new Set([...before.values.keys(),...after.values.keys()])) {
+    const a = before.values.get(key) ?? '—', b = after.values.get(key) ?? '—';
+    table.append(el('tr',{class:a===b?'':'delta'},el('th',{text:key}),el('td',{text:a}),el('td',{text:b})));
+  }
+  const over = artwork();
+  for (const [index,snapshot] of [before,after].entries()) {
+    for (const key of ['tracks','arcs','pads','vias']) {
+      for (const item of snapshot.art[key]) over[key].push({...item,layer:colors[index][0]});
+    }
+  }
+  let view;
+  const legend = el('div',{class:'workflow-row'});
+  for (const [i,[layer]] of colors.entries()) {
+    const check = el('input',{type:'checkbox',checked:true});
+    check.addEventListener('change',()=> {
+      const visible = [...legend.querySelectorAll('input')].map(x=>x.checked);
+      const shown = {...over};
+      for (const key of ['tracks','arcs','pads','vias'])
+        shown[key] = over[key].filter(item=>visible[item.layer === 'Pinned' ? 0 : 1]);
+      view.setArtwork(shown,colors);
+    });
+    legend.append(el('label',{class:i?'after':'before'},check,layer));
+  }
+  const buttons = [{label:'Close',onClick:close=>close()}];
+  if (apply) buttons.push({label:'Apply candidate',variant:'primary',onClick:close=>{close();apply();}});
+  const {box} = host.modal('Compare revisions',el('div',{},legend,canvas,table),buttons,()=>view?.destroy());
+  box.classList.add('revision-modal');
+  view = new Viewport(canvas);
+  view.setArtwork(over,colors);
+  view.fit(boundsCopper(over));
+}
+
+export function workflow(panel, host) {
+  const {kind} = host;
+  const node = el('section',{class:'workflow', 'aria-label':'Design workflow'});
+  const settings = el('div',{class:'workflow-inputs'});
+  const status = el('div',{class:'hint',role:'status'});
+  const cards = el('div',{class:'workflow-options'});
+  let job;
+  const stop = () => { job?.terminate(); job = null; };
+  const dirty = () => { stop(); cards.replaceChildren(); status.textContent = ''; };
+  const basic = action('Basic',()=>change(true)), advanced = action('Advanced',()=>change(false));
+  const undo = action('Undo',host.undo), redo = action('Redo',host.redo);
+  const pin = action('Pin revision',()=>{
+    try { pins.set(kind,capture(host)); diff.disabled=false; host.toast('Pinned the current design for comparison in this session.','info'); }
+    catch (e) { host.toast(e.message,'warn'); }
+  });
+  const diff = action('Compare',()=>{
+    try { compare(host,pins.get(kind),capture(host)); } catch (e) { host.toast(e.message,'warn'); }
+  });
+  diff.disabled = !pins.has(kind);
+  const inputs = new Map();
+  function change(simple) {
+    dirty();
+    if (simple) modes.add(kind); else modes.delete(kind);
+    panel.host.dataset.mode = simple?'basic':'advanced';
+    basic.setAttribute('aria-pressed',String(simple));
+    advanced.setAttribute('aria-pressed',String(!simple));
+    settings.hidden = !simple;
+    if (!simple) return;
+    const c = host.config(), specs = requirements(kind,c);
+    settings.replaceChildren(); inputs.clear();
+    if (!specs.length) {
+      settings.append(note('Use Advanced for this construction. Its dedicated controls and design tools retain the current layout.'));
+      return;
+    }
+    const saved = drafts.get(host.id()) || {};
+    settings.append(el('h3',{text:'1 · Requirements'}));
+    for (const [key,label,initial] of specs) {
+      const input=el('input',{type:'number',step:'any',min:0,value:saved[key] ?? initial,'aria-label':label});
+      inputs.set(key,input);
+      input.addEventListener('input',()=>{dirty();saved[key]=input.value;drafts.set(host.id(),saved);});
+      settings.append(el('label',{class:'tools-field'},label,input));
+    }
+    settings.append(action('2 · Generate candidates',generate,true),status,cards);
+  }
+  const apply = candidate => {
+    pins.set(kind,capture(host));
+    change(false);
+    if (kind==='transformer') host.windings();
+    host.apply(candidate.patch);
+    host.toast('Candidate applied. Refine the design or compare it with the pinned original.','info');
+  };
+  function generate() {
+    dirty();
+    const config = host.config(), env=host.env();
+    const signature = JSON.stringify([config,env.board?.copperLayers]);
+    const settings = Object.fromEntries([...inputs].map(([k,v])=>[k,v.valueAsNumber]));
+    const worker = job = new Worker(new URL('../study-worker.js',import.meta.url),{type:'module'});
+    status.textContent = 'Evaluating candidates…';
+    cards.append(action('Cancel search',dirty));
+    worker.onerror = () => { if (worker===job) {dirty(); status.textContent = 'The design worker could not start.';} };
+    worker.onmessage = ({data}) => {
+      if (worker!==job || data.progress) return;
+      dirty();
+      if (data.error) { status.textContent=data.error; return; }
+      const {candidates,rejected} = data.result;
+      status.textContent = candidates.length
+        ? '3 · Compare. Stars mark options without a better alternative across target error, cost and area.'
+        : 'No candidate fits. '+rejected.join(' ');
+      if (kind==='motor') cards.append(note('Imposed peak current. Check the requested speed and voltage in Motor sizing before building.'));
+      const valid = () => {
+        if (JSON.stringify([host.config(),host.env().board?.copperLayers]) === signature) return true;
+        dirty(); status.textContent='Design or stack changed. Generate again.'; return false;
+      };
+      for (const [index,p] of candidates.entries()) {
+        const measure = p.filterLoss ? `IL ${num(p.error,2)} dB` : `Error ${num(100*p.error,2)}%`;
+        const metric = num(p.filterLoss ? -p.cost : p.cost,4);
+        const choose = () => { if (valid()) apply(p); };
+        cards.append(el('article',{},
+          el('strong',{text:`${p.pareto?'★ ':''}Option ${index+1} · ${measure}`}),
+          note(p.description),note(`${p.label} ${metric} · ${num(p.width,1)} × ${num(p.height,1)} mm · ${p.primitives} items`),
+          action('Overlay',()=>{
+            if (!valid()) return;
+            try {
+              const preview={...host,config:()=>({...config,...p.patch}),name:()=>'Option '+(index+1),solve:()=>host.ws.compute({...config,...p.patch},env)};
+              compare(host,capture(host),capture(preview),choose);
+            } catch(e) { status.textContent=e.message; }
+          }), action('Apply & refine',choose)));
+      }
+    };
+    worker.postMessage({task:'guided',args:{kind,cfg:config,settings,env}});
+  }
+  function verify() {
+    try {
+      const r = host.solve(), c=host.config();
+      const notes = [...host.ws.notes(c,r), ...fabricationFindings(r.art,c.fabricationProfile).map(text=>({level:'warn',text}))];
+      const reason=r.art.meta.routingError || r.art.meta.placementError;
+      if (reason) notes.unshift({level:'error',text:reason});
+      const body = el('div',{},el('strong',{text:host.ws.status(c,r).summary}),
+        note('Review model limits and fabrication constraints. Placement checks the destination separately. Run final DRC in KiCad.'),
+        noteList(notes));
+      const buttons=[{label:'Close',onClick:close=>close()},
+        {label:'Export files',onClick:close=>{close();host.exportFiles();}}];
+      if (host.canPlace() && !reason) buttons.push({label:'Review placement',variant:'primary',onClick:close=>{close();host.place();}});
+      host.modal('Verify design',body,buttons);
+    } catch(e) {host.toast(e.message,'warn');}
+  }
+  node.append(el('div',{class:'workflow-row'},basic,advanced,...(kind==='transformer'?[]:[undo,redo])),
+    settings,el('div',{class:'workflow-row'},pin,diff,action('Verify',verify)));
+  panel.host.prepend(node);
+  change(modes.has(kind));
+  panel.fields.set('_workflow',{node,set(){
+    undo.disabled=!host.history().past.length;redo.disabled=!host.history().future.length;
+  }});
+  return stop;
+}
