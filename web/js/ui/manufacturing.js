@@ -86,7 +86,7 @@ export function manufacturing(host){
     }
   };
   render();search.oninput=render;
-  body.append(detail('Process and material library',search,hint('Core presets apply in Transformer. Supplier examples use conservative illustrative limits. Check the ordered service, foil, mask and annular rings.'),library));
+  body.append(detail('Process and material library',search,hint('Core presets apply in Transformer. Supplier line and space limits use an illustrative stack. Check the ordered service, foil, mask and annular rings.'),library));
 
   const report=section();
   function inspect(text,filename,snapshot){
@@ -105,8 +105,8 @@ export function manufacturing(host){
       report.replaceChildren(heading(filename),hint(s.components+' footprints with pads · '+s.holes+' holes · '+s.zones+' copper fills · '+s.keepouts+' keepouts'),
         ...s.warnings.map(hint),detail('Routed copper by net',hint('Sum of individual track resistances at 20 °C using design copper weight. Excludes vias, branching and planes.'),
           specTable(s.nets.slice(0,150).map(q=>[q.name,num(q.mm,2)+' mm · '+num(1000*q.ohm,3)+' mΩ']))));
-      if(kind==='inductor')report.append(act('Route around board obstacles',()=>{
-        const src=boardObstacleSource(text,filename,excluded);
+      if(kind==='inductor')report.append(hint('Routing reserves pad bounds, vias, routed tracks, drills, cutouts and keepouts across layers. Inspect zone fills and component bodies separately.'),act('Route around board obstacles',()=>{
+        const src=boardObstacleSource(text,filename,excluded,true);
         if(src.islands.length!==1)throw Error('Choose the board island in Design around obstacles.');
         const patch=boardObstaclePatch(src,0,true,src.keepouts.map((_,i)=>i));
         const test=ws.compute({...c,...patch},{board});

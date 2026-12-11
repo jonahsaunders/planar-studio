@@ -36,3 +36,10 @@ const next=restore(first,{...initial,viaDrill:1.2,traceW:.1});
 assert.equal(next.traceW,c.traceW);
 assert.equal(next.viaDrill,undefined);
 assert.equal(next.studio.results.length,1);
+
+import {boardObstacleSource,boardObstaclePatch} from '../web/js/engine/board-obstacles.js';
+const routed=boardObstacleSource('(kicad_pcb (gr_rect (start 0 0)(end 100 100)(layer "Edge.Cuts")) (segment (start 35 45)(end 50 45)(width 1)(layer "F.Cu")) (via (at 50 45)(size 2)(drill .7)(layers "F.Cu" "B.Cu")))', 'in.kicad_pcb',[],true);
+const reserved=boardObstaclePatch(routed,0,true,[0,1]).obstacleBoard.keepouts;
+assert.equal(reserved.length,2);
+assert.deepEqual(reserved[0].polygon[0],[-15.5,4.5]);
+assert.deepEqual(reserved[1].polygon[2],[1,6]);

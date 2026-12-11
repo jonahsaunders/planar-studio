@@ -177,7 +177,7 @@ export function guidedSearch(kind, config, settings, env = {}, progress = () => 
       for(const k of locks)if(tunable[kind].includes(k))patch[k]=base[k];
       if(locks.includes('dOuter'))patch.dInner=base.dInner;
       const key = JSON.stringify(patch);
-      if (seen.has(key)) continue;
+      if (seen.has(key)) {progress({done:index+1,total});continue;}
       seen.add(key);
       const c = {...config,...patch}, ws = workspaces[kind], r = ws.compute(c,env);
       const issue = r.art.meta.routingError || r.art.meta.placementError ||
@@ -194,7 +194,7 @@ export function guidedSearch(kind, config, settings, env = {}, progress = () => 
       let yieldResult;
       if(kind==='inductor' && options.objective==='yield'){
         const f=c.fabricationProfile||{};
-        const mc=toleranceStudy(kind,c,{samples:Math.min(options.samples||12,60),seed:42,targetL:target*1e-6,errorPct:options.maxError||5,minQ:1,
+        const mc=toleranceStudy(kind,c,{samples:Math.min(options.samples||12,60),correlation:c.tools?.tolerance?.correlation||0,seed:42,targetL:target*1e-6,errorPct:options.maxError||5,minQ:1,
           ranges:{etch:f.etch??.025,thickness:f.thickness??5,copper:f.copper??10,er:f.er??5}});
         yieldResult={yield:mc.yield,interval:mc.interval};
       }
