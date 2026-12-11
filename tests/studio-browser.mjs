@@ -67,8 +67,13 @@ try{
   await p.click('#simulation');
   await p.getByText('Run impedance sweep',{exact:true}).click();
   await p.getByText('Keep with design',{exact:true}).waitFor();
+  assert.ok(await p.locator('.strip-profile span').count()>=10);
   await p.getByRole('button',{name:'Done',exact:true}).click();
   await p.click('#review');
+  await p.getByText('Board copper and placement',{exact:true}).click();
+  await p.getByLabel('Import board',{exact:true}).setInputFiles({name:'board.kicad_pcb',mimeType:'text/plain',buffer:Buffer.from('(kicad_pcb (layers (0 "F.Cu" signal)(31 "B.Cu" signal)) (gr_rect (start 0 0) (end 60 60) (layer "Edge.Cuts")))')});
+  await p.getByText('Alternative placement origins',{exact:true}).waitFor();
+  await p.getByText('Board copper and placement',{exact:true}).click();
   await p.getByText('Engineering PDF',{exact:true}).click();
   await p.waitForFunction(()=>Array.from(document.querySelectorAll('.studio-modal [role=status]')).some(n=>n.textContent));
   const saveMessage=await p.locator('.studio-modal [role=status]').last().textContent();

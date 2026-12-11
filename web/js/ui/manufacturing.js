@@ -32,6 +32,8 @@ export function manufacturing(host){
   const design=()=>designFile(kind,name,c,board,state.version,ws.status(c,r).summary,ws.spec(c,r));
   const notes=()=>[...ws.spec(c,r).flatMap(s=>s?.rows?[s.title,...s.rows.filter(Boolean).map(([a,b])=>a+'     '+b)]:[]),
     ...ws.notes(c,r).map(q=>q.text),...requirementStatus(kind,c,r).map(([ok,t])=>(ok?'Met   ':'Check   ')+t),
+    'Process   '+(c.fabricationProfile?.name||'Unspecified'),
+    ...(c.fabricationProfile?.source?[c.fabricationProfile.scope,c.fabricationProfile.source]:[]),
     'DRC   '+(drc?drc.errors+' errors of '+drc.total+' findings on standalone copy':'Pending'),
     'Schematic   '+(c.studio?.symbol?.reference||'Unlinked'),
     ...(c.studio?.results||[]).map(q=>q.solver+'     '+q.revision+'     '+q.date)];
@@ -71,16 +73,16 @@ export function manufacturing(host){
   exports.open=true;body.append(exports);
   const library=section(),search=el('input',{type:'search',class:'textin',placeholder:'Search stacks, materials and cores','aria-label':'Find fabrication or core'});
   const catalog=[
-    ...[...fabricationTemplates,...supplierProfiles].map(profile=>[profile.name,()=>fabricationPatch(c,kind,profile),profile.source||'Illustrative physical stack']),
+    ...[...fabricationTemplates,...supplierProfiles].map(profile=>[profile.name,()=>fabricationPatch(c,kind,profile),profile.source||'Illustrative physical stack',false,profile.scope]),
     ...Object.entries(CORE_CATALOG).map(([id,k])=>[k.name,()=>({...corePresetPatch(id),family:'ferrite'}),k.source,true]),
     ...Object.entries(CORE_MATERIALS).filter(([,v])=>v.muR).map(([id,k])=>[k.name,()=>({coreMaterial:id,coreMuR:k.muR,corePreset:'custom'}),'Nominal initial permeability',true]),
   ];
   const render=()=>{
     library.replaceChildren();
-    for(const [label,patch,source,transformer] of catalog.filter(([a])=>a.toLowerCase().includes(search.value.toLowerCase()))){
+    for(const [label,patch,source,transformer,scope] of catalog.filter(([a])=>a.toLowerCase().includes(search.value.toLowerCase()))){
       const select=act(label,()=>{const p=patch();close();host.apply(p);});
       if(transformer&&kind!=='transformer'){select.disabled=true;select.title='Apply in Transformer';}
-      library.append(row(select,/^https:\/\//.test(source)?el('a',{href:source,target:'_blank',rel:'noopener noreferrer',text:'Supplier capabilities'}):hint(source)));
+      library.append(row(select,/^https:\/\//.test(source)?el('a',{href:source,target:'_blank',rel:'noopener noreferrer',text:'Supplier capabilities'}):hint(source),scope?hint(scope):null));
     }
   };
   render();search.oninput=render;

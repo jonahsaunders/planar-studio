@@ -37,6 +37,13 @@ export function desktop(host) {
     }};
     root.append(grip);
   }
+  const tabs=[...document.querySelectorAll('.topbar [role=tab]')];
+  for(const [i,b] of tabs.entries())b.addEventListener('keydown',e=>{
+    const offset={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}[e.key];
+    if(offset==null||e.metaKey||e.altKey||e.ctrlKey)return;
+    e.preventDefault();
+    const next=tabs[(offset+tabs.length)%tabs.length];next.click();next.focus();
+  });
   function palette(){
     const input=el('input',{type:'search',class:'textin',placeholder:'Search workspaces and commands','aria-label':'Search commands'}),list=el('div',{class:'command-results'});
     const actions=[
@@ -71,6 +78,7 @@ export function desktop(host) {
     workspace(){
       const id=host.kind();
       picker.value=instruments[id]?id:'';
+      for(const [i,b] of tabs.entries())b.tabIndex=(b.dataset.ws===id||(!i&&instruments[id]))?0:-1;
       picker.classList.toggle('selected',!!instruments[id]);
       for(const b of views.children){
         b.disabled=(b.textContent==='Thermal'||b.textContent==='Fields')&&!['inductor','wireless','heater'].includes(id);

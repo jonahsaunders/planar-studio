@@ -1,3 +1,5 @@
+import {transformerMode} from './transformer-config.js';
+import {CORE_CATALOG} from './transformer-cores.js';
 import { boundsCopper } from './artwork.js';
 import { OZ_MM, toFilaments } from './coil.js';
 import { fieldAt } from './magnetics.js';
@@ -8,10 +10,10 @@ import { plateRise } from './thermal.js';
 export const geometryVersion=1;
 export function geometry(c,r,board) {
   const a=r.art,b=boundsCopper(a);
-  const names=[...new Set(['F.Cu',...(a.meta.boardLayers||[]),...a.tracks.map(t=>t.layer),...a.pads.map(p=>p.layer),'B.Cu'])];
+  const names=[...new Set(['F.Cu',...a.arcs.map(q=>q.layer),...(a.meta.boardLayers||[]),...a.tracks.map(t=>t.layer),...a.pads.map(p=>p.layer),'B.Cu'])];
   const rank=n=>n==='F.Cu'?0:n==='B.Cu'?99:parseInt(n.slice(2),10);
   names.sort((a,b)=>rank(a)-rank(b));
-  const t=(c.copperOz||1)*OZ_MM, thickness=c.boardT||1.6;
+  const t=c.subT&&a.meta.kind==='filter'?c.subT:(c.copperOz||1)*OZ_MM, thickness=c.boardT||1.6;
   const stack=board?.copperLayers||[];
   const layers=names.map((name,i)=>{
     const physical=stack.find(l=>l.name===name);
@@ -21,7 +23,8 @@ export function geometry(c,r,board) {
   });
   const layer=name=>layers.find(l=>l.name===name)||layers[0];
   const tracks=[...a.tracks,...a.arcs.map(arc=>({...arc,pts:arcPath(arc)}))];
-  return {version:geometryVersion,bounds:b,layers,thickness,tracks:tracks.map(q=>({...q,...layer(q.layer)})),
+  const assembly=r.receiver?{x:c.offset,z:c.separation,receiver:geometry(c,{art:r.receiver},board)}:undefined;
+  return {version:geometryVersion,assembly,bounds:b,layers,thickness,tracks:tracks.map(q=>({...q,...layer(q.layer)})),
     vias:a.vias,pads:a.pads.map(q=>({...q,...layer(q.layer)})),outline:a.outline};
 }
 
@@ -38,6 +41,18 @@ function arcPath({start:a,mid:m,end:b}) {
 
 // Triangles carry object space position, lit RGB, trace distance and rotor membership.
 export function mesh(g,c,kind) {
+  if(g.assembly){
+    const {receiver,x,z}=g.assembly,a=mesh({...g,assembly:null},c,'tx'),b=mesh(receiver,c,'rx');
+    for(let k=0;k<b.vertices.length;k+=8){b.vertices[k]+=x;b.vertices[k+2]+=z;}
+    const vertices=new Float32Array(a.vertices.length+b.vertices.length);
+    const first=a.solids*8,second=b.solids*8;
+    vertices.set(a.vertices.subarray(0,first));
+    vertices.set(b.vertices.subarray(0,second),first);
+    vertices.set(a.vertices.subarray(first),first+second);
+    vertices.set(b.vertices.subarray(second),a.vertices.length+second);
+    const x0=Math.min(g.bounds.x0,x+receiver.bounds.x0),x1=Math.max(g.bounds.x1,x+receiver.bounds.x1);
+    return {vertices,solids:a.solids+b.solids,bounds:{cx:(x0+x1)/2,cy:0,w:x1-x0,h:Math.max(g.bounds.h,receiver.bounds.h),cz:z/2,depth:z+g.thickness}};
+  }
   const vertices=[],b=g.bounds,cu=[.97,.57,.26],gold=[1,.79,.38],core=[.35,.39,.46];
   const tri=(a,b,c,color,k=1,s=0,rot=0)=>{for(const p of [a,b,c])vertices.push(...p,color[0]*k,color[1]*k,color[2]*k,s,rot);};
   const face=(a,b,c,d,...args)=>{tri(a,b,c,...args);tri(a,c,d,...args);};
@@ -74,13 +89,21 @@ export function mesh(g,c,kind) {
     else prism(circle(p.x,p.y,p.w/2),p.z,p.t,gold);
   }
   for(const v of g.vias)barrel(v,v.diameter);
-  if(kind==='transformer' && c.family==='ferrite' && c.corePostW>0) {
-    const h=g.thickness+3,gap=Math.max(0,Math.min(h*.9,c.coreGap||0));
+  if(kind==='position'){
+    const t=c.angle*Math.PI/180;
+    const [x,y]=c.motion==='linear'?[c.position,0]:[c.pitch*Math.cos(t),c.pitch*Math.sin(t)];
+    prism(circle(x,y,c.targetRadius),g.thickness/2+c.lift+.1,.2,[.62,.69,.76]);
+  }
+  if(kind==='transformer' && transformerMode(c).magnetic==='ferrite' && c.corePostW>0) {
+    const part=CORE_CATALOG[c.corePreset];
+    const h=part?.windowHeight||c.coreWindowHeight||g.thickness+3,gap=Math.min(h,c.coreGap||0);
+    const back=part?(part.height-h)/2:1.2;
+    if(part)for(const side of [-1,1])box(side*(part.innerLegSpan+part.outerLegW)/2,0,part.outerLegW,part.depth,0,h,core);
     for(const side of [-1,1]){
       const z=side*(h+gap)/4;
       if(c.coreShape==='round')prism(circle(0,0,c.corePostW/2),z,(h-gap)/2,core);
       else box(0,0,c.corePostW,c.corePostH,z,(h-gap)/2,core);
-      box(0,0,b.w*.95,c.corePostH,side*(h/2+.6),1.2,core);
+      box(0,0,part?.width||b.w*.95,part?.depth||c.corePostH,side*(h+back)/2,back,core);
     }
   }
   if(kind==='motor'&&['rotary','dual-rotor'].includes(c.motorFamily)){
@@ -93,7 +116,7 @@ export function mesh(g,c,kind) {
       }
   }
   const solids=vertices.length/8;
-  box(b.cx,b.cy,b.w+2,b.h+2,0,g.thickness-g.layers[0].t-g.layers.at(-1).t,[.12,.56,.48]);
+  box(b.cx,b.cy,b.w+2,b.h+2,0,Math.max(.001,g.thickness-g.layers[0].t-g.layers.at(-1).t),[.12,.56,.48]);
   return {vertices:new Float32Array(vertices),solids};
 }
 

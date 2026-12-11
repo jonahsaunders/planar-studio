@@ -33,12 +33,16 @@ export const fabricationTemplates = [
     rfHeight:Number((centers[1]-0.035-stack[1].thicknessMm/2).toFixed(6)) };
 });
 
-// These conservative screening settings use the general-purpose example stack.
-// Supplier capability depends on service, finish, layer count and copper weight.
+// Sourced line/space values with our own nominal 2-layer construction.
+// The remaining fields are editable study assumptions, including etch variation.
 export const supplierProfiles = [
-  ['JLCPCB','https://jlcpcb.com/capabilities/Capabilities?type=1'],
-  ['PCBWay','https://www.pcbway.com/capabilities.html'],
-].map(([supplier,source])=>({...fabricationTemplates[0],name:supplier+' · 2 layer screening',source,supplier}));
+  {name:'JLCPCB · masked 1 oz coils',supplier:'JLCPCB',source:'https://jlcpcb.com/capabilities/Capabilities?type=1',
+    minTrace:.15,minGap:.25,scope:'Masked coils list 0.15 mm line and gap. A 0.25 mm design gap also accounts for same-net spacing.'},
+  {name:'JLCPCB · exposed 1 oz coils',supplier:'JLCPCB',source:'https://jlcpcb.com/capabilities/Capabilities?type=1',
+    minTrace:.25,minGap:.25,scope:'Exposed coil limits. Confirm ENIG and create mask openings in KiCad.'},
+  {name:'PCBWay · standard prototype',supplier:'PCBWay',source:'https://www.pcbway.com/capabilities.html',
+    minTrace:.1,minGap:.1,thickness:10,scope:'Standard prototype line and space. Board thickness tolerance used as a dielectric screening range.'}
+].map(p=>({...fabricationTemplates[0],...p,reviewed:'2026-12-11'}));
 
 export function captureFabricationStack(board) {
   const names = layerNames(board?.copperLayers?.length || 2);

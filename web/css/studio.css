@@ -96,3 +96,21 @@
 .review-group a {color:var(--accent);text-underline-offset:3px;}
 .review-group .tools-field {display:grid;gap:6px;}
 .review-group input {max-width:100%;}
+
+.strip-profile {display:grid;gap:2px;overflow:auto;max-width:100%;}
+.strip-profile span {font:600 11px var(--mono);text-align:center;color:#122032;padding:10px 4px;border-radius:3px;}
+.studio-section,.studio-section>* {min-width:0;overflow-wrap:anywhere;}
+.studio-section td {white-space:normal;}
+.stage-tools {max-width:calc(100% - 110px);}
+.stage-tools .toolgroup {flex-wrap:wrap;}
+.scene canvas:focus-visible {outline-offset:-4px;}
+.scene canvas[role=img] {cursor:default;}
+@media(pointer:coarse){
+  .command-row :is(.tab,.btn,select),.workflow-row .btn,.scene-controls .btn,.stage-tools .btn {min-height:36px;}
+  .studio-grip {width:14px;}
+}
+@media(max-width:620px){
+  .topbar .command-row {overflow:auto;}
+  .studio-form {grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));}
+  .studio-section .strip-profile {font-size:10px;}
+}

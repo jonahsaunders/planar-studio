@@ -19,7 +19,7 @@ function webgl(canvas) {
     varying vec4 tint;
     void main(){
       float a=camera.x+fx.x*motion.y;
-      vec3 p=point-vec3(center.xy,0.);
+      vec3 p=point-vec3(center.xy,fx.z);
       p.z*=center.z;
       float x=cos(a)*p.x-sin(a)*p.y;
       float y=sin(a)*p.x+cos(a)*p.y;
@@ -43,12 +43,12 @@ function webgl(canvas) {
   return {
     upload:data=>gl.bufferData(gl.ARRAY_BUFFER,data.vertices,gl.STATIC_DRAW),
     draw({vertices,solids},b,s){
-      const w=canvas.width,h=canvas.height,span=Math.max(b.w,b.h,1),scale=1.2*Math.min(w,h)*s.zoom/span;
+      const w=canvas.width,h=canvas.height,span=Math.max(b.w,b.h,(b.depth||0)*s.explode*1.4,1),scale=1.2*Math.min(w,h)*s.zoom/span;
       gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.uniform4f(loc('camera'),s.yaw,s.tilt,scale/w,scale/h);
       gl.uniform4f(loc('center'),b.cx,b.cy,s.explode,.52/span);
-      gl.uniform3f(loc('fx'),s.time,1,0);gl.drawArrays(gl.TRIANGLES,0,solids);
-      gl.depthMask(false);gl.uniform3f(loc('fx'),s.time,s.opacity,0);
+      gl.uniform3f(loc('fx'),s.time,1,b.cz||0);gl.drawArrays(gl.TRIANGLES,0,solids);
+      gl.depthMask(false);gl.uniform3f(loc('fx'),s.time,s.opacity,b.cz||0);
       gl.drawArrays(gl.TRIANGLES,solids,vertices.length/8-solids);gl.depthMask(true);
     },
     dispose(){gl.deleteBuffer(buffer);gl.deleteProgram(program);}
@@ -72,7 +72,7 @@ export function sceneViewer(stage) {
   function paint(){
     if(panel.hidden||!g)return;
     if(mode==='3D'){
-      if(gl&&data){size(canvas);gl.draw(data,g.bounds,s);}
+      if(gl&&data){size(canvas);gl.draw(data,data.bounds||g.bounds,s);}
       return;
     }
     const [w,h,d]=size(map),ctx=map.getContext('2d'),b=g.bounds;
@@ -135,7 +135,7 @@ export function sceneViewer(stage) {
         const play=btn('Animate',()=>{if(playing)stop();else{playing=true;raf=requestAnimationFrame(run);}play.textContent=playing?'Pause':'Animate';paint();});
         controls.append(play,btn('Reset',()=>{Object.assign(s,initial);rebuild();}));
         info.textContent=g.layers.length+' copper layers · board envelope · drag to orbit · scroll to zoom'+
-          (kind==='motor'||kind==='transformer'?' · mechanical parts schematic':'')+' · motion is illustrative';
+          (kind==='wireless'?' · TX + RX, separation '+num(c.separation,2)+' mm':kind==='position'?' · circular target':kind==='motor'||kind==='transformer'?' · mechanical parts schematic':'')+' · motion is illustrative';
       }else if(mode==='Section')input('Section Y','cut',-1,1,.005);
       else {
         const update=()=>{

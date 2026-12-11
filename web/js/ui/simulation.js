@@ -1,9 +1,24 @@
 import {inspector,section,heading,hint,row,fields,el,num,specTable} from './inspector.js';
 import {call,STANDALONE,saveFile} from '../bridge.js';
 import {stamp,solverPayload,parseResult} from '../engine/analysis-results.js';
-import {interpolate} from '../engine/measurements.js';
+import {measurementValues} from '../engine/measurements.js';
+import {measurementSignature} from '../engine/measurement-records.js';
 import {sweep} from '../engine/coil.js';
 import {resonanceMargin} from '../engine/spectra.js';
+
+function stripProfile(currents){
+  const n=currents.length/2,peak=Math.max(...currents);
+  const grid=el('div',{class:'strip-profile',role:'img','aria-label':'Current magnitude in each cell across the trace, amperes for 1 A total excitation'});
+  grid.style.gridTemplateColumns='repeat('+n+',1fr)';
+  for(const value of currents){
+    const level=value/peak;
+    const cell=el('span',{text:num(value,3)});
+    cell.style.background='hsl('+(211-186*level)+' 70% '+(92-22*level)+'%)';
+    grid.append(cell);
+  }
+  return section(heading('Current across the trace'),grid,
+    hint('Amperes per filament for 1 A excitation at the design frequency. The two rows span the copper thickness. Magnitudes omit phase and may sum to more than 1 A.'));
+}
 
 export function simulations(host){
   const {kind,c,r,board}=host,revision=stamp(c,board);
@@ -40,7 +55,11 @@ export function simulations(host){
       const s=data;
       const series=[{name:'Lumped model',values:s.curve.map(p=>p.reference)},{name:'Distributed model',values:s.curve.map(p=>p.mag)}];
       const x=s.curve.map(p=>p.f);
-      if(valid&&c.measurement?.rows.some(p=>Number.isFinite(p.Z)))series.push({name:'Measured',values:x.map(f=>interpolate(c.measurement.rows.map(p=>p.f),c.measurement.rows.map(p=>p.Z),f)),dash:[4,3]});
+      const active=c.measurementRecords?.find(q=>q.id===c.activeMeasurementId);
+      if(valid&&c.measurement?.rows?.some(p=>Number.isFinite(p.Z))){
+        if(active?.signature===measurementSignature(c))series.push({name:'Measured',values:measurementValues(c.measurement,'Z',x),dash:[4,3]});
+        else result.append(hint('Measurement belongs to another or unknown configuration. Check the measurement record before comparing.'));
+      }
       result.append(specTable([['Series AC resistance',num(s.at.resistance,5)+' Ω'],['Via share',num(s.at.via,5)+' Ω'],
         ['Reflected resistance',num(s.at.reflected,5)+' Ω'],['Local AC / DC ratio',num(s.at.ratio,4)],
         ['Terminal R + jX',num(s.at.re,3)+' + j'+num(s.at.im,3)+' Ω'],['Effective dielectric εr',num(s.at.er,3)],
@@ -48,6 +67,7 @@ export function simulations(host){
         ['Inductance refinement',s.converged?'Two changes below 0.2%':'Unresolved at last step'],
         ['Fine / coarse |Z| difference',num(100*s.relativeChange,3)+'%']]),
         hint('Grid and section differences measure numerical sensitivity. Physical model error may be larger.'),plots,
+        ...(s.at.profile?[stripProfile(s.at.profile)]:[]),
         specTable(s.history.map(p=>['Target '+p.length+' mm · cap '+p.cap,num(p.L*1e6,5)+' µH'])));
       chart(plots,x,'|Z| Ω',series);
     }else if(solver==='FEMM'){
@@ -87,6 +107,7 @@ export function simulations(host){
       ['contactMilliOhm','Each contact (mΩ)',0,0,10000],['coupling','Passive loop k',0,0,.99],
       ['shortNH','Loop L (nH)',100,.001,1e7],['shortMilliOhm','Loop R (mΩ)',20,.001,1e7]]);
     body.append(row(act('Run impedance sweep',()=>{
+      if(c.obstacleEnabled)throw Error('Use a regular spiral for this model. Contour spacing varies around obstacles.');
       const opt=options.read();cancel();
       worker=new Worker(new URL('../study-worker.js',import.meta.url),{type:'module'});
       busy.hidden=false;log.textContent='Refining inductance mesh…';

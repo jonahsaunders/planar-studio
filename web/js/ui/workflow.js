@@ -210,7 +210,8 @@ export function workflow(panel, host) {
       host.modal('Verify design',body,buttons);
     } catch(e) {host.toast(e.message,'warn');}
   }
-  node.append(el('div',{class:'workflow-row'},basic,advanced,...(kind==='transformer'?[]:[undo,redo])),
+  const guided=['inductor','motor','filter','antenna','transformer'].includes(kind);
+  node.append(el('div',{class:'workflow-row'},...(guided?[basic,advanced]:[]),...(kind==='transformer'?[]:[undo,redo])),
     settings,el('div',{class:'workflow-row'},pin,diff,action('Verify',verify)),
     el('button',{type:'button',class:'btn small',id:'design-revisions',text:'Revisions'+(host.config().studio?.revisions?.length?' · '+host.config().studio.revisions.length:''),onClick:()=>manageRevisions(host)}));
   panel.host.prepend(node);
