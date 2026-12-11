@@ -1,3 +1,4 @@
+import {stackConfig} from '../engine/stack.js';
 /* ============================================================================
    INDUCTOR WORKSPACE
 
@@ -154,6 +155,7 @@ export function rail(panel, app) {
    ----------------------------------------------------------------------- */
 
 export function compute(cfg, env, opt = {}) {
+  cfg = stackConfig(cfg,env.board);
   const layers = chooseLayers(cfg, env.board);
   const coil = buildCoil({ ...cfg, layerNames: layers });
   const art = buildArtwork({ ...cfg, layerNames: layers }, coil, {

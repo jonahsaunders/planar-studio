@@ -1,3 +1,4 @@
+import {stackConfig} from './stack.js';
 import { filterStudyConfig } from '../ws/filter.js';
 import { captureFabricationStack } from './fabrication.js';
 
@@ -6,7 +7,7 @@ export const DESIGN_SCHEMA = 2;
 // Freeze the effective dielectric and foil dimensions, independent of the next
 // board. A user can explicitly reselect the KiCad physical stack to resynthesize.
 export function portableConfig(kind, config, board) {
-  const effective = kind === 'filter' ? filterStudyConfig(config, board) : config;
+  const effective = kind === 'filter' ? filterStudyConfig(config, board) : kind==='inductor' ? stackConfig(config,board) : config;
   return { ...effective, _schemaVersion: DESIGN_SCHEMA };
 }
 

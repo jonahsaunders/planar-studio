@@ -1,3 +1,5 @@
+import {stackConfig} from './stack.js';
+import {unitCost,checks} from './limits.js';
 import { toleranceStudy, random } from './studies.js';
 import { copperArea } from './artwork.js';
 import { solveCoilForL } from './coil.js';
@@ -62,13 +64,17 @@ function trials(kind, c, s) {
   }
 }
 
-function metrics(kind, c, r, target,guard=true) {
+function metrics(kind, c, r, target,guard=true,options={}) {
   const a = r.analysis;
   const rel = value => Math.abs(value/target-1);
   switch (kind) {
     case 'inductor':
-      if (guard && (!a.drc.turnsOK || !a.drc.clearanceOK || a.srf < 3*c.freq || rel(a.L*1e6) > .05))
-        throw new Error('Allow more room or reduce the target. Search requires ±5% and 3× resonance margin.');
+      if (guard) {
+        const box=boundsCopper(r.art);
+        const misses=checks(c,a,{...options,targetL:target*1e-6,errorPct:options.maxError||5,minQ:options.minQ||1},
+          Math.max(box.w,box.h)).filter(q=>!q.pass);
+        if(misses.length)throw Error(misses.map(q=>q.label).join(', ')+'. '+misses[0].help);
+      }
       return [rel(a.L*1e6),a.Ploss,'Copper loss (W)'];
     case 'motor':
       if (!r.motor?.winding?.balanced || !r.art.meta.busRouted || !a.drc.turnsOK)
@@ -111,15 +117,16 @@ export function requirementStatus(kind,c,r) {
     result.push([error<=(options.maxError||5)/100,'Target deviation '+(100*error).toFixed(2)+'%']);
     if(options.maxCost)result.push([cost<=options.maxCost,label+' ≤ '+options.maxCost]);
     if(kind==='inductor'){
-      result.push([r.analysis.srf>=3*c.freq,'Modeled resonance margin '+(r.analysis.srf/c.freq).toFixed(2)+'×']);
+      result.push([r.analysis.srf>=(options.srfMargin||3)*c.freq,'Modeled resonance margin '+(r.analysis.srf/c.freq).toFixed(2)+'×']);
+      result.push([r.analysis.Q>=(options.minQ||1),'Quality factor ≥ '+(options.minQ||1)]);
       if(options.maxRise)result.push([r.analysis.rise<=options.maxRise,'Trace rise ≤ '+options.maxRise+' K']);
     }
   }catch{result.push([false,'Update the requirements for this construction.']);}
   return result;
 }
 export function rankDesigns(candidates,objective='error'){
-  const value=(p,k)=>k==='yield'?-(p.yield||0):k==='returnLoss'?-p.returnLoss:p[k];
-  const keys=['error','cost','area','returnLoss','yield','material'];
+  const value=(p,k)=>k==='yield'?-(p.yield||0):k==='returnLoss'?-p.returnLoss:(p[k]??0);
+  const keys=['error','cost','area','returnLoss','yield','material','price'];
   for(const a of candidates)a.pareto=!candidates.some(b=>keys.every(k=>value(b,k)<=value(a,k)) &&
     keys.some(k=>value(b,k)<value(a,k)));
   return candidates.sort((a,b)=>Number(b.pareto)-Number(a.pareto)||value(a,objective)-value(b,objective)||a.error-b.error||a.area-b.area);
@@ -138,6 +145,7 @@ export function guidedSearch(kind, config, settings, env = {}, progress = () => 
       inputs.limit > 2000 || inputs.limit < 2 || inputs.f2 <= inputs.f1)
     throw new Error('Enter positive values, ordered band edges and a 2–2000 mm span.');
   const {target,limit,...operating} = inputs;
+  if(kind==='inductor')config=stackConfig(config,env.board);
   const base = {...config,...operating};
   const candidates = [], rejected = [], seen = new Set();
   const rng=random(37+(options.lane||0)),budget=options.adaptive?Math.min(120,options.budget||20):5;
@@ -185,20 +193,25 @@ export function guidedSearch(kind, config, settings, env = {}, progress = () => 
       if (issue) throw new Error(issue);
       const box = boundsCopper(r.art);
       if (Math.max(box.w,box.h)>limit) throw new Error('Increase the maximum copper span.');
-      const [error, cost, label, returnLoss = 0] = metrics(kind,c,r,target);
+      const [error, cost, label, returnLoss = 0] = metrics(kind,c,r,target,true,options);
       if (![error,cost,returnLoss,box.w,box.h].every(Number.isFinite)) throw new Error('No finite performance estimate.');
       if(options.maxCost && cost>options.maxCost)throw new Error(label+' exceeds limit.');
       if(options.maxError && error*100>options.maxError)throw new Error('Target deviation exceeds the requested limit.');
       if(kind==='inductor'&&options.maxRise&&r.analysis.rise>options.maxRise)throw new Error('Estimated temperature rise exceeds limit.');
       const area=box.w*box.h,material=[...copperArea(r.art).values()].reduce((a,b)=>a+b,0)*(c.copperOz||1)*.0348;
+      const price=unitCost(area,r.art.vias.length,c.fabricationProfile?.layers||env.board?.layerCount||c.layers||2,options);
+      if(options.objective==='price' && !(options.areaRate>0 || options.viaRate>0 || options.layerRate>0))
+        throw Error('Enter your fabricator’s area, layer or via rate.');
       let yieldResult;
-      if(kind==='inductor' && options.objective==='yield'){
+      if(kind==='inductor' && (options.objective==='yield'||options.minYield)){
         const f=c.fabricationProfile||{};
-        const mc=toleranceStudy(kind,c,{samples:Math.min(options.samples||12,60),correlation:c.tools?.tolerance?.correlation||0,seed:42,targetL:target*1e-6,errorPct:options.maxError||5,minQ:1,
+        const mc=toleranceStudy(kind,c,{samples:Math.min(options.samples||12,60),correlation:c.tools?.tolerance?.correlation||0,seed:42,targetL:target*1e-6,errorPct:options.maxError||5,minQ:options.minQ||1,
+          limit,maxRise:options.maxRise,maxCost:options.maxCost,srfMargin:options.srfMargin||3,
           ranges:{etch:f.etch??.025,thickness:f.thickness??5,copper:f.copper??10,er:f.er??5}});
-        yieldResult={yield:mc.yield,interval:mc.interval};
+        if(mc.yield*100<options.minYield)throw Error('Estimated yield is below the requested minimum.');
+        yieldResult={yield:mc.yield,interval:mc.interval,failures:mc.failures};
       }
-      candidates.push({patch,error,cost,area,label,returnLoss,material,...yieldResult,width:box.w,height:box.h,
+      candidates.push({patch,error,cost,price,area,label,returnLoss,material,...yieldResult,width:box.w,height:box.h,
         description:ws.status(c,r).summary, primitives:r.art.tracks.reduce((n,t)=>n+t.pts.length-1,0)+r.art.vias.length+r.art.arcs.length+r.art.pads.length});
     } catch (e) { rejected.push(e.message); }
     progress({done:index+1,total});

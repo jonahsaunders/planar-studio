@@ -53,5 +53,6 @@ export function benchmarkCoils(progress=()=>{}){
   });
   const errors=rows.filter(q=>q.included).map(q=>Math.abs(q.delta)).sort((a,b)=>a-b);
   const n=errors.length;
-  return {rows,n,median:n?(errors[(n-1)>>1]+errors[n>>1])/2:null,maximum:errors.at(-1)};
+  const bias=rows.filter(q=>q.included).reduce((x,q)=>x+q.delta,0)/n;
+  return {rows,n,bias,median:n?(errors[(n-1)>>1]+errors[n>>1])/2:null,maximum:errors.at(-1)};
 }

@@ -1,3 +1,5 @@
+import {checks} from './limits.js';
+import {fabricationFindings} from './fabrication.js';
 /* Bounded design searches and reproducible manufacturing studies. These run
    in a Worker; callbacks report progress, never mutate the active design. */
 import { buildCoil, analyse, solveCoilForL, sweep } from './coil.js';
@@ -60,10 +62,12 @@ export function responseOf(kind, cfg, fixed = null, variation = null, cap = 1400
     const res = filterCompute(cfg, {}, { fixedDesign: fixed || cfg.fixedDesign || synth(cfg), variation: variation || {} });
     return { x: res.response.freqs, y: res.response.s21db, metric: 's21db', result: res.response };
   }
-  const a = analyse(cfg, buildCoil(cfg), { segmentCap: cap });
+  const coil = buildCoil(cfg), a = analyse(cfg,coil,{segmentCap:cap});
+  const art = buildArtwork(cfg,coil,{silk:false}), bounds=boundsCopper(art);
+  const route=!(art.meta.routingError || art.meta.placementError || fabricationFindings(art,cfg.fabricationProfile).length);
   const f0 = cfg.studyF0 || Math.max(1e3, cfg.freq / 100), f1 = cfg.studyF1 || Math.max(cfg.freq * 10, a.srf * 1.5);
   const values = sweep(cfg, a, f0, f1, 151);
-  return { x: values.map((v) => v.f), y: values.map((v) => v.Z), metric: 'Z', analysis: a };
+  return { x: values.map((v) => v.f), y: values.map((v) => v.Z), metric: 'Z', analysis: a, span:Math.max(bounds.w,bounds.h),route };
 }
 
 function perturb(kind, cfg, key, delta) {
@@ -74,6 +78,8 @@ function perturb(kind, cfg, key, delta) {
   } else {
     if (key === 'etch') { next.traceW += delta; next.traceS -= delta; }
     else next[{ thickness: 'boardT', copper: 'copperOz', er: 'epsR' }[key]] *= 1 + delta / 100;
+    if(key==='thickness')next.stackDepthScale=1+delta/100;
+    if(key==='copper')next.stackFoilScale=1+delta/100;
     if (next.traceW <= 0 || next.traceS <= 0) throw new Error('Etch variation closes the winding gap or removes a trace.');
   }
   return { next, variation };
@@ -109,8 +115,8 @@ export function toleranceStudy(kind, cfg, opt, progress = () => {}) {
   // Every sample must use the same frequencies, including when SRF moves.
   cfg = { ...cfg, studyF0: nominal.x[0], studyF1: nominal.x.at(-1) };
   const rng = random(opt.seed || 1), curves = [], scalars = []; let passed = 0, invalid = 0;
-  const pass = (r) => kind === 'filter' ? maskScore(r, opt.mask).passes :
-    Math.abs(r.analysis.L / positive(opt.targetL, 'Target inductance') - 1) <= opt.errorPct / 100 && r.analysis.Q >= opt.minQ;
+  const failures = {};
+  if(kind!=='filter')positive(opt.targetL,'Target inductance');
   if (kind === 'filter') maskScore(nominal, opt.mask);
   for (let i = 0; i < samples; i++) {
     const pair=opt.correlation?correlatedUniforms(rng,opt.correlation):null;
@@ -126,7 +132,11 @@ export function toleranceStudy(kind, cfg, opt, progress = () => {}) {
       const r = responseOf(kind, c, fixed, v);
       if (!r.y.every(Number.isFinite)) throw new Error('Non-finite sample');
       curves.push(r.y); scalars.push(kind === 'filter' ? maskScore(r, opt.mask).loss : r.analysis.L);
-      if (pass(r)) passed++;
+      const missed = kind==='filter'
+        ? (maskScore(r,opt.mask).passes ? [] : ['Response mask'])
+        : checks(c,r.analysis,opt,r.span,r.route).filter(row=>!row.pass).map(row=>row.label);
+      if(!missed.length)passed++;
+      for(const label of missed)failures[label]=(failures[label]||0)+1;
     } catch { invalid++; }
     progress({ done: i + 1, total: samples, message: `${passed} samples meet the specification` });
   }
@@ -137,10 +147,13 @@ export function toleranceStudy(kind, cfg, opt, progress = () => {}) {
       const a = perturb(kind, cfg, key, -range), b = perturb(kind, cfg, key, range);
       const low = responseOf(kind, a.next, fixed, a.variation), high = responseOf(kind, b.next, fixed, b.variation);
       const impact = kind === 'filter' ? Math.sqrt(low.y.reduce((sum, y, i) => sum + (high.y[i] - y) ** 2, 0) / low.y.length) : Math.abs(high.analysis.L - low.analysis.L) / nominal.analysis.L * 100;
-      return { key, impact };
+      const endpoints = kind==='filter' ? null : [low,high].map(r=>({
+        L:r.analysis.L*1e6,Q:r.analysis.Q,margin:r.analysis.srf/cfg.freq,rise:r.analysis.rise,loss:r.analysis.Ploss
+      }));
+      return { key, impact, endpoints };
     } catch { return { key, impact: null }; }
   }).sort((a, b) => (b.impact ?? Infinity) - (a.impact ?? Infinity));
-  return { nominal, low: nominal.x.map((_, i) => percentile(curves.map((c) => c[i]), 0.05)), high: nominal.x.map((_, i) => percentile(curves.map((c) => c[i]), 0.95)), samples, passed, invalid, yield: passed / samples, interval:yieldInterval(passed,samples), correlation:opt.correlation||0, seed: opt.seed || 1, sensitivity, scalars };
+  return { nominal, failures, low: nominal.x.map((_, i) => percentile(curves.map((c) => c[i]), 0.05)), high: nominal.x.map((_, i) => percentile(curves.map((c) => c[i]), 0.95)), samples, passed, invalid, yield: passed / samples, interval:yieldInterval(passed,samples), correlation:opt.correlation||0, seed: opt.seed || 1, sensitivity, scalars };
 }
 
 export function fitMeasurement(kind, cfg, data, opt, progress = () => {}) {
@@ -153,15 +166,20 @@ export function fitMeasurement(kind, cfg, data, opt, progress = () => {}) {
   const fields = opt.fields;
   const allowed = kind === 'filter' ? ['subEr', 'tanD'] : ['epsR', 'cExtra'];
   if (!fields?.length || fields.some((p) => !allowed.includes(p.key) || !Number.isFinite(p.min) || !Number.isFinite(p.max) || p.min < (p.key === 'subEr' || p.key === 'epsR' ? 1 : 0) || p.max <= p.min)) throw new Error('Invalid fit bounds.');
+  // Withhold every fifth frequency on long sweeps. This checks interpolation
+  // within the sweep. Independent prototype records remain separate.
+  const split=points.length>=10;
+  const train=points.filter((_,i)=>!split || i%5!==2);
+  const validation=split?points.filter((_,i)=>i%5===2):[];
   const evaluate = (c) => {
     const v = kind === 'filter' ? { er: c.subEr, tanD: c.tanD } : null;
     const r = responseOf(kind, c, fixed, v, 3600);
-    const loss = points.reduce((sum, p) => {
+    const mse = set => set.reduce((sum, p) => {
       const predicted = interpolate(r.x, r.y, p.f);
       const residual = metric === 'Z' ? Math.log(Math.max(predicted, 1e-12) / Math.max(p.Z, 1e-12)) : predicted - p.s21db;
       return sum + residual * residual;
-    }, 0) / points.length;
-    return { config: c, curve: r, loss };
+    }, 0) / set.length;
+    return {config:c,curve:r,loss:mse(train),validationLoss:validation.length?mse(validation):null};
   };
   let best = evaluate({ ...cfg, ...Object.fromEntries(fields.map((p) => [p.key, Math.max(p.min, Math.min(p.max, cfg[p.key]))])) });
   const before = evaluate(cfg);
@@ -176,7 +194,7 @@ export function fitMeasurement(kind, cfg, data, opt, progress = () => {}) {
     }
     progress({ done: round + 1, total: 5, message: `RMS residual ${Math.sqrt(best.loss).toPrecision(3)}` });
   }
-  return { ...best, original: before.curve, originalLoss: before.loss, count: points.length, fields, boundary: fields.filter((p) => Math.abs(best.config[p.key] - p.min) < 1e-6 || Math.abs(best.config[p.key] - p.max) < 1e-6).map((p) => p.key) };
+  return { ...best, original: before.curve, originalLoss: before.loss, validationBefore:before.validationLoss,validationCount:validation.length,count:points.length, fields, boundary: fields.filter((p) => Math.abs(best.config[p.key] - p.min) < 1e-6 || Math.abs(best.config[p.key] - p.max) < 1e-6).map((p) => p.key) };
 }
 
 export function tuneToMask(cfg, opt, progress = () => {}) {
