@@ -26,8 +26,10 @@ def main():
     laminate = model.AddMaterial("laminate", epsilon=er)
     laminate.AddBox(start=[x0,y0,0], stop=[x1,y1,h], priority=1)
     top = model.AddMetal("patch")
-    top.AddBox(start=[-w/2,-length/2,h], stop=[w/2,length/2,h], priority=10)
-    top.AddBox(start=[-fw/2,feed_y,h], stop=[fw/2,-length/2+fw/2,h], priority=10)
+    # Straddle the exact mesh plane to survive single-precision coordinate rounding.
+    tol = min(h*1e-4, 1e-4)
+    top.AddBox(start=[-w/2,-length/2,h-tol], stop=[w/2,length/2,h+tol], priority=10)
+    top.AddBox(start=[-fw/2,feed_y,h-tol], stop=[fw/2,-length/2+fw/2,h+tol], priority=10)
     ground = model.AddMetal("ground")
     ground.AddBox(start=[-gw/2,gy0,0], stop=[gw/2,gy1,0], priority=10)
     for conductor in (top, ground):

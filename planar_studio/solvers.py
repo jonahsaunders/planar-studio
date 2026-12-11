@@ -166,6 +166,8 @@ class SolverJobs:
                             if proc.poll() is None:
                                 proc.kill()
                                 proc.wait()
+                if job["solver"] == "openEMS" and b"Unused primitive" in log.read_bytes():
+                    raise ValueError("openEMS omitted geometry. Inspect the mesh and port before using this model.")
                 if proc.returncode or not result.is_file() or not 0 < result.stat().st_size < 1000000:
                     raise ValueError(f"Solver exit {proc.returncode}. No usable result.")
                 job["output"] = result.read_text(encoding="utf8",errors="replace")
