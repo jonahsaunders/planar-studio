@@ -43,6 +43,12 @@ try{
   await p.getByText('Run impedance sweep',{exact:true}).click();
   await p.getByText('Keep with design',{exact:true}).waitFor();
   await p.getByRole('button',{name:'Done',exact:true}).click();
+  await p.click('#review');
+  await p.getByText('Engineering PDF',{exact:true}).click();
+  await p.getByText(/^Saved .*\.pdf$/).waitFor();
+  const pdf=fs.readdirSync(state,{recursive:true}).find(f=>f.endsWith('.pdf'));
+  assert.ok(pdf&&fs.readFileSync(path.join(state,pdf),'utf8').startsWith('%PDF-'));
+  await p.getByRole('button',{name:'Done',exact:true}).click();
   await mode('3D');
   await p.getByLabel('Explode',{exact:true}).waitFor();
   assert.ok(await p.locator('.scene canvas:visible').evaluate(c=>c.width>200));

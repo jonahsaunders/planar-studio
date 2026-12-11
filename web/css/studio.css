@@ -89,3 +89,10 @@
 .pareto button:hover {outline:3px solid var(--accent-line);}
 .model-evidence .met {color:var(--good);}
 .model-evidence .miss {color:var(--warn);}
+
+.review-group {border-top:1px solid var(--line);padding-top:6px;min-width:0;}
+.review-group summary {padding:8px 0;cursor:pointer;font-weight:600;}
+.review-group .studio-section {padding:4px 0 10px;}
+.review-group a {color:var(--accent);text-underline-offset:3px;}
+.review-group .tools-field {display:grid;gap:6px;}
+.review-group input {max-width:100%;}

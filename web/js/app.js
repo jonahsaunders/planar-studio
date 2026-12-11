@@ -44,6 +44,7 @@ import * as wsAntenna from './ws/antenna.js';
 import * as wsTransformer from './ws/transformer.js';
 
 import { desktop,thumbnail } from './ui/desktop.js';
+import { manufacturing } from './ui/manufacturing.js';
 import { simulations } from './ui/simulation.js';
 import { stamp } from './engine/analysis-results.js';
 import { instruments } from './ws/instruments.js';
@@ -1059,7 +1060,7 @@ function wireChrome() {
   studio=desktop({
     kind:()=>app.ws, workspaces:WORKSPACES, modal,change:switchWorkspace, projects:()=>openDesignPicker(true),
     windings:()=>api.navigateTransformer('windings'),
-    simulation:()=>openInspector(simulations),review:()=>showDesignTools('board'),
+    simulation:()=>openInspector(simulations),review:()=>openInspector(manufacturing),
     actions:{'Save current design':saveDesign,'Save a copy':saveDesignCopy,'Import design JSON':importDesignJson,
       'Fabrication profiles':openFabrication,'Edit KiCad selection':editSelection,'Fit layout':()=>$('t-fit').click(),
       'Toggle analysis':()=>$('t-side').click(),'Toggle parameters':()=>$('t-rail').click()},
