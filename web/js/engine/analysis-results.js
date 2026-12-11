@@ -2,7 +2,9 @@ import {fastHenry,patchDimensions} from './simulation.js';
 import {physicsSignature} from './transformer-project.js';
 import {parseMeasurement} from './measurements.js';
 export function stamp(c,board){
-  const s=physicsSignature({...c,stack:board?.copperLayers||[],measurement:undefined,measurementRecords:undefined});
+  const s=physicsSignature({...c,stack:c.fabricationProfile?.stack||board?.copperLayers||c.physicalStack||[],
+    physicalStack:undefined,tools:undefined,measurement:undefined,measurementRecords:undefined,
+    activeMeasurementId:undefined,measurementFit:undefined});
   let h=2166136261;
   for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);
   return 'R-'+(h>>>0).toString(16).padStart(8,'0');

@@ -130,9 +130,10 @@ export function simulations(host){
           if(data.progress){busy.max=data.progress.total;busy.value=data.progress.done;return;}
           finish();
           if(data.error){log.textContent=data.error;return;}
-          const {rows,n,median,maximum}=data.result;
+          const {rows,n,median,maximum,bias,medianVsQ3D}=data.result;
           log.textContent=n+' complete oval windings · median absolute L error '+num(median,2)+'% · maximum '+num(maximum,2)+'%';
-          result.replaceChildren(heading('Measured and modeled inductance'),hint('Each row gives measured → predicted µH and signed error.'),
+          result.replaceChildren(heading('Measured and modeled inductance'),hint('Mean signed error '+num(bias,2)+'%. Median absolute difference from the paper’s Q3D simulations '+num(medianVsQ3D,2)+'%. Reconstruction, solver and fixture differences are unresolved. No fitted offset is applied.'),
+            hint('Each row gives measured → predicted µH and signed error.'),
             specTable(rows.map(q=>[q.id+(q.included?'':' · excluded'),num(q.measured.uH,3)+' → '+num(q.predicted.uH,3)+' · '+num(q.delta,1)+'%'])),
             act('Export comparison',()=>saveFile('published-comparison.json',JSON.stringify(data.result,null,2),'application/json')));
           result.scrollIntoView?.({block:'nearest'});

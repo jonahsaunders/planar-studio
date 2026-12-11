@@ -115,7 +115,7 @@ export function obstacleEditor(panel, api) {
     const svg = regions ? outlinePreview(regions, c.areaWidth, c.areaHeight) : document.createElement('div');
     const point=e=>{const r=svg.getBoundingClientRect(),scale=Math.min(r.width/(c.areaWidth+4),r.height/(c.areaHeight+4));return [(e.clientX-r.left-r.width/2)/scale,-(e.clientY-r.top-r.height/2)/scale];};
     let drag=null;
-    svg.addEventListener('pointerdown',e=>{if(!(e instanceof PointerEvent)||!(e.target instanceof Element)||e.button!==0)return;const index=e.target.getAttribute('data-region');if(!mode&&(index===null||Number(index)>=c.obstacles.length))return;drag={start:point(e),index:mode?null:Number(index),mode};svg.setPointerCapture?.(e.pointerId);});
+    svg.addEventListener('pointerdown',e=>{if(!(e instanceof window.PointerEvent)||!(e.target instanceof window.Element)||e.button!==0)return;const index=e.target.getAttribute('data-region');if(!mode&&(index===null||Number(index)>=c.obstacles.length))return;drag={start:point(e),index:mode?null:Number(index),mode};svg.setPointerCapture?.(e.pointerId);});
     svg.addEventListener('pointerup',e=>{
       if(!drag)return;const end=point(e),d=drag;drag=null;
       const obstacles=structuredClone(c.obstacles||[]);

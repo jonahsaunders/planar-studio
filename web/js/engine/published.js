@@ -26,6 +26,9 @@ const oval=[
   [12,80,40,0.8,0.75,6.805],
   [16,80,40,0.8,0.4,10.688],
 ];
+// Q3D column for the same geometries in the study's final comparison table.
+// These are external simulations. Keep them separate from bench measurements.
+const q3d=[.773,1.159,1.820,2.610,.833,1.421,2.227,3.870,1.492,2.249,2.973,5.229,1.756,2.805,5.088,7.741,2.864,4.553,6.369,10.461];
 export function published(){
   /** @type {{id:string,source:string,geometry:Record<string,string|number>,measured:{uH:number,ohm?:number,pF?:number,MHz?:number},assumptions:string}[]} */
   const tests=oval.map(([turns,major,minor,traceW,traceS,L],i)=>({
@@ -50,10 +53,14 @@ export function benchmarkCoils(progress = (_update) =>{}){
     const delta=100*(predicted.uH/q.measured.uH-1);
     const turns=r.coil.spiral.turnsUsed;
     progress({done:i+1,total:records.length});
-    return {...q,turns,predicted,delta,included:q.geometry.shape==='racetrack'&&turns===c.turns};
+    const external=q3d[i];
+    return {...q,turns,predicted,delta,q3d:external,
+      vsQ3D:external?100*(predicted.uH/external-1):null,included:q.geometry.shape==='racetrack'&&turns===c.turns};
   });
   const errors=rows.filter(q=>q.included).map(q=>Math.abs(q.delta)).sort((a,b)=>a-b);
   const n=errors.length;
   const bias=rows.filter(q=>q.included).reduce((x,q)=>x+q.delta,0)/n;
-  return {rows,n,bias,median:n?(errors[(n-1)>>1]+errors[n>>1])/2:null,maximum:errors.at(-1)};
+  const deviations=rows.filter(q=>q.included).map(q=>Math.abs(q.vsQ3D)).sort((a,b)=>a-b);
+  const medianVsQ3D=(deviations[(n-1)>>1]+deviations[n>>1])/2;
+  return {rows,n,bias,medianVsQ3D,median:n?(errors[(n-1)>>1]+errors[n>>1])/2:null,maximum:errors.at(-1)};
 }

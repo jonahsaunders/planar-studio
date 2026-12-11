@@ -11,7 +11,7 @@ import { plateRise } from './thermal.js';
 export const geometryVersion=1;
 export function geometry(c,r,board) {
   const a=r.art,b=boundsCopper(a);
-  const names=[...new Set(['F.Cu',...(board?.copperLayers||[]).map(q=>q.name).filter(Boolean),...a.arcs.map(q=>q.layer),...(a.meta.boardLayers||[]),...a.tracks.map(t=>t.layer),...a.pads.map(p=>p.layer),'B.Cu'])];
+  const names=[...new Set(['F.Cu',...(c.fabricationProfile?.stack||board?.copperLayers||c.physicalStack||[]).map(q=>q.name).filter(Boolean),...a.arcs.map(q=>q.layer),...(a.meta.boardLayers||[]),...a.tracks.map(t=>t.layer),...a.pads.map(p=>p.layer),'B.Cu'])];
   const rank=n=>n==='F.Cu'?0:n==='B.Cu'?99:parseInt(n.slice(2),10);
   names.sort((a,b)=>rank(a)-rank(b));
   const t=c.subT&&a.meta.kind==='filter'?c.subT:(c.copperOz||1)*OZ_MM, thickness=c.boardT||1.6;

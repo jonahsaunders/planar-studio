@@ -162,7 +162,7 @@ export function openDesignTools(host, initial = 'optimize') {
     if (!requireKind('inductor', 'The optimizer searches standalone coil geometry.')) return;
     if(config().obstacleEnabled){body.append(note('Use Design around obstacles in the main parameter rail to size this winding. The diameter optimizer does not support constrained contours.'));return;}
     body.append(note('Search whole turns and diameter across three trace widths, three gaps, and your chosen layer counts. Candidates must fit including terminals, meet the inductance tolerance, and stay below self-resonance. This bounded search does not guarantee a global optimum.'));
-    const c = config(), s = settings('optimize', { target: host.result()?.analysis?.L * 1e6 || 10, maxWidth: 30, maxHeight: 30, frequency: c.freq, minWidth: 0.2, maxTrace: 0.6, minGap: 0.15, maxGap: 0.35, layerList: `${c.layers}`, errorPct: 3, srfMargin: 3 });
+    const c = analysisConfig(), s = settings('optimize', { target: host.result()?.analysis?.L * 1e6 || 10, maxWidth: 30, maxHeight: 30, frequency: c.freq, minWidth: 0.2, maxTrace: 0.6, minGap: 0.15, maxGap: 0.35, layerList: `${c.layers}`, errorPct: 3, srfMargin: 3 });
     const trackFloor = c.fabricationProfile?.minTrace || 0.02, gapFloor = c.fabricationProfile?.minGap || 0.02;
     s.minWidth = Math.max(s.minWidth, trackFloor); s.maxTrace = Math.max(s.maxTrace, s.minWidth);
     s.minGap = Math.max(s.minGap, gapFloor); s.maxGap = Math.max(s.maxGap, s.minGap);
@@ -368,11 +368,11 @@ export function openDesignTools(host, initial = 'optimize') {
     if (!requireKind('inductor', 'Use the inductor workspace as the transmitter, then design and position its receiver here.')) return;
     if(config().obstacleEnabled){body.append(note('The receiver editor currently sizes standard coil shapes. Coupled obstacle-contour designs are not supported in this panel.'));return;}
     body.append(note('Air-core Neumann mutual inductance, including winding layers and series vias. Parallel layers assume equal current sharing. The voltage is the open-circuit sinusoidal receiver voltage; load, resonance, ferrite, and shielding are excluded. Drag the receiver in the top view to change offset.'));
-    const c = config(), s = settings('coupling', { diameter: c.dOuter, turns: c.turns, layers: c.layers, traceW: c.traceW, traceS: c.traceS, boardT: c.boardT, x: 0, y: 0, z: 5, tilt: 0 });
+    const c = analysisConfig(), s = settings('coupling', { diameter: c.dOuter, turns: c.turns, layers: c.layers, traceW: c.traceW, traceS: c.traceS, boardT: c.boardT, x: 0, y: 0, z: 5, tilt: 0 });
     const f = form();
     for (const [key, label, min, max] of [['diameter', 'Receiver diameter (mm)', 1, 300], ['turns', 'Receiver turns', 1, 60], ['layers', 'Receiver layers', 1, 16], ['traceW', 'Receiver trace width (mm)', 0.02, 5], ['traceS', 'Receiver clearance (mm)', 0.02, 5], ['boardT', 'Receiver board thickness (mm)', 0.1, 10], ['x', 'Receiver X offset (mm)', -300, 300], ['y', 'Receiver Y offset (mm)', -300, 300], ['z', 'Center-plane separation (mm)', 0.1, 300], ['tilt', 'Receiver tilt (degrees)', -80, 80]]) field(f, s, key, label, min, max, ['turns', 'layers'].includes(String(key)) ? 1 : 'any');
     const preview = el('div'); body.append(preview); let viewport;
-    const receiver = () => ({ ...c, dOuter: s.diameter, turns: Math.round(s.turns), layers: Math.round(s.layers), traceW: s.traceW, traceS: s.traceS, boardT: s.boardT });
+    const receiver = () => ({ ...c, physicalStack:undefined, fabricationProfile:undefined, dOuter: s.diameter, turns: Math.round(s.turns), layers: Math.round(s.layers), traceW: s.traceW, traceS: s.traceS, boardT: s.boardT });
     function draw() {
       const A = artwork();
       for (const [layer, polys] of [['Tx', windingPolys(c)], ['Rx', transformPolys(windingPolys(receiver()), s)]]) for (const p of polys) A.tracks.push(track(layer, layer === 'Tx' ? c.traceW : s.traceW, p.map(([x, y]) => [x, y])));
@@ -491,7 +491,7 @@ export function openDesignTools(host, initial = 'optimize') {
     if(kind()==='motor' && ['stepper','linear','planar'].includes(config().motorFamily)) { body.append(note('This field-slice tool assumes a rotary polyphase ring. Use the selected family’s force/torque charts and drive preview; export its geometry for a full magnetic field solve.')); return; }
     if (kind() === 'filter') { body.append(note('The magnetic field tool needs a winding current path.'), button('Open inductor', () => { close(); host.switch('inductor', active); })); return; }
     body.append(note('Biot–Savart field above the upper copper plane, in free space. Motors combine the actual winding paths with sinusoidal phase currents; the phase buses, external return wiring, rotor magnets, and induced currents are excluded. The animation is slowed for inspection.'));
-    const c = config(), s = settings('field', { height: 2, resolution: 31, component: 'Bz' }), f = form();
+    const c = analysisConfig(), s = settings('field', { height: 2, resolution: 31, component: 'Bz' }), f = form();
     field(f, s, 'height', 'Height above top copper (mm)', 0.1, 100); field(f, s, 'resolution', 'Grid resolution', 9, 61, 2);
     select(f, s, 'component', 'Field component', [['Bz', 'Signed Bz'], ['magnitude', '|B|']]);
     const out = output(); runButton('Calculate field slice', () => run('field', { cfg: c, opt: { ...s, motor: kind() === 'motor' } }, (r) => {

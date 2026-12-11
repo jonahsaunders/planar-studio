@@ -120,10 +120,9 @@ export function parseBoard(text, excludedIds = []) {
   }
   walk(root);
   const { loops, open } = stitchEdges(out.edges);
-  const closed = loops;
-  if (!closed.length) out.warnings.push('No closed board outline found; outside-board checks are unavailable.');
+  if (!loops.length) out.warnings.push('No closed board outline found; outside-board checks are unavailable.');
   if (open) out.warnings.push('Some board edges are open or unsupported.');
-  return {...out,loops:closed,nets:[...out.nets].filter(Boolean).sort()};
+  return {...out,loops,nets:[...out.nets].filter(Boolean).sort()};
 }
 
 function stitchEdges(edges) {

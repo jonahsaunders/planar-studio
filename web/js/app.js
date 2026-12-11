@@ -148,7 +148,7 @@ function scheduleQuick() {
 function scheduleFull(delay = 130) {
   drafts?.update();
   clearTimeout(fullTimer);
-  fullTimer = setTimeout(() => runCompute(false), delay);
+  fullTimer = window.setTimeout(() => runCompute(false), delay);
 }
 
 function designBoard() {
@@ -275,7 +275,7 @@ const api = {
     if(app.ws!=='transformer')return;
     app.view.windingSelection=layer ? app.result?.art.tracks.find(t=>t.layer===layer) : null;
     app.view.draw();
-    document.querySelectorAll('[data-transformer-layer]').forEach(n=>{if(n instanceof HTMLElement)n.dataset.selected=String(n.dataset.transformerLayer===layer);});
+    document.querySelectorAll('[data-transformer-layer]').forEach(n=>{if(n instanceof window.HTMLElement)n.dataset.selected=String(n.dataset.transformerLayer===layer);});
   },
   boardContext: designBoard,
   canRefreshBoard: () => !bridge.state.standalone,
@@ -437,7 +437,8 @@ function pick(item) {
 }
 function revealField(key,help){
   if($('app').dataset.rail==='off')$('t-rail').click();
-  if($('stage').dataset.scene!=='Layout')/** @type {HTMLButtonElement} */(document.querySelector('.view-switch button'))?.click();
+  const layout=document.querySelector('.view-switch button');
+  if($('stage').dataset.scene!=='Layout'&&layout instanceof window.HTMLButtonElement)layout.click();
   const node=app.panel.fields.get(key)?.node;
   if(node){
     const group=node.closest('details');
@@ -532,7 +533,7 @@ function switchWorkspace(next) {
   if (next === app.ws) return;
   app.ws = next;
   app.view.windingSelection = null;
-  [...document.querySelectorAll('.tab')].filter(t=>t instanceof HTMLButtonElement).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ws === next)));
+  [...document.querySelectorAll('.tab')].filter(t=>t instanceof window.HTMLButtonElement).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ws === next)));
   nameInput().value = app.names[next];
   app.charts.forEach((c) => c.destroy());
   app.charts.clear();
@@ -824,7 +825,7 @@ function activateDesign({ kind, name, config }, id, saved) {
   app.view.windingSelection = null;
   if (kind === 'transformer') transformerStep = 'requirements';
   nameInput().value = name;
-  [...document.querySelectorAll('.tab')].filter(t=>t instanceof HTMLButtonElement).forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.ws === kind)));
+  [...document.querySelectorAll('.tab')].filter(t=>t instanceof window.HTMLButtonElement).forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.ws === kind)));
   app.charts.forEach(chart => chart.destroy());
   app.charts.clear();
   renderRail();
@@ -1138,7 +1139,7 @@ function wireChrome() {
       'Fabrication profiles':openFabrication,'Edit KiCad selection':editSelection,'Fit layout':()=>$('t-fit').click(),
       'Toggle analysis':()=>$('t-side').click(),'Toggle parameters':()=>$('t-rail').click()},
   });
-  [...document.querySelectorAll('.tab')].filter(t=>t instanceof HTMLButtonElement).forEach((t) => {
+  [...document.querySelectorAll('.tab')].filter(t=>t instanceof window.HTMLButtonElement).forEach((t) => {
     t.addEventListener('click', () => switchWorkspace(t.dataset.ws));
   });
 
@@ -1197,7 +1198,7 @@ function wireChrome() {
 
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
-    if (e.target instanceof Element && e.target.matches('input, select, textarea')) return;
+    if (e.target instanceof window.Element && e.target.matches('input, select, textarea')) return;
     if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();restoreHistory(e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo');return;}
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveDesign(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); placeIntoBoard(); return; }

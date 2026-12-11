@@ -11,7 +11,7 @@ assert.ok(benchmark.median < 14.5 && benchmark.maximum < 20.5 && Math.abs(benchm
 assert.equal(independent.turns,26);
 assert.equal(independent.routing,null);
 assert.ok(Math.abs(independent.delta)<5);
-console.log('Published oval comparison',JSON.stringify({n:benchmark.n,median:benchmark.median,maximum:benchmark.maximum}));
+console.log('Published oval comparison',JSON.stringify({n:benchmark.n,median:benchmark.median,maximum:benchmark.maximum,bias:benchmark.bias,vsQ3D:benchmark.medianVsQ3D}));
 const planned=[];
 for(const layers of [1,2,4,6])for(const shape of ['circle','polygon'])for(const copperOz of [1,2]){
   const geometry={layers,shape,sides:4,copperOz,turns:5,traceW:.35,traceS:.35,dOuter:32,freq:1e6,connection:'series'};

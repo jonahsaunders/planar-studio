@@ -24,6 +24,19 @@ def save_from_process(directory, name, barrier, results):
 
 
 class SaveTests(unittest.TestCase):
+    def test_drafts_survive_restart_and_leave_saved_projects_untouched(self):
+        with tempfile.TemporaryDirectory() as path:
+            store = Store(path)
+            store.save_design("a", "Saved", "inductor", {"turns": 4})
+            draft = {"config": {"turns": 7}, "kind": "inductor", "name": "Draft"}
+            store.update_draft("window.a", draft)
+            store.update_draft("second.a", draft)
+            reloaded = Store(path)
+            self.assertEqual(reloaded.drafts()["window.a"], draft)
+            reloaded.update_draft("window.a", None)
+            self.assertEqual(store.drafts(), {"second.a": draft})
+            self.assertEqual(store.load_design("a")["config"], {"turns": 4})
+
     def test_concurrent_processes_preserve_both_designs_or_report_a_conflict(self):
         ctx = multiprocessing.get_context("spawn")
         for names, expected in [(("L1", "L2"), ["saved", "saved"]),
