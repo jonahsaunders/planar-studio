@@ -3,8 +3,9 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 const read = path => readFileSync(path,'utf8');
+const binary=process.argv.includes('--wasm')?readFileSync('dist/filaments.wasm').toString('base64'):'';
 const build = entry => execFileSync(process.env.ESBUILD || 'esbuild',
-  [entry,'--bundle',entry.endsWith('study-worker.js')?'--format=iife':'--format=esm','--target=es2022','--legal-comments=inline'],
+  [entry,'--bundle','--define:globalThis.PLANAR_KERNEL='+JSON.stringify(binary),entry.endsWith('study-worker.js')?'--format=iife':'--format=esm','--target=es2022','--legal-comments=inline'],
   {encoding:'utf8', maxBuffer:16*1024*1024});
 const worker = Buffer.from(build('web/js/study-worker.js')).toString('base64');
 const js=build('web/js/app.js').replace(/new URL\(["']\.\.\/study-worker\.js["'],\s*import\.meta\.url\)/g,'studyUrl')

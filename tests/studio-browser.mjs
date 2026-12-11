@@ -58,6 +58,11 @@ try{
   assert.match(saveMessage,/^Saved .*\.pdf$/);
   const pdf=fs.readdirSync(state,{recursive:true}).find(f=>f.endsWith('.pdf'));
   assert.ok(pdf&&fs.readFileSync(path.join(state,pdf),'utf8').startsWith('%PDF-'));
+  await p.getByText('Build package',{exact:true}).click();
+  await p.getByText(/^Saved .*-review\.zip$/).waitFor();
+  const archive=fs.readdirSync(state,{recursive:true}).find(f=>f.endsWith('-review.zip'));
+  const zip=fs.readFileSync(path.join(state,archive));
+  for(const file of ['report.pdf','drawing.svg','geometry.json','review.json','design.kicad_pcb','design.planar.json'])assert.ok(zip.includes(file));
   await p.getByRole('button',{name:'Done',exact:true}).click();
   await mode('3D');
   await p.getByLabel('Explode',{exact:true}).waitFor();

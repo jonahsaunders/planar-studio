@@ -1055,7 +1055,7 @@ function adoptBoard(ctx) {
 function openInspector(fn){
   if(!runCompute(false))return;
   const c=cfg();
-  fn({kind:app.ws,c,r:app.result,board:designBoard(),current:cfg,boardNow:designBoard,name:api.designName(),id:api.designId(),
+  fn({kind:app.ws,ws:current(),c,r:app.result,board:designBoard(),current:cfg,boardNow:designBoard,name:api.designName(),id:api.designId(),
     modal,toast,exportFiles:openExport,place:api.reviewPlacement,tools:showDesignTools,
     update:patch=>api.applyDesign({studio:{...cfg().studio,...patch}},'Update project'),
     apply:patch=>api.applyDesign(patch,'Apply project changes')});

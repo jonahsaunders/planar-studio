@@ -61,12 +61,16 @@ jobs:
       - name: Check typed models and build offline demo
         run: |
           npm run test:types
-          npm run demo
+          rustup target add wasm32-unknown-unknown
+          npm run benchmark
+          npm run demo -- --wasm
           node tests/demo.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: planar-studio-demo-${{ github.sha }}
-          path: dist/planar-studio-demo.html
+          path: |
+            dist/planar-studio-demo.html
+            dist/performance.json
           if-no-files-found: error
 
   interactions:

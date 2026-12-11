@@ -9,6 +9,7 @@
    Geometry is carried in millimetres. Physics converts to SI at the boundary.
    ========================================================================= */
 
+import { integral } from './acceleration.js';
 import { buildObstacleCoil, offsetContours } from './obstacles.js';
 import { windingPhasors } from './winding-design.js';
 import { ellipticRatio } from './microstrip.js';
@@ -840,43 +841,16 @@ export function discretisationCorrection(segLen, w, t, m = 256) {
 
 /* Numerical partial inductance of a filament set. */
 export function inductanceOf(F, w, t, corrPerM) {
-  const { n, mx, my, mz, dx, dy, dz, ln } = F;
-  const gmd = 0.2235 * (w + t), g2 = gmd * gmd;
+  const gmd = 0.2235 * (w + t);
   let L = 0;
-  for (let i = 0; i < n; i++) L += barSelf(ln[i], w, t);
-  const c = MU0 / (4 * Math.PI);
-  let M = 0;
-  for (let i = 0; i < n; i++) {
-    const xi = mx[i], yi = my[i], zi = mz[i], ax = dx[i], ay = dy[i], az = dz[i];
-    let acc = 0;
-    for (let j = i + 1; j < n; j++) {
-      const dot = ax * dx[j] + ay * dy[j] + az * dz[j];
-      if (dot === 0) continue;
-      const rx = xi - mx[j], ry = yi - my[j], rz = zi - mz[j];
-      acc += dot / Math.sqrt(rx * rx + ry * ry + rz * rz + g2);
-    }
-    M += acc;
-  }
-  L += 2 * c * M;
+  for (let i = 0; i < F.n; i++) L += barSelf(F.ln[i], w, t);
+  L += 2 * (MU0 / (4 * Math.PI)) * integral(F,null,gmd*gmd);
   return L + corrPerM * F.totalLen;
 }
 
 /* Mutual inductance between two filament sets (SI). */
 export function mutualOf(A, B, gmd2) {
-  const c = MU0 / (4 * Math.PI);
-  let M = 0;
-  for (let i = 0; i < A.n; i++) {
-    const xi = A.mx[i], yi = A.my[i], zi = A.mz[i], ax = A.dx[i], ay = A.dy[i], az = A.dz[i];
-    let acc = 0;
-    for (let j = 0; j < B.n; j++) {
-      const dot = ax * B.dx[j] + ay * B.dy[j] + az * B.dz[j];
-      if (dot === 0) continue;
-      const rx = xi - B.mx[j], ry = yi - B.my[j], rz = zi - B.mz[j];
-      acc += dot / Math.sqrt(rx * rx + ry * ry + rz * rz + gmd2);
-    }
-    M += acc;
-  }
-  return c * M;          // full double sum over distinct sets — no factor 2
+  return (MU0 / (4 * Math.PI)) * integral(A,B,gmd2);
 }
 
 /* Mohan current-sheet closed form + modified Wheeler, single layer. */
