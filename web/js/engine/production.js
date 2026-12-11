@@ -60,7 +60,7 @@ export function boardSummary(board,c){
   return {nets:[...nets.values()].sort((a,b)=>b.mm-a.mm),components:components.size,holes:board.holes.length,
     keepouts:board.keepouts.length,zones:board.copper.filter(p=>p.polygon).length,warnings:board.warnings};
 }
-export function inspectBoard(text,c,art,excluded,progress=()=>{}){
+export function inspectBoard(text,c,art,excluded,progress = (_update) =>{}){
   const board=parseBoard(text,excluded),summary=boardSummary(board,c),options=[];
   if(!board.loops.length)return {summary,options};
   const extent=boundsCopper({...artwork(),tracks:board.edges.map(pts=>track('Edge.Cuts',0,pts))});

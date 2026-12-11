@@ -9,6 +9,7 @@ const pick=(key,label,items)=>({key,label,type:'select',value:Object.keys(items)
 const length=field('length','Run length',48,2,500,.1,'mm');
 const diameter=field('dOuter','Outside diameter',36,5,200,.1,'mm');
 const turns=field('turns','Turns',7,1,100,1);
+/** @type {Record<string,[string,string,typeof heater|typeof transmission|typeof currentPickup|typeof positionPickup|typeof wireless,Array<ReturnType<typeof field>|ReturnType<typeof pick>>]>} */
 const families={
   wireless:['Wireless power','TX1',wireless,[diameter,turns,field('rxDiameter','Receiver diameter',30,5,200,.1,'mm'),
     field('rxTurns','Receiver turns',6,1,100,1),field('offset','Lateral offset',0,-200,200,.1,'mm'),
@@ -56,7 +57,7 @@ for(const [id,[title,prefix,solve,fields]] of Object.entries(families)){
     compute(c,env={},opt={}){
       for(const f of specs) {
         const x=c[f.key];
-        if(f.options?!f.options.some(o=>o.value===x):(!Number.isFinite(x)||x<f.min||x>f.max||f.step===1&&f.key!=='freq'&&!Number.isInteger(x)))
+        if('options' in f?!f.options.some(o=>o.value===x):(!Number.isFinite(x)||x<f.min||x>f.max||f.step===1&&f.key!=='freq'&&!Number.isInteger(x)))
           throw new Error('Check '+f.label+' and its range.');
       }
       const r=solve(c,env,opt);
@@ -68,6 +69,7 @@ for(const [id,[title,prefix,solve,fields]] of Object.entries(families)){
       const key=fields.some(f=>f.key==='length')?'length':id==='position'?'loopRadius':'dOuter';
       const v=c[key],base=key==='loopRadius'?(c.motion==='linear'?1.5*c.pitch:c.pitch):0, scale=key==='loopRadius'?1:2;
       const spec=fields.find(f=>f.key===key);
+      if(!spec||!('min' in spec))return [];
       return [{id:key,x:base+v/scale,y:0,cursor:'ew-resize',hint:spec.label+' '+num(v,2)+' mm',
         drag:x=>api.set(key,Math.min(spec.max,Math.max(spec.min,+((x-base)*scale).toFixed(2))))}];
     },

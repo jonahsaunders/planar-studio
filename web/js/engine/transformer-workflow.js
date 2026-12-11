@@ -51,14 +51,14 @@ export function assessConditions(c,base,env={},includeLimits=true) {
     const cfg={...c,...q.point,driveMode:'voltage'};
     try {const r=index===0&&c.driveMode==='voltage'?base:evaluateOperatingPoint(cfg,base,cfg.freq);
       return {name:q.name,point:q.point,...assessTransformer(cfg,r,c.requirements,includeLimits?c.operatingRange.maxTemperature:null,includeLimits?c.operatingRange.maxRegulation:null),outputs:r.analysis.loaded?.outputs.map(o=>({name:o.name,voltage:o.voltage,power:o.power}))};
-    }catch(error){return {name:q.name,point:q.point,pass:false,issues:[{key:'solve',message:error.message,excess:100}],unknown:[]};}
+    }catch(error){return {name:q.name,point:q.point,pass:false,outputs:undefined,metrics:undefined,issues:[{key:'solve',message:error.message,excess:100}],unknown:[]};}
   });
   const margins=points.flatMap(q=>q.outputs?outputRequirements(c).map(t=>{const v=q.outputs.find(o=>o.name===t.name)?.voltage;return v==null?-1:1-Math.abs(v/t.voltage-1)/(t.tolerance/100);}):[-1]);
   const worstMargin=Math.min(...margins,...points.map(q=>q.metrics?.fluxMargin??1));
   return {points,passed:points.filter(q=>q.pass).length,unknown:points.filter(q=>q.unknown.length).length,worstMargin,worstCopper:Math.max(...points.map(q=>q.metrics?.copper??0)),scope:'Nominal plus selected named conditions. Every enabled output is checked; these discrete cases are not continuous worst-case proof.'};
 }
 
-export function searchTransformer(input, requirements, env = {}, progress = () => {}, followups = true) {
+export function searchTransformer(input, requirements, env = {}, progress = (_update) => {}, followups = true) {
   const c={...transformerExtras(),...input},req={...requirements};validateRequirements(req);
   const locks={...transformerExtras().searchLocks,...c.searchLocks},mode=transformerMode(c);
   if(c.leakageModel==='measured'&&Object.values(locks).some(v=>!v))throw new Error('Measured leakage describes one geometry. Lock all geometry choices, or select geometry-based leakage before searching variations.');
@@ -122,6 +122,7 @@ export function searchTransformer(input, requirements, env = {}, progress = () =
   }
   const suggestions=[];
   if(!finalists.length&&followups){
+    /** @type {{diameter?:number,layers?:number}[]} */
     const relaxations=[{diameter:Math.min(200,Number((req.diameter*1.25).toFixed(1)))}];
     if(!locks.stack&&available<8&&(!env.board||env.board.layerCount>available))relaxations.push({layers:Math.min(8,available+2)});
     for(const patch of relaxations){
@@ -143,15 +144,15 @@ export function compareTransformers(c, candidates, normalized = false, env = {})
     try{const r=buildTransformer(cfg,env);return {...candidateSnapshot(cfg,r,q.name),response:transformerSweep(cfg,r),badges:[]};}
     catch(error){return {name:q.name,error:error.message};}
   });
-  const valid=rows.filter(q=>q.metrics);
+  const valid=rows.filter(q=>'metrics' in q);
   for(const [key,label,direction] of [['area','Smallest',1],['copper','Lowest copper loss',1],['fluxMargin','Highest flux margin',-1]]){
     const eligible=valid.filter(q=>Number.isFinite(q.metrics[key]));
-    if(eligible.length){const best=[...eligible].sort((a,b)=>direction*(a.metrics[key]-b.metrics[key]))[0].metrics[key];eligible.filter(q=>Math.abs(q.metrics[key]-best)<1e-12).forEach(q=>q.badges.push(label));}
+    if(eligible.length){const best=[...eligible].sort((a,b)=>Number(direction)*(a.metrics[key]-b.metrics[key]))[0].metrics[key];eligible.filter(q=>Math.abs(q.metrics[key]-best)<1e-12).forEach(q=>q.badges.push(label));}
   }
   return {rows,normalized,conditionsDiffer:!normalized&&new Set(valid.map(q=>JSON.stringify(pointKeys.map(k=>q.config[k])))).size>1};
 }
 
-export function transformerRepairs(c,env={},progress=()=>{}) {
+export function transformerRepairs(c,env={},progress = (_update) =>{}) {
   const before=assessConditions(c,buildTransformer(c,env),env),score=r=>r.points.reduce((n,p)=>n+p.issues.reduce((s,i)=>s+(i.excess??1),0),0);
   if(c.leakageModel==='measured'||c.coreALMeasured>0)return {before,repairs:[],message:'Geometry repairs require geometry-based magnetic parameters. Preserve the measured calibration and switch models before exploring changes.'};
   const patches=[];
@@ -162,7 +163,7 @@ export function transformerRepairs(c,env={},progress=()=>{}) {
   return {before,repairs:repairs.sort((a,b)=>b.improvement-a.improvement).slice(0,5),message:repairs.length?'These changes reduce a current violation without introducing a new class of violation in the selected cases.':'No improving change was found in this bounded check. Review requirements or add missing material data.'};
 }
 
-export function operatingEnvelope(input, env = {}, progress = () => {}) {
+export function operatingEnvelope(input, env = {}, progress = (_update) => {}) {
   const c={...transformerExtras(),...input,driveMode:'voltage'},options=c.operatingRange;
   for(const [key,lo,hi] of [['voltage',.01,1000],['frequency',100,1e7],['load',1e-6,1e9],['ambient',-40,125]]){
     const values=options[key];if(!Array.isArray(values)||values.length!==3||values.some((v,i)=>!Number.isFinite(v)||v<lo||v>hi||(i&&v<values[i-1])))throw new Error(`${key}: enter ordered minimum, nominal and maximum values.`);
@@ -180,7 +181,7 @@ export function operatingEnvelope(input, env = {}, progress = () => {}) {
     scope:'Grid samples, not continuous worst-case proof. S is resistive; other loads stay fixed. Copper temperature and loss-data temperature retain their selected values.'};
 }
 
-export function transformerTolerance(input, env = {}, progress = () => {}) {
+export function transformerTolerance(input, env = {}, progress = (_update) => {}) {
   const c={...transformerExtras(),...input,driveMode:'voltage'},o=c.transformerTolerances;
   range(o,'samples',5,200,true);range(o,'seed',0,4294967295,true);
   for(const key of ['copper','spacing','al'])range(o,key,0,40);

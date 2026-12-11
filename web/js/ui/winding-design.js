@@ -32,7 +32,9 @@ export function windingDesigner(panel, api) {
     schedule.forEach((s, i) => {
       const row = el('tr'); row.append(el('th', { scope: 'row', text: `C${i + 1}` }));
       const change = (key, value) => api.setMany({ windingMode: 'custom', windingSchedule: schedule.map((s, j) => j === i ? { ...s, [key]: value } : { ...s }) });
-      for (const [key, options] of [['phase', Array.from({ length: c.phases }, (_, p) => [p, name(p)])], ['polarity', [[1, '+'], [-1, '−']]]]) {
+      /** @type {[string,[number,string][]][]} */
+      const choices=[['phase', Array.from({ length: c.phases }, (_, p) => [p, name(p)])], ['polarity', [[1, '+'], [-1, '−']]]];
+      for (const [key,options] of choices) {
         const select = el('select', { 'aria-label': `Coil ${i + 1} ${key}` });
         options.forEach(([value, text]) => select.append(el('option', { value, text })));
         select.value = String(s[key]); select.addEventListener('change', () => change(key, Number(select.value)));

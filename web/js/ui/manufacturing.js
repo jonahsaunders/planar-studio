@@ -72,10 +72,12 @@ export function manufacturing(host){
     hint('The separate coupon contains three reference traces and a two-via chain. Review and run DRC before use.'));
   exports.open=true;body.append(exports);
   const library=section(),search=el('input',{type:'search',class:'textin',placeholder:'Search stacks, materials and cores','aria-label':'Find fabrication or core'});
+  /** @typedef {[string,()=>object,string,boolean,string?]} LibraryItem */
+  /** @type {LibraryItem[]} */
   const catalog=[
-    ...[...fabricationTemplates,...supplierProfiles].map(profile=>[profile.name,()=>fabricationPatch(c,kind,profile),profile.source||'Illustrative physical stack',false,profile.scope]),
-    ...Object.entries(CORE_CATALOG).map(([id,k])=>[k.name,()=>({...corePresetPatch(id),family:'ferrite'}),k.source,true]),
-    ...Object.entries(CORE_MATERIALS).filter(([,v])=>v.muR).map(([id,k])=>[k.name,()=>({coreMaterial:id,coreMuR:k.muR,corePreset:'custom'}),'Nominal initial permeability',true]),
+    ...[...fabricationTemplates,...supplierProfiles].map(profile=>/** @type {LibraryItem} */([profile.name,()=>fabricationPatch(c,kind,profile),'source' in profile?profile.source:'Illustrative physical stack',false,'scope' in profile?String(profile.scope):undefined])),
+    ...Object.entries(CORE_CATALOG).map(([id,k])=>/** @type {LibraryItem} */([k.name,()=>({...corePresetPatch(id),family:'ferrite'}),k.source,true])),
+    ...Object.entries(CORE_MATERIALS).filter(([,v])=>v.muR).map(([id,k])=>/** @type {LibraryItem} */([k.name,()=>({coreMaterial:id,coreMuR:k.muR,corePreset:'custom'}),'Nominal initial permeability',true])),
   ];
   const render=()=>{
     library.replaceChildren();

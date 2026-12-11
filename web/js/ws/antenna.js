@@ -180,6 +180,7 @@ export function tiles(c, r) {
     mm('Feed width', a.feedW, 3), mm('Launch taper length', a.taperLength),
   ];
   if (directional(c)) {
+    /** @type {{k:string,v:string,sub?:string}[]} */
     const out = [{ k: 'Overall board W × H', v: `${num(a.boardWidth, 2)} × ${num(a.boardHeight, 2)}`, sub: 'mm' }];
     if (c.family === 'vivaldi') out.push({ k: 'Taper length × aperture', v: `${num(a.taperLength, 2)} × ${num(a.aperture, 2)}`, sub: 'mm' }, { k: 'Throat width', v: `${num(a.throat, 2)} mm` }, { k: 'Feed width', v: `${num(a.feedW, 3)} mm` }, { k: 'Aperture / free-space wavelength', v: num(a.apertureWavelengths, 3) });
     else if (c.family === 'lpda') out.push({ k: 'Dipole elements', v: String(a.elements) }, { k: 'Longest / shortest dipole', v: `${num(a.longestLength, 2)} / ${num(a.shortestLength, 2)}`, sub: 'mm' }, { k: 'Element-length frequency span', v: `${eng(a.lengthFrequencyLow, 'Hz', 3)} – ${eng(a.lengthFrequencyHigh, 'Hz', 3)}`, sub: 'half-wave reference, not usable bandwidth' });

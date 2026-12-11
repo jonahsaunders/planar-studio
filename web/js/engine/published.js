@@ -27,6 +27,7 @@ const oval=[
   [16,80,40,0.8,0.4,10.688],
 ];
 export function published(){
+  /** @type {{id:string,source:string,geometry:Record<string,string|number>,measured:{uH:number,ohm?:number,pF?:number,MHz?:number},assumptions:string}[]} */
   const tests=oval.map(([turns,major,minor,traceW,traceS,L],i)=>({
     id:'Oval '+(i+1),source:'https://doi.org/10.3390/math13030348',
     geometry:{shape:'racetrack',layers:1,turns,dOuter:major-traceW,aspect:(minor-traceW)/(major-traceW),
@@ -41,7 +42,7 @@ export function published(){
   return tests;
 }
 
-export function benchmarkCoils(progress=()=>{}){
+export function benchmarkCoils(progress = (_update) =>{}){
   const records=published();
   const rows=records.map((q,i)=>{
     const c={...defaults(),...q.geometry},r=compute(c,{}),a=r.analysis;

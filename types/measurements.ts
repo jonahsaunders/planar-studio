@@ -16,7 +16,7 @@ export function parseMeasurement(text:string, name = 'measurement.csv') {
     ? parseTouchstone(text, name) : parseCSV(text, name);
 }
 
-function finish<T extends object>(name:string, rows:Sample[], extra:T) {
+function finish<T extends object>(name:string, rows:Sample[], extra:T):T & {name:string,rows:Sample[],ports?:number,z0?:number} {
   if (rows.length < 2) throw new Error('At least two measurement points are required.');
   rows.sort((a, b) => a.f - b.f);
   for (let i = 0; i < rows.length; i++) {

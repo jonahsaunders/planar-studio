@@ -79,7 +79,8 @@ export function windingEditor(panel, api) {
         const p = [...heights]; p[i] = Number(height.value); change({ layerPositions: p.map(v => Number(v.toFixed(6))).join(',') });
       });
       const actions = el('div', { class: 'winding-actions' });
-      for (const [delta, text] of [[-1, '↑'], [1, '↓']]) {
+      for (const delta of [-1,1]) {
+        const text=delta<0?'↑':'↓';
         const b = el('button', { type: 'button', class: 'btn small', text, 'aria-label': `Move winding ${i + 1} ${delta < 0 ? 'up' : 'down'}` });
         b.disabled = i + delta < 0 || i + delta >= plan.length;
         b.addEventListener('click', () => { const p = [...plan]; [p[i], p[i + delta]] = [p[i + delta], p[i]]; change({ stackPlan: p.join(',') }); });

@@ -855,6 +855,7 @@ export function emiFilter(spec) {
     const Lcm = Lw * (1 + k);
     const Ldm = Lw * (1 - k);
     const Cy = spec.yCap || 0;
+    /** @type {{kind:string,type:string,L?:number,C?:number,role:string}[]} */
     const elements = [{ kind: 'series', type: 'L', L: Lcm, role: 'CM' }];
     if (Cy > 0) elements.push({ kind: 'shunt', type: 'C', C: Cy, role: 'Cy' });
     return {

@@ -1,9 +1,13 @@
 // Experimental AC model. Complex numbers are [real, imaginary].
 import {buildCoil, analyse, skinDepth, MU0, sweep} from './coil.js';
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+/** @param {number[]} left @param {number[]} right */
 const add=([a,b],[c,d])=>[a+c,b+d];
+/** @param {number[]} left */
 const neg=([x,y])=>[-x,-y];
+/** @param {number[]} left @param {number[]} right */
 const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c];
+/** @param {number[]} left */
 const inv=([x,y])=>[x/(x*x+y*y),-y/(x*x+y*y)];
 const tau=Math.PI*2;
 const zeros=n=>seq(n,()=>seq(n+1,()=>[0,0]));
@@ -86,7 +90,7 @@ export function resonanceMargin(predictedHz,operatingHz,measuredHz=null){
   return {modeled,measured,passes:Math.min(modeled,measured??Infinity)>=3};
 }
 
-export function spectrum(c,opt={},progress=()=>{}){
+export function spectrum(c,opt={},progress = (_update) =>{}){
   if(c.layers>1&&c.connection!=='series')throw Error('Choose a series winding for the distributed network.');
   if(!(c.freq>0&&c.traceW>0&&c.epsR>=1))throw Error('Check frequency, width and dielectric.');
   const coil=buildCoil(c),a=analyse(c,coil),history=[];

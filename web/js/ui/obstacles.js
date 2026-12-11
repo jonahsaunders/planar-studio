@@ -11,13 +11,13 @@ function outlinePreview(regions, width, height) {
   svg.setAttribute('aria-label', 'Board obstacle editor');
   svg.classList.add('obstacle-map');
   for (const [index, shape] of [{ polygon: regions.board, name: 'Board outline' }, ...regions.obstacles].entries()) {
-    const node = document.createElementNS(svg.namespaceURI, 'polygon');
+    const node = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
     node.setAttribute('points', shape.polygon.map(([x, y]) => `${x},${-y}`).join(' '));
     node.setAttribute('fill', !index ? 'var(--bg)' : shape.kind === 'hole' ? '#b68048' : '#bb5573');
-    node.setAttribute('fill-opacity', index ? 0.35 : 1);
+    node.setAttribute('fill-opacity', index ? '0.35' : '1');
     node.setAttribute('stroke', index ? '#ce6986' : '#8a929e');
     node.setAttribute('stroke-width', '0.25');
-    if (index) node.dataset.region = index - 1;
+    if (index) node.dataset.region = String(index - 1);
     const title = document.createElementNS(svg.namespaceURI, 'title');
     title.textContent = shape.name;
     node.append(title);
@@ -115,7 +115,7 @@ export function obstacleEditor(panel, api) {
     const svg = regions ? outlinePreview(regions, c.areaWidth, c.areaHeight) : document.createElement('div');
     const point=e=>{const r=svg.getBoundingClientRect(),scale=Math.min(r.width/(c.areaWidth+4),r.height/(c.areaHeight+4));return [(e.clientX-r.left-r.width/2)/scale,-(e.clientY-r.top-r.height/2)/scale];};
     let drag=null;
-    svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const index=e.target.getAttribute('data-region');if(!mode&&(index===null||Number(index)>=c.obstacles.length))return;drag={start:point(e),index:mode?null:Number(index),mode};svg.setPointerCapture?.(e.pointerId);});
+    svg.addEventListener('pointerdown',e=>{if(!(e instanceof PointerEvent)||!(e.target instanceof Element)||e.button!==0)return;const index=e.target.getAttribute('data-region');if(!mode&&(index===null||Number(index)>=c.obstacles.length))return;drag={start:point(e),index:mode?null:Number(index),mode};svg.setPointerCapture?.(e.pointerId);});
     svg.addEventListener('pointerup',e=>{
       if(!drag)return;const end=point(e),d=drag;drag=null;
       const obstacles=structuredClone(c.obstacles||[]);

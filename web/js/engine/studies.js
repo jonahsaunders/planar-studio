@@ -13,7 +13,7 @@ const positive = (x, name) => { if (!(x > 0) || !Number.isFinite(x)) throw new E
 const linspace = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
 const unique = (xs) => [...new Set(xs)];
 
-export function optimizeCoil(cfg, opt, progress = () => {}) {
+export function optimizeCoil(cfg, opt, progress = (_update) => {}) {
   if(cfg.obstacleEnabled)throw new Error('Use the obstacle editor to size this winding; the diameter optimizer does not support constrained contours.');
   for (const key of ['targetL', 'maxWidth', 'maxHeight', 'frequency', 'minWidth', 'maxTrace', 'minGap', 'maxGap']) positive(opt[key], key);
   const fabrication = cfg.fabricationProfile;
@@ -105,7 +105,7 @@ export function maskScore(curve, mask) {
 import {yieldInterval,correlatedUniforms} from './uncertainty.js';
 export {yieldInterval,correlatedUniforms};
 
-export function toleranceStudy(kind, cfg, opt, progress = () => {}) {
+export function toleranceStudy(kind, cfg, opt, progress = (_update) => {}) {
   if(cfg.obstacleEnabled)throw new Error('Fixed-copper tolerance studies are not yet supported for obstacle contours.');
   const samples = Math.round(opt.samples || 50);
   if (samples < 2 || samples > 500) throw new Error('Choose 2–500 samples.');
@@ -156,7 +156,7 @@ export function toleranceStudy(kind, cfg, opt, progress = () => {}) {
   return { nominal, failures, low: nominal.x.map((_, i) => percentile(curves.map((c) => c[i]), 0.05)), high: nominal.x.map((_, i) => percentile(curves.map((c) => c[i]), 0.95)), samples, passed, invalid, yield: passed / samples, interval:yieldInterval(passed,samples), correlation:opt.correlation||0, seed: opt.seed || 1, sensitivity, scalars };
 }
 
-export function fitMeasurement(kind, cfg, data, opt, progress = () => {}) {
+export function fitMeasurement(kind, cfg, data, opt, progress = (_update) => {}) {
   const fixed = kind === 'filter' ? plain(cfg.fixedDesign || synth(cfg)) : null;
   const base = responseOf(kind, cfg, fixed), metric = kind === 'filter' ? 's21db' : 'Z';
   cfg = { ...cfg, studyF0: base.x[0], studyF1: base.x.at(-1) };
@@ -197,7 +197,7 @@ export function fitMeasurement(kind, cfg, data, opt, progress = () => {}) {
   return { ...best, original: before.curve, originalLoss: before.loss, validationBefore:before.validationLoss,validationCount:validation.length,count:points.length, fields, boundary: fields.filter((p) => Math.abs(best.config[p.key] - p.min) < 1e-6 || Math.abs(best.config[p.key] - p.max) < 1e-6).map((p) => p.key) };
 }
 
-export function tuneToMask(cfg, opt, progress = () => {}) {
+export function tuneToMask(cfg, opt, progress = (_update) => {}) {
   const fixed = plain(cfg.fixedDesign || synth(cfg)), initial = cfg.tuning || {};
   const evaluate = (tuning) => {
     const config = { ...cfg, tuning }, curve = responseOf('filter', config, fixed);

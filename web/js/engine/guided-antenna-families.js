@@ -70,7 +70,8 @@ export function annularPatch(art, c, env) {
 
 // Internal planes are generated as overlapping tracks, which KiCad can
 // place and export on inner copper without creating inaccessible SMD pads.
-function innerPlate(art, [left, bottom, right, top], layer, net, role) {
+function innerPlate(art, box, layer, net, role) {
+  const [left,bottom,right,top]=box;
   const height = top - bottom, width = Math.min(0.5, height, (right - left) / 2);
   const intervals = Math.ceil((height - width) / (width * 0.7));
   for (let i = 0; i <= intervals; i++) {

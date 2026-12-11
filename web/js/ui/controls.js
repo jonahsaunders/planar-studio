@@ -42,8 +42,8 @@ export function icon(path, size = 13) {
   s.setAttribute('stroke-width', '1.5');
   s.setAttribute('stroke-linecap', 'round');
   s.setAttribute('stroke-linejoin', 'round');
-  s.setAttribute('width', size);
-  s.setAttribute('height', size);
+  s.setAttribute('width', String(size));
+  s.setAttribute('height', String(size));
   const p = document.createElementNS(svgNS, 'path');
   p.setAttribute('d', path);
   s.append(p);
@@ -63,6 +63,7 @@ export const ICONS = {
    Number formatting used by both the controls and the readouts
    ----------------------------------------------------------------------- */
 
+/** @type {[number,string][]} */
 const SI = [
   [1e12, 'T'], [1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''],
   [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p'], [1e-15, 'f'],
@@ -110,6 +111,8 @@ export class Panel {
     this.state = state;
     this.onChange = onChange;
     this.fields = new Map();
+    /** @type {()=>string} */
+    this.workflowStep = () => '';
     this.groups = [];
     this.openState = new Map();
   }

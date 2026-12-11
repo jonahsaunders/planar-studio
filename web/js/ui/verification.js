@@ -27,7 +27,7 @@ export function verification(host,r,notes,buttons,showField,compare){
   const {close,box:dialog}=host.modal('Verify design',body,buttons,stop);
   dialog.classList.add('verify-dialog');
   function read(){
-    const values={};
+    const values={target:0,limit:0,maxError:5,minQ:1,srfMargin:3,minYield:0,maxRise:0,maxCost:0};
     for(const [k,input] of Object.entries(fields)){
       if(!input.checkValidity()||input.value===''){input.reportValidity();throw Error('Check the requirements.');}
       values[k]=Number(input.value);

@@ -19,11 +19,13 @@ export const fabricationFields = [
 export const fabricationDefaults = Object.fromEntries(fabricationFields.map(([key, , , , , value]) => [key, value]));
 
 // Illustrative dimensions for exploration. No vendor, DFM or impedance guarantee.
-export const fabricationTemplates = [
+/** @type {[string,number,number[],number,number][]} */
+const templates = [
   ['2 layers · general purpose', 1.6, [0.0175,1.5825],0.15,0.3],
   ['4 layers · adjacent reference', 1.6, [0.0175,0.244,1.356,1.5825],0.125,0.25],
   ['6 layers · fine trace', 1.6, [0.0175,0.194,0.56,1.04,1.406,1.5825],0.1,0.2],
-].map(([name,boardT,centers,minimum,minDrill])=>{
+];
+export const fabricationTemplates=templates.map(([name,boardT,centers,minimum,minDrill])=>{
   const layers=centers.length, names=layerNames(layers);
   const stack=centers.map((centerHeightMm,i)=>({
     name:names[i],centerHeightMm,thicknessMm:i===0||i===layers-1?0.035:0.018,

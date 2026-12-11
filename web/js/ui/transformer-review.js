@@ -263,7 +263,7 @@ export function openPlacementReview(api, kind, makeReview) {
   }
 
   function mapConductorGroups() {
-    const focused = document.activeElement?.dataset?.conductorNet;
+    const focused = document.activeElement?.getAttribute('data-conductor-net');
     mapping.replaceChildren();
     if (review.netGroups?.length) {
       const fields = el('div', { class: 'transformer-placement-pose placement-net-fields' });

@@ -513,6 +513,7 @@ export function startOnPlusX(pts) {
 }
 
 export function generateSpiral(g) {
+  /** @type {ReturnType<typeof genCircle> & {algorithm?:string,exactPaths?:boolean,routingError?:string}} */
   let r;
   switch (g.shape) {
     case 'circle':    r = genCircle(g); break;
@@ -801,7 +802,7 @@ export function toFilaments(polys, targetLenMM, capSegments) {
         const take = Math.min(step - carry, L - s);
         const p0 = [a[0] + vx * (s / L), a[1] + vy * (s / L), a[2] + vz * (s / L)];
         const p1 = [a[0] + vx * ((s + take) / L), a[1] + vy * ((s + take) / L), a[2] + vz * ((s + take) / L)];
-        if (!acc) acc = { x0: p0[0], y0: p0[1], z0: p0[2] };
+        if (!acc) acc = { x0: p0[0], y0: p0[1], z0: p0[2], x1:p1[0], y1:p1[1], z1:p1[2] };
         carry += take; s += take;
         if (carry >= step - 1e-12) {
           push(acc.x0, acc.y0, acc.z0, p1[0], p1[1], p1[2]);

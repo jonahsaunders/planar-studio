@@ -72,6 +72,7 @@ export function openDesignTools(host, initial = 'optimize') {
     if (worker) stop('Settings changed; run the calculation again.');
     else if (body.querySelector('.tools-results')?.children.length) status.textContent = 'Settings changed; displayed results are from the previous calculation.';
   }
+  /** @param {number|string} step */
   function field(parent, state, key, label, min, max, step = 'any', type = 'number') {
     const input = el('input', { type, value: state[key], min, max, step, 'aria-label': label });
     input.addEventListener('change', () => {
@@ -220,12 +221,13 @@ export function openDesignTools(host, initial = 'optimize') {
     }
     const file = el('input', { type: 'file', multiple: true, accept: '.s1p,.s2p,.csv,.tsv,.json', 'aria-label': 'Measurement file' });
     const drop = el('label', { class: 'tools-drop' }, el('span', { text: 'Choose or drop measurement files' }), file); body.append(drop);
-    if(recordMode && navigator.serial){
+    const serial=/** @type {Navigator & {serial?:{requestPort():Promise<import('../engine/nanovna').SerialPort>}}} */(navigator).serial;
+    if(recordMode && serial){
       const capture=button('Read NanoVNA-H sweep',async()=>{
         const ws=kind(),dest=host.designId?.(),signature=measurementSignature(analysisConfig());
         capture.disabled=true;
         try{
-          const port=await navigator.serial.requestPort();
+          const port=await serial.requestPort();
           status.textContent='Reading analyzer…';
           const raw=await readNanoVNA(port,ws==='filter');
           if(disposed||ws!==kind()||dest!==host.designId?.()||signature!==measurementSignature(analysisConfig()))
@@ -368,7 +370,7 @@ export function openDesignTools(host, initial = 'optimize') {
     body.append(note('Air-core Neumann mutual inductance, including winding layers and series vias. Parallel layers assume equal current sharing. The voltage is the open-circuit sinusoidal receiver voltage; load, resonance, ferrite, and shielding are excluded. Drag the receiver in the top view to change offset.'));
     const c = config(), s = settings('coupling', { diameter: c.dOuter, turns: c.turns, layers: c.layers, traceW: c.traceW, traceS: c.traceS, boardT: c.boardT, x: 0, y: 0, z: 5, tilt: 0 });
     const f = form();
-    for (const [key, label, min, max] of [['diameter', 'Receiver diameter (mm)', 1, 300], ['turns', 'Receiver turns', 1, 60], ['layers', 'Receiver layers', 1, 16], ['traceW', 'Receiver trace width (mm)', 0.02, 5], ['traceS', 'Receiver clearance (mm)', 0.02, 5], ['boardT', 'Receiver board thickness (mm)', 0.1, 10], ['x', 'Receiver X offset (mm)', -300, 300], ['y', 'Receiver Y offset (mm)', -300, 300], ['z', 'Center-plane separation (mm)', 0.1, 300], ['tilt', 'Receiver tilt (degrees)', -80, 80]]) field(f, s, key, label, min, max, ['turns', 'layers'].includes(key) ? 1 : 'any');
+    for (const [key, label, min, max] of [['diameter', 'Receiver diameter (mm)', 1, 300], ['turns', 'Receiver turns', 1, 60], ['layers', 'Receiver layers', 1, 16], ['traceW', 'Receiver trace width (mm)', 0.02, 5], ['traceS', 'Receiver clearance (mm)', 0.02, 5], ['boardT', 'Receiver board thickness (mm)', 0.1, 10], ['x', 'Receiver X offset (mm)', -300, 300], ['y', 'Receiver Y offset (mm)', -300, 300], ['z', 'Center-plane separation (mm)', 0.1, 300], ['tilt', 'Receiver tilt (degrees)', -80, 80]]) field(f, s, key, label, min, max, ['turns', 'layers'].includes(String(key)) ? 1 : 'any');
     const preview = el('div'); body.append(preview); let viewport;
     const receiver = () => ({ ...c, dOuter: s.diameter, turns: Math.round(s.turns), layers: Math.round(s.layers), traceW: s.traceW, traceS: s.traceS, boardT: s.boardT });
     function draw() {

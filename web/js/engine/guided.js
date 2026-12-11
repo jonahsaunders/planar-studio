@@ -137,7 +137,7 @@ export const tunable={
   transformer:['primaryTurns','secondaryTurns','traceW'],
 };
 
-export function guidedSearch(kind, config, settings, env = {}, progress = () => {}, options={}) {
+export function guidedSearch(kind, config, settings, env = {}, progress = (_update) => {}, options={}) {
   const fields = requirements(kind,config);
   if (!fields.length) throw new Error('Use the family-specific tools in Advanced mode.');
   const inputs = Object.fromEntries(fields.map(([key]) => [key,settings[key]]));

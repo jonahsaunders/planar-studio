@@ -141,7 +141,7 @@ function analysePlane(cfg, paths, plane, opt) {
     peakEmf, driveSequence: drive.sign, electricalOffset: -drive.angle / degrees + opt.advance, points };
 }
 
-export function motorFieldMap(cfg, art, map, opt, progress = () => {}) {
+export function motorFieldMap(cfg, art, map, opt, progress = (_update) => {}) {
   if (!['rotary', 'dual-rotor'].includes(cfg.motorFamily ?? 'rotary') || !art.meta.radialWave && (cfg.connection !== 'series' || cfg.phases < 2)) {
     throw new Error('Field-map analysis needs a rotary stator with series layers and at least two phases.');
   }

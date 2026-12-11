@@ -1,13 +1,18 @@
 import { evaluatePlanarDrive } from './planar-constructions.js';
 
 const TAU = 2 * Math.PI;
-const harmonic = ([cos, sin], angle) => cos * Math.cos(angle) + sin * Math.sin(angle);
+/** @param {number[]} left */
+const harmonic = ([cos, sin],angle)=> cos * Math.cos(angle) + sin * Math.sin(angle);
 const finiteNonnegative = value => Number.isFinite(value) && value >= 0;
 const sum = values => values.reduce((a, b) => a + b, 0);
-const cross = ([ax, ay], [bx, by]) => ax * by - ay * bx;
-const dot = ([ax, ay], [bx, by]) => ax * bx + ay * by;
-const scale = ([x, y], factor) => [x * factor, y * factor];
-const add = ([ax, ay], [bx, by]) => [ax + bx, ay + by];
+/** @param {number[]} left @param {number[]} right */
+const cross = ([ax, ay],[bx, by])=> ax * by - ay * bx;
+/** @param {number[]} left @param {number[]} right */
+const dot = ([ax, ay],[bx, by])=> ax * bx + ay * by;
+/** @param {number[]} left */
+const scale = ([x, y],factor)=> [x * factor, y * factor];
+/** @param {number[]} left @param {number[]} right */
+const add = ([ax, ay],[bx, by])=> [ax + bx, ay + by];
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 
 export function stepperSpeed(res, settings) {

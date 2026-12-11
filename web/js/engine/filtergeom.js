@@ -751,7 +751,7 @@ function buildSeries(el, ctx, warn, netIn, netOut) {
       down = Math.max(down, g.width / 2);
       cursor += g.height + inner;
       realised.C = g.model.C; target.C = p.value;
-      if (g.kind === 'interdigital' && g.fingers >= 48) {
+      if (g.kind === 'interdigital' && 'fingers' in g && g.fingers >= 48) {
         warn.push(`A ${(p.value * 1e12).toFixed(1)} pF series capacitor needs ${g.fingers} fingers — switch to plate capacitors or a higher-impedance design.`);
       }
     }
@@ -807,7 +807,7 @@ function buildShunt(el, ctx, warn, netIn) {
     span = g.width + 2 * ctx.clearance;
     down = -(g.portB[1] + dy);
     realised.C = g.model.C; target.C = el.C;
-    if (g.kind === 'interdigital' && g.fingers >= 48) {
+    if (g.kind === 'interdigital' && 'fingers' in g && g.fingers >= 48) {
       warn.push(`A ${(el.C * 1e12).toFixed(1)} pF shunt capacitor needs ${g.fingers} fingers — plate capacitors would be far smaller.`);
     }
   } else if (el.type === 'L') {

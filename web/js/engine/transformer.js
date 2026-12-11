@@ -190,8 +190,8 @@ export function buildTransformer(input, env = {}, opt = {}) {
   if (opt.quick) return r;
   const rho = RHO_CU20 * (1 + ALPHA_CU * (c.tempC - 20)), t = c.copperOz * OZ_MM * 1e-3;
   const branches = windings.flatMap((q, port) => q.connection === 'parallel'
-    ? q.sections.map(s => ({ name: `${q.name}/${s.layer}`, port, turns: s.turns, width: q.width, sections: [s], paths: [s.path] }))
-    : [{ name: q.name, port, turns: q.turns, width: q.width, sections: q.sections, paths: q.paths }]);
+    ? q.sections.map(s => ({ resistance:0, name: `${q.name}/${s.layer}`, port, turns: s.turns, width: q.width, sections: [s], paths: [s.path] }))
+    : [{ resistance:0, name: q.name, port, turns: q.turns, width: q.width, sections: q.sections, paths: q.paths }]);
   const F = branches.map(q => toFilaments(q.paths, Math.max(0.12, Math.min(0.8, (q.width + c.traceS) * 0.6)), opt.segmentCap || 1800));
   branches.forEach((q, i) => {
     const length = q.sections.reduce((sum, s) => sum + s.length, 0);

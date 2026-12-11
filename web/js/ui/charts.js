@@ -47,6 +47,7 @@ function logTicks(lo, hi) {
   return out;
 }
 
+/** @type {[number,string][]} */
 const SI_STEPS = [[1e12, 'T'], [1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p']];
 function siLabel(v, digits = 3) {
   if (v === 0) return '0';

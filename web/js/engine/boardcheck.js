@@ -42,7 +42,7 @@ export function parseBoard(text, excludedIds = []) {
   const stack = out.layers.filter(copperLayer);
   let seq = 0;
   function walk(items, pose = { x: 0, y: 0, a: 0 }) {
-    const point = ([x, y]) => { const c = Math.cos(pose.a), s = Math.sin(pose.a); return [pose.x + x * c - y * s, -(pose.y + x * s + y * c)]; };
+    const point = coords => { const [x,y]=coords; const c = Math.cos(pose.a), s = Math.sin(pose.a); return [pose.x + x * c - y * s, -(pose.y + x * s + y * c)]; };
     for (const item of items.filter(Array.isArray)) {
       const kind = item[0], id = one(item, 'uuid')[1] || one(item, 'tstamp')[1] || `item-${seq++}`;
       if (excluded.has(id)) continue;
@@ -120,11 +120,10 @@ export function parseBoard(text, excludedIds = []) {
   }
   walk(root);
   const { loops, open } = stitchEdges(out.edges);
-  out.loops = loops;
-  if (!out.loops.length) out.warnings.push('No closed board outline found; outside-board checks are unavailable.');
+  const closed = loops;
+  if (!closed.length) out.warnings.push('No closed board outline found; outside-board checks are unavailable.');
   if (open) out.warnings.push('Some board edges are open or unsupported.');
-  out.nets = [...out.nets].filter(Boolean).sort();
-  return out;
+  return {...out,loops:closed,nets:[...out.nets].filter(Boolean).sort()};
 }
 
 function stitchEdges(edges) {

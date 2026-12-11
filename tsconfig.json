@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": false,
+    "skipLibCheck": false
+  },
+  "include": [
+    "web/js/**/*.js",
+    "web/js/**/*.d.ts",
+    "types/*.ts"
+  ],
+  "exclude": [
+    "web/js/vendor/*.js",
+    "web/js/engine/thermal.js",
+    "web/js/engine/acceleration.js",
+    "web/js/engine/fixture.js",
+    "web/js/engine/stack.js",
+    "web/js/engine/limits.js",
+    "web/js/engine/measurements.js",
+    "web/js/engine/nanovna.js",
+    "web/js/engine/uncertainty.js"
+  ]
+}

@@ -154,7 +154,7 @@ export function motorPreview(cfg,res,app) {
       if(animation){stopAnimation();toggle.textContent='Animate steps';return;}
       animation={family,cfg,timer:setInterval(()=>{
         const active=document.querySelector('.tab[aria-selected="true"]');const selected=document.querySelector('select[aria-label="Motor family"]');
-        if(!animation||active?.dataset.ws!=='motor'||selected?.value!=='stepper'){stopAnimation();return;}
+        if(!animation||active?.getAttribute('data-ws')!=='motor'||!(selected instanceof HTMLSelectElement)||selected.value!=='stepper'){stopAnimation();return;}
         app.set('stepIndex',(animation.cfg.stepIndex+1)% (4*animation.cfg.microsteps));
       },650)};toggle.textContent='Stop stepping';
     });section.append(toggle);

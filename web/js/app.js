@@ -79,6 +79,8 @@ const app = {
 };
 
 const $ = (id) => document.getElementById(id);
+const buttonById=id=>/** @type {HTMLButtonElement} */($(id));
+const nameInput=()=>/** @type {HTMLInputElement} */($('design-name'));
 const current = () => WORKSPACES[app.ws];
 const cfg = () => app.configs[app.ws];
 const histories = new Map();
@@ -273,7 +275,7 @@ const api = {
     if(app.ws!=='transformer')return;
     app.view.windingSelection=layer ? app.result?.art.tracks.find(t=>t.layer===layer) : null;
     app.view.draw();
-    document.querySelectorAll('[data-transformer-layer]').forEach(n=>{n.dataset.selected=String(n.dataset.transformerLayer===layer);});
+    document.querySelectorAll('[data-transformer-layer]').forEach(n=>{if(n instanceof HTMLElement)n.dataset.selected=String(n.dataset.transformerLayer===layer);});
   },
   boardContext: designBoard,
   canRefreshBoard: () => !bridge.state.standalone,
@@ -435,7 +437,7 @@ function pick(item) {
 }
 function revealField(key,help){
   if($('app').dataset.rail==='off')$('t-rail').click();
-  if($('stage').dataset.scene!=='Layout')document.querySelector('.view-switch button')?.click();
+  if($('stage').dataset.scene!=='Layout')/** @type {HTMLButtonElement} */(document.querySelector('.view-switch button'))?.click();
   const node=app.panel.fields.get(key)?.node;
   if(node){
     const group=node.closest('details');
@@ -530,8 +532,8 @@ function switchWorkspace(next) {
   if (next === app.ws) return;
   app.ws = next;
   app.view.windingSelection = null;
-  document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ws === next)));
-  $('design-name').value = app.names[next];
+  [...document.querySelectorAll('.tab')].filter(t=>t instanceof HTMLButtonElement).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ws === next)));
+  nameInput().value = app.names[next];
   app.charts.forEach((c) => c.destroy());
   app.charts.clear();
   renderRail();
@@ -585,8 +587,7 @@ function showDesignTools(tab = 'optimize') {
 function makePlacementReview(config, result, snapshot) {
   const review = buildPlacementReview(app.ws, config, result, snapshot);
   const board = app.ws === 'filter' ? snapshot : designBoard();
-  review.designConfig = portableConfig(app.ws, config, board);
-  return review;
+  return {...review,designConfig:portableConfig(app.ws,config,board)};
 }
 
 async function placeIntoBoard(review = null) {
@@ -608,7 +609,7 @@ async function placeIntoBoard(review = null) {
     if (!ok) return;
   }
 
-  const btn = $('btn-place');
+  const btn = buttonById('btn-place');
   btn.disabled = true;
   try {
     const out = await bridge.api.place({
@@ -822,8 +823,8 @@ function activateDesign({ kind, name, config }, id, saved) {
   histories.delete(kind);
   app.view.windingSelection = null;
   if (kind === 'transformer') transformerStep = 'requirements';
-  $('design-name').value = name;
-  document.querySelectorAll('.tab').forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.ws === kind)));
+  nameInput().value = name;
+  [...document.querySelectorAll('.tab')].filter(t=>t instanceof HTMLButtonElement).forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.ws === kind)));
   app.charts.forEach(chart => chart.destroy());
   app.charts.clear();
   renderRail();
@@ -899,7 +900,7 @@ function saveDesignCopy() {
             app.designIds[kind] = id;
             app.names[kind] = name;
             app.dirtyWorkspaces.delete(kind);drafts?.saved(source);
-            if (app.ws === kind) { $('design-name').value = name; scheduleQuick(); }
+            if (app.ws === kind) { nameInput().value = name; scheduleQuick(); }
           }
           toast(`Saved copy “${name}”.`, 'ok');
         } catch (err) {
@@ -1088,9 +1089,9 @@ function renderLink(st) {
 
 function syncKiCadActions() {
   const reason = app.result?.art.meta.placementError;
-  $('btn-place').disabled = !bridge.state.hasBoard || !!reason;
+  buttonById('btn-place').disabled = !bridge.state.hasBoard || !!reason;
   $('btn-place').title = reason || 'Place this design into the open board';
-  $('btn-library').disabled = !!reason;
+  buttonById('btn-library').disabled = !!reason;
   $('btn-library').title = reason || 'Write a .kicad_mod into the project library';
 }
 
@@ -1103,7 +1104,7 @@ function adoptBoard(ctx) {
     histories.get(key)?.record(app.configs[key],'Refresh board stackup');
     if (key === app.ws && applied.length) notes.push(...applied);
   }
-  if (ctx.epsR > 1.2 && !app.configs.transformer.fabricationProfile) {
+  if (ctx.epsR > 1.2 && !('fabricationProfile' in app.configs.transformer && app.configs.transformer.fabricationProfile)) {
     app.configs.transformer.dielectricEr = Number(ctx.epsR.toFixed(3));
   }
 
@@ -1137,12 +1138,12 @@ function wireChrome() {
       'Fabrication profiles':openFabrication,'Edit KiCad selection':editSelection,'Fit layout':()=>$('t-fit').click(),
       'Toggle analysis':()=>$('t-side').click(),'Toggle parameters':()=>$('t-rail').click()},
   });
-  document.querySelectorAll('.tab').forEach((t) => {
+  [...document.querySelectorAll('.tab')].filter(t=>t instanceof HTMLButtonElement).forEach((t) => {
     t.addEventListener('click', () => switchWorkspace(t.dataset.ws));
   });
 
   $('design-name').addEventListener('input', (e) => {
-    app.names[app.ws] = e.target.value || 'design';
+    app.names[app.ws] = nameInput().value || 'design';
     app.dirtyWorkspaces.add(app.ws);drafts?.update();
   });
 
@@ -1196,7 +1197,7 @@ function wireChrome() {
 
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
-    if (e.target.matches('input, select, textarea')) return;
+    if (e.target instanceof Element && e.target.matches('input, select, textarea')) return;
     if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();restoreHistory(e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo');return;}
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveDesign(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); placeIntoBoard(); return; }

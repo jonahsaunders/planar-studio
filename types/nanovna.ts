@@ -1,5 +1,5 @@
 // Read a frozen NanoVNA-H sweep. No changes to the instrument configuration.
-type SerialPort = {
+export type SerialPort = {
   open(options:{baudRate:number}):Promise<void>
   close():Promise<void>
   readable:ReadableStream<Uint8Array>

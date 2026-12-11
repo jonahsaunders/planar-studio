@@ -21,9 +21,15 @@ export const TAU = Math.PI * 2;
    Constructors
    ----------------------------------------------------------------------- */
 
+/** @typedef {{name:string,kind:string,model?:string,family?:string,capabilities?:object,
+ * routingError?:string,placementError?:string,exactPaths?:boolean,boardLayers?:string[],
+ * routed?:boolean,busRouted?:boolean,starRouted?:boolean,outerRadius?:number,routingOuterRadius?:number,
+ * circuit?:object,motorCircuit?:object,instances?:number,phases?:number,placed?:object[],
+ * windingInductance?:number,stack?:object,rfReferenceLayer?:string,rfPlaneInset?:number,
+ * rfPlaneClearance?:number}} ArtworkMetadata */
 export function artwork(meta = {}) {
   return {
-    meta: { name: 'design', kind: 'generic', ...meta },
+    meta: /** @type {ArtworkMetadata} */ ({ name: 'design', kind: 'generic', ...meta }),
     tracks: [],   // {layer, width, pts, net, role}
     arcs: [],     // {layer, width, start, mid, end, net, role}
     vias: [],     // {x, y, drill, diameter, net, role, from, to}

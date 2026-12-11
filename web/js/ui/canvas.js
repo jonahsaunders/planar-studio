@@ -27,6 +27,7 @@ export class Viewport {
     this.layerVisible = new Map();
     this.layerColor = new Map();
     this.show = { grid: true, vias: true, labels: false, handles: true, outline: true, ports: true };
+    this.selection = null;
     this.hover = null;
     this.dragging = null;
     this.onPick = opts.onPick;

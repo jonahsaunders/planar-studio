@@ -32,7 +32,7 @@ export function desktop(host) {
   document.addEventListener('keydown',e=>{
     if(document.querySelector('[aria-modal=true]'))return;
     if(e.key==='Escape'&&extras.classList.contains('open')){toggle(false);more.focus();return;}
-    if(e.target.matches('input,select,textarea'))return;
+    if(e.target instanceof Element&&e.target.matches('input,select,textarea'))return;
     if((e.shiftKey&&e.key==='F')||(panels&&e.key==='Escape')){
       e.preventDefault();focusCanvas();
     }
@@ -65,7 +65,7 @@ export function desktop(host) {
     }};
     root.append(grip);
   }
-  const tabs=[...document.querySelectorAll('.topbar [role=tab]')];
+  const tabs=[...document.querySelectorAll('.topbar [role=tab]')].filter(t=>t instanceof HTMLButtonElement);
   for(const [i,b] of tabs.entries())b.addEventListener('keydown',e=>{
     const offset={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}[e.key];
     if(offset==null||e.metaKey||e.altKey||e.ctrlKey)return;
@@ -77,7 +77,7 @@ export function desktop(host) {
     const actions=[
       ...Object.entries(host.workspaces).map(([id,w])=>['Open '+w.title,()=>host.change(id)]),
       ...modes.filter((_,i)=>!views.children[i].disabled).map(m=>['View '+m,()=>mode(m)]),
-      ...Object.entries(host.actions),['Verify design',()=>[...document.querySelectorAll('.workflow button')].find(b=>b.textContent==='Verify')?.click()],['Focus or restore canvas',focusCanvas],['Recover drafts',()=>$('#drafts').click()],
+      ...Object.entries(host.actions),['Verify design',()=>[...document.querySelectorAll('.workflow button')].filter(t=>t instanceof HTMLButtonElement).find(b=>b.textContent==='Verify')?.click()],['Focus or restore canvas',focusCanvas],['Recover drafts',()=>$('#drafts').click()],
       ...['projects','btn-starters','btn-export','btn-place','btn-tools','simulation','review','btn-theme','t-side','t-rail'].map(id=>{
         const el=$('#'+id);return [el.textContent.trim()||el.title,()=>el.click()];
       }),
