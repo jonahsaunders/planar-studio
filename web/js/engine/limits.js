@@ -1,11 +1,6 @@
 // Generated from types/limits.ts by npm run emit:types.
 
 
-
-
-
-
-
 export function checks(c,a,s,span,route=true) {
   const rows        =[];
   function check(label,actual,bound,unit,rule,field,help){
@@ -27,7 +22,6 @@ export function checks(c,a,s,span,route=true) {
   check('Winding geometry',Number(route&&a.drc.turnsOK&&a.drc.clearanceOK),1,'','≥','turns','Review winding clearance, routing and fabrication findings.');
   return rows;
 }
-
 
 export function unitCost(areaMm2,vias,layers,rates) {
   const {batch=10,setup=0,areaRate=0,viaRate=0,layerRate=0}=rates;

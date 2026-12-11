@@ -140,7 +140,7 @@ async function main() {
     await flow.getByText(/Generate candidates/).click();
     await flow.getByText('Overlay',{exact:true}).first().click({timeout:30000});
     const compare = page.getByRole('dialog',{name:'Compare revisions'});
-    record('candidate overlay', await compare.locator('canvas').isVisible());
+    record('candidate overlay', await compare.locator('canvas.revision-canvas').isVisible());
     await compare.getByText('Apply candidate').click();
     await page.waitForFunction(()=>document.querySelector('.workflow [aria-pressed=true]').textContent==='Expert');
     await flow.getByText('Undo',{exact:true}).click();

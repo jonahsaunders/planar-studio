@@ -1,7 +1,6 @@
 // Generated from types/fixture.ts by npm run emit:types.
 
 
-
 function inverse([r,x]) {
   const d=r*r+x*x;
   if(!(d>0) || !Number.isFinite(d)) throw Error('Singular fixture data. Check the standards.');

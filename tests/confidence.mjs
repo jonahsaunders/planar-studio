@@ -1,3 +1,5 @@
+import {readNanoVNA,decodeSweep} from '../web/js/engine/nanovna.js';
+import {parseMeasurement} from '../web/js/engine/measurements.js';
 import {pullTracks} from '../web/js/engine/sync.js';
 import assert from 'node:assert/strict';
 import {defaults,compute} from '../web/js/ws/inductor.js';
@@ -46,3 +48,16 @@ const snapshot={excludedIds:['track'],text:'(kicad_pcb (segment (start 11 18) (e
 const payload={tracks:[{layer:'F.Cu',width:.2,pts:[[0,0],[1,-2]]}]};
 assert.deepEqual(pullTracks(snapshot,payload),{origin:[10,20],segments:1,traceW:.3});
 assert.throws(()=>pullTracks({...snapshot,text:snapshot.text.replace('18','17')},payload),/rerouted/);
+const responses={'frequencies':'1000\r\n2000','data 0':'0 0\r\n0.1 0','data 1':'0.5 0\r\n0.8 0'};
+let stream,closed=false;
+const port={open:async()=>{},close:async()=>{closed=true;},
+  readable:new ReadableStream({start(c){stream=c;}}),
+  writable:new WritableStream({write(bytes){
+    const name=new TextDecoder().decode(bytes).trim();
+    for(const part of [name+'\r\n',responses[name]+'\r\nch','> '])stream.enqueue(new TextEncoder().encode(part));
+  }})};
+const capture=await readNanoVNA(port,true);
+assert.ok(closed);
+assert.ok(Math.abs(parseMeasurement(capture).rows[0].s21db+6.0206)<1e-4);
+assert.equal(parseMeasurement(decodeSweep(responses.frequencies,responses['data 0']),'capture.s1p').rows[0].Z,50);
+assert.throws(()=>decodeSweep('1\n2','0 0'),/Incomplete/);

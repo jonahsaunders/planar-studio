@@ -1,10 +1,6 @@
 // Generated from types/stack.ts by npm run emit:types.
 
 
-
-
-
-
 export function stackConfig                  (c, board) {
   const stack=c.fabricationProfile?.stack || board?.copperLayers || c.physicalStack;
   return stack?.length ? {...c,physicalStack:stack.map(({name,centerHeightMm,thicknessMm})=>

@@ -1,3 +1,4 @@
+import {readNanoVNA} from '../engine/nanovna.js';
 import {compensate} from '../engine/fixture.js';
 /* Design Tools: explicitly run studies, inspect results, then apply a candidate.
    Workers are terminated on Cancel, tab change, or close. Settings and imported
@@ -219,6 +220,22 @@ export function openDesignTools(host, initial = 'optimize') {
     }
     const file = el('input', { type: 'file', multiple: true, accept: '.s1p,.s2p,.csv,.tsv,.json', 'aria-label': 'Measurement file' });
     const drop = el('label', { class: 'tools-drop' }, el('span', { text: 'Choose or drop measurement files' }), file); body.append(drop);
+    if(recordMode && navigator.serial){
+      const capture=button('Read NanoVNA-H sweep',async()=>{
+        const ws=kind(),dest=host.designId?.(),signature=measurementSignature(analysisConfig());
+        capture.disabled=true;
+        try{
+          const port=await navigator.serial.requestPort();
+          status.textContent='Reading analyzer…';
+          const raw=await readNanoVNA(port,ws==='filter');
+          if(disposed||ws!==kind()||dest!==host.designId?.()||signature!==measurementSignature(analysisConfig()))
+            throw Error('Design changed. Read the sweep again.');
+          await load([new File([raw],'NanoVNA-'+Date.now()+(ws==='filter'?'.csv':'.s1p'))]);
+        }catch(e){status.textContent=e.message;}
+        finally{capture.disabled=false;}
+      });
+      body.append(capture,note('Calibrate and pause the sweep on the analyzer first. Select its serial port. The reader assumes a 50 Ω reference.'));
+    }
     async function load(files) {
       if (!files?.length) return;
       const ws = kind(), destination = host.designId?.();
