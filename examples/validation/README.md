@@ -50,3 +50,38 @@ Repeat across channels and distances. Include an empty repeat to estimate
 drift. Archive target material, size, position, distance, board ID and the
 two raw files with each result. The software demo and parser fixtures are
 synthetic and must stay outside the bench data.
+
+## Independent inductance comparisons
+
+Run `node examples/validation/matrix.mjs` or open **Simulation → Published
+comparisons and model limits** in the Inductor workspace. The CI validation
+artifact includes the inputs, outputs and signed residuals. Positive errors are
+overestimates. These measurements are external references. Planar Studio has
+no original artwork, fixture de-embedding data or repeated measurements for them.
+
+- Claudia Pacurar et al., [Mathematics 13 (2025), 348](https://doi.org/10.3390/math13030348),
+  Table 12. The 20 oval examples use the measured inductance column at 10 kHz.
+  We convert major and minor outside diameters to trace centerlines and approximate
+  the artwork with stadium spirals. The FR4 is 1.51 mm thick and copper is 35 µm.
+  The median and maximum absolute percentage errors cover only full-turn
+  reconstructions. Different end leads, spacing and bend treatment can change L.
+- Sinda Kaziz et al., [Sensors 23 (2023), 290](https://doi.org/10.3390/s23010290),
+  Tables 1 and 2. The square sensor is a separate check on L and series R at
+  1 MHz, capacitance and resonance. Table 1's inner span cannot be matched
+  with the stated turn count, width, gap and external span in this generator.
+  The reconstruction uses the external span, 17 µm copper and an assumed 1.6 mm
+  board. The reported L, C and resonance are independent entries, with no
+  attempt to force them to satisfy the ideal lumped resonance equation.
+
+The numerical inputs in [published.js](../../web/js/engine/published.js) were
+adapted from these papers under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+No comparison here is used to fit a correction factor. No confidence interval
+for a new design follows from these examples.
+
+## Planned process matrix
+
+The same command writes 16 screening cases to `dist/validation.json`. Two
+shapes, four layer counts and two copper weights form a full factorial design.
+All measured values start as null. An electrical prediction alone does not
+qualify a board for fabrication. Resolve routing findings, inspect the stack
+and run DRC before ordering, then record the fixture, lot and raw traces.

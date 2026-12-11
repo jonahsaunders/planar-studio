@@ -31,9 +31,15 @@ jobs:
         run: |
           "$PYTHON" -c "from planar_studio.kicad_link import HAVE_KIPY, KIPY_IMPORT_ERROR; assert HAVE_KIPY, KIPY_IMPORT_ERROR"
           npm test
+          node examples/validation/matrix.mjs
           node examples/measured-inductor/compare.mjs
           node examples/measured-inductor/resonance.mjs
           node examples/inductor-coupons/generate.mjs --check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: validation-${{ github.sha }}
+          path: dist/validation.json
+          if-no-files-found: error
       - name: Test workspace interactions
         run: |
           npm run test:dom
@@ -91,6 +97,12 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: npm run ${{ matrix.script }}
+      - if: matrix.script == 'test:studio' && always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: studio-views-${{ github.sha }}
+          path: dist/*.png
+          if-no-files-found: warn
 
   live-kicad:
     name: KiCad ${{ matrix.major }} installer

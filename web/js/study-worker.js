@@ -1,3 +1,4 @@
+import {benchmarkCoils} from './engine/published.js';
 import {inspectBoard} from './engine/production.js';
 import { spectrum } from './engine/spectra.js';
 import { guidedSearch } from './engine/guided.js';
@@ -20,6 +21,7 @@ self.onmessage = ({ data: { task, args } }) => {
   const progress = (value) => self.postMessage({ progress: value });
   try {
     const jobs = {
+      published:()=>benchmarkCoils(progress),
       inspectBoard:()=>inspectBoard(args.text,args.cfg,args.art,args.excluded,progress),
       transformerDesign: () => designFromRequirements(args.cfg, args.requirements, args.env, progress),
       transformerCompare: () => compareTransformers(args.cfg,args.candidates,args.normalized,args.env),

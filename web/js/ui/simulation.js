@@ -98,6 +98,26 @@ export function simulations(host){
       worker.onerror=()=>{finish();log.textContent='Could not run this study.';};
       worker.postMessage({task:'spectrum',args:{cfg:c,opt}});
     },true)));
+    body.append(el('details',{class:'review-group'},el('summary',{text:'Published comparisons and model limits'}),
+      hint('In the Olivo study, the three reconstructed square coils overpredicted self-resonance by 2.17–70.57%. At 25 MHz, TxB gives 3.42× predicted and 2.82× measured. Three examples from one study cannot establish an uncertainty interval for another design.'),
+      hint('The benchmark below compares inductance with 20 published oval coils at 10 kHz and one square sensor at 1 MHz. The ovals use approximate stadium geometry. Truncated windings and the square sensor are excluded from the aggregate.'),
+      act('Run published comparison',()=>{
+        cancel();busy.hidden=false;log.textContent='Reconstructing published geometries…';
+        worker=new Worker(new URL('../study-worker.js',import.meta.url),{type:'module'});
+        worker.onmessage=({data})=>{
+          if(data.progress){busy.max=data.progress.total;busy.value=data.progress.done;return;}
+          finish();
+          if(data.error){log.textContent=data.error;return;}
+          const {rows,n,median,maximum}=data.result;
+          log.textContent=n+' complete oval windings · median absolute L error '+num(median,2)+'% · maximum '+num(maximum,2)+'%';
+          result.replaceChildren(heading('Measured and modeled inductance'),hint('Each row gives measured → predicted µH and signed error.'),
+            specTable(rows.map(q=>[q.id+(q.included?'':' · excluded'),num(q.measured.uH,3)+' → '+num(q.predicted.uH,3)+' · '+num(q.delta,1)+'%'])),
+            act('Export comparison',()=>saveFile('published-comparison.json',JSON.stringify(data.result,null,2),'application/json')));
+          result.scrollIntoView?.({block:'nearest'});
+        };
+        worker.onerror=()=>{finish();log.textContent='Comparison failed.';};
+        worker.postMessage({task:'published',args:{}});
+      })));
     const ref=fields(body,[['measured','Measured self-resonance (MHz)','']]);
     body.append(row(act('Check measured margin',()=>{
       const f=Number(ref.read().measured)*1e6;

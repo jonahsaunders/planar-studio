@@ -37,8 +37,25 @@ try{
   const solve=()=>p.waitForFunction(()=>document.querySelector('#side .tile')&&document.querySelector('#st-solve').textContent.includes(' ms'));
   const mode=name=>p.locator('.view-switch').getByText(name,{exact:true}).click();
   await solve();
+  const pixels=async selector=>{
+    const png=await p.locator(selector).screenshot({animations:'disabled'});
+    return p.evaluate(async data=>{
+      const picture=new Image();picture.src='data:image/png;base64,'+data;await picture.decode();
+      const canvas=document.createElement('canvas');canvas.width=128;canvas.height=96;
+      const ctx=canvas.getContext('2d');ctx.drawImage(picture,0,0,128,96);
+      return Array.from(ctx.getImageData(0,0,128,96).data);
+    },png.toString('base64'));
+  };
+  const difference=(a,b)=>a.reduce((sum,v,i)=>sum+Math.abs(v-b[i]),0)/a.length;
+  const baseline=await pixels('#view');
   await p.locator('#btn-theme').click();
+  assert.ok(difference(baseline,await pixels('#view'))>20,'canvas follows appearance');
   await p.locator('#btn-theme').click();
+  assert.ok(difference(baseline,await pixels('#view'))<3,'switching back restores the drawing');
+  await p.keyboard.press('d');
+  assert.equal(await p.locator('#t-measure').getAttribute('aria-pressed'),'true');
+  assert.ok(difference(baseline,await pixels('#view'))>.015,'dimensions visible');
+  await p.keyboard.press('d');
   await p.click('#design-revisions');
   await p.getByLabel('Revision name').fill('First trial');
   await p.getByRole('button',{name:'Keep revision'}).click();
@@ -69,6 +86,11 @@ try{
   assert.ok(await p.locator('.scene canvas:visible').evaluate(c=>c.width>200));
   fs.mkdirSync('dist',{recursive:true});
   await p.screenshot({path:'dist/scene.png'});
+  const original=await pixels('.scene canvas:visible');
+  await p.getByLabel('Explode',{exact:true}).press('End');
+  assert.ok(difference(original,await pixels('.scene canvas:visible'))>.2,'exploded geometry changes');
+  await p.getByRole('button',{name:'Reset',exact:true}).click();
+  assert.ok(difference(original,await pixels('.scene canvas:visible'))<3,'3D reset restores the view');
   await mode('Section');await p.getByLabel('Section Y').waitFor();
   await mode('Fields');await p.getByText(/projected field lines/).waitFor();
   await mode('Layout');
@@ -86,6 +108,10 @@ try{
   assert.equal(await p.locator('[aria-modal=true]').count(),0);
   await p.setViewportSize({width:1120,height:760});
   await p.screenshot({path:'dist/layout.png'});
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('#stage').clientWidth>260));
+  await p.emulateMedia({reducedMotion:'reduce',contrast:'more'});
+  await p.setViewportSize({width:390,height:844});
+  assert.ok(await p.evaluate(()=>document.querySelector('#app').clientWidth<=innerWidth&&document.querySelector('#stage').clientWidth>200));
   assert.deepEqual(errors,[]);
   console.log('Studio views and five instrument workspaces passed.');
 } finally {await browser.close();proc.kill();}

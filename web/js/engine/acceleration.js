@@ -23,7 +23,7 @@ export function reference(A,B,g2){
 
 /** @param {Uint8Array} bytes @returns {NeumannSum} */
 export function compile(bytes){
-  const instance=new WebAssembly.Instance(new WebAssembly.Module(bytes));
+  const instance=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(bytes)));
   const k=/** @type {import('../../../types/engineering').RustKernel} */(/** @type {unknown} */(instance.exports));
   const view=new Float64Array(k.memory.buffer,k.buffer(),16384*6);
   /** @param {Filaments} f @param {number} offset */
