@@ -26,6 +26,10 @@ try {
   await page.locator('#btn-tools').click();
   await page.locator('[data-tool=heat]').click();
   await page.locator('canvas.loss-map').waitFor();
+  await page.getByLabel('In-plane conductivity (W/m·K)').fill('5');
+  await page.getByLabel('Combined face cooling (W/m²·K)').fill('20');
+  await page.getByRole('button',{name:'Estimate rise'}).click();
+  await page.getByText('Peak rise',{exact:true}).waitFor();
   await page.keyboard.press('Escape');
   await page.locator('.workflow').getByText('Verify',{exact:true}).click();
   await page.getByRole('dialog',{name:'Verify design'}).getByText('Export files').click();

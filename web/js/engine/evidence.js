@@ -51,10 +51,11 @@ export function lossMap(r,n=56) {
   if (!Number.isInteger(n)||n<2||n>256||!Number.isFinite(a?.Ploss)||!(box.w>0&&box.h>0))
     throw new Error('Choose a solved inductor and a 2–256 cell grid.');
   const step=Math.max(box.w,box.h)/n;
+  const x0=box.x0-(n*step-box.w)/2, yTop=box.y1+(n*step-box.h)/2;
   const grid=new Float64Array(n*n);
   const add=(x,y,value)=>{
     const index=v=>Math.max(0,Math.min(n-1,Math.floor(v/step)));
-    grid[index(box.y1-y)*n+index(x-box.x0)] += value;
+    grid[index(yTop-y)*n+index(x-x0)] += value;
   };
   let total=0;
   const parts=[];
@@ -74,6 +75,6 @@ export function lossMap(r,n=56) {
   }
   for(const v of vias) add(v.x,v.y,viaWatts/vias.length);
   const watts=Array.from(grid);
-  return {watts, stepMm:step, n, x0:box.x0, yTop:box.y1, viaWatts,
+  return {watts, stepMm:step, n, x0, yTop, viaWatts,
     totalWatts:a.Ploss, maxCellWatts:watts.reduce((m,x)=>Math.max(m,x),0)};
 }

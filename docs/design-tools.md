@@ -29,6 +29,10 @@ Profile edits in the library take effect on a design when reapplied. Clearing
 an active profile releases its limits and keeps the entered dimensions. Use the
 fabricator's specific rules and final KiCad DRC to verify the complete board.
 
+The [preview](experimental.md) also provides editable two-, four- and
+six-layer examples under **Example stacks**. Verify the dimensions and
+limits against the intended process before applying them.
+
 ## Optimizer
 
 In **Inductor → Design tools → Optimize**, enter a target inductance and maximum
@@ -96,6 +100,32 @@ is retained, and a fitted filter keeps its copper dimensions fixed. Changing a
 synthesis target or resetting geometry tuning releases that frozen layout.
 Fitted values can absorb fixture and model errors and are not unique material
 measurements. The fit is a local bounded search, not an uncertainty estimate.
+
+For inductor sweeps containing complex impedance, the preview adds R, X and
+phase plots evaluated at the measured frequencies, RMS residuals and a JSON
+table. Phase differences wrap into the interval [−180°, 180°). See the
+[benchmark records](../examples/validation/README.md) for a worked example.
+
+## Copper loss and temperature rise
+
+The inductor view distributes the modeled copper loss by trace length
+divided by width, with a separate modeled share split among vias. It bins
+all layers into a single 56 × 56 grid, assuming uniform foil and equal
+parallel currents. The square is centered on the copper bounds. The loss
+map uses a square-root color scale.
+
+**Estimate rise** uses this fixed power distribution on a homogeneous plate
+of the design thickness with insulated edges and uniform cooling. Enter
+effective in-plane conductivity and the sum of the heat transfer coefficients
+at the two faces. Use measured or independently established values for your
+assembly. Each cell loses heat to ambient through its area and exchanges
+heat with its neighbors. The steady solution uses a discrete cosine transform
+and checks total heat removal against the input power. The rise map uses a
+linear color scale. The trace-rise estimate above it is a separate calculation.
+
+The plate model excludes detailed copper spreading, supports, variable
+airflow, nearby heat sources and changes in resistance with temperature.
+Validate the boundary conditions and operating temperature on hardware.
 
 ## Coupled coils
 
@@ -393,7 +423,7 @@ npm test                 # existing numerics + new studies + RPC + snapshot cont
 npm run test:dom         # actual DOM events + real workers; stubbed canvas
 npx playwright install chromium
 npm run test:ui          # existing browser workspace smoke test
-npm run test:browser     # all eight Design Tools flows under actual browser CSP
+npm run test:browser     # Design tools under the browser content security policy
 ./build.sh              # installable PCM archive in dist/
 ```
 
