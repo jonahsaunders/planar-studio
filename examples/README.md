@@ -22,6 +22,10 @@
   or energize.** See the [B3 revised board and fault studies](pa300-b3/README.md)
   and [B2 order review](pa300-b2-review/README.md).
 
+- [PA300 RP2350 controller](pa300-rp2350/README.md) uses a USB-programmable
+  Pico 2 on a separate carrier for logic testing. [Download the KiCad and
+  MicroPython package](PA300-RP2350-Logic.zip?raw=true). Keep the power stage disconnected.
+
 - [5 W planar flyback converter](planar-flyback-5w/README.md): 18–36 V DC input,
   isolated 5 V / 1 A output, integral six-layer PCB windings, editable KiCad 10
   project, calculations, manufacturing schedules and validation evidence.

@@ -216,6 +216,7 @@ manufacturing holds before ordering boards. The stated ratings are design target
 · [Validation and open faults](examples/planar-plasma-300w/VALIDATION.md)
 · [Order review and extended simulations](examples/pa300-b2-review/README.md)
 · [B3 revised KiCad design and fault studies](examples/pa300-b3/README.md)
+· [RP2350 programmable logic controller](examples/pa300-rp2350/README.md)
 · [B2 KiCad and simulation package](examples/PA300-B2-engineering.zip)
 
 Four copper layers form a 4:14 transformer. The example includes local STEP
