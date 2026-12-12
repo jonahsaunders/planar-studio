@@ -1,0 +1,3 @@
+STEP file 'mechanical/PA300-B2.step' created.
+
+Export time 1.029 s

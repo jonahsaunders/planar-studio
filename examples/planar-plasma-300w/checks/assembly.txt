@@ -1,0 +1,5 @@
+Exported poses 58 models 17 component solids 255 largest bound error mm 1.7763568394002505e-15
+Pairs 1653 near pairs 81 closest [('R10', 'R11', 2.0), ('R10', 'R9', 2.0), ('R11', 'R12', 2.0), ('R13', 'R14', 2.0), ('R14', 'R15', 2.0)]
+Through-board solids checked 54 solid interference []
+Pins / screws checked 52 smallest nominal radial margin ('J3', '1', 1.0, 0.9051, 0.04745)
+T1 to laminate body 0.52 mm, T1 z bounds [-19.32, 21.28]

@@ -1,0 +1,8 @@
+Nominal 12 corners 192
+34 pass 48 of 48 max head, command, Ipri 103.3127 0.4142 11.3155
+68 pass 48 of 48 max head, command, Ipri 144.9664 0.5037 8.5686
+270 pass 48 of 48 max head, command, Ipri 286.4755 0.8415 5.7042
+375 pass 48 of 48 max head, command, Ipri 336.9603 0.9662 5.3468
+lost arc {'V0': 103, 'A0': 3.12, 'delay_us': 2.0, 'D8': 0, 'mH': 3.7, 'nF': 47.0, 'Vpk': np.float64(940.3986964441217), 'Ipk': np.float64(3.2627887596653165), 'TVS_A': 0, 'TVS_mJ': np.float64(0.0)}
+lost arc {'V0': 103, 'A0': 3.12, 'delay_us': 2.0, 'D8': 1, 'mH': 3.7, 'nF': 47.0, 'Vpk': np.float64(435.69121586437024), 'Ipk': np.float64(3.2627887596653165), 'TVS_A': np.float64(2.9184372005570154), 'TVS_mJ': np.float64(16.533033659616727)}
+heat {'I_A': 12, 'overlap_ns': 80, 'Eoss_uJ': 12, 'plate_K_W': 0.18, 'FET_W': 60.48, 'board_W': 107.744909056814, 'plate_C': 53.0464, 'Tj_C': 74.9704, 'source_W': 407.744909056814} {'I_A': 12, 'overlap_ns': 160, 'Eoss_uJ': 12, 'plate_K_W': 0.18, 'FET_W': 91.67999999999999, 'board_W': 138.944909056814, 'plate_C': 58.6624, 'Tj_C': 91.8964, 'source_W': 438.944909056814} {'I_A': 12, 'overlap_ns': 260, 'Eoss_uJ': 12, 'plate_K_W': 0.18, 'FET_W': 130.68, 'board_W': 177.94490905681403, 'plate_C': 65.6824, 'Tj_C': 113.0539, 'source_W': 477.944909056814}

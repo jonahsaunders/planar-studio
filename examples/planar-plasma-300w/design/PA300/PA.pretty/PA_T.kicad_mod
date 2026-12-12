@@ -1,0 +1,107 @@
+(footprint "PA_T"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "T1"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "a5bcc0d4-0eaa-4410-9f33-32a8c889d277")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "4T_14T_EELP102"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "21dbc6fa-6d76-41ad-b020-13f43b68f36c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6c33cb77-944e-4ae5-8f12-37ddcb2163cf")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1f0a3551-584d-4abc-924a-c13e2bc784f6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole exclude_from_pos_files exclude_from_bom)
+	(net_tie_pad_groups "1, 2" "3, 4")
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -32 3.8)
+		(end -32 -3.8)
+		(stroke
+			(width 3.4)
+			(type default)
+		)
+		(layer "F.Cu")
+		(uuid "3b08a92a-1f8c-49b6-9f1f-a5e20b2cab08")
+	)
+	(fp_line
+		(start 25 6)
+		(end 25 -6)
+		(stroke
+			(width 2.4)
+			(type default)
+		)
+		(layer "B.Cu")
+		(uuid "fe0d6cd2-30a6-4310-8217-d8afe8a64a8e")
+	)
+	(pad "1" thru_hole circle
+		(at -32 3.8)
+		(size 3.6 3.6)
+		(drill 1.75)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "8d3c5a00-9142-4412-933a-23ac56a28fa6")
+	)
+	(pad "2" thru_hole circle
+		(at -32 -3.8)
+		(size 3.6 3.6)
+		(drill 1.75)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "28a91f80-c63c-431c-9c50-6f9d41b4e2b5")
+	)
+	(pad "3" thru_hole circle
+		(at 25 6)
+		(size 2.5 2.5)
+		(drill 1.2)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "edb8764c-357c-4996-ae6c-105f997d9fc0")
+	)
+	(pad "4" thru_hole circle
+		(at 25 -6)
+		(size 2.5 2.5)
+		(drill 1.2)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "eff84467-92b2-48ac-9644-3d620e69e25f")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/EELP102.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+)

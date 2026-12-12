@@ -210,6 +210,16 @@ manufacturing holds before ordering boards. The stated ratings are design target
 · [Compare four-channel captures](examples/validation/README.md#collect-new-observations)
 · [Assembly notes](examples/coil-tile/manufacturing/ORDER-NOTES.md)
 
+### PA300 planar plasma supply
+
+[Explore the 300 W converter study](examples/planar-plasma-300w/README.md)
+· [Validation and open faults](examples/planar-plasma-300w/VALIDATION.md)
+· [B2 KiCad and simulation package](examples/PA300-B2-engineering.zip)
+
+Four copper layers form a 4:14 transformer. The example includes local STEP
+models and repeatable load and fault simulations. **High voltage. Engineering
+hold. Do not fabricate or energize.**
+
 ## Guides
 
 Use model results to compare designs. Check the actual stack, return paths,
