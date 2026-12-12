@@ -22,6 +22,10 @@ def replace_one(src, key, value):
 
 def build(*args, watts, dcr, independent, gain, offset, voltage, tau, cycles):
     src=without_branch(*args,watts=watts)
+    if cycles>60:
+        # The direction pulse and rise limiter have nominally coincident breakpoints.
+        # Merge numerical duplicates within 10 fs without moving commanded edges.
+        src=replace_one(src,".options reltol", ".options minbreak=1e-14 reltol")
     src=replace_one(src,"R1 s h 0.35",f"R1 s h {dcr}")
     src=replace_one(src,".save time",".save i(L1) time")
     if independent:
@@ -139,11 +143,25 @@ def export_case(row, filename):
     (BASE/filename).write_text(src+"\n",encoding="ascii")
 
 
+def endurance():
+    # Pick the largest six-cycle power for each resistive load.
+    with (BASE/"sense_buffer.csv").open() as f:
+        data=[{k:float(v) for k,v in row.items()} for row in csv.DictReader(f)]
+    for load in LOADS:
+        r=max((x for x in data if x["ohm"]==load),key=lambda x:x["worst_cycle_W"])
+        keys=("vin","ohm","leak_x","edge_ns","charge_x","target_W","DCR_ohm",
+              "independent","gain","offset_A","voltage_gain","tau_us")
+        yield (*(r[k] for k in keys),180,1,int(r["head_nF"]))
+
+
 def sweep(group):
     run=runner()
     rows=[]
     picks={"extended":False,"buffer_extended":True}
-    for case in (selected(picks[group]) if group in picks else cases(group)):
+    inputs = selected(picks[group]) if group in picks else cases(group)
+    if group=="endurance":
+        inputs=endurance()
+    for case in inputs:
         rows.append(run(*case))
         if len(rows)%9==0:
             print(group,len(rows),"max head and worst-cycle power",max(r[15] for r in rows),
@@ -154,5 +172,5 @@ def sweep(group):
 
 
 if __name__=="__main__":
-    for name in sys.argv[1:] or ["compare","reserve","extended","buffer","buffer_extended"]:
+    for name in sys.argv[1:] or ["compare","reserve","extended","buffer","buffer_extended","endurance"]:
         sweep(name)

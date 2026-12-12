@@ -190,6 +190,17 @@ def additional_checks():
         if "extended" in study_name:
             require(sum(r["cycles"]==60 for r in group)==n//2 and
                     sum(r["maxstep_ns"]==.25 for r in group)==n//2, study_name+" coverage")
+    endurance = study("sense_endurance",3)
+    require({r["ohm"] for r in endurance}=={34,300,375}, "long runs")
+    for r in endurance:
+        reference=max((p for p in buffered if p["ohm"]==r["ohm"] and p["cycles"]==6 and
+                       p["maxstep_ns"]==1),key=lambda p:p["worst_cycle_W"])
+        require(all(r[k]==reference[k] for k in (*list(r)[:10],*list(r)[27:-1])) and r["cycles"]==180,
+                "long-run inputs")
+        require(0<r["load_last_W"]<=r["worst_cycle_W"]<=300 and r["load_peak_A"]<3 and
+                r["L1_peak_A"]<4 and r["head_V"]<340 and 1<=r["worst_cycle"]<=180 and
+                r["worst_cycle_W"]>=reference["worst_cycle_W"]-.001, "long-run limits")
+    total.extend(endurance)
     require(all(all(r[k]==0 for k in ("snub_pF","snub_ohm","lead_nH","R_last_W","R_peak_A","C_peak_V"))
                 for r in total), "J7 branch present")
     print("J7 empty, 18 of 162 over 340 V and 76 over 300 W at fixed sensor calibration")
