@@ -3,6 +3,14 @@
 - [Measured square-spiral inductor](measured-inductor/README.md) compares an
   editable eight-turn winding against published network-analyzer measurements.
 
+- [FieldBuck Crossover](field-buck-crossover/README.md) compares parallel and
+  crossed four-lobe windings with a spiral and a shielded chip inductor.
+  Four 5 V to 3.3 V converters and four passive samples share one PCB.
+  Includes a [KiCad 10 package](field-buck-crossover/Crossover-review.zip?raw=true),
+  project-local STEP models, [JLCPCB files](field-buck-crossover/ASSEMBLY.md)
+  and a [pickup scan procedure](field-buck-crossover/TEST.md).
+  **Unbuilt prototype. Supplier acceptance and hardware validation remain open.**
+
 - [Field Buck magnetic coupling experiment](field-buck/README.md) combines four
   5 V to 1.8 V buck stages, four passive winding samples and an ADC test circuit
   on one two-layer PCB. Includes a [KiCad 10 review package](field-buck/FieldBuck-review.zip?raw=true),

@@ -1,0 +1,194 @@
+(footprint "C_0805"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "C1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bf354c84-de87-4e21-8fa6-897999588907")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "10uF 25V"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bcb1a07d-7271-4bd0-888e-fc245784e6f0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A106KAYNNN.do"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1356f855-69d6-401e-854e-79ebb718a11a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "16b0b2b6-ebd0-4299-98e5-a6a50b044aeb")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "MPN" "CL21A106KAYNNNE"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "21ab8edb-0b8f-4c2a-8907-2e62d02aceb3")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "LCSC" "C15850"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2fab9ac1-e58a-4af6-82d8-a4907b04fe73")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Manufacturer" "Samsung Electro-Mechanics"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0179585d-f1e4-4a2c-b0de-526d6d637baf")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(sheetfile "Crossover.kicad_sch")
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.72 -0.9)
+		(end -1.72 0.9)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "aff454c2-3444-46e5-a98a-32261876ff94")
+	)
+	(fp_line
+		(start -1.72 0.9)
+		(end 1.72 0.9)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "92cedb08-ccf2-4c64-b1bc-3a9397fa8271")
+	)
+	(fp_line
+		(start 1.72 -0.9)
+		(end -1.72 -0.9)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "4d4248fa-67b2-4592-8d69-edd3f758cbd6")
+	)
+	(fp_line
+		(start 1.72 0.9)
+		(end 1.72 -0.9)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "3907f786-b7a0-4846-b2f1-01ed68cc176f")
+	)
+	(fp_line
+		(start -1 -0.625)
+		(end -1 0.625)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "34566426-8710-4e59-a825-ef48298beeaa")
+	)
+	(fp_line
+		(start -1 0.625)
+		(end 1 0.625)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "3180a7f7-b860-4e4a-acea-4e70677d492d")
+	)
+	(fp_line
+		(start 1 -0.625)
+		(end -1 -0.625)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "49d97cf7-c270-4311-bdb4-d4e58d73dee1")
+	)
+	(fp_line
+		(start 1 0.625)
+		(end 1 -0.625)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "bbae1a4d-0c3b-496c-b0a9-fc5b0deadbad")
+	)
+	(pad "1" smd roundrect
+		(at -0.95 0)
+		(size 1.05 1.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1619047619)
+		(thermal_bridge_angle 45)
+		(uuid "ee06d635-cc24-4ac6-9dab-8f7a451296b3")
+	)
+	(pad "2" smd roundrect
+		(at 0.95 0)
+		(size 1.05 1.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1619047619)
+		(thermal_bridge_angle 45)
+		(uuid "a9f24a2d-1aa5-4beb-adce-4d5103f466b7")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/CL21A106KAYNNNE.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

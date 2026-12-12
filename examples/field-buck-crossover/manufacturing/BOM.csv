@@ -1,0 +1,4 @@
+"Comment","Designator","Footprint","LCSC Part #","Manufacturer","MPN","Quantity"
+"10uF 25V","C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12","Crossover:C_0805","C15850","Samsung Electro-Mechanics","CL21A106KAYNNNE","12"
+"470nH","L4,L8","Crossover:DFE201612E","C668312","Murata","DFE201612E-R47M=P2","2"
+"TPS6282533DMQR","U1,U2,U3,U4","Crossover:DMQ6","C3189971","Texas Instruments","TPS6282533DMQR","4"

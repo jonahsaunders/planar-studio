@@ -68,6 +68,7 @@ snapshots in a saved design.
 
 - [Design tools](docs/design-tools.md) and [engineering models](docs/engineering-models.md)
 - [Verification data and errors](examples/validation/README.md) and [two-coil measurement board](examples/inductor-coupons/README.md)
+- [FieldBuck Crossover](examples/field-buck-crossover/README.md) · 5 V to 3.3 V PCB inductor experiment, [bench guide](examples/field-buck-crossover/TEST.md) and [KiCad 10 package](examples/field-buck-crossover/Crossover-review.zip?raw=true)
 - [Winding layouts](docs/winding-obstacles.md), [transformers](docs/transformer-design.md), [motors](docs/motor-families.md), [antennas](docs/creator-families.md) and [filters](docs/design-tools.md#filter-tuning)
 - [Common PCB issues](docs/common-pcb-issues.md) and [hardware project tour](docs/workspace-tour.md#hardware-projects)
 
