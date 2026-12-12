@@ -93,6 +93,10 @@ def cad():
 def study(name, n):
     data = [{k:float(v) for k,v in row.items()} for row in rows(name+".csv", n)]
     require(all(math.isfinite(v) for row in data for v in row.values()), name)
+    parameters = {"control":3, "bias":7, "reservoir":6, "cooling":6, "damping":8,
+                  "paired":6, "diversion":6, "interruption":6}.get(name,10)
+    keys = [tuple(r.values())[:parameters] for r in data]
+    require(len(set(keys))==n, f"{name} duplicated cases")
     return data
 
 
@@ -132,15 +136,38 @@ def results():
     print("Bias, poles, damping, temperature and first-interruption studies match the review")
 
 
+def replay():
+    # Use the saved SPICE decks, without regenerating them from the circuit templates.
+    import switching
+    for name, file, count, metric in [
+        ("switching", "bridge.cir", 168, lambda r:max(r[f"D{i}_V"] for i in range(3,8))),
+        ("regulation", "regulated.cir", 166, lambda r:r["head_V"]),
+    ]:
+        data = study(name, count)
+        case = max((r for r in data if r["maxstep_ns"]==1), key=metric)
+        inputs = tuple(case[k] for k in switching.FIELDS[:10])
+        source = (BASE/file).read_text(encoding="ascii")
+        run = switching.engine(lambda *args:source)
+        values = run(inputs)
+        require(len(values)==len(switching.FIELDS)-10, "replay field count")
+        for key, calculated in zip(switching.FIELDS[10:], values):
+            require(math.isclose(case[key], calculated, rel_tol=2e-6, abs_tol=1e-8),
+                    f"{file} {key} stored {case[key]} replay {calculated}")
+        print(file, "reproduced", len(values), "metrics")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-order", action="store_true", help="exit 2 on engineering hold")
     parser.add_argument("--regenerated", action="store_true", help="skip byte comparison on a regenerated copy")
+    parser.add_argument("--replay", action="store_true", help="run both stored ngspice decks")
     args = parser.parse_args()
     if not args.regenerated:
         audited_files()
     cad()
     results()
+    if args.replay:
+        replay()
     print("HOLD. No fabrication or energization approval. Read README.md.")
     return 2 if args.check_order else 0
 

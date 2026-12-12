@@ -53,9 +53,9 @@ The [geometry study](checks/geometry.txt) found a minimum of 8.775 mm between th
 
 ## Reproduce
 
-Use this directory in a full repository checkout with the B2 example and review beside it. First run `python verify.py` on the unchanged files. This checks SHA-256 digests and published results with the standard library. Exit 0 means the evidence agrees. `python verify.py --check-order` returns 2 on hold. Invalid evidence returns 1. The thresholds are regression checks on this study only.
+Use this directory in a full repository checkout with the B2 example and review beside it. First run `python verify.py` on the unchanged files. This checks SHA-256 digests and published results with the standard library. Exit 0 means the evidence agrees. `python verify.py --check-order` returns 2 on hold. Invalid evidence returns 1. The thresholds are regression checks on this study only. Run `python -m unittest test_verify` to exercise the hold and test altered parts, overvoltage and duplicate cases on temporary copies.
 
-On a disposable copy, use Python 3.13 with NumPy 2.4.4, SciPy 1.18.1 and the ngspice 46 shared library. Set `NGSPICE_LIB` to its absolute path. These scripts overwrite results.
+On a disposable copy, use Python 3.13 with NumPy 2.4.4, SciPy 1.18.1 and the ngspice 46 shared library. Set `NGSPICE_LIB` to its absolute path. Run `python verify.py --replay` to compare the 14 measured quantities per saved circuit with their 1 ns sweep rows. It checks the published files first. The final-cycle integrations include a 1 fs tolerance at the left boundary to retain the first sample despite floating-point rounding. The following scripts overwrite results.
 
 ```sh
 python control.py
