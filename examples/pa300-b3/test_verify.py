@@ -50,5 +50,27 @@ class ReviewTests(unittest.TestCase):
         self.check(root, ["--regenerated"], 1, "duplicated cases")
 
 
+    def test_sensor_and_fault_evidence(self):
+        root = self.copy()
+        for name,key,value,message in [
+            ("sense_reserve","offset_A","0.005","sensor assumptions"),
+            ("coupled","remaining_mJ","25","disconnect energy"),
+            ("disconnect",None,None,"expected 288"),
+        ]:
+            with self.subTest(table=name):
+                path = root/(name+".csv")
+                original = path.read_bytes()
+                with path.open(newline="") as f:
+                    rows = list(csv.reader(f))
+                if key is None:
+                    rows.pop()
+                else:
+                    rows[1][rows[0].index(key)] = value
+                with path.open("w",newline="") as f:
+                    csv.writer(f).writerows(rows)
+                self.check(root, ["--regenerated","--check-order"], 1, message)
+                path.write_bytes(original)
+
+
 if __name__ == "__main__":
     unittest.main()

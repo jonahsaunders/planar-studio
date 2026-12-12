@@ -11,21 +11,21 @@ BASE = Path(__file__).resolve().parent
 original = sim.deck
 
 
-def controller(vin, load, leak, edge, scale, step, cs, rs, lead, cn):
+def controller(vin, load, leak, edge, scale, step, cs, rs, lead, cn, *, watts=300.):
     # The operating target comes from measured bus voltage and a known resistor.
     # Feedforward avoids assuming that the old effective duty is the terminal drive.
     if (vin,load) not in sim.RATED:
         sim.RATED[vin,load] = sim.period(vin,2.2,47,1.5,1,load,300.)[0]
-    src = original(vin,load,leak,edge,scale,step,cs,rs,lead,cn)
+    src = original(vin,load,leak,edge,scale,step,cs,rs,lead,cn,watts=watts)
     t = 1e9 / sim.MAG["hz"]
     half = t/2
     vin_sec = 3.5*vin
-    il,v,i = sim.freewheel(vin,load,edge,cn)
+    il,v,i = sim.freewheel(vin,load,edge,cn,watts)
     # Reference state at the sampling aperture, 100 ns before the first edge.
     target = il - (1.8+v+.42*il)*150e-9/.0022
-    duty = sim.RATED[vin,load]
+    duty = sim.RATED[vin,load] if watts==300. else sim.period(vin,2.2,cn,1.5,1,load,watts)[0]
     # Once-per-cycle sample/hold. Hold the same width for both polarities.
-    position = min(1,max(0,(math.sqrt(300*load)-110)/170))
+    position = min(1,max(0,(math.sqrt(watts*load)-110)/170))
     trim = 3+8.5*position
     kp,kv = 135-25*position, .4+position
     drive = f"""Vtick tick 0 PULSE(0 1 140n 1n 1n 9n {t}n)

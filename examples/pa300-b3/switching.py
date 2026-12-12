@@ -26,10 +26,10 @@ with (BASE/"rated.csv").open() as f:
 
 
 @lru_cache(None)
-def freewheel(vin, load, edge_ns, cn):
+def freewheel(vin, load, edge_ns, cn, watts=300.):
     # Initialize from the ideal B2 periodic solution, moved back into freewheel.
     # Match the ideal pulse to the center of the incoming ramp. Allow 250 ns to settle.
-    _, z, _ = period(vin, 2.2, cn, 1.5, 1., load, 300.)
+    _, z, _ = period(vin, 2.2, cn, 1.5, 1., load, watts)
     lc, c, lh = .0022, cn*1e-9, .0015
     off = np.array([[-.42/lc, -1/lc, 0, -1.8/lc],
                     [1/c, -1/(50000*c), -1/c, 0],
@@ -38,11 +38,12 @@ def freewheel(vin, load, edge_ns, cn):
     return (expm(-off*(250+edge_ns/2)*1e-9) @ z[0])[:3]
 
 
-def deck(vin, load, leak, edge_ns, cscale, step_ns, snub, ohm, lead, cn):
+def deck(vin, load, leak, edge_ns, cscale, step_ns, snub, ohm, lead, cn, *, watts=300.):
     """Six bipolar cycles, starting with zero leakage current and ideal periodic load states."""
-    il, v, i = freewheel(vin, load, edge_ns, cn)
+    il, v, i = freewheel(vin, load, edge_ns, cn, watts)
     t = 1e9 / MAG["hz"]
-    width = t * RATED[vin, load] / 2
+    duty = RATED[vin, load] if watts == 300. else period(vin,2.2,cn,1.5,1.,load,watts)[0]
+    width = t * duty / 2
     # Each pulse's area equals the ideal rectangular command. Start in freewheel.
     points = [(0.0, 0)]
     for half in range(12):
@@ -95,7 +96,7 @@ class Vector(ct.Structure):
                 ("data", ct.POINTER(ct.c_double)), ("imag", ct.c_void_p), ("size", ct.c_int)]
 
 
-def engine(make_deck=deck):
+def engine(make_deck=deck, *, damped=True, extra_metrics=None):
     lib = os.environ.get("NGSPICE_LIB", "libngspice.so")
     if sys.platform == "win32":
         dll_path = os.add_dll_directory(str(Path(lib).resolve().parent))
@@ -127,7 +128,12 @@ def engine(make_deck=deck):
         lines = raw.encode("ascii").splitlines() + [None]
         if spice.ngSpice_Circ((ct.c_char_p * len(lines))(*lines)) or spice.ngSpice_Command(b"run"):
             raise RuntimeError(messages[-10:])
-        t, a, b, p, h, il, ir, sc, jo = map(vector, ["time", "v(a)", "v(b)", "v(p)", "v(h)", "i(lleak)", "i(lseries)", "v(sc)", "i(lhead)"])
+        t, a, b, p, h, il, jo = map(vector, ["time", "v(a)", "v(b)", "v(p)", "v(h)", "i(lleak)", "i(lhead)"])
+        if damped:
+            ir, sc = vector("i(lseries)"), vector("v(sc)")
+        else:
+            # No physical RC branch. Report zero branch current, dissipation and voltage.
+            ir, sc = np.zeros_like(t), b
         if t[-1] < duration - 1e-14 or not np.isfinite([a,b,p,h,il,ir,sc,jo]).all():
             raise RuntimeError((args, t[-1], messages[-10:]))
         # Exclude the initial UIC relaxation before the first edge.
@@ -139,6 +145,8 @@ def engine(make_deck=deck):
         last = t >= t[-1] - 1/MAG["hz"] - 1e-15
         avg = lambda x: float(np.trapezoid(x[last], t[last]) / np.ptp(t[last]))
         result.extend([avg(ir**2)*args[7],max(abs(ir[take])),max(abs((sc-b)[take])),avg(jo**2)*args[1],max(abs(jo[take]))])
+        if extra_metrics:
+            result.extend(extra_metrics(vector, args))
         spice.ngSpice_Command(b"destroy all")
         spice.ngSpice_Command(b"remcirc")
         return result

@@ -4,6 +4,12 @@
 
 [KiCad project](design/PA300/PA300.kicad_pro) · [Schematic PDF](documents/PA300-schematic.pdf) · [Assembly STEP](mechanical/PA300-B3.step) · [Manufacturing review](manufacturing/README.md) · [Remaining hardware](manufacturing/post-assembly.csv) · [B2 audit](../pa300-b2-review/README.md)
 
+## Latest order decision
+
+The [empty-J7 and cable-disconnect review](RECHECK.md) found two additional faults. With J7 unpopulated as specified, 18 of 162 simulated cases exceeded 340 V and 76 exceeded 300 W in the final cycle. The earlier feedback result depended on an external damping assembly and exact current sensing. Treat those as conditional results.
+
+A new independent current measurement model with a **280 W command** improved margin in the sampled cases. It does not establish a 280 W rating. A disconnected cable can still leave hazardous voltage on this board. The proposed local capacitor, discharge paths and active energy dump are absent from the CAD and BOM. There is no release for any variant.
+
 ## What changed on the board
 
 - J4 pin 4 now calls for **regulated 15 V ±3% at the drivers** on the live primary domain. J4 pins 1–3 remain VHOT (5 V), PRI_GND and PERMIT. J3 carries the separate 3.3 V logic interface. The B2 harness is incompatible.
@@ -14,7 +20,7 @@
 
 ## What the simulations show
 
-### Regulation is still a model
+### Original regulation study with an assumed external damping branch
 
 The requested 340 V across the load conflicted with the 340 V peak head-input ceiling in [all 384 B2 endpoint combinations](../pa300-b2-review/limits.csv). For this study the provisional upper load target is 300 V RMS. The 375 Ω load, approximately 335 V at 300 W, is an extra stress test. Neither value is an operating authorization.
 
@@ -55,7 +61,7 @@ The [geometry study](checks/geometry.txt) found a minimum of 8.775 mm between th
 
 Use this directory in a full repository checkout with the B2 example and review beside it. First run `python verify.py` on the unchanged files. This checks SHA-256 digests and published results with the standard library. Exit 0 means the evidence agrees. `python verify.py --check-order` returns 2 on hold. Invalid evidence returns 1. The thresholds are regression checks on this study only. Run `python -m unittest test_verify` to exercise the hold and test altered parts, overvoltage and duplicate cases on temporary copies.
 
-On a disposable copy, use Python 3.13 with NumPy 2.4.4, SciPy 1.18.1 and the ngspice 46 shared library. Set `NGSPICE_LIB` to its absolute path. Run `python verify.py --replay` to compare the 14 measured quantities per saved circuit with their 1 ns sweep rows. It checks the published files first. The final-cycle integrations include a 1 fs tolerance at the left boundary to retain the first sample despite floating-point rounding. The following scripts overwrite results.
+On a disposable copy, use Python 3.13 with NumPy 2.4.4, SciPy 1.18.1 and the ngspice 46 shared library. Set `NGSPICE_LIB` to its absolute path. Run `python verify.py --replay` to compare all five saved circuits with their sweep rows, covering 76 quantities. It checks the published files first. The final-cycle integrations include a 1 fs tolerance at the left boundary to retain the first sample despite floating-point rounding. The following scripts overwrite results.
 
 ```sh
 python control.py
@@ -66,6 +72,9 @@ python switching.py
 python regulation.py
 python tolerance.py
 python duration.py
+python as_drawn.py
+python sensing.py
+python disconnect.py
 ```
 
 The KiCad project and local models are included. Optional source reconstruction with `python adapt.py` and `python scripts/tails.py` overwrites the project from B2. The tails and assembly checks need cadquery-ocp. Use KiCad 10.0.6 on PATH and the corresponding pcbnew interpreter for the two commands marked below. Keep Python assertions enabled.

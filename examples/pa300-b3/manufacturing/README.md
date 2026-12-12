@@ -2,6 +2,8 @@
 
 **Engineering hold. Do not order, assemble or energize.** This is a different revision from the B2 archive. Keep the B3 BOM, placement table and drawings together. No supplier has accepted this design. See the [order decision](../README.md) and [external items](post-assembly.csv).
 
+The [empty-J7 and disconnect study](../RECHECK.md) identified overvoltage and excess load power with this configuration. The new sensor, board-side protection and discharge concepts have no approved hardware implementation or placement data. Keep these files on hold.
+
 ## Changes to review
 
 - The 44 placement rows include two new series resistors. R18 and R19 must have a verified single-pulse and repetitive pulse rating. Verify startup surge and charge recovery on D1 and D2. A catalog identifier does not qualify these parts.
