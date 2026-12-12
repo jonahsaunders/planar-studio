@@ -212,6 +212,14 @@ manufacturing holds before ordering boards. The stated ratings are design target
 
 ### PA300 planar plasma supply
 
+[C3 output protection study](examples/pa300-c3/README.md)
+· [C3 schematic](examples/pa300-c3/checks/PA300-C3.pdf)
+· [Download C3 engineering review](examples/PA300-C3-review.zip?raw=true)
+
+C3 adds local capacitance and two discharge paths. The proposed shutdown
+and feedback exist only in simulation. **Do not order or energize C3.**
+The USB-only assembly below is specific to C2.
+
 [Open C2 with the onboard RP2350A and GP25 debug LED](examples/pa300-c2/README.md)
 · [Download C2 engineering review](examples/PA300-C2-review.zip?raw=true)
 · [USB-only prototype assembly](examples/pa300-c2/prototype/README.md)

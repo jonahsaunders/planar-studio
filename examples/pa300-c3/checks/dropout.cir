@@ -1,0 +1,53 @@
+PA300 C3 offline. Modelled feedback only. HOLD
+.options reltol=1e-5 abstol=1e-10 vntol=1e-7 method=gear maxord=2
+.param mult=1.25
+.func q(x) {51.76603*x+1175.23397*(max(0,x)+41.961658/1.287108*(pow(1-min(0,x)/41.961658,-1.287108)-1))}
+.model cond D(Is=2e-12 n=1.45 rs=0.035)
+.subckt sic a k
+Dforward a k cond
+Bcharge q 0 v={mult*q(v(a,k))}
+Vsense q c 0
+Cref c 0 1p
+Fcap a k Vsense 1
+.ends sic
+Vtick tick 0 PULSE(0 1 140n 1n 1n 9n 7692.307692307692n)
+Vreset ramp 0 PULSE(0 1 250n 3845.153846153846n 0.9n 0.1n 3846.153846153846n)
+Vdir dir 0 PULSE(-1 1 249n 1n 1n 3845.153846153846n 7692.307692307692n)
+Vrise rise 0 PULSE(0 1 250n 20.0n 1n 3824.153846153846n 3846.153846153846n)
+.model sample SW(Ron=1 Roff=1e14 Vt=0.5 Vh=0.1)
+Smeasure demand keep tick 0 sample
+Chold keep 0 100p ic=0.7332365591028028
+Bdemand demand 0 v={max(0.05,min(0.90,0.7332365591028028-(110*((0.98*v(meas)+(-0.01))-0.788090365030149)+1.4*6*(0.995*v(measv)-315.428637416972)+11.5)/437.5))}
+Vpermit permit 0 PWL(0 1 1292.08954165n 1 1312.08954165n 0)
+Bdrive ctrl 0 v={v(permit)*437.5*v(dir)*min(v(rise),max(0,(v(keep)-v(ramp))*192.30769230769232+1))}
+Edrive src b ctrl 0 1
+Rsource src mid 3.1248748535509883
+Lleak mid a 8.320611492522443e-06 ic=0
+Rfloat b 0 1g
+X3 a p sic
+X4 0 a sic
+X5 b p sic
+X6 0 b sic
+X7 0 p sic
+Vsensor pick s 0
+Hmonitor raw 0 Vsensor 1
+Rlag raw meas 1k
+Clag meas 0 0.1n ic=0.809742778397233
+Ev rawv 0 board 0 1
+Rv rawv measv 1k
+Cv measv 0 0.1n ic=315.428637416972
+L1 p pick 2.2m ic=0.809742778397233
+R1 s board 0.21
+Cterminal board 0 5n ic=315.428637416972
+Lfilm board tc 25n ic=-0.037205051376281585
+Rfilm tc fo 0.015
+Cfilm fo 0 4180.0n ic=315.428637416972
+Rbleed board 0 495k
+Chead h 0 47n ic=315.3270801449476
+Rhead h 0 50k
+Lhead h j 1.5m ic=0.8400020274546358
+Rload j 0 375.5
+Bclamp board 0 i={max(0,v(board)-428.1)/2.601}
+.save v(ctrl) v(board) i(Lfilm) i(L1) time v(a) v(b) v(p) v(h) i(Lleak) i(Lhead)
+.tran 2.0n 154096.153846154n 0 2.0n uic
+.end

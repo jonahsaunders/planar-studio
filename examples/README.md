@@ -17,6 +17,11 @@
   JLCPCB assembly files, a coupling model and a bench procedure.
   **Unbuilt prototype. Performance and factory acceptance remain open.**
 
+- [PA300 C3 output protection study](pa300-c3/README.md) tests the revised
+  board against the original overload and cable-loss cases. Includes a
+  [KiCad review package](PA300-C3-review.zip?raw=true) and simulated trips.
+  **Engineering hold. Independent protection is absent from the board.**
+
 - [PA300 C2 with GP25 debug LED](pa300-c2/README.md) adds D9, firmware controls,
   improved USB and QFN lands, and a checked [USB-only assembly](pa300-c2/prototype/README.md)
   on the same board. [Download the C2 review package](PA300-C2-review.zip?raw=true).
