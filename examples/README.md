@@ -3,6 +3,12 @@
 - [Measured square-spiral inductor](measured-inductor/README.md) compares an
   editable eight-turn winding against published network-analyzer measurements.
 
+- [Field Buck magnetic coupling experiment](field-buck/README.md) combines four
+  5 V to 1.8 V buck stages, four passive winding samples and an ADC test circuit
+  on one two-layer PCB. Includes a [KiCad 10 review package](field-buck/FieldBuck-review.zip?raw=true),
+  JLCPCB assembly files, a coupling model and a bench procedure.
+  **Unbuilt prototype. Performance and factory acceptance remain open.**
+
 - [5 W planar flyback converter](planar-flyback-5w/README.md): 18–36 V DC input,
   isolated 5 V / 1 A output, integral six-layer PCB windings, editable KiCad 10
   project, calculations, manufacturing schedules and validation evidence.
