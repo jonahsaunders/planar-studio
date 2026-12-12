@@ -19,7 +19,8 @@
 
 - [PA300 planar plasma supply](planar-plasma-300w/README.md) is an unbuilt
   four-layer converter with a 300 W target. **Engineering hold. Do not order
-  or energize.** Read the [order review and additional simulations](pa300-b2-review/README.md).
+  or energize.** See the [B3 revised board and fault studies](pa300-b3/README.md)
+  and [B2 order review](pa300-b2-review/README.md).
 
 - [5 W planar flyback converter](planar-flyback-5w/README.md): 18–36 V DC input,
   isolated 5 V / 1 A output, integral six-layer PCB windings, editable KiCad 10

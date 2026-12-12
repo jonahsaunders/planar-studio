@@ -1,0 +1,261 @@
+(footprint "D_P600_R-6_P20.00mm_Horizontal"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Diode, P600_R-6 series, Axial, Horizontal, pin pitch=20mm, length*diameter=9.1*9.1mm^2, http://www.vishay.com/docs/88692/p600a.pdf, http://www.diodes.com/_files/packages/R-6.pdf")
+	(tags "Diode P600_R-6 series Axial Horizontal pin pitch 20mm  length 9.1mm diameter 9.1mm")
+	(property "Reference" "REF**"
+		(at 10 -5.67 0)
+		(layer "F.SilkS")
+		(uuid "b281cd0d-991b-41f6-ade0-446e702cf576")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "D_P600_R-6_P20.00mm_Horizontal"
+		(at 10 5.67 0)
+		(layer "F.Fab")
+		(uuid "0f909f5a-11be-4920-a574-492038417359")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e0da2aa9-ddb1-4419-b057-a5c3d1666e8f")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "03c80b91-d54e-4ebe-add3-f26cb8b60341")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "diode/THT"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "832f22c8-955e-4ffe-bd44-1c264a1f0c5e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start 1.84 0)
+		(end 5.33 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "604234b2-5c80-4cd9-bf6e-ddbbf5f8149c")
+	)
+	(fp_line
+		(start 6.695 -4.67)
+		(end 6.695 4.67)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "dd281ec2-5ee7-4997-adb2-788a6c9c2c44")
+	)
+	(fp_line
+		(start 6.815 -4.67)
+		(end 6.815 4.67)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "faf80a63-c1f3-4c57-a881-d5b3982f39df")
+	)
+	(fp_line
+		(start 6.935 -4.67)
+		(end 6.935 4.67)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c8792194-7ed4-456b-a78e-f33d543d1825")
+	)
+	(fp_line
+		(start 18.16 0)
+		(end 14.67 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cc71324f-95a2-4389-b51b-d54f3f29110d")
+	)
+	(fp_rect
+		(start 5.33 -4.67)
+		(end 14.67 4.67)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "c83783cf-2161-4070-9915-7990ac115509")
+	)
+	(fp_rect
+		(start -1.85 -4.8)
+		(end 21.85 4.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "23eb06d7-f437-4b9e-ad19-85a501cc4991")
+	)
+	(fp_line
+		(start 0 0)
+		(end 5.45 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "368f83a7-f374-4536-95a6-cbc2281aa3a1")
+	)
+	(fp_line
+		(start 6.715 -4.55)
+		(end 6.715 4.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e7dcd07d-60c2-4964-9889-7d22744111cd")
+	)
+	(fp_line
+		(start 6.815 -4.55)
+		(end 6.815 4.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e980884f-f57d-42da-8531-58650e401257")
+	)
+	(fp_line
+		(start 6.915 -4.55)
+		(end 6.915 4.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c58c3f7a-02df-4e8e-afa6-3e6916b1d020")
+	)
+	(fp_line
+		(start 20 0)
+		(end 14.55 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "20b71595-283f-445b-b0e9-b2fd49c25789")
+	)
+	(fp_rect
+		(start 5.45 -4.55)
+		(end 14.55 4.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "5881eb51-84d3-4d76-aa1b-25e74769d7b9")
+	)
+	(fp_text user "K"
+		(at 0 -2.6 0)
+		(layer "F.SilkS")
+		(uuid "d7124fa8-ab13-44a3-a40b-409a37347b65")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "K"
+		(at 0 -2.6 0)
+		(layer "F.Fab")
+		(uuid "17dd1d3f-886a-4426-9209-b96ee05199f4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 10.6825 0 0)
+		(layer "F.Fab")
+		(uuid "b368e378-07e3-4b38-9b3a-736be41998d5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 3.2 3.2)
+		(drill 1.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.078125)
+		(uuid "b6bc51b7-eb68-4bbb-a7b7-b911e2d1ce48")
+	)
+	(pad "2" thru_hole circle
+		(at 20 0)
+		(size 3.2 3.2)
+		(drill 1.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e243433b-412d-48c9-80c7-e8cc1b06653c")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/30KPA.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

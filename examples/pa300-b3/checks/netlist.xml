@@ -1,0 +1,2415 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>design/PA300/PA300.kicad_sch</source>
+    <date>2026-12-12T13:03:53</date>
+    <tool>Eeschema 10.0.6</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>PA300   /   Planar converter</title>
+        <company>Engineering review only  -  hazardous voltage</company>
+        <rev>B3</rev>
+        <date>2026-12-12</date>
+        <source>PA300.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>1u 50V</value>
+      <footprint>PA:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Manufacturer">Samsung</field>
+        <field name="MPN">CL31B105KBHNNNE</field>
+        <field name="LCSC">C1848</field>
+        <field name="Footprint">PA:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="MPN" value="CL31B105KBHNNNE"/>
+      <property name="LCSC" value="C1848"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b4f2857b-a54b-5fbf-a930-eb05cb195807</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>10u 25V</value>
+      <footprint>PA:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Manufacturer">Samsung</field>
+        <field name="MPN">CL31B106KAHNNNE</field>
+        <field name="LCSC">C14860</field>
+        <field name="Footprint">PA:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="MPN" value="CL31B106KAHNNNE"/>
+      <property name="LCSC" value="C14860"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e1f82033-ccfb-5754-a87c-eba20d515394</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>10u 25V</value>
+      <footprint>PA:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Manufacturer">Samsung</field>
+        <field name="MPN">CL31B106KAHNNNE</field>
+        <field name="LCSC">C14860</field>
+        <field name="Footprint">PA:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="MPN" value="CL31B106KAHNNNE"/>
+      <property name="LCSC" value="C14860"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6441eaaf-8a32-5d6b-a370-4562bade3397</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>1u 250V</value>
+      <footprint>PA:C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3</footprint>
+      <fields>
+        <field name="Manufacturer">KEMET</field>
+        <field name="MPN">PHE426HB7100JR06</field>
+        <field name="LCSC">C90110</field>
+        <field name="Footprint">PA:C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="Manufacturer" value="KEMET"/>
+      <property name="MPN" value="PHE426HB7100JR06"/>
+      <property name="LCSC" value="C90110"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a0589161-c532-5363-9f9c-5ce72bffe55e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>1u 50V</value>
+      <footprint>PA:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Manufacturer">Samsung</field>
+        <field name="MPN">CL31B105KBHNNNE</field>
+        <field name="LCSC">C1848</field>
+        <field name="Footprint">PA:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="MPN" value="CL31B105KBHNNNE"/>
+      <property name="LCSC" value="C1848"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c4cc3e4e-a651-5dc6-a98b-68c97af6973c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>10u 25V</value>
+      <footprint>PA:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Manufacturer">Samsung</field>
+        <field name="MPN">CL31B106KAHNNNE</field>
+        <field name="LCSC">C14860</field>
+        <field name="Footprint">PA:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="MPN" value="CL31B106KAHNNNE"/>
+      <property name="LCSC" value="C14860"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1a9348e8-30fc-5b5c-b5b6-ac1c734c8404</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>10u 25V</value>
+      <footprint>PA:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Manufacturer">Samsung</field>
+        <field name="MPN">CL31B106KAHNNNE</field>
+        <field name="LCSC">C14860</field>
+        <field name="Footprint">PA:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="MPN" value="CL31B106KAHNNNE"/>
+      <property name="LCSC" value="C14860"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f20d6c5d-05b7-5df2-bef1-da998b902349</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>1u 250V</value>
+      <footprint>PA:C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3</footprint>
+      <fields>
+        <field name="Manufacturer">KEMET</field>
+        <field name="MPN">PHE426HB7100JR06</field>
+        <field name="LCSC">C90110</field>
+        <field name="Footprint">PA:C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="Manufacturer" value="KEMET"/>
+      <property name="MPN" value="PHE426HB7100JR06"/>
+      <property name="LCSC" value="C90110"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d20d8ce-550e-5d12-a308-22fdbcf6317c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>100n 50V</value>
+      <footprint>PA:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">Samsung</field>
+        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="LCSC">C1711</field>
+        <field name="Footprint">PA:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="LCSC" value="C1711"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>be7a9a1b-659c-515c-a22b-a62a6a46c9fd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>100n 50V</value>
+      <footprint>PA:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">Samsung</field>
+        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="LCSC">C1711</field>
+        <field name="Footprint">PA:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="LCSC" value="C1711"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>29e1bb6c-0b7f-53bb-b914-fac9ad092f44</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>ES2J</value>
+      <footprint>PA:D_SMB</footprint>
+      <fields>
+        <field name="Manufacturer">JSCJ</field>
+        <field name="MPN">ES2J</field>
+        <field name="LCSC">C2924102</field>
+        <field name="Footprint">PA:D_SMB</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Manufacturer" value="JSCJ"/>
+      <property name="MPN" value="ES2J"/>
+      <property name="LCSC" value="C2924102"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89c46469-8f97-5df2-b7a7-292373c6ce94</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>ES2J</value>
+      <footprint>PA:D_SMB</footprint>
+      <fields>
+        <field name="Manufacturer">JSCJ</field>
+        <field name="MPN">ES2J</field>
+        <field name="LCSC">C2924102</field>
+        <field name="Footprint">PA:D_SMB</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Manufacturer" value="JSCJ"/>
+      <property name="MPN" value="ES2J"/>
+      <property name="LCSC" value="C2924102"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e28bf536-9b93-5c60-a585-6d04bdc6f402</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>C6D10170H</value>
+      <footprint>PA:PA_TO247_2L</footprint>
+      <fields>
+        <field name="Manufacturer">Wolfspeed</field>
+        <field name="MPN">C6D10170H</field>
+        <field name="LCSC">C20427275</field>
+        <field name="Footprint">PA:PA_TO247_2L</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="Manufacturer" value="Wolfspeed"/>
+      <property name="MPN" value="C6D10170H"/>
+      <property name="LCSC" value="C20427275"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_* PA_TO247_2L"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b91d0096-414f-5102-a495-5d4c0e4d5925</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D4">
+      <value>C6D10170H</value>
+      <footprint>PA:PA_TO247_2L</footprint>
+      <fields>
+        <field name="Manufacturer">Wolfspeed</field>
+        <field name="MPN">C6D10170H</field>
+        <field name="LCSC">C20427275</field>
+        <field name="Footprint">PA:PA_TO247_2L</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="Manufacturer" value="Wolfspeed"/>
+      <property name="MPN" value="C6D10170H"/>
+      <property name="LCSC" value="C20427275"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_* PA_TO247_2L"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3501287d-484d-5c0c-852f-f06793bdf43f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D5">
+      <value>C6D10170H</value>
+      <footprint>PA:PA_TO247_2L</footprint>
+      <fields>
+        <field name="Manufacturer">Wolfspeed</field>
+        <field name="MPN">C6D10170H</field>
+        <field name="LCSC">C20427275</field>
+        <field name="Footprint">PA:PA_TO247_2L</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="Manufacturer" value="Wolfspeed"/>
+      <property name="MPN" value="C6D10170H"/>
+      <property name="LCSC" value="C20427275"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_* PA_TO247_2L"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>876c2b31-89a8-5cd0-8d5a-ffc9201ce636</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D6">
+      <value>C6D10170H</value>
+      <footprint>PA:PA_TO247_2L</footprint>
+      <fields>
+        <field name="Manufacturer">Wolfspeed</field>
+        <field name="MPN">C6D10170H</field>
+        <field name="LCSC">C20427275</field>
+        <field name="Footprint">PA:PA_TO247_2L</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="Manufacturer" value="Wolfspeed"/>
+      <property name="MPN" value="C6D10170H"/>
+      <property name="LCSC" value="C20427275"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_* PA_TO247_2L"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>72d72359-cc33-5f68-afbe-179116680512</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D7">
+      <value>C6D10170H</value>
+      <footprint>PA:PA_TO247_2L</footprint>
+      <fields>
+        <field name="Manufacturer">Wolfspeed</field>
+        <field name="MPN">C6D10170H</field>
+        <field name="LCSC">C20427275</field>
+        <field name="Footprint">PA:PA_TO247_2L</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="Manufacturer" value="Wolfspeed"/>
+      <property name="MPN" value="C6D10170H"/>
+      <property name="LCSC" value="C20427275"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_* PA_TO247_2L"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d016c8e0-6823-56f9-b335-384e31bad8db</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D8">
+      <value>30KPA350A</value>
+      <footprint>PA:D_P600_R-6_P20.00mm_Horizontal</footprint>
+      <fields>
+        <field name="Manufacturer">Littelfuse</field>
+        <field name="MPN">30KPA350A</field>
+        <field name="LCSC">C3709880</field>
+        <field name="Footprint">PA:D_P600_R-6_P20.00mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_Zener" description="Zener diode"/>
+      <property name="Manufacturer" value="Littelfuse"/>
+      <property name="MPN" value="30KPA350A"/>
+      <property name="LCSC" value="C3709880"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>48eff907-84c6-53ec-b050-21f08ffc1b8d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>PE stud</value>
+      <footprint>PA:MountingHole_3.2mm_M3_Pad</footprint>
+      <fields>
+        <field name="Manufacturer">Mechanical</field>
+        <field name="MPN">M3 bonded</field>
+        <field name="Footprint">PA:MountingHole_3.2mm_M3_Pad</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Mechanical"/>
+      <property name="MPN" value="M3 bonded"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5ec1c89f-24c8-5ba5-873d-03e9136a02c8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>PE stud</value>
+      <footprint>PA:MountingHole_3.2mm_M3_Pad</footprint>
+      <fields>
+        <field name="Manufacturer">Mechanical</field>
+        <field name="MPN">M3 bonded</field>
+        <field name="Footprint">PA:MountingHole_3.2mm_M3_Pad</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Mechanical"/>
+      <property name="MPN" value="M3 bonded"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e3c1dc36-d4b5-53f7-8c45-9572beebd47e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>PE stud</value>
+      <footprint>PA:MountingHole_3.2mm_M3_Pad</footprint>
+      <fields>
+        <field name="Manufacturer">Mechanical</field>
+        <field name="MPN">M3 bonded</field>
+        <field name="Footprint">PA:MountingHole_3.2mm_M3_Pad</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Mechanical"/>
+      <property name="MPN" value="M3 bonded"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f31485e4-5aa0-5f06-aef9-784688cb3d04</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>PE stud</value>
+      <footprint>PA:MountingHole_3.2mm_M3_Pad</footprint>
+      <fields>
+        <field name="Manufacturer">Mechanical</field>
+        <field name="MPN">M3 bonded</field>
+        <field name="Footprint">PA:MountingHole_3.2mm_M3_Pad</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Mechanical"/>
+      <property name="MPN" value="M3 bonded"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3afd83b6-5221-5df2-89c1-828648ef9166</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H5">
+      <value>PE stud</value>
+      <footprint>PA:MountingHole_3.2mm_M3_Pad</footprint>
+      <fields>
+        <field name="Manufacturer">Mechanical</field>
+        <field name="MPN">M3 bonded</field>
+        <field name="Footprint">PA:MountingHole_3.2mm_M3_Pad</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Mechanical"/>
+      <property name="MPN" value="M3 bonded"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>98c83d89-3116-5507-bdf1-7006af52de2f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H6">
+      <value>PE stud</value>
+      <footprint>PA:MountingHole_3.2mm_M3_Pad</footprint>
+      <fields>
+        <field name="Manufacturer">Mechanical</field>
+        <field name="MPN">M3 bonded</field>
+        <field name="Footprint">PA:MountingHole_3.2mm_M3_Pad</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Mechanical"/>
+      <property name="MPN" value="M3 bonded"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a8044841-27d8-56f0-8567-a3c6dca911b6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H7">
+      <value>PE stud</value>
+      <footprint>PA:MountingHole_3.2mm_M3_Pad</footprint>
+      <fields>
+        <field name="Manufacturer">Mechanical</field>
+        <field name="MPN">M3 bonded</field>
+        <field name="Footprint">PA:MountingHole_3.2mm_M3_Pad</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Mechanical"/>
+      <property name="MPN" value="M3 bonded"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5c30fbeb-f509-53d9-b217-faa247ceef09</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H8">
+      <value>PE stud</value>
+      <footprint>PA:MountingHole_3.2mm_M3_Pad</footprint>
+      <fields>
+        <field name="Manufacturer">Mechanical</field>
+        <field name="MPN">M3 bonded</field>
+        <field name="Footprint">PA:MountingHole_3.2mm_M3_Pad</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Mechanical"/>
+      <property name="MPN" value="M3 bonded"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6190c749-102f-576b-af8d-a175c1dc1be1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>LINK_P</value>
+      <footprint>PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm</footprint>
+      <fields>
+        <field name="Manufacturer">Harness</field>
+        <field name="MPN">1.5 mm2 tinned</field>
+        <field name="Footprint">PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Harness"/>
+      <property name="MPN" value="1.5 mm2 tinned"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4f140249-b2e6-563c-889d-f1161c28182b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>PRI_GND</value>
+      <footprint>PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm</footprint>
+      <fields>
+        <field name="Manufacturer">Harness</field>
+        <field name="MPN">1.5 mm2 tinned</field>
+        <field name="Footprint">PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Harness"/>
+      <property name="MPN" value="1.5 mm2 tinned"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>32aff03f-ec3c-58c0-946c-5043273e7a9c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>CTRL_TAILS</value>
+      <footprint>PA:Wire_1x06_P2.50mm</footprint>
+      <fields>
+        <field name="Manufacturer"/>
+        <field name="MPN"/>
+        <field name="LCSC"/>
+        <field name="Footprint">PA:Wire_1x06_P2.50mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x06" description="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* Wire_1x06_P2.50mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a64efb11-be80-5cec-9b79-1aeab030b13b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>AUX_TAILS</value>
+      <footprint>PA:Wire_1x04_P2.50mm</footprint>
+      <fields>
+        <field name="Manufacturer"/>
+        <field name="MPN"/>
+        <field name="LCSC"/>
+        <field name="Footprint">PA:Wire_1x04_P2.50mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* Wire_1x04_P2.50mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>27ef82af-4fb0-5254-8253-79391113bb52</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>OUT_P</value>
+      <footprint>PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm</footprint>
+      <fields>
+        <field name="Manufacturer">Harness</field>
+        <field name="MPN">1.5 mm2 tinned</field>
+        <field name="Footprint">PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Harness"/>
+      <property name="MPN" value="1.5 mm2 tinned"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c92779e-0ee2-55d3-9a18-a9d2afe8edf0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>RECT_N</value>
+      <footprint>PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm</footprint>
+      <fields>
+        <field name="Manufacturer">Harness</field>
+        <field name="MPN">1.5 mm2 tinned</field>
+        <field name="Footprint">PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Harness"/>
+      <property name="MPN" value="1.5 mm2 tinned"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4d823a02-2bd2-5b2a-8f2a-58a8a70ed2ee</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>RC_OPTION</value>
+      <footprint>PA:PA_SN</footprint>
+      <fields>
+        <field name="Footprint">PA:PA_SN</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_* PA_SN"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7518115c-8468-5c4c-ba0f-770ce17ffd04</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>2m2_4A</value>
+      <footprint>PA:PA_L</footprint>
+      <fields>
+        <field name="Footprint">PA:PA_L</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="L" description="Inductor"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_* PA_L"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>62394e54-5817-596a-8604-756621537ed8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q1">
+      <value>IRFP4868PBF</value>
+      <footprint>PA:PA_TO247_3L</footprint>
+      <fields>
+        <field name="Manufacturer">Infineon</field>
+        <field name="MPN">IRFP4868PBF</field>
+        <field name="LCSC">C415700</field>
+        <field name="Footprint">PA:PA_TO247_3L</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_FET" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Manufacturer" value="Infineon"/>
+      <property name="MPN" value="IRFP4868PBF"/>
+      <property name="LCSC" value="C415700"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8cd96c5-006a-5a64-9d82-0f38fc52fa3a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q2">
+      <value>IRFP4868PBF</value>
+      <footprint>PA:PA_TO247_3L</footprint>
+      <fields>
+        <field name="Manufacturer">Infineon</field>
+        <field name="MPN">IRFP4868PBF</field>
+        <field name="LCSC">C415700</field>
+        <field name="Footprint">PA:PA_TO247_3L</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_FET" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Manufacturer" value="Infineon"/>
+      <property name="MPN" value="IRFP4868PBF"/>
+      <property name="LCSC" value="C415700"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fcc170c0-6f4e-5b62-9d03-fcc7cc0b62b7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q3">
+      <value>IRFP4868PBF</value>
+      <footprint>PA:PA_TO247_3L</footprint>
+      <fields>
+        <field name="Manufacturer">Infineon</field>
+        <field name="MPN">IRFP4868PBF</field>
+        <field name="LCSC">C415700</field>
+        <field name="Footprint">PA:PA_TO247_3L</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_FET" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Manufacturer" value="Infineon"/>
+      <property name="MPN" value="IRFP4868PBF"/>
+      <property name="LCSC" value="C415700"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e992cc7c-1cf2-5bcc-9e4f-1c7a9f20d903</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q4">
+      <value>IRFP4868PBF</value>
+      <footprint>PA:PA_TO247_3L</footprint>
+      <fields>
+        <field name="Manufacturer">Infineon</field>
+        <field name="MPN">IRFP4868PBF</field>
+        <field name="LCSC">C415700</field>
+        <field name="Footprint">PA:PA_TO247_3L</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_FET" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="Manufacturer" value="Infineon"/>
+      <property name="MPN" value="IRFP4868PBF"/>
+      <property name="LCSC" value="C415700"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7b10e5ed-7938-5313-a8a5-fee954b78f15</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>4R7</value>
+      <footprint>PA:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">25121WJ047JT4E</field>
+        <field name="LCSC">C25489</field>
+        <field name="Footprint">PA:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="25121WJ047JT4E"/>
+      <property name="LCSC" value="C25489"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1c191681-b465-5264-ab45-8b97e12316ec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>4R7</value>
+      <footprint>PA:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">25121WJ047JT4E</field>
+        <field name="LCSC">C25489</field>
+        <field name="Footprint">PA:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="25121WJ047JT4E"/>
+      <property name="LCSC" value="C25489"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6914f9c7-a42f-5995-8bf6-75791f1cd85f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bbc58646-b442-5a0f-9924-4b57128879e9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0bde24ab-7939-596b-a1b5-66f66580b68c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>4R7</value>
+      <footprint>PA:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">25121WJ047JT4E</field>
+        <field name="LCSC">C25489</field>
+        <field name="Footprint">PA:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="25121WJ047JT4E"/>
+      <property name="LCSC" value="C25489"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6eaf5e29-4192-5d0e-9c24-97da2b8423ac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>4R7</value>
+      <footprint>PA:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">25121WJ047JT4E</field>
+        <field name="LCSC">C25489</field>
+        <field name="Footprint">PA:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="25121WJ047JT4E"/>
+      <property name="LCSC" value="C25489"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d4247ec4-9cd9-5a17-ab9d-d506346332c4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d62f87ec-aaef-5afb-83ce-556a94a1f143</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>25ae1c19-1178-50d3-8045-5949cbcd6b5e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0577e511-a4dc-57e3-af41-2ec375c31baf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7d9ac876-03f1-598e-83d1-3ff9a9a1466a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2d3b6848-1eea-54bb-8309-6a1701f32dc1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>515ffa45-0d27-50aa-8139-1e89bce4a3f7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0fc35382-06ef-5a0f-b96b-859fa3bd4ea2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R14">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>576725ac-4c08-506d-9029-5b3132445003</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R15">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>51a68097-87b2-5954-9be2-3a9838969538</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R16">
+      <value>10k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
+        <field name="LCSC">C17414</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
+      <property name="LCSC" value="C17414"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>33824aff-225d-50d0-bab0-1baa2709e5eb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R17">
+      <value>1k</value>
+      <footprint>PA:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
+        <field name="LCSC">C17513</field>
+        <field name="Footprint">PA:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
+      <property name="LCSC" value="C17513"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>559c921f-df34-5310-8aa6-f3fe85966da0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R18">
+      <value>2R2</value>
+      <footprint>PA:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">25121WJ022JT4E</field>
+        <field name="LCSC">C25480</field>
+        <field name="Footprint">PA:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="25121WJ022JT4E"/>
+      <property name="LCSC" value="C25480"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>daa03eec-080a-527b-80f2-8fafc42ad874</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>2R2</value>
+      <footprint>PA:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">25121WJ022JT4E</field>
+        <field name="LCSC">C25480</field>
+        <field name="Footprint">PA:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R_Small" description="Resistor, small symbol"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="25121WJ022JT4E"/>
+      <property name="LCSC" value="C25480"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="R resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e9f72457-c1cb-527d-b42c-fb5e9621f373</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="T1">
+      <value>4T_14T_EELP102</value>
+      <footprint>PA:PA_T</footprint>
+      <fields>
+        <field name="Footprint">PA:PA_T</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PA" part="Planar" description=""/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f6ae9d8a-1881-500e-a577-d418201b2bea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>UCC27714DR</value>
+      <footprint>PA:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <fields>
+        <field name="Manufacturer">TI</field>
+        <field name="MPN">UCC27714DR</field>
+        <field name="LCSC">C473332</field>
+        <field name="Footprint">PA:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PA" part="UCC27714" description=""/>
+      <property name="Manufacturer" value="TI"/>
+      <property name="MPN" value="UCC27714DR"/>
+      <property name="LCSC" value="C473332"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>67870be1-ee6e-5b29-a073-d0c7b42740e5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>UCC27714DR</value>
+      <footprint>PA:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <fields>
+        <field name="Manufacturer">TI</field>
+        <field name="MPN">UCC27714DR</field>
+        <field name="LCSC">C473332</field>
+        <field name="Footprint">PA:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PA" part="UCC27714" description=""/>
+      <property name="Manufacturer" value="TI"/>
+      <property name="MPN" value="UCC27714DR"/>
+      <property name="LCSC" value="C473332"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9248e660-e143-5584-aa0a-0e8e43872cc2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>ISO6740FDWR</value>
+      <footprint>PA:SOIC-16W_7.5x10.3mm_P1.27mm</footprint>
+      <fields>
+        <field name="Manufacturer">TI</field>
+        <field name="MPN">ISO6740FDWR</field>
+        <field name="LCSC">C5216422</field>
+        <field name="Footprint">PA:SOIC-16W_7.5x10.3mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Isolator" part="ISO6740" description="General-purpose, quad-channel, 4/0 digital isolator"/>
+      <property name="Manufacturer" value="TI"/>
+      <property name="MPN" value="ISO6740FDWR"/>
+      <property name="LCSC" value="C5216422"/>
+      <property name="Sheetname" value="PA300"/>
+      <property name="Sheetfile" value="PA300.kicad_sch"/>
+      <property name="ki_keywords" value="4 channel digital isolator"/>
+      <property name="ki_fp_filters" value="SOIC*7.5x10.3mm*P1.27mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ce8ffe6b-0fd1-53b2-a285-38e44d0f77ff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="8"/>
+            <pin num="16"/>
+            <pin num="9"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector_Generic" part="Conn_01x01">
+      <description>Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+        <fp>MountingHole_3.2mm_M3_Pad</fp>
+        <fp>SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x01</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x02">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+        <fp>PA_SN</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x04">
+      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+        <fp>Wire_1x04_P2.50mm</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x06">
+      <description>Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+        <fp>Wire_1x06_P2.50mm</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x06</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C_Small">
+      <description>Unpolarized capacitor, small symbol</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Small</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor, small symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D">
+      <description>Diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Diode</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Schottky">
+      <description>Schottky diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+        <fp>PA_TO247_2L</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Schottky</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Schottky diode</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Zener">
+      <description>Zener diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Zener</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Zener diode</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="L">
+      <description>Inductor</description>
+      <footprints>
+        <fp>Choke_*</fp>
+        <fp>*Coil*</fp>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+        <fp>PA_L</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Inductor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R_Small">
+      <description>Resistor, small symbol</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R_Small</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor, small symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Isolator" part="ISO6740">
+      <description>General-purpose, quad-channel, 4/0 digital isolator</description>
+      <docs>https://www.ti.com/lit/ds/symlink/iso6740.pdf</docs>
+      <footprints>
+        <fp>SOIC*7.5x10.3mm*P1.27mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ISO6740</field>
+        <field name="Footprint">Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/iso6740.pdf</field>
+        <field name="Description">General-purpose, quad-channel, 4/0 digital isolator</field>
+      </fields>
+      <pins>
+        <pin num="1" name="V_{CC1}" type="power_in"/>
+        <pin num="2" name="GND1" type="power_in"/>
+        <pin num="3" name="INA" type="input"/>
+        <pin num="4" name="INB" type="input"/>
+        <pin num="5" name="INC" type="input"/>
+        <pin num="6" name="IND" type="input"/>
+        <pin num="7" name="NC" type="no_connect"/>
+        <pin num="8" name="GND1" type="passive"/>
+        <pin num="9" name="GND2" type="power_in"/>
+        <pin num="10" name="EN2" type="input"/>
+        <pin num="11" name="OUTD" type="output"/>
+        <pin num="12" name="OUTC" type="output"/>
+        <pin num="13" name="OUTB" type="output"/>
+        <pin num="14" name="OUTA" type="output"/>
+        <pin num="15" name="GND2" type="passive"/>
+        <pin num="16" name="V_{CC2}" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="PA" part="Planar">
+      <fields>
+        <field name="Reference">T</field>
+        <field name="Value">Planar</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="P1" type="passive"/>
+        <pin num="2" name="P2" type="passive"/>
+        <pin num="3" name="S1" type="passive"/>
+        <pin num="4" name="S2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PA" part="UCC27714">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">UCC27714</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="HI" type="input"/>
+        <pin num="2" name="LI" type="input"/>
+        <pin num="3" name="VSS" type="power_in"/>
+        <pin num="4" name="EN" type="input"/>
+        <pin num="5" name="COM" type="power_in"/>
+        <pin num="6" name="LO" type="output"/>
+        <pin num="7" name="VDD" type="power_in"/>
+        <pin num="8" name="NC" type="no_connect"/>
+        <pin num="9" name="NC" type="no_connect"/>
+        <pin num="10" name="NC" type="no_connect"/>
+        <pin num="11" name="HS" type="passive"/>
+        <pin num="12" name="HO" type="output"/>
+        <pin num="13" name="HB" type="power_in"/>
+        <pin num="14" name="NC" type="no_connect"/>
+      </pins>
+    </libpart>
+    <libpart lib="Transistor_FET" part="Q_NMOS_GDS">
+      <description>N-MOSFET transistor, gate/drain/source</description>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_NMOS_GDS</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">N-MOSFET transistor, gate/drain/source</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="D" type="passive"/>
+        <pin num="3" name="S" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector_Generic">
+      <uri>${KIPRJMOD}/Connector_Generic.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KIPRJMOD}/Device.kicad_sym</uri>
+    </library>
+    <library logical="Isolator">
+      <uri>${KIPRJMOD}/Isolator.kicad_sym</uri>
+    </library>
+    <library logical="PA">
+      <uri>${KIPRJMOD}/PA.kicad_sym</uri>
+    </library>
+    <library logical="Transistor_FET">
+      <uri>${KIPRJMOD}/Transistor_FET.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/BIAS" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="J4" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="VDD_7" pintype="power_in"/>
+      <node ref="U2" pin="7" pinfunction="VDD_7" pintype="power_in"/>
+    </net>
+    <net code="2" name="/BOOT_A" class="Default">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+    </net>
+    <net code="3" name="/BOOT_B" class="Default">
+      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+    </net>
+    <net code="4" name="/CASE_N" class="Default">
+      <node ref="H1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="H2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="H3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="H4" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="5" name="/CASE_S" class="Default">
+      <node ref="H5" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="H6" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="H7" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="H8" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="6" name="/DGND" class="Default">
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="GND1_2" pintype="power_in"/>
+      <node ref="U3" pin="8" pinfunction="GND1_8" pintype="passive"/>
+    </net>
+    <net code="7" name="/GH_A" class="Default">
+      <node ref="Q1" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+    </net>
+    <net code="8" name="/GH_B" class="Default">
+      <node ref="Q3" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+    </net>
+    <net code="9" name="/GL_A" class="Default">
+      <node ref="Q2" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="10" name="/GL_B" class="Default">
+      <node ref="Q4" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+    </net>
+    <net code="11" name="/HB_A" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="HB_13" pintype="power_in"/>
+    </net>
+    <net code="12" name="/HB_B" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U2" pin="13" pinfunction="HB_13" pintype="power_in"/>
+    </net>
+    <net code="13" name="/HI_A" class="Default">
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="HI_1" pintype="input"/>
+      <node ref="U3" pin="14" pinfunction="OUTA_14" pintype="output"/>
+    </net>
+    <net code="14" name="/HI_B" class="Default">
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="HI_1" pintype="input"/>
+      <node ref="U3" pin="12" pinfunction="OUTC_12" pintype="output"/>
+    </net>
+    <net code="15" name="/HO_A" class="Default">
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="HO_12" pintype="output"/>
+    </net>
+    <net code="16" name="/HO_B" class="Default">
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U2" pin="12" pinfunction="HO_12" pintype="output"/>
+    </net>
+    <net code="17" name="/IN_AH" class="Default">
+      <node ref="J3" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="INA_3" pintype="input"/>
+    </net>
+    <net code="18" name="/IN_AL" class="Default">
+      <node ref="J3" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="INB_4" pintype="input"/>
+    </net>
+    <net code="19" name="/IN_BH" class="Default">
+      <node ref="J3" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="INC_5" pintype="input"/>
+    </net>
+    <net code="20" name="/IN_BL" class="Default">
+      <node ref="J3" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="IND_6" pintype="input"/>
+    </net>
+    <net code="21" name="/LINK_P" class="Default">
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="D_2" pintype="passive"/>
+      <node ref="Q3" pin="2" pinfunction="D_2" pintype="passive"/>
+    </net>
+    <net code="22" name="/LI_A" class="Default">
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="LI_2" pintype="input"/>
+      <node ref="U3" pin="13" pinfunction="OUTB_13" pintype="output"/>
+    </net>
+    <net code="23" name="/LI_B" class="Default">
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="LI_2" pintype="input"/>
+      <node ref="U3" pin="11" pinfunction="OUTD_11" pintype="output"/>
+    </net>
+    <net code="24" name="/LO_A" class="Default">
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="LO_6" pintype="output"/>
+    </net>
+    <net code="25" name="/LO_B" class="Default">
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="LO_6" pintype="output"/>
+    </net>
+    <net code="26" name="/OUT_P" class="Default">
+      <node ref="D8" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="27" name="/PERMIT" class="Default">
+      <node ref="J4" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="EN_4" pintype="input"/>
+      <node ref="U2" pin="4" pinfunction="EN_4" pintype="input"/>
+      <node ref="U3" pin="10" pinfunction="EN2_10" pintype="input"/>
+    </net>
+    <net code="28" name="/PRI_GND" class="Default">
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="S_3" pintype="passive"/>
+      <node ref="Q4" pin="3" pinfunction="S_3" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="VSS_3" pintype="power_in"/>
+      <node ref="U1" pin="5" pinfunction="COM_5" pintype="power_in"/>
+      <node ref="U2" pin="3" pinfunction="VSS_3" pintype="power_in"/>
+      <node ref="U2" pin="5" pinfunction="COM_5" pintype="power_in"/>
+      <node ref="U3" pin="15" pinfunction="GND2_15" pintype="passive"/>
+      <node ref="U3" pin="9" pinfunction="GND2_9" pintype="power_in"/>
+    </net>
+    <net code="29" name="/RECT_N" class="Default">
+      <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D6" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D7" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D8" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J6" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="30" name="/RECT_P" class="Default">
+      <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D5" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D7" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="31" name="/SEC_A" class="Default">
+      <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J7" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="T1" pin="3" pinfunction="S1_3" pintype="passive"/>
+    </net>
+    <net code="32" name="/SEC_B" class="Default">
+      <node ref="D5" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D6" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J7" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="T1" pin="4" pinfunction="S2_4" pintype="passive"/>
+    </net>
+    <net code="33" name="/SW_A" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="S_3" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="D_2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="T1" pin="1" pinfunction="P1_1" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="HS_11" pintype="passive"/>
+    </net>
+    <net code="34" name="/SW_B" class="Default">
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="Q3" pin="3" pinfunction="S_3" pintype="passive"/>
+      <node ref="Q4" pin="2" pinfunction="D_2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="T1" pin="2" pinfunction="P2_2" pintype="passive"/>
+      <node ref="U2" pin="11" pinfunction="HS_11" pintype="passive"/>
+    </net>
+    <net code="35" name="/VHOT" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="U3" pin="16" pinfunction="V_{CC2}_16" pintype="power_in"/>
+    </net>
+    <net code="36" name="/VLOGIC" class="Default">
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="V_{CC1}_1" pintype="power_in"/>
+    </net>
+    <net code="37" name="unconnected-(U1-NC-Pad8)" class="Default">
+      <node ref="U1" pin="8" pinfunction="NC_8" pintype="no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U1-NC-Pad9)" class="Default">
+      <node ref="U1" pin="9" pinfunction="NC_9" pintype="no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U1-NC-Pad10)" class="Default">
+      <node ref="U1" pin="10" pinfunction="NC_10" pintype="no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U1-NC-Pad14)" class="Default">
+      <node ref="U1" pin="14" pinfunction="NC_14" pintype="no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(U2-NC-Pad8)" class="Default">
+      <node ref="U2" pin="8" pinfunction="NC_8" pintype="no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U2-NC-Pad9)" class="Default">
+      <node ref="U2" pin="9" pinfunction="NC_9" pintype="no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(U2-NC-Pad10)" class="Default">
+      <node ref="U2" pin="10" pinfunction="NC_10" pintype="no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(U2-NC-Pad14)" class="Default">
+      <node ref="U2" pin="14" pinfunction="NC_14" pintype="no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(U3-NC-Pad7)" class="Default">
+      <node ref="U3" pin="7" pinfunction="NC_7" pintype="no_connect"/>
+    </net>
+  </nets>
+</export>

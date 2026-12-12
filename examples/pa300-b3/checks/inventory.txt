@@ -1,0 +1,2 @@
+Checked 160 pins on 61 references against pin schedule and netlist.
+64 footprints, 60 linked, 17 unique local models.

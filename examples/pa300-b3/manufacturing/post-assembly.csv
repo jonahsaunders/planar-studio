@@ -1,0 +1,15 @@
+Reference,Quantity,Scope,Description,Release condition
+T1,2,Magnetics,TDK B66297G0000X187 N87 ELP 102/20/38 core halves,Confirm stock AL dimensions tolerance loss and pair retention
+T1 frame,1,Mechanical,Insulating window guides and mechanically supported clamp system,Separate drawing and field review required before manufacture
+L1,1,Custom magnetic,2.2 mH nominal +/-20 percent at 4 A hot with DCR at most 0.35 ohm,Require supplier drawing loss tests insulation rating and saturation curve
+J1 J2 J5 J6,4,Harness,Individually insulated high-voltage pigtails with strain relief and separate pulse-qualified head connector,Verify loop area solder fillets clearance conductor fit and cable pulse ratings
+J3 J4,2,Harness,Fixed wire tails with separate live and logic strain relief,Verify actual stripped and tinned diameter at most 0.65 mm and insulation envelope 1.7 mm or smaller. Qualified insulated strain relief required.
+J7,0,DNP,Reserved 24 mm pitch connection across AC secondary for a pulse-rated series RC assembly,Leave empty and never jumper. Thermal and repetitive pulse qualification open
+H1-H8,8,Mechanical,M3 locations on separate chassis rails,Independently bond rails to enclosure. Do not depend on rails for protective earth
+Q1-Q4 D3-D7,9,Thermal,Insulated mounting hardware and characterized thermal interfaces for live tabs,Prove isolation under torque with all cooling parts installed
+Cooling,1,External,Heat spreaders ducting fan airflow interlock and sensors,Prove the assumed thermal paths with measured losses and independent loss-of-cooling shutdown
+DC input,1,External,Protected isolated DC link and separate regulated 15 V driver bias at J4 pin 4,Require supervised ramp and gate supply margin under simultaneous switching. B2 harness incompatible.
+Controls,1,External,Supervised isolated PWM source and fail-safe independent primary enable,No control firmware supplied. Verify trip timing flux balance and watchdog
+Sensing,1,External,Current voltage and thermal measurements plus fast hardware trips,Characterize both current channels including pulse recovery and delay
+IG1,1,External,Guarded two-electrode ignition module with optical command independent inhibit pulse containment and input filter,Qualified head and interlocked enclosure required. No ignition wires on board
+Diversion,1,External,Independent overvoltage cutoff energy dump and safe-discharge monitor,Verify with source and head under all single faults

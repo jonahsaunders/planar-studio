@@ -1,0 +1,167 @@
+(footprint "C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "C, Rect series, Radial, pin pitch=15.00mm, length*width=18*11mm^2, Capacitor, http://www.wima.com/EN/WIMA_FKS_3.pdf")
+	(tags "C Rect series Radial pin pitch 15.00mm length 18mm width 11mm Capacitor")
+	(property "Reference" "REF**"
+		(at 7.5 -6.75 0)
+		(layer "F.SilkS")
+		(uuid "101b69df-3184-49ff-be42-e8c80d948f83")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3"
+		(at 7.5 6.75 0)
+		(layer "F.Fab")
+		(uuid "1f2ee63d-72be-46e8-9c12-0b92cbbc3172")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "279b2fb0-aed1-4af7-9e3a-e2054255f9ef")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "784f2a25-e8ab-492a-b8ce-e29581decf0b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "capacitor/THT/other"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "1f901c0c-f771-43e3-aa0e-858f607271ad")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.62 -5.62)
+		(end 16.62 -5.62)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "82079921-3a65-4abb-91a9-3c200cbf6dec")
+	)
+	(fp_line
+		(start -1.62 5.62)
+		(end -1.62 -5.62)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4285ea17-d335-47c0-a835-a38c65264ab1")
+	)
+	(fp_line
+		(start 16.62 -5.62)
+		(end 16.62 5.62)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7dc07fdb-1088-4417-a4a6-6ce3c1ebce13")
+	)
+	(fp_line
+		(start 16.62 5.62)
+		(end -1.62 5.62)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "89e2739c-708e-4e19-9d98-9ad2b8be8c2b")
+	)
+	(fp_rect
+		(start -1.75 -5.75)
+		(end 16.75 5.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "2958d8fd-8cac-4727-b2d3-7402c2dd328e")
+	)
+	(fp_rect
+		(start -1.5 -5.5)
+		(end 16.5 5.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "43b9e050-8e2d-4c81-a3b7-2dcda3333da1")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 7.5 0 0)
+		(layer "F.Fab")
+		(uuid "06e471c9-1eb3-4d6f-943b-39a84adf019a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2.4 2.4)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "268669e6-3ed4-44de-9c05-37d71944ce91")
+	)
+	(pad "2" thru_hole circle
+		(at 15 0)
+		(size 2.4 2.4)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "af2b25d1-9f95-4631-a815-aadc1bb77224")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/PHE426.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

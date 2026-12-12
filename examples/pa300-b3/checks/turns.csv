@@ -1,0 +1,5 @@
+section,signed outward crossings,mm,segment1,segment2
+SW_A,2,3.5,1,10
+SW_B,-2,3.5,1,10
+SEC_A,-7,1.25,1,10
+SEC_B,7,1.25,1,10

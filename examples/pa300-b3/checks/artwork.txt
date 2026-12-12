@@ -1,0 +1,6 @@
+F verified winding strokes, 284 flashed coordinates
+In1 verified winding strokes, 179 flashed coordinates
+In2 verified winding strokes, 179 flashed coordinates
+B verified winding strokes, 179 flashed coordinates
+179 plated drills checked on F and B; 156 winding strokes; 44 placements; max centroid error 0.000000 mm
+Four closed profile loops. Confirm sidewall selection, orientation, solder and material with supplier.

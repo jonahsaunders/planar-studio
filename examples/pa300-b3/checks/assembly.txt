@@ -1,0 +1,5 @@
+STEP body and solids (-8.881784197001252e-16, -8.881784197001252e-16, 0.0, 484.0, 160.0, 1.86) 271
+Models, poses, max error mm 17 60 0.0
+1770 pairs, 86 near [(('R10', 'R11'), 2.0), (('R10', 'R9'), 2.0), (('R11', 'R12'), 2.0), (('R13', 'R14'), 2.0), (('R14', 'R15'), 2.0)]
+54 solids clear laminate. T1 to board 0.52
+52 pins, smallest margin ('H1', '1', 3.2, 2.9, 0.15)
