@@ -17,7 +17,12 @@
   JLCPCB assembly files, a coupling model and a bench procedure.
   **Unbuilt prototype. Performance and factory acceptance remain open.**
 
-- [PA300 C1 with onboard RP2350A](pa300-c1/README.md) integrates USB, flash,
+- [PA300 C2 with GP25 debug LED](pa300-c2/README.md) adds D9, firmware controls,
+  improved USB and QFN lands, and a checked [USB-only assembly](pa300-c2/prototype/README.md)
+  on the same board. [Download the C2 review package](PA300-C2-review.zip?raw=true).
+  **Power-stage fabrication and operation remain on hold.**
+
+- [Earlier PA300 C1 with onboard RP2350A](pa300-c1/README.md) integrates USB, flash,
   SWD and a buffered logic test interface on the main PCB. Includes the
   [KiCad review package](PA300-C1-review.zip?raw=true), firmware, electrically
   open output links and [simulation checks](pa300-c1/checks/feedthrough.csv).

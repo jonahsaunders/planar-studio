@@ -212,12 +212,14 @@ manufacturing holds before ordering boards. The stated ratings are design target
 
 ### PA300 planar plasma supply
 
-[Open C1 with the onboard RP2350A](examples/pa300-c1/README.md)
-· [Download the C1 engineering review](examples/PA300-C1-review.zip?raw=true)
-· [Inspect the controller layout](examples/pa300-c1/checks/control.jpg)
+[Open C2 with the onboard RP2350A and GP25 debug LED](examples/pa300-c2/README.md)
+· [Download C2 engineering review](examples/PA300-C2-review.zip?raw=true)
+· [USB-only prototype assembly](examples/pa300-c2/prototype/README.md)
+· [Controller layout](examples/pa300-c2/checks/control.jpg)
 
-C1 puts USB programming, flash, debug pads and a 72-via ground fence on the
-main PCB. The four output links stay open for logic evaluation. No carrier is required.
+C2 includes a selective stencil, candidate BOM and placements for 52 USB-side
+components on the main board. The power section remains empty in this assembly.
+**High-voltage build on hold.** See the [C1 predecessor](examples/pa300-c1/README.md).
 
 [Explore the 300 W converter study](examples/planar-plasma-300w/README.md)
 · [Validation and open faults](examples/planar-plasma-300w/VALIDATION.md)

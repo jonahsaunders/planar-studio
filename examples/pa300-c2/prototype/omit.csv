@@ -1,0 +1,72 @@
+Reference,Value,Disposition
+C1,1u 50V,omit
+C10,100n 50V,omit
+C2,10u 25V,omit
+C3,10u 25V,omit
+C4,1u 250V,omit
+C5,1u 50V,omit
+C6,10u 25V,omit
+C7,10u 25V,omit
+C8,1u 250V,omit
+C9,100n 50V,omit
+D1,ES2J,omit
+D2,ES2J,omit
+D3,C6D10170H,omit
+D4,C6D10170H,omit
+D5,C6D10170H,omit
+D6,C6D10170H,omit
+D7,C6D10170H,omit
+D8,30KPA350A,omit
+FID1,Fiducial_1mm_Mask3mm,bare land
+FID2,Fiducial_1mm_Mask3mm,bare land
+FID3,Fiducial_1mm_Mask3mm,bare land
+H1,PE stud,omit
+H2,PE stud,omit
+H3,PE stud,omit
+H4,PE stud,omit
+H5,PE stud,omit
+H6,PE stud,omit
+H7,PE stud,omit
+H8,PE stud,omit
+J1,LINK_P,omit
+J2,PRI_GND,omit
+J4,AUX_TAILS,omit
+J5,OUT_P,omit
+J6,RECT_N,omit
+J7,RC_OPTION,omit
+L1,2m2_4A,omit
+Q1,IRFP4868PBF,omit
+Q2,IRFP4868PBF,omit
+Q3,IRFP4868PBF,omit
+Q4,IRFP4868PBF,omit
+R1,4R7,omit
+R13,10k,omit
+R14,10k,omit
+R15,10k,omit
+R16,10k,omit
+R17,1k,omit
+R18,2R2,omit
+R19,2R2,omit
+R2,4R7,omit
+R3,10k,omit
+R31,100R,omit
+R32,100R,omit
+R33,100R,omit
+R34,100R,omit
+R4,10k,omit
+R5,4R7,omit
+R6,4R7,omit
+R7,10k,omit
+R8,10k,omit
+T1,4T_14T_EELP102,omit
+TP1,SWCLK,bare land
+TP2,SWD,bare land
+TP3,DGND,bare land
+TP4,VLOGIC,bare land
+TP5,B_AH,bare land
+TP6,B_AL,bare land
+TP7,B_BH,bare land
+TP8,B_BL,bare land
+U1,UCC27714DR,omit
+U2,UCC27714DR,omit
+U3,ISO6740FDWR,omit

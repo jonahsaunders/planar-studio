@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "filename": "PA300.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_copper_edge_clearance": 0,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.32,
+        "min_via_diameter": 0.6,
+        "min_through_hole_diameter": 0.25,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.14
+      },
+      "rule_severities": {
+        "footprint_type_mismatch": "warning",
+        "missing_courtyard": "warning",
+        "track_endpoint_not_centered": "warning",
+        "track_not_centered_on_via": "warning",
+        "footprint_filters_mismatch": "warning"
+      },
+      "defaults": {},
+      "track_widths": [
+        0,
+        0.35,
+        0.5,
+        0.7,
+        1.8,
+        2.5,
+        3.0
+      ]
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.24,
+        "track_width": 0.35,
+        "via_diameter": 0.85,
+        "via_drill": 0.4,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Logic",
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.25,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0
+      }
+    ],
+    "meta": {
+      "version": 5
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "Logic",
+        "pattern": "/BOOT_N"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/B_AH"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/B_AL"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/B_BH"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/B_BL"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/CORE"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/DBG_LED"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/DGND"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/DM"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/DP"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/FLASH_SS"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/IN_AH"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/IN_AL"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/IN_BH"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/IN_BL"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/LED_A"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/P_AH"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/P_AL"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/P_BH"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/P_BL"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/QSPI_SCLK"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/QSPI_SD0"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/QSPI_SD1"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/QSPI_SD2"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/QSPI_SD3"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/QSPI_SS"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/RESET_R"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/RUN"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/SWCLK"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/SWD"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/TEST_N"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/USB_DM"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/USB_DP"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/VBUS"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/VLOGIC"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/VREG_AVDD"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/VREG_LX"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/XIN"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/XOUT"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/XTAL2"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(J3-ID-Pad4)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO0-Pad2)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO1-Pad3)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO10-Pad14)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO11-Pad15)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO12-Pad16)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO13-Pad17)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO14-Pad18)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO15-Pad19)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO16-Pad27)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO17-Pad28)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO18-Pad29)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO19-Pad31)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO20-Pad32)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO21-Pad33)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO22-Pad34)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO23-Pad35)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO24-Pad36)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO26_ADC0-Pad40)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO27_ADC1-Pad41)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO28_ADC2-Pad42)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO29_ADC3-Pad43)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO7-Pad10)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO8-Pad12)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U4-GPIO9-Pad13)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(U5-NC-Pad4)"
+      }
+    ]
+  },
+  "schematic": {},
+  "erc": {
+    "rule_severities": {
+      "simulation_model_issue": "warning",
+      "single_global_label": "warning",
+      "four_way_junction": "warning",
+      "footprint_filter": "warning"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+Designator,Quantity,Value,Footprint,Manufacturer,Candidate MPN,Review
+U4,1,RP2350A,RP2350-QFN-60-1EP_7x7_P0.4mm_EP3.4x3.4mm_ThermalVias,Raspberry Pi,RP2350A,QFN60. Request A4 stepping. Inspect 9 filled and copper capped thermal holes.
+U5,1,AP2112K-3.3,SOT-23-5,Diodes Incorporated,AP2112K-3.3TRG1,SOT25
+U6,1,W25Q32JVSSIQ,SOIC-8_5.23x5.23mm_P1.27mm,Winbond,W25Q32JVSSIQ,32 Mbit. Wide 208 mil SOIC.
+U7,1,SN74LVC125ADR,SOIC-14_3.9x8.7mm_P1.27mm,Texas Instruments,SN74LVC125ADR,SOIC14
+L2,1,3.3uH DOT,L_pol_2016,Abracon,AOTA-B201610S3R3-101-T,Dot at pad 1 on CORE. Do not substitute an unmarked part.
+Y1,1,ABM8-272-T3,Crystal_SMD_3225-4Pin_3.2x2.5mm,Abracon,ABM8-272-T3,12 MHz. Check loading and startup.
+D9,1,APT1608LSECK/J3-PRV,LED_0603_1608Metric,Kingbright,APT1608LSECK/J3-PRV,Low-current red. Cathode 1 faces the top edge.
+J3,1,USB Micro-B,USB_Micro-B_Amphenol_10103594-0001LF_Horizontal,Amphenol,10103594-0001LF,Reflow signal and center shell pads. Solder and inspect four plated retention slots separately.
+SW1,1,BOOTSEL,SW_Push_1P1T_NO_Vertical_Wuerth_434133025816,Wurth Elektronik,434133025816,Normally open
+SW2,1,RESET,SW_Push_1P1T_NO_Vertical_Wuerth_434133025816,Wurth Elektronik,434133025816,Normally open
+SW3,1,TEST,SW_Push_1P1T_NO_Vertical_Wuerth_434133025816,Wurth Elektronik,434133025816,Normally open
+"C11,C15",2,1u,C_0805_2012Metric,Murata,GRM21BR71C105KA01L,X7R 16 V 10%
+"C12,C18,C21,C22,C23,C24,C25,C26,C27,C28",10,100n,C_0402_1005Metric,Murata,GRM155R71C104KA88D,X7R 16 V 10%
+"C13,C14",2,15p,C_0402_1005Metric,Murata,GRM1555C1H150JA01D,C0G 50 V 5%
+"C16,C17",2,4.7u,C_0402_1005Metric_small_pads,Murata,GRM155R60J475ME47D,X5R 6.3 V 20%. Small pads. Verify effective capacitance.
+"C19,C20",2,4.7u,C_0402_1005Metric,Murata,GRM155R60J475ME47D,X5R 6.3 V 20%. Verify effective capacitance.
+C30,1,100n,C_0603_1608Metric,Murata,GRM188R71C104KA01D,X7R 16 V 10%
+"C31,C32,C33,C34",4,220p,C_0603_1608Metric,Murata,GRM1885C1H221JA01D,C0G 50 V 5%
+"R9,R10,R11,R12",4,10k,R_0805_2012Metric,Yageo,RC0805FR-0710KL,1%
+R21,1,10k,R_0402_1005Metric,Yageo,RC0402FR-0710KL,1%
+"R22,R24,R26",3,1k,R_0402_1005Metric,Yageo,RC0402FR-071KL,1%
+R25,1,33,R_0402_1005Metric,Yageo,RC0402FR-0733RL,1%
+"R27,R28",2,27,R_0402_1005Metric,Yageo,RC0402FR-0727RL,1%
+R30,1,0,R_0402_1005Metric,Yageo,RC0402JR-070RL,Jumper
+"R35,R36,R37,R38,R39",5,4k7,R_0603_1608Metric,Yageo,RC0603FR-074K7L,1%
+R40,1,1k,R_0603_1608Metric,Yageo,RC0603FR-071KL,1%
