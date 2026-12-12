@@ -214,6 +214,7 @@ manufacturing holds before ordering boards. The stated ratings are design target
 
 [Explore the 300 W converter study](examples/planar-plasma-300w/README.md)
 · [Validation and open faults](examples/planar-plasma-300w/VALIDATION.md)
+· [Order review and extended simulations](examples/pa300-b2-review/README.md)
 · [B2 KiCad and simulation package](examples/PA300-B2-engineering.zip)
 
 Four copper layers form a 4:14 transformer. The example includes local STEP
