@@ -6,8 +6,8 @@ C12,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step,7.2,112
 C13,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step,33.0,114.6,270.0
 C14,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step,33.0,117.58,90.0
 C15,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step,12.5,128.9,270.0
-C16,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step,19.4,118.0,90.0
-C17,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step,18.45,118.0,90.0
+C16,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step,19.16,118.0,90.0
+C17,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step,18.21,118.0,90.0
 C18,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step,23.0,109.52,270.0
 C19,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step,18.95,120.2,0.0
 C2,${KIPRJMOD}/models/C1206.step,84.5,106.165,90.0
@@ -28,11 +28,11 @@ C33,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step,21.0,77
 C34,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step,21.0,73.225,270.0
 C35,${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4.step,438.75,67.5,270.0
 C36,${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4.step,453.0,67.5,270.0
-C4,${KIPRJMOD}/models/PHE426.step,132.0,116.5,270.0
+C4,${KIPRJMOD}/models/B32652-envelope.step,132.0,116.5,270.0
 C5,${KIPRJMOD}/models/C1206.step,98.0,52.065,270.0
 C6,${KIPRJMOD}/models/C1206.step,84.5,48.165,90.0
 C7,${KIPRJMOD}/models/C1206.step,80.6,48.165,90.0
-C8,${KIPRJMOD}/models/PHE426.step,132.0,58.5,270.0
+C8,${KIPRJMOD}/models/B32652-envelope.step,132.0,58.5,270.0
 C9,${KIPRJMOD}/models/C0805.step,34.6,84.445,270.0
 D1,${KIPRJMOD}/models/ES2J.step,92.0,120.0,180.0
 D2,${KIPRJMOD}/models/ES2J.step,92.0,62.0,180.0
@@ -58,7 +58,7 @@ J4,${KIPRJMOD}/models/Tails4.step,70.0,129.0,270.0
 J5,${KIPRJMOD}/models/Pigtail.step,470.0,100.0,0.0
 J6,${KIPRJMOD}/models/Pigtail.step,470.0,40.0,0.0
 L1,${KIPRJMOD}/models/Choke.step,432.0,100.0,0.0
-L2,${KIPRJMOD}/models/L2016.step,16.8,118.0,90.0
+L2,${KIPRJMOD}/models/L2016.step,16.56,118.0,90.0
 Q1,${KIPRJMOD}/models/IRFP4868.step,111.0,121.0,0.0
 Q2,${KIPRJMOD}/models/IRFP4868.step,111.0,97.0,0.0
 Q3,${KIPRJMOD}/models/IRFP4868.step,111.0,63.0,0.0

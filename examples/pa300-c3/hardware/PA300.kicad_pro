@@ -141,7 +141,7 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.15,
+        "min_clearance": 0.16,
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.0,
         "min_groove_width": 0.0,
@@ -154,7 +154,7 @@
         "min_text_height": 1.0,
         "min_text_thickness": 0.15,
         "min_through_hole_diameter": 0.25,
-        "min_track_width": 0.15,
+        "min_track_width": 0.16,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.6,
         "solder_mask_to_copper_clearance": 0.09,
@@ -298,7 +298,7 @@
         "via_drill": 0.4
       },
       {
-        "clearance": 0.15,
+        "clearance": 0.16,
         "name": "Logic",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,

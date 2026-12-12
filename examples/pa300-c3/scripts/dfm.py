@@ -220,9 +220,14 @@ def jlcpcb(board, k):
         if p.GetDrillSize().x:
             ring = min(a-b for a, b in zip(p.GetSize(), p.GetDrillSize())) / 2e6
             require(ring >= 0.254, f"Annular ring {ref}.{p.GetNumber()}")
+    settings = json.loads(BOARD.with_suffix(".kicad_pro").read_text(encoding="utf8"))
+    rules = settings["board"]["design_settings"]["rules"]
+    require(min(rules["min_clearance"], rules["min_track_width"]) >= .16, "2 oz floor")
+    require(all(min(z.GetLocalClearance(),z.GetMinThickness()) >= 160000
+                for z in board.Zones()), "Pour rules below fabrication floor")
     for t in board.GetTracks():
         if not isinstance(t, k.PCB_VIA):
-            require(t.GetWidth() >= 150000, f"Trace width {t.GetNetname()}")
+            require(t.GetWidth() >= 160000, f"Trace width {t.GetNetname()}")
     # The three fiducials have enlarged mask openings.
     for layer, mask in [(k.F_Cu, k.F_Mask), (k.B_Cu, k.B_Mask)]:
         windows = []
@@ -234,7 +239,7 @@ def jlcpcb(board, k):
         for (a, x, mx), (b, y, my) in combinations(windows, 2):
             if a != b:
                 require(x.GetClearance(y) - mx - my >= 200000, f"Mask web {a} to {b}")
-    print("JLCPCB four-layer screen. Confirm 0.15 mm routing and 0.20 mm QFN lands with CAM.")
+    print("JLCPCB four-layer screen. 0.16 mm minimum track width. Confirm 0.20 mm QFN lands with CAM.")
 
 
 def table(name, header, rows, write):
@@ -248,6 +253,13 @@ def table(name, header, rows, write):
         path.write_bytes(data)
     else:
         require(path.read_bytes() == data, f"Stale {name}")
+
+
+def cam_content(text):
+    """Only export dates may differ for a repeat plot with the same KiCad."""
+    return [l for l in text.splitlines() if not l.startswith((
+        "%TF.CreationDate,", "G04 Created by KiCad (PCBNEW ",
+        "; #@! TF.CreationDate,", "; DRILL file KiCad "))]
 
 
 def run(write=False):
@@ -270,7 +282,7 @@ def run(write=False):
             return (path/("PA300-"+name)).read_text(encoding="utf8")
         specs = json.loads(read("job.gbrjob"))["GeneralSpecs"]
         require((specs["ProjectId"]["Revision"], specs["LayerNumber"], specs["BoardThickness"],
-                 specs["Finish"], specs["EdgePlating"]) == ("C3", 4, 2, "ENIG", True), "Wrong job")
+                 specs["Finish"], specs["EdgePlating"]) == ("C3 DFM2", 4, 2, "ENIG", True), "Wrong job")
         for file in ("F_Cu.gtl", "In1_Cu.g1", "In2_Cu.g2", "B_Cu.gbl", "F_Mask.gts",
                      "B_Mask.gbs", "F_Silkscreen.gto"):
             require("D03*" in read(file) or "D01*" in read(file), f"Empty {file}")
@@ -291,6 +303,11 @@ def run(write=False):
                 shutil.copyfile(path/("PA300-"+suffix), dest/("PA300-"+suffix))
             shutil.copyfile(path/"PA300-F_Paste.gtp", REVIEW/"stencil-review.gtp")
         else:
+            dest = REVIEW / "cam-review"
+            for saved in [*dest.iterdir(), REVIEW/"stencil-review.gtp"]:
+                suffix = "F_Paste.gtp" if saved.parent==REVIEW else saved.name.removeprefix("PA300-")
+                require(cam_content(saved.read_text(encoding="utf8")) == cam_content(read(suffix)),
+                        f"Review plot differs from CAD: {saved.name}")
             check_paste((REVIEW/"stencil-review.gtp").read_text(), expected)
             compare_drills(drill_hits((REVIEW/"cam-review/PA300-PTH.drl").read_text()), wanted)
             profile((REVIEW/"cam-review/PA300-Edge_Cuts.gm1").read_text())

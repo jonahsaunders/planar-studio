@@ -153,7 +153,7 @@
 		(uuid "af2b25d1-9f95-4631-a815-aadc1bb77224")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/models/PHE426.step"
+	(model "${KIPRJMOD}/models/B32652-envelope.step"
 		(offset
 			(xyz 0 0 0)
 		)

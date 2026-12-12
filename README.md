@@ -212,17 +212,17 @@ manufacturing holds before ordering boards. The stated ratings are design target
 
 ### PA300 C3 · Planar plasma power supply
 
-[![PA300 C3 DFM1 board](examples/pa300-c3/checks/board.jpg)](examples/pa300-c3/README.md)
+[![PA300 C3 DFM2 board](examples/pa300-c3/checks/board.jpg)](examples/pa300-c3/README.md)
 
 [Design and fault studies](examples/pa300-c3/README.md)
 · [Schematic](examples/pa300-c3/checks/PA300-C3.pdf)
 · [JLCPCB review](examples/pa300-c3/manufacturing/README.md)
 · [Engineering ZIP](examples/PA300-C3-review.zip?raw=true)
 
-**C3 DFM1 is on hold. Do not order, assemble or energize it.** This four-layer
-prototype targets 300 W. Simulations exceed the power target and reach 350.76 V
-with the cable disconnected. Independent shutdown and cable sensing are missing
-from the board. The RP2350A firmware supports logic tests only.
+**C3 DFM2 is on hold. Do not order, assemble or energize it.** This four-layer
+prototype targets 300 W. The [fault tests](examples/pa300-c3/VALIDATION.md)
+exceed the output limits on abrupt load changes and cable loss. The board lacks
+independent shutdown and cable sensing. The RP2350A firmware supports logic tests only.
 
 ## Guides
 

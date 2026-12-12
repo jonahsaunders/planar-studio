@@ -19,7 +19,7 @@
 
 - [PA300 C3 planar plasma power supply](pa300-c3/README.md) targets 300 W.
   [JLCPCB manufacturing review](pa300-c3/manufacturing/README.md) · [Engineering ZIP](PA300-C3-review.zip?raw=true).
-  **C3 DFM1 is on hold. Do not order, assemble or energize it.** The design
+  **C3 DFM2 is on hold. Do not order, assemble or energize it.** The design
   lacks independent shutdown and cable monitoring. Simulations exceed the
   power and voltage limits.
 

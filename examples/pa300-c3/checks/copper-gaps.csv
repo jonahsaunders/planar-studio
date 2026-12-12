@@ -69,7 +69,7 @@ Bus,RECT_N,221.38,B.Cu,LINK_P,"(139.0, 50.5)",RECT_N,D4.2
 Bus,RECT_P,179.5,B.Cu,LINK_P,"(139.0, 50.5)",RECT_P,D3.1
 Bus,SEC_A,16.875,B.Cu,LINK_P,"(132.0, 43.5)",SEC_A,"(159.0, 47.5)"
 Bus,SEC_B,24.675,In2.Cu,LINK_P,C8.1,SEC_B,"(159.0, 112.5)"
-Case,High A,28.0,F.Cu,CASE_N,"(197.0, 11.0)",SW_A,"(175.0, 47.5)"
+Case,High A,27.436031,F.Cu,CASE_N,"(25.0, 11.0)",BOOT_A,R18.2
 Case,High B,34.076488,F.Cu,CASE_S,"(121.0, 158.3)",SW_B,"(116.45, 112.45)"
 Case,Hot low,14.651949,F.Cu,CASE_N,"(25.0, 11.0)",VHOT,J4.1
 Case,Logic,8.525,F.Cu,CASE_N,"(25.0, 11.0)",DGND,"(26.55, 24.4)"
@@ -81,20 +81,20 @@ Case,RECT_P,33.3,B.Cu,CASE_N,"(121.0, 1.7)",RECT_P,"(322.0, 44.0)"
 Case,SEC_A,32.065245,B.Cu,CASE_N,H2.1,SEC_A,"(163.0, 43.5)"
 Case,SEC_B,32.065245,In2.Cu,CASE_N,H2.1,SEC_B,"(159.0, 47.5)"
 High A,High B,1.8,F.Cu,SW_A,"(192.0, 95.0)",SW_B,T1.2
-High A,Hot low,1.8,F.Cu,HB_A,D1.1,BOOT_A,D1.2
-High A,Logic,53.175783,F.Cu,HO_A,U1.12,DGND,"(38.95, 50.17)"
+High A,Hot low,2.15,F.Cu,SW_A,"(116.45, 54.45)",GL_A,Q2.1
+High A,Logic,46.025,F.Cu,BOOT_A,R18.2,DGND,"(38.95, 39.86)"
 High A,NC22,0.67,F.Cu,HB_A,U1.13,unconnected-(U1-NC-Pad14),U1.14
-High A,NC3,61.911303,F.Cu,SW_A,U1.11,unconnected-(U3-NC-Pad7),U3.7
+High A,NC3,61.899282,F.Cu,BOOT_A,R18.2,unconnected-(U3-NC-Pad7),U3.7
 High A,OUT_P,117.9,F.Cu,SW_A,"(279.0, 53.5)",OUT_P,R41.1
 High A,RECT_N,79.38,F.Cu,SW_A,"(279.0, 53.5)",RECT_N,D4.2
 High A,RECT_P,37.5,F.Cu,SW_A,"(279.0, 53.5)",RECT_P,D3.1
 High A,SEC_A,8.775,B.Cu,SW_A,T1.1,SEC_A,"(184.0, 95.5)"
 High A,SEC_B,8.775,In2.Cu,SW_A,T1.1,SEC_B,"(253.0, 95.5)"
 High A,Slot,4.45,F.Cu,SW_A,"(175.0, 47.5)",cutout,"(204.7, 39.0)"
-High B,Hot low,1.8,F.Cu,HB_B,D2.1,BOOT_B,D2.2
-High B,Logic,53.873899,F.Cu,HB_B,D2.1,DGND,"(38.95, 91.4)"
+High B,Hot low,2.15,F.Cu,SW_B,"(116.45, 112.45)",GL_B,Q4.1
+High B,Logic,46.31116,F.Cu,BOOT_B,R19.2,DGND,"(38.95, 91.4)"
 High B,NC22,0.67,F.Cu,HB_B,U2.13,unconnected-(U2-NC-Pad14),U2.14
-High B,NC3,55.256592,F.Cu,HB_B,D2.1,unconnected-(U3-NC-Pad7),U3.7
+High B,NC3,47.830728,F.Cu,BOOT_B,R19.2,unconnected-(U3-NC-Pad7),U3.7
 High B,OUT_P,117.9,In1.Cu,SW_B,"(279.0, 106.5)",OUT_P,R41.1
 High B,RECT_N,79.38,In1.Cu,SW_B,"(279.0, 106.5)",RECT_N,D4.2
 High B,RECT_P,37.5,In1.Cu,SW_B,"(279.0, 106.5)",RECT_P,D3.1

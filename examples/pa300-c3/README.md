@@ -1,26 +1,29 @@
 # PA300 C3 · Planar plasma power supply
 
-**C3 DFM1 is on engineering hold. Do not order, assemble or energize this board.**
+**C3 DFM2 is on engineering hold. Do not order, assemble or energize this board.**
 The 300 W target remains unverified. The output exceeded 300 W in at least one
-complete cycle in 91 of 162 simulated cases. A separate open-cable simulation
-reached 350.76 V against a 340 V limit. The PCB lacks independent sensing, a
+complete cycle in 91 of 162 simulated cases. The unprotected cable-loss study
+exceeds the 340 V limit. See the [new validation results](VALIDATION.md). The PCB lacks independent sensing, a
 latched trip and fault isolation that can interrupt energy after a switch failure.
 
 [KiCad 10 project](hardware/PA300.kicad_pro) · [Schematic](checks/PA300-C3.pdf) · [JLCPCB review](manufacturing/README.md) · [Fabrication drawing](manufacturing/PA300-C3-JLCPCB.pdf) · [Candidate BOM](manufacturing/bom-review.csv)
 
 ## Manufacturing review
 
-Identify this update by **LAB HOLD / C3 DFM1** on the front legend. It restores
-paste at U4 pin 6, removes paste from R31–R34 and marks J7 do-not-populate.
-The layout retains the winding and power routing. Changes include 32 enlarged
-component holes, revised legend and fabrication rules, and candidate part
-numbers for 48 controller components. The [population table](manufacturing/population-review.csv)
-accounts for all 131 footprints. The artwork, stencil and parts list are for
-engineering review only. No complete supply or partial assembly has been released.
+Identify the board by **LAB HOLD / C3 DFM2**. The controller routing now uses
+0.16 mm minimum trace width and clearance. C16, C17 and L2 moved together
+to clear U4. C4 and C8 have a new TDK candidate and a revised mechanical
+envelope. All 131 footprints appear in the [population review](manufacturing/population-review.csv).
+The BOM, top-side placement list and special processes still need supplier review.
 
-![PA300 C3 DFM1 top view with USB controller, bridge, planar transformer, rectifier and output stage](checks/board.jpg)
+The [new model tests](VALIDATION.md) cover cold starts, sudden load changes,
+short circuits, cable opens and faults that defeat shutdown. A separate
+cable-presence circuit helps in simulation. It is absent from this PCB.
+Do not connect power to evaluate these models.
 
-## What changed on the main PCB
+![PA300 C3 DFM2 top view with USB controller, bridge, planar transformer, rectifier and output stage](checks/board.jpg)
+
+## Power stage
 
 | References | Proposed change | Purpose |
 | --- | --- | --- |
@@ -59,7 +62,7 @@ The [edge calculation](scripts/cable.py) combines the largest observed voltage a
 
 ## Physical review and unresolved work
 
-KiCad 10.0.6 [ERC](checks/erc.rpt) and [DRC](checks/drc.rpt) reported zero violations, unconnected pads or parity errors. No checks were ignored. The audit matched 131 footprints and 368 numbered terminals. Seven deliberate spacing faults were detected. The [copper check](checks/copper-gaps.csv) covers pads, tracks and vias on each layer. Read the [JLCPCB notes](manufacturing/README.md) for the limits of the clearance and mechanical checks, including which STEP data were carried forward.
+KiCad 10.0.6 [ERC](checks/erc.rpt) and [DRC](checks/drc.rpt) reported zero violations, unconnected pads or parity errors. No checks were ignored. The audit matched 131 footprints and 368 numbered terminals. Seven deliberate spacing faults were detected. The [copper check](checks/copper-gaps.csv) covers pads, tracks and vias on each layer. Read the [JLCPCB notes](manufacturing/README.md) for the limits of the clearance and mechanical checks, including the new 3D bounding checks and the limits of the lead analysis.
 
 Before any release, independently review the increased short-circuit energy, capacitor discharge, loss of either string, actual cable and loop parasitics, component tolerances, stored energy and contact arcing. Design and validate independent shutdown, sensing, monitored disconnect and fault isolation. Resolve thermal, insulation, arc and rectifier issues, including the different ringing predictions. No board was built, energized, programmed or measured.
 
@@ -83,16 +86,22 @@ python scripts/cable.py
 python scripts/loss.py
 python scripts/interlock.py
 python scripts/presence.py
+python scripts/supervisor.py
+python scripts/open_steps.py
+python scripts/averaged.py
 ```
 
 Use KiCad 10 Python, kicad-cli on PATH and KICAD10_3DMODEL_DIR for the CAD scripts. Run the first command for a temporary CAM export. The later commands include evidence regeneration and need a disposable checkout. The last command requires cadquery-ocp.
 
 ```sh
 python scripts/dfm.py
+python scripts/assembly_review.py
 python scripts/parts.py
 python scripts/audit.py
 python scripts/geometry.py
 python scripts/negative.py
 kicad-cli pcb export step --force --drill-origin --cut-vias-in-body -o PA300-C3.step hardware/PA300.kicad_pcb
+kicad-cli pcb export glb --force --drill-origin --cut-vias-in-body -o PA300-C3.glb hardware/PA300.kicad_pcb
+python scripts/bodies.py PA300-C3.glb
 python scripts/fit.py
 ```

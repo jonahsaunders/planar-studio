@@ -1,0 +1,7 @@
+PA300 C3 DFM2    /    ENGINEERING HOLD
+Do not order, assemble or energize. This review ZIP is not a factory upload.
+Read VALIDATION.md, README.md and manufacturing/README.md before reviewing files.
+The supervisor and regulator are simulations. No protection implementation is claimed.
+Keep J7 and R31-R34 open. No operational firmware or power tests are released.
+Open hardware/PA300.kicad_pro in KiCad 10. See manufacturing/PA300-C3-JLCPCB.pdf.
+The winding and inherited routing comparisons and switching sweeps need a full checkout.

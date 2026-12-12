@@ -46,6 +46,7 @@ def edges(data):
 def check():
     if not __debug__:
         raise RuntimeError("Do not disable assertions")
+    import runpy
     inventory=(ROOT/"SHA256SUMS").read_text().splitlines()
     files=set()
     for entry in inventory:
@@ -57,7 +58,14 @@ def check():
             "scripts/dfm.py","manufacturing/PA300-C3-JLCPCB.pdf","manufacturing/README.md",
             "manufacturing/stencil-review.gtp","manufacturing/bom-review.csv",
             "manufacturing/population-review.csv","hardware/PA300.kicad_dru",
-            "hardware/PA300.kicad_pro","tests/test_dfm.py"}<=files
+            "hardware/PA300.kicad_pro","tests/test_dfm.py",
+            "scripts/assembly_review.py","scripts/averaged.py","scripts/bodies.py",
+            "scripts/open_steps.py","scripts/replay.py","scripts/supervisor.py","scripts/evidence.py",
+            "checks/supervisor.cir","checks/supervisor.csv","checks/open-steps.csv",
+            "checks/replay.csv","checks/averaged.csv","checks/assembly-gaps.csv",
+            "hardware/models/B32652-envelope.step","manufacturing/smt-bom-review.csv",
+            "manufacturing/smt-cpl-review.csv","manufacturing/catalog.csv",
+            "tests/test_revision.py","VALIDATION.md"}<=files
     expected={"F_Cu.gtl","B_Cu.gbl","In1_Cu.g1","In2_Cu.g2","F_Mask.gts","B_Mask.gbs",
               "F_Silkscreen.gto","Edge_Cuts.gm1","PTH.drl"}
     cam=ROOT/"manufacturing/cam-review"
@@ -120,6 +128,8 @@ def check():
     assert len(dropout)==18 and all(r["residual_drive_V"]<1e-5 and 0<r["peak_V"]<340 and
             0<r["peak_A"]<4 and 1<r["stop_us"]<2.57 for r in dropout)
     assert max(r["stored_mJ"] for r in rows("decay"))>267
+    runpy.run_path(str(ROOT/"scripts/assembly_review.py"))["check"]()
+    runpy.run_path(str(ROOT/"scripts/evidence.py"))["studies"](rows)
     print("HOLD. Full command and failure cases remain unsafe. No independent trip in CAD.")
 
 if __name__=="__main__":
