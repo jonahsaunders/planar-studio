@@ -210,35 +210,19 @@ manufacturing holds before ordering boards. The stated ratings are design target
 · [Compare four-channel captures](examples/validation/README.md#collect-new-observations)
 · [Assembly notes](examples/coil-tile/manufacturing/ORDER-NOTES.md)
 
-### PA300 planar plasma supply
+### PA300 C3 · Planar plasma power supply
 
-[C3 output protection study](examples/pa300-c3/README.md)
-· [C3 schematic](examples/pa300-c3/checks/PA300-C3.pdf)
-· [Download C3 engineering review](examples/PA300-C3-review.zip?raw=true)
+[![PA300 C3 DFM1 board](examples/pa300-c3/checks/board.jpg)](examples/pa300-c3/README.md)
 
-C3 adds local capacitance and two discharge paths. The proposed shutdown
-and feedback exist only in simulation. **Do not order or energize C3.**
-The USB-only assembly below is specific to C2.
+[Design and fault studies](examples/pa300-c3/README.md)
+· [Schematic](examples/pa300-c3/checks/PA300-C3.pdf)
+· [JLCPCB review](examples/pa300-c3/manufacturing/README.md)
+· [Engineering ZIP](examples/PA300-C3-review.zip?raw=true)
 
-[Open C2 with the onboard RP2350A and GP25 debug LED](examples/pa300-c2/README.md)
-· [Download C2 engineering review](examples/PA300-C2-review.zip?raw=true)
-· [USB-only prototype assembly](examples/pa300-c2/prototype/README.md)
-· [Controller layout](examples/pa300-c2/checks/control.jpg)
-
-C2 includes a selective stencil, candidate BOM and placements for 52 USB-side
-components on the main board. The power section remains empty in this assembly.
-**High-voltage build on hold.** See the [C1 predecessor](examples/pa300-c1/README.md).
-
-[Explore the 300 W converter study](examples/planar-plasma-300w/README.md)
-· [Validation and open faults](examples/planar-plasma-300w/VALIDATION.md)
-· [Order review and extended simulations](examples/pa300-b2-review/README.md)
-· [B3 revised KiCad design and fault studies](examples/pa300-b3/README.md)
-· [Earlier A1 Pico 2 carrier](examples/pa300-rp2350/README.md)
-· [B2 KiCad and simulation package](examples/PA300-B2-engineering.zip)
-
-Four copper layers form a 4:14 transformer. The example includes local STEP
-models and repeatable load and fault simulations. **High voltage. Engineering
-hold. Do not fabricate or energize.**
+**C3 DFM1 is on hold. Do not order, assemble or energize it.** This four-layer
+prototype targets 300 W. Simulations exceed the power target and reach 350.76 V
+with the cable disconnected. Independent shutdown and cable sensing are missing
+from the board. The RP2350A firmware supports logic tests only.
 
 ## Guides
 

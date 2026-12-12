@@ -53,7 +53,16 @@ def check():
         assert name not in files and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
         files.add(name)
     assert {"hardware/PA300.kicad_pcb","hardware/PA300.kicad_sch","checks/latched.csv",
-            "scripts/verify.py","checks/edge.csv","checks/loaded.cir"}<=files
+            "scripts/verify.py","checks/edge.csv","checks/loaded.cir",
+            "scripts/dfm.py","manufacturing/PA300-C3-JLCPCB.pdf","manufacturing/README.md",
+            "manufacturing/stencil-review.gtp","manufacturing/bom-review.csv",
+            "manufacturing/population-review.csv","hardware/PA300.kicad_dru",
+            "hardware/PA300.kicad_pro","tests/test_dfm.py"}<=files
+    expected={"F_Cu.gtl","B_Cu.gbl","In1_Cu.g1","In2_Cu.g2","F_Mask.gts","B_Mask.gbs",
+              "F_Silkscreen.gto","Edge_Cuts.gm1","PTH.drl"}
+    cam=ROOT/"manufacturing/cam-review"
+    assert {p.name for p in cam.iterdir()}=={"PA300-"+name for name in expected}
+    assert {p.relative_to(ROOT).as_posix() for p in cam.iterdir()}<=files
     print(len(files),"files match their published SHA-256 digests")
     with (ROOT/"checks"/"pads.csv").open() as f:
         pads={(r["ref"],r["pin"]):r["net"] for r in csv.DictReader(f)}
@@ -71,6 +80,8 @@ def check():
     switching(runs)
     assert sum(r["C2_V"]>340 for r in runs)==18 and sum(r["C2_last_W"]>300 for r in runs)==76
     assert max(r["C3_V"] for r in runs)<340 and sum(r["C3_last_W"]>300 for r in runs)==71
+    assert sum(r["worst_cycle_W"]>300 for r in runs)==91
+    assert all(r["worst_cycle_W"]>=r["C3_last_W"]-1e-6 for r in runs)
     requested=rows("request")
     switching(requested)
     assert all(r["target_W"]==300 for r in requested)
@@ -89,6 +100,9 @@ def check():
     print("Revised cable-open envelope, up to 2 us",edges(rows("edge")),"V")
     fail=rows("no-trip")
     assert len(fail)==6 and sum(r["peak_V"]>340 for r in fail)==2
+    assert all(r["ohm"]==375 for r in fail if r["peak_V"]>340)
+    print("Failed screens: 91/162 above 300 W in any complete cycle. Open-cable peak V",
+          max(r["peak_V"] for r in fail))
     assert min(r["first_limit_us"] for r in rows("stuck"))<5.1
     bound=rows("interlock")
     unique(bound,"load_ohm L1_mH bank_nF trip_V trip_A latency_us",576)

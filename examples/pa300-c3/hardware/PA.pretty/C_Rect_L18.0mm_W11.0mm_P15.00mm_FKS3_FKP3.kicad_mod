@@ -67,7 +67,7 @@
 		(start -1.62 -5.62)
 		(end 16.62 -5.62)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -77,7 +77,7 @@
 		(start -1.62 5.62)
 		(end -1.62 -5.62)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -87,7 +87,7 @@
 		(start 16.62 -5.62)
 		(end 16.62 5.62)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -97,7 +97,7 @@
 		(start 16.62 5.62)
 		(end -1.62 5.62)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -139,7 +139,7 @@
 	(pad "1" thru_hole circle
 		(at 0 0)
 		(size 2.4 2.4)
-		(drill 1.2)
+		(drill 1.6)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "268669e6-3ed4-44de-9c05-37d71944ce91")
@@ -147,7 +147,7 @@
 	(pad "2" thru_hole circle
 		(at 15 0)
 		(size 2.4 2.4)
-		(drill 1.2)
+		(drill 1.6)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "af2b25d1-9f95-4631-a815-aadc1bb77224")
