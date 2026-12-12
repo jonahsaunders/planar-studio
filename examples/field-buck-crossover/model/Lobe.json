@@ -1,0 +1,32 @@
+{
+  "kind": "inductor",
+  "name": "Four-lobe buck | one 2+2 turn lobe",
+  "version": "2.0.0",
+  "schemaVersion": 2,
+  "config": {
+    "shape": "circle",
+    "dOuter": 10,
+    "dInner": 1,
+    "traceW": 0.95,
+    "traceS": 0.32,
+    "turns": 2,
+    "layers": 2,
+    "copperOz": 1,
+    "boardT": 1.6,
+    "epsR": 4.4,
+    "ppt": 88,
+    "connection": "series",
+    "tempC": 20,
+    "freq": 2200000,
+    "current": 0.75,
+    "cExtra": 0,
+    "viaDrill": 0.35,
+    "viaPad": 0.85,
+    "padSize": 1.4,
+    "padDrill": 0.8,
+    "arrayEnabled": false,
+    "_schemaVersion": 2
+  },
+  "summary": "Use study.mjs to connect all four lobes. Auto leads excluded from array.",
+  "results": []
+}

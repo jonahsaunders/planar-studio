@@ -1,0 +1,12 @@
+# Keep the checked CAM archive and checksummed placement data byte-identical.
+manufacturing/* -text
+*.zip binary
+*.png binary
+*.pdf binary
+*.glb binary
+*.step -text
+*.kicad_pcb -text
+*.kicad_mod -text
+*.kicad_sch -text
+*.kicad_sym -text
+

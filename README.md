@@ -229,6 +229,7 @@ measurements before committing to production.
 - [Desktop guide](docs/studio.md) and [guided search by workspace](docs/experimental.md)
 - [Design tools](docs/design-tools.md), [engineering models and limits](docs/engineering-models.md) and [common PCB issues](docs/common-pcb-issues.md)
 - [Two-coil impedance test board](examples/inductor-coupons/README.md) and [prototype calibration](docs/verification.md#compare-with-a-prototype)
+- [FieldBuck Crossover](examples/field-buck-crossover/README.md) · 5 V to 3.3 V PCB inductor experiment, [bench guide](examples/field-buck-crossover/TEST.md) and [KiCad 10 package](examples/field-buck-crossover/Crossover-review.zip?raw=true)
 - [KiCad board, footprint, SVG, DXF, JSON and specification exports](docs/development.md#export-formats)
 - [Development and tests](docs/development.md) and [changelog](CHANGELOG.md)
 

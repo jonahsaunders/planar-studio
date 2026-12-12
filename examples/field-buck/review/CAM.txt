@@ -1,0 +1,8 @@
+PASS  One 144 x 196 mm board profile with 2 mm corner chamfers.
+PASS  All eight 0.85 mm spiral paths match both model layers.
+PASS  1516 back copper guard segments match the circular, offset and split patterns.
+PASS  All 66 via drills align to copper flashes on both sides within 0.8 um.
+PASS  Four non-plated 3.2 mm mounting holes in the expected positions.
+PASS  90 paste centers match mask and top copper. All 43 test points are paste-free.
+PASS  11 BOM groups cover all 32 top placements. CPL centers match paste extents.
+Scope excludes land-pattern approval, rotations in vendor libraries and electrical performance.

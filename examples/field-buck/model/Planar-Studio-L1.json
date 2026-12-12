@@ -1,0 +1,28 @@
+{
+  "kind": "inductor",
+  "name": "Field Buck L1 | unguarded primary",
+  "schemaVersion": 2,
+  "config": {
+    "shape": "circle",
+    "turns": 4,
+    "dOuter": 20,
+    "dInner": 5,
+    "traceW": 0.85,
+    "traceS": 0.25,
+    "layers": 2,
+    "connection": "series",
+    "ppt": 144,
+    "boardT": 1.6,
+    "epsR": 4.4,
+    "copperOz": 1,
+    "viaDrill": 0.35,
+    "viaPad": 0.75,
+    "padSize": 1,
+    "padDrill": 0,
+    "freq": 2400000,
+    "current": 0.5,
+    "tempC": 25,
+    "cExtra": 0,
+    "_schemaVersion": 2
+  }
+}

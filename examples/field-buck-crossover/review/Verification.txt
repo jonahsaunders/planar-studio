@@ -1,0 +1,10 @@
+Profile 100 x 160 mm, 64 plated vias, 4 nonplated mounting holes
+A powered 1419 matched winding segments, 4 matched winding vias
+A passive 1419 matched winding segments, 4 matched winding vias
+B powered 1427 matched winding segments, 6 matched winding vias
+B passive 1427 matched winding segments, 6 matched winding vias
+S powered 711 matched winding segments, 2 matched winding vias
+S passive 711 matched winding segments, 2 matched winding vias
+3 BOM lines, 18 top placements, 52 paste apertures, 32 fixture pads, 4 SW windows
+All 18 fitted references present in STEP and GLB, 3 project-local component models
+PASS for these file checks only. Supplier review and bench validation pending.

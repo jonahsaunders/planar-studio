@@ -1,0 +1,44 @@
+Reference,Net,Function,X_right_mm,Y_down_mm,Pad_diameter_mm
+TP1,/A_VIN,Buck A 5V input,62,20.0,3.0
+TP2,GND,Buck A input return,56.6,20.0,3.0
+TP3,/A_VOUT,Buck A 1V8 output,62,35.0,3.0
+TP4,GND,Buck A load return,56.6,35.0,3.0
+TP5,/B_VIN,Buck B 5V input,62,60.5,3.0
+TP6,GND,Buck B input return,56.6,60.5,3.0
+TP7,/B_VOUT,Buck B 1V8 output,62,75.5,3.0
+TP8,GND,Buck B load return,56.6,75.5,3.0
+TP9,/C_VIN,Buck C 5V input,62,101.0,3.0
+TP10,GND,Buck C input return,56.6,101.0,3.0
+TP11,/C_VOUT,Buck C 1V8 output,62,116.0,3.0
+TP12,GND,Buck C load return,56.6,116.0,3.0
+TP13,/D_VIN,Buck D 5V input,62,141.5,3.0
+TP14,GND,Buck D input return,56.6,141.5,3.0
+TP15,/D_VOUT,Buck D 1V8 output,62,156.5,3.0
+TP16,GND,Buck D load return,56.6,156.5,3.0
+TP17,/A_Z_HI,Coupon A F+,84,30.5,3.0
+TP18,/A_Z_LO,Coupon A F-,84,24.5,3.0
+TP19,/A_Z_HI,Coupon A S+,91,31.5,3.0
+TP20,/A_Z_LO,Coupon A S-,91,23.5,3.0
+TP21,/B_Z_HI,Coupon B F+,84,71.0,3.0
+TP22,/B_Z_LO,Coupon B F-,84,65.0,3.0
+TP23,/B_Z_HI,Coupon B S+,91,72.0,3.0
+TP24,/B_Z_LO,Coupon B S-,91,64.0,3.0
+TP25,/C_Z_HI,Coupon C F+,84,111.5,3.0
+TP26,/C_Z_LO,Coupon C F-,84,105.5,3.0
+TP27,/C_Z_HI,Coupon C S+,91,112.5,3.0
+TP28,/C_Z_LO,Coupon C S-,91,104.5,3.0
+TP29,/D_Z_HI,Coupon D F+,84,152.0,3.0
+TP30,/D_Z_LO,Coupon D F-,84,146.0,3.0
+TP31,/D_Z_HI,Coupon D S+,91,153.0,3.0
+TP32,/D_Z_LO,Coupon D S-,91,145.0,3.0
+TP33,/LDO_IN,LDO 5V input,29,180.5,3.0
+TP34,GND,input return,29,186,3.0
+TP35,/LDO_1V8,LDO 1V8 output,49,180.5,3.0
+TP36,GND,LDO return,49,186,3.0
+TP37,/CLK,1V8 clock input,91,179,3.0
+TP38,/SDO,1V8 data output,91,183,3.0
+TP39,/CS,1V8 chip select active low,91,187,3.0
+TP40,GND,ADC return,84,183,3.0
+TP41,/ADC_1V8,ADC 1V8 supply input,83,176,3.0
+TP42,/REF,1V25 monitor only,120,183.25,3.0
+TP43,GND,monitor return,120,188,3.0
