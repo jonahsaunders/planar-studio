@@ -17,12 +17,18 @@
   JLCPCB assembly files, a coupling model and a bench procedure.
   **Unbuilt prototype. Performance and factory acceptance remain open.**
 
+- [PA300 C1 with onboard RP2350A](pa300-c1/README.md) integrates USB, flash,
+  SWD and a buffered logic test interface on the main PCB. Includes the
+  [KiCad review package](PA300-C1-review.zip?raw=true), firmware, electrically
+  open output links and [simulation checks](pa300-c1/checks/feedthrough.csv).
+  **Engineering hold. Do not fabricate or energize.**
+
 - [PA300 planar plasma supply](planar-plasma-300w/README.md) is an unbuilt
   four-layer converter with a 300 W target. **Engineering hold. Do not order
   or energize.** See the [B3 revised board and fault studies](pa300-b3/README.md)
   and [B2 order review](pa300-b2-review/README.md).
 
-- [PA300 RP2350 controller](pa300-rp2350/README.md) uses a USB-programmable
+- [Earlier PA300 A1 carrier](pa300-rp2350/README.md) uses a USB-programmable
   Pico 2 on a separate carrier for logic testing. [Download the KiCad and
   MicroPython package](PA300-RP2350-Logic.zip?raw=true). Keep the power stage disconnected.
 

@@ -212,11 +212,18 @@ manufacturing holds before ordering boards. The stated ratings are design target
 
 ### PA300 planar plasma supply
 
+[Open C1 with the onboard RP2350A](examples/pa300-c1/README.md)
+· [Download the C1 engineering review](examples/PA300-C1-review.zip?raw=true)
+· [Inspect the controller layout](examples/pa300-c1/checks/control.jpg)
+
+C1 puts USB programming, flash, debug pads and a 72-via ground fence on the
+main PCB. The four output links stay open for logic evaluation. No carrier is required.
+
 [Explore the 300 W converter study](examples/planar-plasma-300w/README.md)
 · [Validation and open faults](examples/planar-plasma-300w/VALIDATION.md)
 · [Order review and extended simulations](examples/pa300-b2-review/README.md)
 · [B3 revised KiCad design and fault studies](examples/pa300-b3/README.md)
-· [RP2350 programmable logic controller](examples/pa300-rp2350/README.md)
+· [Earlier A1 Pico 2 carrier](examples/pa300-rp2350/README.md)
 · [B2 KiCad and simulation package](examples/PA300-B2-engineering.zip)
 
 Four copper layers form a 4:14 transformer. The example includes local STEP
