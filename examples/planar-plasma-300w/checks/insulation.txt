@@ -1,0 +1,8 @@
+{'dx_mm': 0.08, 'CM_V': 0, 'central_FR4_kV_mm': np.float64(0.2149833922712252), 'air_sample_kV_mm': np.float64(0.03807351648886071), 'mesh_peak_kV_mm': np.float64(1.35083958463931)}
+{'dx_mm': 0.08, 'CM_V': 500, 'central_FR4_kV_mm': np.float64(0.6135995879512409), 'air_sample_kV_mm': np.float64(0.14932532606765367), 'mesh_peak_kV_mm': np.float64(1.4066638951916393)}
+{'dx_mm': 0.08, 'CM_V': -500, 'central_FR4_kV_mm': np.float64(0.47909261724948776), 'air_sample_kV_mm': np.float64(0.22141788290560974), 'mesh_peak_kV_mm': np.float64(1.49664049297431)}
+{'dx_mm': 0.08, 'CM_V': 6000, 'central_FR4_kV_mm': np.float64(5.635888881774986), 'air_sample_kV_mm': np.float64(2.1700136141566815), 'mesh_peak_kV_mm': np.float64(8.569764354300561)}
+{'dx_mm': 0.04, 'CM_V': 0, 'central_FR4_kV_mm': np.float64(0.23416979437422772), 'air_sample_kV_mm': np.float64(0.0393908455352331), 'mesh_peak_kV_mm': np.float64(1.7691971163638156)}
+{'dx_mm': 0.04, 'CM_V': 500, 'central_FR4_kV_mm': np.float64(0.6428044696603877), 'air_sample_kV_mm': np.float64(0.15331790897726566), 'mesh_peak_kV_mm': np.float64(1.8591692597241498)}
+{'dx_mm': 0.04, 'CM_V': -500, 'central_FR4_kV_mm': np.float64(0.5018489895659586), 'air_sample_kV_mm': np.float64(0.2277930940129017), 'mesh_peak_kV_mm': np.float64(1.9836676442693095)}
+{'dx_mm': 0.04, 'CM_V': 6000, 'central_FR4_kV_mm': np.float64(5.8740624797277485), 'air_sample_kV_mm': np.float64(2.2315156828130576), 'mesh_peak_kV_mm': np.float64(10.735687932238003)}

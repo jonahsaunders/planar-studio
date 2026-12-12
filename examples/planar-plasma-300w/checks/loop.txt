@@ -1,0 +1,10 @@
+12 3 9 of 9 stable
+12 8 9 of 9 stable
+12 16 3 of 9 stable
+12 25 0 of 9 stable
+12 40 0 of 9 stable
+32 3 9 of 9 stable
+32 8 9 of 9 stable
+32 16 9 of 9 stable
+32 25 9 of 9 stable
+32 40 3 of 9 stable

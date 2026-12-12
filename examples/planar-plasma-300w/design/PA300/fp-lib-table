@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "PA")(type "KiCad")(uri "${KIPRJMOD}/PA.pretty")(options "")(descr "PA300 land patterns")))

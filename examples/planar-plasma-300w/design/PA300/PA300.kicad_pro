@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "filename": "PA300.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.23,
+        "min_track_width": 0.22,
+        "min_copper_edge_clearance": 0,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.32,
+        "min_via_diameter": 0.8,
+        "min_through_hole_diameter": 0.3,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.14
+      },
+      "rule_severities": {},
+      "defaults": {},
+      "track_widths": [
+        0,
+        0.35,
+        0.5,
+        0.7,
+        1.8,
+        2.5,
+        3.0
+      ]
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.24,
+        "track_width": 0.35,
+        "via_diameter": 0.85,
+        "via_drill": 0.4,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      }
+    ],
+    "meta": {
+      "version": 3
+    }
+  },
+  "schematic": {}
+}

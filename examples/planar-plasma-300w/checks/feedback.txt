@@ -1,0 +1,36 @@
+-0.08 1 stable 405 of 405 worst 0.9907312748409948
+-0.08 2 stable 405 of 405 worst 0.990757450075446
+-0.08 3 stable 375 of 405 worst 1.004222113514717
+0 1 stable 405 of 405 worst 0.9916281247097053
+0 2 stable 405 of 405 worst 0.9917763344902716
+0 3 stable 405 of 405 worst 0.9919973295925152
+0 0 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+0.5 0.5 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+0.5 1 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+0.5 2 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+0.5 5 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+0.5 10 us sensing, stable across latency bins [405, 405, 373, 360, 375]
+1 0.5 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+1 1 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+1 2 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+1 5 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+1 10 us sensing, stable across latency bins [405, 405, 374, 360, 396]
+2 0.5 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+2 1 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+2 2 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+2 5 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+2 10 us sensing, stable across latency bins [405, 405, 403, 402, 405]
+5 0.5 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+5 1 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+5 2 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+5 5 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+5 10 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+10 0.5 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+10 1 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+10 2 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+10 5 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+10 10 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+20 20 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+30 30 us sensing, stable across latency bins [405, 405, 405, 405, 405]
+50 50 us sensing, stable across latency bins [405, 405, 405, 405, 378]
+100 100 us sensing, stable across latency bins [378, 369, 354, 351, 351]

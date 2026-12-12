@@ -1,0 +1,4 @@
+98 apertures match SMT and mask centers. Minimum aperture area ratio at 125 um 1.900986863606035
+Minimum drill edge spacing 1.5 mm
+Both T1 links and all 40 spans on the two mask and two outer copper layers match EP-01.
+CAM archive matches 11 generated layers and drill files.

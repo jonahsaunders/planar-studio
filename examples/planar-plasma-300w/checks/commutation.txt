@@ -1,0 +1,5 @@
+Possible >1.2 kV cases 4 of 36
+Trial 100 pF (worst V, ohms) (np.float64(1280.3532759134148), 150) step dissipation W 4.9765625
+Trial 220 pF (worst V, ohms) (np.float64(1041.9692903130826), 100) step dissipation W 10.948437499999999
+Trial 470 pF (worst V, ohms) (np.float64(862.6317607882279), 100) step dissipation W 23.389843750000004
+Trial 1000 pF (worst V, ohms) (np.float64(730.8100773003746), 47) step dissipation W 49.76562500000001

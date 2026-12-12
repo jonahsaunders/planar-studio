@@ -1,0 +1,5 @@
+RK4 cases 192 max abs delta W, V, residual 0.0008278142715880676 6.54475539363375e-06 1.2477300970203942e-08
+Source-fed no RC, over 1700 V 5 of 72 peak 2053.408003634735
+HB steady low at/below 8.05 V 6 of 162 below 10 V 95 range 7.028732964144721 11.17506621538629
+10 ns imbalance at 125 V {'V': 125, 'net_error_ns': 10, 'drift_mT_cycle': 0.5958055290753098, 'cycles_to_extra_50mT': 84, 'ms_to_extra_50mT': 0.6461538461538461}
+Loss of arc with head inductance, reaches 6 kV cutoff 6 of 24 highest prehead V 343.149908619687
