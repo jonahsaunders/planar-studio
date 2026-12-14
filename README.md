@@ -212,6 +212,8 @@ manufacturing holds before ordering boards. The stated ratings are design target
 
 ### PA300 C3 DFM3 · Planar plasma power supply
 
+[![PA300 DFM3 top silkscreen details](examples/pa300-c3-dfm3/checks/silkscreen.svg)](examples/pa300-c3-dfm3/README.md)
+
 [Design review](examples/pa300-c3-dfm3/README.md)
 · [KiCad PCB](examples/pa300-c3-dfm3/hardware/PA300.kicad_pcb)
 · [Schematic](examples/pa300-c3-dfm3/hardware/PA300.kicad_sch)

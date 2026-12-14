@@ -49,13 +49,28 @@ jobs:
         if: ${{ !cancelled() && steps.sim.outcome == 'success' }}
         working-directory: examples/pa300-c3-dfm3
         run: python3 scripts/returns.py
+      - name: Record review file digests and revision
+        working-directory: examples/pa300-c3-dfm3
+        run: |
+          printf '%s\n' "Engineering HOLD" "Source commit ${{ github.event.pull_request.head.sha || github.sha }}" > REVIEW.txt
+          kicad-cli version >> REVIEW.txt
+          find hardware checks manufacturing -type f ! -name 'stencil-review.gtp' ! -path 'manufacturing/cam-review/*' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum README.md VALIDATION.md REVIEW.txt manufacturing/cam-review/PA300-F_Silkscreen.gto >> SHA256SUMS
+          sha256sum --quiet -c SHA256SUMS
       - name: Save review evidence only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ !cancelled() && steps.cad.outcome != 'skipped' }}
         with:
           name: pa300-dfm3-engineering-HOLD
           path: |
+            examples/pa300-c3-dfm3/REVIEW.txt
+            examples/pa300-c3-dfm3/SHA256SUMS
+            examples/pa300-c3-dfm3/README.md
+            examples/pa300-c3-dfm3/VALIDATION.md
+            examples/pa300-c3-dfm3/hardware/
             examples/pa300-c3-dfm3/checks/
+            examples/pa300-c3-dfm3/manufacturing/*.csv
+            examples/pa300-c3-dfm3/manufacturing/README.md
             examples/pa300-c3-dfm3/manufacturing/PA300-C3-JLCPCB.pdf
             examples/pa300-c3-dfm3/manufacturing/cam-review/PA300-F_Silkscreen.gto
+          include-hidden-files: true
           retention-days: 14

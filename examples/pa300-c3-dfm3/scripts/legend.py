@@ -73,17 +73,41 @@ def check(board, model, k):
         raise ValueError("Review new, missing or hidden legend items or bodies")
     if sum(t=="K" and r=="D8" for r,t,_,_ in labels)!=1:
         raise ValueError("D8 cathode marking")
+    # A legible legend can still label the wrong land. Compare positions
+    # with physical board pads (KiCad top view, positive Y down).
+    for ref, word, net in (("TP1","C","/SWCLK"), ("TP2","D","/SWD"),
+                           ("TP3","G","/DGND"), ("TP4","+","/VLOGIC")):
+        pad, = board.FindFootprintByReference(ref).Pads()
+        x,y = xy(pad.GetPosition())
+        nearby = []
+        for owner,t,_,d in labels:
+            u,v = xy(d.GetPosition())
+            if owner=="board" and hypot(u-x,v-y)<2.7:
+                nearby.append(t)
+        if pad.GetNetname()!=net or nearby!=[word]:
+            raise ValueError(("SWD label",ref,net,nearby))
+    cathode, = [d for r,t,_,d in labels if r=="D8" and t=="K"]
+    dx,dy = xy(cathode.GetPosition())
+    pads = {p.GetNumber():p for p in board.FindFootprintByReference("D8").Pads()}
+    def distance(pin):
+        x,y = xy(pads[pin].GetPosition())
+        return hypot(dx-x,dy-y)
+    if pads["1"].GetNetname()!="/OUT_P" or distance("1")>=distance("2"):
+        raise ValueError("D8 polarity label on the wrong end")
     return sorted(rows)
 
 
 def challenge(path, model, k):
     """Recreate three independent faults on in-memory boards."""
-    for kind in ["crossing graphics","L1","D8"]:
+    for kind in ["crossing graphics","L1","D8","SWD label"]:
         b=k.LoadBoard(str(path))
         if kind=="crossing graphics":
             rule=next(d for d in b.GetDrawings() if d.GetClass()=="PCB_SHAPE" and
                       d.GetLayer()==k.F_SilkS and xy(d.GetStart())==(307,142))
             rule.SetEnd(k.VECTOR2I(402000000,142000000))
+        elif kind=="SWD label":
+            label=next(d for d in b.GetDrawings() if d.GetClass()=="PCB_TEXT" and d.GetText()=="D")
+            label.SetText("C")
         elif kind=="L1":
             label=next(d for d in b.GetDrawings() if d.GetClass()=="PCB_TEXT" and d.GetText()=="L1")
             label.SetPosition(k.VECTOR2I(432000000,55000000))

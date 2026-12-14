@@ -2,6 +2,7 @@
 import csv
 from itertools import product
 import math
+import re
 from pathlib import Path
 import sys
 
@@ -59,6 +60,8 @@ def source():
     for ext in ("pcb", "sch"):
         text = (ROOT/"hardware"/("PA300.kicad_"+ext)).read_text(encoding="utf8")
         assert "C3 DFM3" in text
+        uuids = re.findall(r'\(uuid\s+"?([0-9a-f-]{36})"?\)', text)
+        assert uuids and len(uuids) == len(set(uuids)), f"Duplicate object IDs in {ext}"
         for ref in ("R47", "R48"):
             assert text.count('(property "Reference" "'+ref+'"') == 1, ref
     with (ROOT/"manufacturing/population-review.csv").open() as f:

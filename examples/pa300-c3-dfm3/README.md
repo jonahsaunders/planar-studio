@@ -4,13 +4,17 @@
 
 [KiCad project](hardware/PA300.kicad_pro) · [Schematic](hardware/PA300.kicad_sch) · [PCB](hardware/PA300.kicad_pcb) · [JLCPCB review](manufacturing/README.md) · [Validation](VALIDATION.md)
 
+![DFM3 warning, SWD, L1 and D8 details](checks/silkscreen.svg)
+
+The detail drawing uses selected KiCad stroke paths moved to the edited coordinates. It omits surrounding graphics. Use the regenerated Gerber for artwork inspection.
+
 | Area | DFM3 change | Remaining check |
 | --- | --- | --- |
 | Silkscreen | The frame clears the warning triangle. D8 has one visible cathode mark. L1 and its ratings clear the body. SWD labels have more space. | Confirm the final print with actual parts fitted. |
 | Enable | Two local 4.7 kΩ pull-downs supplement R17. | Verify drive current and turn-off timing. Passive decay took up to 8.69 µs in the model. |
 | Fault studies | Simulations test interruption and load transfer outside the board. | Local storage, failed switches and abrupt load changes remain unresolved. |
 
-This source snapshot was recovered after the working session disconnected. Refill zones and generate all plots, drills, paste and drawings together. Older export archives are incompatible.
+The [review workflow](../../.github/workflows/pa300-dfm3.yml) refills the board and rebuilds the evidence. A successful run provides a temporary engineering archive with the refilled project, schematic PDF, assembly model, top legend, simulation tables and SHA-256 checksums. It excludes the complete production artwork and stencil. Regenerate all files together from the same revision.
 
 ## Reproduction
 
@@ -30,6 +34,6 @@ python3 scripts/recheck.py results
 python3 scripts/returns.py
 ```
 
-The CAD stage compares the saved tables to fresh exports and checks ERC, DRC, parity, copper, windings, paste, drills, bodies and legend. It injects seven spacing and three artwork faults. Inspect the generated assembly.glb, legend.csv and PA300-F_Silkscreen.gto together.
+The CAD stage compares the saved tables to fresh exports and checks ERC, DRC, parity, copper, windings, paste, drills, bodies and legend. It injects seven spacing and four legend faults. Inspect the generated assembly.glb, legend.csv and PA300-F_Silkscreen.gto together.
 
 The simulation stage uses [six prior open-load cases](checks/no-trip.csv) as inputs. It repeats the passive, averaged, head-step, supervisor, backup and outlet sweeps. The results check includes [reference data](../pa300-c3/VALIDATION.md) for unchanged power-stage studies. The last return-path experiment is separate. Expected failures are retained as regression controls.
