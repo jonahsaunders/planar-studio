@@ -17,11 +17,9 @@
   JLCPCB assembly files, a coupling model and a bench procedure.
   **Unbuilt prototype. Performance and factory acceptance remain open.**
 
-- [PA300 C3 planar plasma power supply](pa300-c3/README.md) targets 300 W.
-  [JLCPCB manufacturing review](pa300-c3/manufacturing/README.md) · [Engineering ZIP](PA300-C3-review.zip?raw=true).
-  **C3 DFM2 is on hold. Do not order, assemble or energize it.** The design
-  lacks independent shutdown and cable monitoring. Simulations exceed the
-  power and voltage limits.
+- [PA300 C3 DFM3 planar plasma power supply](pa300-c3-dfm3/README.md) targets 300 W.
+  [JLCPCB review](pa300-c3-dfm3/manufacturing/README.md) · [Simulation limits](pa300-c3-dfm3/VALIDATION.md).
+  **On hold. Do not order, assemble or energize.** Shutdown and load changes remain unresolved.
 
 - [5 W planar flyback converter](planar-flyback-5w/README.md): 18–36 V DC input,
   isolated 5 V / 1 A output, integral six-layer PCB windings, editable KiCad 10

@@ -210,19 +210,18 @@ manufacturing holds before ordering boards. The stated ratings are design target
 · [Compare four-channel captures](examples/validation/README.md#collect-new-observations)
 · [Assembly notes](examples/coil-tile/manufacturing/ORDER-NOTES.md)
 
-### PA300 C3 · Planar plasma power supply
+### PA300 C3 DFM3 · Planar plasma power supply
 
-[![PA300 C3 DFM2 board](examples/pa300-c3/checks/board.jpg)](examples/pa300-c3/README.md)
+[Design review](examples/pa300-c3-dfm3/README.md)
+· [KiCad PCB](examples/pa300-c3-dfm3/hardware/PA300.kicad_pcb)
+· [Schematic](examples/pa300-c3-dfm3/hardware/PA300.kicad_sch)
+· [JLCPCB review](examples/pa300-c3-dfm3/manufacturing/README.md)
+· [Test results and limits](examples/pa300-c3-dfm3/VALIDATION.md)
 
-[Design and fault studies](examples/pa300-c3/README.md)
-· [Schematic](examples/pa300-c3/checks/PA300-C3.pdf)
-· [JLCPCB review](examples/pa300-c3/manufacturing/README.md)
-· [Engineering ZIP](examples/PA300-C3-review.zip?raw=true)
-
-**C3 DFM2 is on hold. Do not order, assemble or energize it.** This four-layer
-prototype targets 300 W. The [fault tests](examples/pa300-c3/VALIDATION.md)
-exceed the output limits on abrupt load changes and cable loss. The board lacks
-independent shutdown and cable sensing. The RP2350A firmware supports logic tests only.
+This 300 W prototype has revised silkscreen and two local gate-driver enable
+pull-downs. **Engineering hold. Do not order, assemble or energize.**
+Abrupt load changes and fault cases exceed design limits. Independent shutdown
+and supplier acceptance remain open.
 
 ## Guides
 
