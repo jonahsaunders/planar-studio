@@ -132,10 +132,19 @@ for r in places:
     assert r["Layer"]==("B" if f.IsFlipped() else "T")
 print(len(places),"exported poses matched the PCB and assembly exclusions")
 base=k.LoadBoard("../pa300-b3/design/PA300/PA300.kicad_pcb")
+# Only the specified finished bores may differ on inherited power footprints.
+bores = {"C4": (1.2, 1.6), "C8": (1.2, 1.6), "D8": (1.6, 1.8),
+         **{f"Q{i}": (1.8, 2.1) for i in range(1,5)},
+         **{f"D{i}": (1.8, 2.0) for i in range(3,8)}}
 for f in base.GetFootprints():
     r=f.GetReference()
     if r=="J3":continue
-    assert pads(f)==pads(fp[r]) and f.GetValue()==fp[r].GetValue(),r
+    expected=pads(f)
+    if r in bores:
+        old,new=bores[r]
+        assert all(pin[-1] == (old,old) for pin in expected),r
+        expected=[pin[:-1]+((new,new),) for pin in expected]
+    assert expected==pads(fp[r]) and f.GetValue()==fp[r].GetValue(),r
 def fixed(board):
     out=[]
     for t in board.GetTracks():
@@ -152,6 +161,7 @@ assert sum(extra.values())==9 and all(k[1] in ("/OUT_P","/BL_A1","/BL_A2","/BL_B
 assert len(fp)==131 and len(pins)==368
 for r in ("C35", "C36"):
     expect(r,{1:"OUT_P",2:"RECT_N"})
+    assert all(pin[-1] == (1.8,1.8) for pin in pads(fp[r]))
     assert fp[r].GetValue()=="2u2 630V" and fp[r].GetFieldText("MPN")=="B32774P6225J000"
 for i,letter in enumerate(("A","B")):
     nets = ["OUT_P","BL_"+letter+"1","BL_"+letter+"2","RECT_N"]
@@ -162,5 +172,5 @@ for i,letter in enumerate(("A","B")):
     for n in nets[1:3]:
         assert list(pins.values()).count("/"+n)==2
 print("C35/C36 and two separate three-resistor bleed paths match the model")
-print(sum(fixed(base).values()),"non-controller tracks and vias, inherited pad maps and board cuts matched B3")
+print(sum(fixed(base).values()),"inherited power tracks and vias matched. Pad maps, revised drills and cuts checked.")
 print("Engineering hold. No powered tests, EMC measurement or procurement release.")

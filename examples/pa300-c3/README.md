@@ -1,12 +1,29 @@
-# PA300 C3 · Output protection review
+# PA300 C3 · Planar plasma power supply
 
-**Do not order, assemble or energize C3.** The PCB now retains energy storage and discharge paths if the cable opens. At full power the revised circuit still exceeds the power target. A disconnect can still exceed 340 V. Independent sensing, a latched shutdown and a way to stop energy delivery after a bridge failure are missing from the hardware.
+**C3 DFM2 is on engineering hold. Do not order, assemble or energize this board.**
+The 300 W target remains unverified. The output exceeded 300 W in at least one
+complete cycle in 91 of 162 simulated cases. The unprotected cable-loss study
+exceeds the 340 V limit. See the [new validation results](VALIDATION.md). The PCB lacks independent sensing, a
+latched trip and fault isolation that can interrupt energy after a switch failure.
 
-[KiCad 10 project](hardware/PA300.kicad_pro) · [Schematic PDF](checks/PA300-C3.pdf) · [C2 comparison](../pa300-c2/README.md) · [Original fault investigation](../pa300-b3/RECHECK.md)
+[KiCad 10 project](hardware/PA300.kicad_pro) · [Schematic](checks/PA300-C3.pdf) · [JLCPCB review](manufacturing/README.md) · [Fabrication drawing](manufacturing/PA300-C3-JLCPCB.pdf) · [Candidate BOM](manufacturing/bom-review.csv)
 
-![C3 output area showing two three-resistor strings, C35, C36 and D8](checks/output.jpg)
+## Manufacturing review
 
-## What changed on the main PCB
+Identify the board by **LAB HOLD / C3 DFM2**. The controller routing now uses
+0.16 mm minimum trace width and clearance. C16, C17 and L2 moved together
+to clear U4. C4 and C8 have a new TDK candidate and a revised mechanical
+envelope. All 131 footprints appear in the [population review](manufacturing/population-review.csv).
+The BOM, top-side placement list and special processes still need supplier review.
+
+The [new model tests](VALIDATION.md) cover cold starts, sudden load changes,
+short circuits, cable opens and faults that defeat shutdown. A separate
+cable-presence circuit helps in simulation. It is absent from this PCB.
+Do not connect power to evaluate these models.
+
+![PA300 C3 DFM2 top view with USB controller, bridge, planar transformer, rectifier and output stage](checks/board.jpg)
+
+## Power stage
 
 | References | Proposed change | Purpose |
 | --- | --- | --- |
@@ -14,7 +31,7 @@
 | R41–R43 and R44–R46 | Two parallel paths, each three [Vishay MRS25000C3303FCT00](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/MRS25000C3303FCT00/7351559) 330 kΩ ±1% resistors in series | Provide passive discharge even if one string opens |
 | D8 | Existing [30KPA350A](https://www.littelfuse.com/assetdocs/littelfuse_tvs_diode_30kpa_datasheet.pdf?assetguid=79942834-59ae-4f4e-978d-abfaf38dffcf) retained | Breakdown begins at 391 V minimum under data sheet conditions. It cannot enforce a 340 V ceiling. |
 
-All eight additions are on the output side of L1. The primary DC link and any detached head retain their own discharge requirements. J7 and R31–R34 remain open. U4, the 72-via perimeter, D9 on GP25 and the USB logic test remain in place. The [firmware](firmware/) does **not** implement any power controller, safety monitor or feedback law described here. The previous [USB-only review](../pa300-c2/prototype/README.md) belongs to the C2 PCB. C3 includes no manufacturing release or assembly list.
+All eight additions are on the output side of L1. The primary DC link and any detached head retain their own discharge requirements. J7 and R31–R34 remain open. U4, the 72-via perimeter, D9 on GP25 and the USB logic test remain in place. The [firmware](firmware/) does **not** implement any power controller, safety monitor or feedback law described here. The USB controller has no authority over the live-side PERMIT signal. Leave the four links open.
 
 **Tradeoff.** At 340 V and maximum initial capacitance, C35 and C36 hold 267 mJ. This is a new source of downstream short-circuit and contact energy. At the slow resistor corner the [ideal source-free decay](checks/decay.csv) to 1% takes 10.64 s with both paths and 21.27 s with one path. Neither figure establishes a safe waiting time. Backfeed, the harness and external storage require independent isolation and voltage verification.
 
@@ -22,13 +39,12 @@ All eight additions are on the output side of L1. The primary DC link and any de
 
 | Simulation | Runs | Peak voltage | Power result |
 | --- | ---: | ---: | --- |
-| [C2, J7 empty](../pa300-b3/as_drawn.csv) | 162 | 346.85 V | 76 final cycles over 300 W |
 | [C3, passive changes alone](checks/matched.csv) | 162 | 336.68 V | 71 final cycles over 300 W |
 | [C3, independent sensor model and 300 W request](checks/request.csv) | 162 | 336.60 V | 40 runs over 300 W, peak 300.87 W |
 | [First reduced setting, extended checks](checks/first-extended.csv) | 12 | 320.46 V | 301.06 W in a longer run |
 | [Revised feedback](checks/limited.csv), [tolerances](checks/spread.csv) and [repeats](checks/extended.csv) | 318 | 317.93 V | Highest complete cycle 294.90 W |
 
-The first two rows compare the same 162 drive corners and original resistance-based current estimate with the head and board on a common node. The [matched model](scripts/matched.py) updates the periodic initialization for the extra capacitance. The older 346.87 V figure includes additional step refinements.
+The [matched model](scripts/matched.py) uses a resistance-based current estimate and a common board and head node. Its C3 columns give 71 final-cycle failures and 91 failures across all complete cycles, with a maximum of 301.17 W. The 375 Ω stress case accounts for 46 of the 91. The remaining 45 occurred at 34 or 300 Ω.
 
 The remaining rows use a [switching model](scripts/loaded.py) with distinct board and head nodes. It adds 0.5 µH and 0.12 Ω for the cable and 25 nH and 15 mΩ for the combined film branch. The model observes choke current independently and samples board voltage. It assumes the load and input are known. The first reduced command was the lesser of 290 W and the power corresponding to 315 V across the resistor. That gives 290 W at 34 and 300 Ω and 264.6 W at 375 Ω. The 375 Ω point is a stress case beyond the provisional 300 V load range. The [first short grid](checks/first-limited.csv) and [first tolerance grid](checks/first-spread.csv) missed a longer-run overshoot. The revised model multiplies the voltage error term by six at those same reduced commands. The final-cycle ranges are 281.11–294.30 W, 285.32–294.90 W and 260.80–268.64 W respectively. No continuous power rating follows.
 
@@ -36,7 +52,7 @@ The base grid varies input, load, leakage, edge time and junction charge. The 14
 
 ## Loss of the cable
 
-1. **Stored energy.** In the [original 96 cases](checks/bulk.csv) the old output reached 436.35 V. With minimum initial capacitance the largest simulated peaks were 337.34 V with two capacitors and 338.68 V with one open. This calculation allows 0 or 2 µs of continued drive and neglects connection inductance. A separate energy bound checks the work supplied before turnoff.
+1. **Stored energy.** In the [bulk energy study](checks/bulk.csv) with minimum initial capacitance the largest simulated peaks were 337.34 V with two capacitors and 338.68 V with one open. This calculation allows 0 or 2 µs of continued drive and neglects connection inductance. A separate energy bound checks the work supplied before turnoff.
 2. **Fast leading edge.** A [second calculation](checks/edge.csv) includes 15–100 nH series inductance and 0.5–100 nF remaining at the terminal. At the old starting states, 32 of 192 cases with 0 or 2 µs drive show samples above 340 V, up to 348.73 V. The legacy 336 V starting point leaves very little margin. With extrema from the reduced runs, all 288 comparable bounds stay below 336.48 V and 3.42 A. With 10 µs drive the estimated current bound exceeds 4 A in 48 of 144 reduced cases. There is no measured shutdown time.
 3. **Controller keeps switching.** The [open-cable ngspice replay](checks/no-trip.csv) starts without the head and with the warm controller still requesting power. Two of six cases exceeded 340 V, reaching **350.76 V**. The [voltage and current latch replay](checks/latched.csv) stopped the drive in eight of twelve tests using 320 or 322 V and 3.6 A thresholds. With 1 µs assumed latency, the highest voltage was 322.69 V. Four cases stayed below the thresholds and continued driving. An overvoltage trip alone cannot detect every disconnection.
 4. **Cable presence.** A separate [current-loss experiment](scripts/presence.py) observes the cable downstream of C35 and C36. On the [306 connected cases](checks/connected.csv) the simulated cable current stayed between 0.837 and 2.930 A after the initial 250 ns. Assuming an established load, an instant drop to zero at the board connector, a filtered 4 A initial reading, +2% gain, +20 mA offset and a 0.20 A crossing, the [18 replays](checks/dropout.csv) removed drive after 1.31–2.56 µs including 1 µs further latency. Each stayed below 317.32 V for 20 cycles. These cases use a single opening phase. Other phases, open sensors, low-current operation, startup and arcing are unverified. The proposed downstream measurement is absent. L1 current alone includes bank charging and cannot indicate cable presence.
@@ -46,13 +62,13 @@ The [edge calculation](scripts/cable.py) combines the largest observed voltage a
 
 ## Physical review and unresolved work
 
-KiCad 10.0.6 [ERC](checks/erc.rpt) and [DRC](checks/drc.rpt) reported zero violations, unconnected pads and parity errors, with tuning profile geometry still ignored. The audit matched 131 footprints and 368 numbered terminals. Four deliberately bad routes failed. All 573 inherited power tracks and vias remain, with nine new connections on the output side. [Copper checks](checks/copper-gaps.csv) include the four new bleed nets. [Mechanical checks](checks/assembly-gaps.csv) covered 115 modeled placements, 6,555 pairs and [62 conventional leads](checks/fit.csv) without nominal collisions. C35 and C36 use modified generic KiCad film envelopes with 27.5 mm pitch and 1.6 mm holes. The generic lead model is 0.9 mm. Confirm the actual TDK drawing, tolerance, seating, retention, temperatures and finished holes with the supplier. The model and resistor colors are illustrative.
+KiCad 10.0.6 [ERC](checks/erc.rpt) and [DRC](checks/drc.rpt) reported zero violations, unconnected pads or parity errors. No checks were ignored. The audit matched 131 footprints and 368 numbered terminals. Seven deliberate spacing faults were detected. The [copper check](checks/copper-gaps.csv) covers pads, tracks and vias on each layer. Read the [JLCPCB notes](manufacturing/README.md) for the limits of the clearance and mechanical checks, including the new 3D bounding checks and the limits of the lead analysis.
 
-Before any release, independently review the increased short-circuit energy, capacitor discharge, loss of either string, actual cable and loop parasitics, component tolerances, stored energy and contact arcing. Design and validate independent shutdown, sensing, monitored disconnect and fault isolation. Resolve [earlier thermal, insulation, arc and rectifier issues](../pa300-b3/README.md), including the different ringing predictions. No board was built, energized, programmed or measured.
+Before any release, independently review the increased short-circuit energy, capacitor discharge, loss of either string, actual cable and loop parasitics, component tolerances, stored energy and contact arcing. Design and validate independent shutdown, sensing, monitored disconnect and fault isolation. Resolve thermal, insulation, arc and rectifier issues, including the different ringing predictions. No board was built, energized, programmed or measured.
 
 ## Reproduction
 
-Use a disposable full repository checkout. Run the integrity and firmware tests first. The ZIP supports these checks and opening the KiCad project. The source comparisons need the B2, B3 and original winding example directories. The integrity check returns 0 for intact evidence, 1 for invalid data and 2 for an order request on hold.
+Use a disposable full repository checkout. Run the integrity and firmware tests first. The ZIP supports these checks, KiCad review and the manufacturing export check. Winding comparisons and full numerical sweeps need the sibling source directories in the repository. The integrity check returns 0 for intact evidence, 1 for invalid data and 2 for an order request on hold.
 
 ```sh
 python scripts/verify.py
@@ -70,15 +86,22 @@ python scripts/cable.py
 python scripts/loss.py
 python scripts/interlock.py
 python scripts/presence.py
+python scripts/supervisor.py
+python scripts/open_steps.py
+python scripts/averaged.py
 ```
 
-Use KiCad 10 Python, kicad-cli on PATH and KICAD10_3DMODEL_DIR for the CAD scripts. The last command requires cadquery-ocp.
+Use KiCad 10 Python, kicad-cli on PATH and KICAD10_3DMODEL_DIR for the CAD scripts. Run the first command for a temporary CAM export. The later commands include evidence regeneration and need a disposable checkout. The last command requires cadquery-ocp.
 
 ```sh
+python scripts/dfm.py
+python scripts/assembly_review.py
 python scripts/parts.py
 python scripts/audit.py
 python scripts/geometry.py
 python scripts/negative.py
 kicad-cli pcb export step --force --drill-origin --cut-vias-in-body -o PA300-C3.step hardware/PA300.kicad_pcb
+kicad-cli pcb export glb --force --drill-origin --cut-vias-in-body -o PA300-C3.glb hardware/PA300.kicad_pcb
+python scripts/bodies.py PA300-C3.glb
 python scripts/fit.py
 ```

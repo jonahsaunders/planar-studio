@@ -14,7 +14,7 @@ def grp(n):
  if n in ('SEC_A','SEC_B','BL_A1','BL_A2','BL_B1','BL_B2','RECT_P','RECT_N','OUT_P'):return n
  if n.startswith('IN_') or n in ('DGND','VLOGIC'):return 'Logic'
  if n=='LINK_P':return 'Bus'
- if n.startswith(('SW_','HB_','GH_','HO_')):return 'High '+n[-1]
+ if n.startswith(('SW_','HB_','GH_','HO_','BOOT_')):return 'High '+n[-1]
  return 'Hot low'
 def coord(p):return (p.x/1e6,p.y/1e6)
 best={}
