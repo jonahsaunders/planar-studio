@@ -7,7 +7,17 @@
 
 [![KiCad rendering of the PA300 with the USB controller at left, planar transformer in the middle and output filter at right](images/pa300-assembly.jpg)](images/pa300-assembly.jpg)
 
-*DFM3A rendering. DFM3B keeps the same component locations.* [Full-size top view](images/pa300-top.jpg) · [KiCad project](hardware/PA300.kicad_pro) · [Schematic](hardware/PA300.kicad_sch) · [PCB](hardware/PA300.kicad_pcb)
+*DFM3A rendering. DFM3B keeps the same component locations.* [Full-size top view](images/pa300-top.jpg) · [KiCad project](hardware/PA300.kicad_pro) · [Schematic PDF](images/PA300-DFM3B.pdf) · [KiCad schematic](hardware/PA300.kicad_sch) · [PCB](hardware/PA300.kicad_pcb)
+
+## Follow the circuit
+
+[![T1, the SiC rectifier, L1, the film bank and the discharge paths in the KiCad schematic](images/pa300-output-circuit.png)](images/PA300-DFM3B.pdf)
+
+**Power** · Sections 01–03 follow both bridge legs through T1 to J5 and J6.
+
+**Control** · Sections 08–10 feed the test buffer in 04. The four crossed links stay open before U3 in 05.
+
+[Open the full schematic](images/PA300-DFM3B.pdf) · [Separate G1 interlock](../pa300-guard/README.md)
 
 ## Board tour
 
