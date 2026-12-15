@@ -7,6 +7,7 @@ import csv
 import io
 from itertools import combinations
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -77,6 +78,43 @@ def drill_hits(text, *, classified=False):
     return hits
 
 
+def qfn_area(paste, mask):
+    """Read the actual KiCad RoundRect flashes, independent of D-code numbering."""
+    def areas(text, sites):
+        apertures, found = {}, {}
+        code = ref = None
+        for line in text.splitlines():
+            definition = re.fullmatch(r"%ADD(\d+)RoundRect,([^*]+)\*%", line)
+            if definition:
+                apertures[definition[1]] = definition[2]
+            if line.startswith("%TO.C,"):
+                ref = line[6:-2]
+            elif line == "%TD*%":
+                ref = None
+            select = re.fullmatch(r"D(\d+)\*", line)
+            if select:
+                code = select[1]
+            flash = re.fullmatch(r"X(\d+)Y(\d+)D03\*", line)
+            if ref != "U4" or not flash:
+                continue
+            xy = int(flash[1]), int(flash[2])
+            if xy not in sites:
+                continue
+            require(code in apertures and xy not in found, "Unexpected U4 aperture")
+            radius, *values, rotation = map(float, apertures[code].split("X"))
+            side, nominal = sites[xy]
+            d = round(side/2 - nominal, 6)
+            corners = set(zip(values[::2], values[1::2]))
+            require(radius == nominal and rotation % 90 == 0 and len(values) == 8 and
+                    corners == {(x,y) for x in (-d,d) for y in (-d,d)}, "U4 aperture changed")
+            found[xy] = side**2 - (4-math.pi)*radius**2
+        require(found.keys() == sites.keys(), "Missing U4 exposed-pad openings")
+        return sum(found.values())
+
+    windows = {(x,y): (1.14,.2375) for x in (23350000,24650000) for y in (115350000,116650000)}
+    return areas(paste, windows) / areas(mask, {(24000000,116000000): (3.4,.153)})
+
+
 def special_drills(text):
     """Equal diameters can refer to radically different hole treatments."""
     require("; #@! TF.FileFunction,Plated,1,4,PTH" in text, "Expected plated through holes")
@@ -89,6 +127,9 @@ def special_drills(text):
     require(found == Counter(caps), "Wrong U4 fill locations or tool type")
     require(sum(w == h == 250 and kind == "ViaDrill"
                 for x,y,w,h,kind in hits.elements()) == 66, "Check 0.25 mm vias")
+    slots = Counter((x,y,w,h) for x,y,w,h,kind in hits.elements() if w != h and kind == "ComponentDrill")
+    require(slots == Counter([(1720,113270,1400,700), (1720,118730,1400,700),
+                              (4720,113580,1300,650), (4720,118420,1300,650)]), "Check J3 slots")
     mounts = Counter((x, y) for x,y,w,h,kind in hits.elements()
                      if w == h == 3400 and kind == "ComponentDrill")
     require(mounts == Counter((x,y) for x in (9000,155000,294000,475000) for y in (8000,152000)),
@@ -341,6 +382,8 @@ def run(write=False):
         require(strokes and min(map(float, strokes)) >= 0.15, "Thin legend stroke")
         require(check_paste(read("F_Paste.gtp"), expected) == 298, "Paste count changed")
         require(not drill_hits(read("NPTH.drl")), "Unexpected NPTH holes")
+        coverage = qfn_area(read("F_Paste.gtp"), read("F_Mask.gts"))
+        print(f"U4 nominal aperture area {coverage:.2%}. Confirm the stencil with the assembler.")
         special_drills(read("PTH.drl"))
         holes = drill_hits(read("PTH.drl"))
         wanted = drilling(board, k)

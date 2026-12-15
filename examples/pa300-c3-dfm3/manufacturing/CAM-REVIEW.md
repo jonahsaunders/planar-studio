@@ -29,6 +29,12 @@ All dimensions are in mm. View from the component side with the lower-left datum
 | J3 shield | 4.72 | 113.58, 118.42 | 2 × 1.30 × 0.65 | Plated slots, open |
 | H1–H8 | 9, 155, 294, 475 | 8, 152 | 8 × Ø3.40 | Plated, open, Ø6.40 lands |
 
+## Assembly exceptions
+
+**J3 shell retention.** [Amphenol's 10103594-0001LF listing](https://www.amphenol-cs.com/product/101035940001lf.html) specifies a 0.60 mm PCB. This design uses 2.00 mm. The [mechanical drawing](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/10103594.pdf) shows short shell tabs. Matching XY centres alone cannot qualify the joint. Obtain written acceptance of the thickness, finished slot tolerances and soldering method. Verify insertion, retention and connector access on a representative mechanical sample. If rejected, review a different connector and footprint before committing the board. Changing the full stack affects T1.
+
+**U4 exposed pad.** The F.Paste Gerber has four 1.14 mm square openings with 0.2375 mm corner radii over the 3.40 mm square mask opening with 0.153 mm radii. With area = side² − (4 − π) × radius², nominal coverage is 5.005 / 11.540 mm² or **43.37%**. [TI's general QFN guidance, §4.4](https://www.ti.com/lit/an/slua271c/slua271c.pdf#page=11) gives a typical 50–70% range. Use this as a comparison only. Obtain RP2350A-specific process approval, stencil thickness and actual paste inspection and X-ray criteria. The area calculation cannot predict solder transfer or voiding.
+
 ## Mechanical fit
 
 The [hole limits](https://jlcpcb.com/capabilities/Capabilities) allow 0.08 mm undersize and 0.075 mm positional variation. For a 3.00 mm stud envelope the one-axis radial allowance is (3.40 − 0.08 − 3.00) / 2 − 0.075 = **0.085 mm**, up from −0.015 mm. The nominal copper ring is 1.50 mm. Confirm the chassis pattern, tolerances over the full length, thermal expansion, washers, torque and bonding separately. [M3 clearance reference](https://www.olympusmachining.com/tools/clearance-hole/m3)

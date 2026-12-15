@@ -79,6 +79,14 @@ class ManufacturingTests(unittest.TestCase):
             self.assertAlmostEqual(float(row["radial_room_mm"]),
                                    (d-float(row["nominal_lead_envelope_mm"]))/2, places=5)
 
+    def test_qfn_area(self):
+        paste = (REVIEW/"stencil-review.gtp").read_text()
+        mask = (REVIEW/"cam-review/PA300-F_Mask.gts").read_text()
+        self.assertAlmostEqual(DFM["qfn_area"](paste, mask), .43368828)
+        # Flash count and centres survive a bad stencil aperture edit.
+        with self.assertRaises(ValueError):
+            DFM["qfn_area"](paste.replace("0.237500X", "0.225000X"), mask)
+
     def test_special_tools(self):
         raw = (REVIEW/"cam-review/PA300-PTH.drl").read_text()
         DFM["special_drills"](raw)
@@ -86,7 +94,8 @@ class ManufacturingTests(unittest.TestCase):
         swapped = raw.replace("ViaDrill", "Unknown", 1).replace(
             "ComponentDrill", "ViaDrill", 1).replace("Unknown", "ComponentDrill", 1)
         self.assertEqual(DFM["drill_hits"](raw), DFM["drill_hits"](swapped))
-        for bad in (swapped, raw.replace("C3.400", "C3.200")):
+        for bad in (swapped, raw.replace("C3.400", "C3.200"),
+                    raw.replace("Y118.42", "Y118.44")):
             with self.assertRaises(ValueError):
                 DFM["special_drills"](bad)
 
