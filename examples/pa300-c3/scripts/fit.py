@@ -83,7 +83,7 @@ for r,s in itertools.combinations(sorted(pieces),2):
  pairs[r,s]=round(d,5)
  if d<.0001:assert a.common(b).mass<1e-5,(r,s)
 print(n,'pairs,',len(pairs),'near',sorted(pairs.items(),key=lambda x:x[1])[:5],flush=True)
-with open("checks/assembly-gaps.csv","w",newline='') as f:
+with open("checks/solid-gaps.csv","w",newline='') as f:
  w=csv.writer(f);w.writerow(["ref_a","ref_b","min_body_gap_mm"]);w.writerows([[*k,v] for k,v in pairs.items()])
 for ref,b in through:assert b.common(board).mass<1e-5,ref
 print(len(through),'solids clear laminate. T1 to board',pieces['T1'].distance(board),flush=True)

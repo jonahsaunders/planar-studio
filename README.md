@@ -210,35 +210,20 @@ manufacturing holds before ordering boards. The stated ratings are design target
 · [Compare four-channel captures](examples/validation/README.md#collect-new-observations)
 · [Assembly notes](examples/coil-tile/manufacturing/ORDER-NOTES.md)
 
-### PA300 planar plasma supply
+### PA300 C3 DFM3A · Planar plasma power supply
 
-[C3 output protection study](examples/pa300-c3/README.md)
-· [C3 schematic](examples/pa300-c3/checks/PA300-C3.pdf)
-· [Download C3 engineering review](examples/PA300-C3-review.zip?raw=true)
+[![PA300 DFM3A top silkscreen details](examples/pa300-c3-dfm3/checks/silkscreen.svg)](examples/pa300-c3-dfm3/README.md)
 
-C3 adds local capacitance and two discharge paths. The proposed shutdown
-and feedback exist only in simulation. **Do not order or energize C3.**
-The USB-only assembly below is specific to C2.
+[Design review](examples/pa300-c3-dfm3/README.md)
+· [KiCad PCB](examples/pa300-c3-dfm3/hardware/PA300.kicad_pcb)
+· [Schematic](examples/pa300-c3-dfm3/hardware/PA300.kicad_sch)
+· [JLCPCB review](examples/pa300-c3-dfm3/manufacturing/README.md)
+· [Test results and limits](examples/pa300-c3-dfm3/VALIDATION.md)
 
-[Open C2 with the onboard RP2350A and GP25 debug LED](examples/pa300-c2/README.md)
-· [Download C2 engineering review](examples/PA300-C2-review.zip?raw=true)
-· [USB-only prototype assembly](examples/pa300-c2/prototype/README.md)
-· [Controller layout](examples/pa300-c2/checks/control.jpg)
-
-C2 includes a selective stencil, candidate BOM and placements for 52 USB-side
-components on the main board. The power section remains empty in this assembly.
-**High-voltage build on hold.** See the [C1 predecessor](examples/pa300-c1/README.md).
-
-[Explore the 300 W converter study](examples/planar-plasma-300w/README.md)
-· [Validation and open faults](examples/planar-plasma-300w/VALIDATION.md)
-· [Order review and extended simulations](examples/pa300-b2-review/README.md)
-· [B3 revised KiCad design and fault studies](examples/pa300-b3/README.md)
-· [Earlier A1 Pico 2 carrier](examples/pa300-rp2350/README.md)
-· [B2 KiCad and simulation package](examples/PA300-B2-engineering.zip)
-
-Four copper layers form a 4:14 transformer. The example includes local STEP
-models and repeatable load and fault simulations. **High voltage. Engineering
-hold. Do not fabricate or energize.**
+This 300 W prototype has wider bridge return clearances and revised M3
+mounts. See the [fabricator review sheet](examples/pa300-c3-dfm3/manufacturing/CAM-REVIEW.md). **Engineering hold. Do not order, assemble or energize.**
+Abrupt load changes and fault cases exceed design limits. Independent shutdown
+and supplier acceptance remain open.
 
 ## Guides
 

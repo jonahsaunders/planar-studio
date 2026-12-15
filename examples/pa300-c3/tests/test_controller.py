@@ -239,6 +239,32 @@ class ControllerTests(unittest.TestCase):
                 self.p.burst(150)
             self.quiet()
 
+    def test_one_failed_gpio_does_not_skip_pio_stop(self):
+        original=Pin.__init__
+        def fail_second(pin,n,*args,**kwargs):
+            if n==3 and kwargs.get("value")==0:
+                raise OSError("simulated GPIO failure")
+            original(pin,n,*args,**kwargs)
+        with patch.object(Pin,"__init__",fail_second):
+            Machine.enabled=True
+            with self.assertRaisesRegex(OSError,"GPIO failure"):
+                self.p.idle()
+            self.assertFalse(Machine.enabled)
+            self.assertEqual(Pin.levels,{2:0,4:0,5:0})
+
+    def test_failed_gpio_after_packet_still_stops_pio(self):
+        original=Pin.__init__
+        def fail_during_cleanup(pin,n,*args,**kwargs):
+            if n==2 and Machine.enabled and kwargs.get("value")==0:
+                raise OSError("cleanup failure")
+            original(pin,n,*args,**kwargs)
+        Pin.contact=0
+        with patch.object(Pin,"__init__",fail_during_cleanup):
+            with self.assertRaisesRegex(OSError,"cleanup failure"):
+                self.p.burst(250,1)
+        self.assertFalse(Machine.enabled)
+        self.assertEqual(len(Machine.words),1)
+
     def test_boot_and_packet(self):
         states=[]
         def observe(ms):

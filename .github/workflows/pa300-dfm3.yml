@@ -1,0 +1,77 @@
+name: PA300 DFM3A engineering review
+
+on:
+  pull_request:
+    paths:
+      - 'examples/pa300-c3-dfm3/**'
+      - '.github/workflows/pa300-dfm3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    container: debian:forky-slim
+    timeout-minutes: 35
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      OPENBLAS_NUM_THREADS: '1'
+      KICAD10_3DMODEL_DIR: /usr/share/kicad/3dmodels
+      NGSPICE_LIB: libngspice.so.0
+    steps:
+      - name: Install KiCad, ngspice and analysis tools
+        run: |
+          apt-get -o Acquire::Retries=3 update
+          apt-get -o Acquire::Retries=3 install --yes --no-install-recommends ca-certificates git kicad python3-numpy python3-scipy python3-reportlab libngspice0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check source, firmware and assembly inputs
+        working-directory: examples/pa300-c3-dfm3
+        run: python3 scripts/recheck.py source
+      - name: Refill and check CAD, artwork and assembled legend
+        id: cad
+        working-directory: examples/pa300-c3-dfm3
+        run: |
+          apt-get -o Acquire::Retries=3 install --yes --no-install-recommends kicad-packages3d
+          python3 scripts/recheck.py cad
+      - name: Repeat enable, load and fault studies
+        id: sim
+        if: ${{ !cancelled() && steps.cad.outcome != 'skipped' }}
+        working-directory: examples/pa300-c3-dfm3
+        run: python3 scripts/recheck.py simulation
+      - name: Reject missing cases, lost failure controls or order release
+        working-directory: examples/pa300-c3-dfm3
+        run: python3 scripts/recheck.py results
+      - name: Study the alternate return path separately
+        if: ${{ !cancelled() && steps.sim.outcome == 'success' }}
+        working-directory: examples/pa300-c3-dfm3
+        run: python3 scripts/returns.py
+      - name: Record review file digests and revision
+        working-directory: examples/pa300-c3-dfm3
+        run: |
+          printf '%s\n' "Engineering HOLD" "Source commit ${{ github.event.pull_request.head.sha || github.sha }}" > REVIEW.txt
+          kicad-cli version >> REVIEW.txt
+          find hardware checks manufacturing -type f ! -name 'stencil-review.gtp' ! -path 'manufacturing/cam-review/*' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum README.md VALIDATION.md REVIEW.txt manufacturing/cam-review/PA300-F_Silkscreen.gto >> SHA256SUMS
+          sha256sum --quiet -c SHA256SUMS
+      - name: Save review evidence only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pa300-dfm3a-engineering-HOLD
+          path: |
+            examples/pa300-c3-dfm3/REVIEW.txt
+            examples/pa300-c3-dfm3/SHA256SUMS
+            examples/pa300-c3-dfm3/README.md
+            examples/pa300-c3-dfm3/VALIDATION.md
+            examples/pa300-c3-dfm3/hardware/
+            examples/pa300-c3-dfm3/checks/
+            examples/pa300-c3-dfm3/manufacturing/*.csv
+            examples/pa300-c3-dfm3/manufacturing/README.md
+            examples/pa300-c3-dfm3/manufacturing/CAM-REVIEW.md
+            examples/pa300-c3-dfm3/manufacturing/PA300-C3-JLCPCB.pdf
+            examples/pa300-c3-dfm3/manufacturing/cam-review/PA300-F_Silkscreen.gto
+          include-hidden-files: true
+          retention-days: 14

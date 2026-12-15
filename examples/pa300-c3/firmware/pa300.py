@@ -97,14 +97,24 @@ def timing(permille, cycles=8):
 
 
 def _quiet():
+    # A failing pin configuration must not skip the other three pins.
+    error = None
     for i in range(BASE, BASE + 4):
-        Pin(i, Pin.OUT, value=0)
+        try:
+            Pin(i, Pin.OUT, value=0)
+        except BaseException as exc:
+            if error is None:
+                error = exc
+    if error is not None:
+        raise error
 
 
 def idle():
     """Return all four lines to SIO low and reserve the test input."""
-    _quiet()
-    rp2.StateMachine(SM).active(0)
+    try:
+        _quiet()
+    finally:
+        rp2.StateMachine(SM).active(0)
     Pin(REQUEST_N, Pin.IN, Pin.PULL_UP)
 
 
@@ -134,7 +144,9 @@ def burst(permille, cycles=8):
         if sm.get() != 1 or request.value():
             raise RuntimeError("packet interrupted")
     finally:
-        _quiet()
-        if sm is not None:
-            sm.active(0)
+        try:
+            _quiet()
+        finally:
+            if sm is not None:
+                sm.active(0)
     return timing(permille, cycles)
