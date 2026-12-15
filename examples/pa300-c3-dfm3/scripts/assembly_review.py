@@ -35,9 +35,29 @@ def placements(parts, catalog):
     return result
 
 
+def reconcile(parts, bom):
+    """Cross-check every populated reference, including the through-hole BOM."""
+    wanted = {p["Reference"]:p for p in parts if p["Process"] in ("SMT", "Mixed", "Through-hole")}
+    if len(wanted) != 102 or len({p["Reference"] for p in parts}) != len(parts):
+        raise ValueError("Missing or duplicated population")
+    for line in bom:
+        names = line["References"].split()
+        if not names or len(names) != int(line["Qty"]):
+            raise ValueError("Incorrect BOM quantity")
+        for ref in names:
+            part = wanted.pop(ref, None)
+            keys = ("Status", "Process", "Value", "Footprint", "Manufacturer", "Candidate MPN")
+            if not part or line["Status"] != "HOLD" or any(
+                    not line[key] or part[key] != line[key] for key in keys):
+                raise ValueError("Check BOM entry "+ref)
+    if wanted:
+        raise ValueError("Missing BOM entries "+str(sorted(wanted)))
+
+
 def review():
     parts = rows("population-review.csv")
     bom = rows("bom-review.csv")
+    reconcile(parts, bom)
     catalog = rows("catalog.csv")
     lookup = {r["MPN"]:r for r in catalog}
     if len(catalog)!=len(lookup) or set(lookup)!={p["Candidate MPN"] for p in bom}:

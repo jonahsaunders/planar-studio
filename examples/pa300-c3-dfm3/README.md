@@ -1,14 +1,18 @@
-# PA300 C3 DFM3 · Planar plasma power supply
+# PA300 C3 DFM3A · Planar plasma power supply
 
 **Engineering hold. Do not order, assemble or energize. Leave J7 and R31–R34 open.** This 115–125 V DC, 130 kHz design targets 300 W. Independent shutdown, load limits, insulation and thermal performance remain unverified. Firmware exercises logic only.
 
 [KiCad project](hardware/PA300.kicad_pro) · [Schematic](hardware/PA300.kicad_sch) · [PCB](hardware/PA300.kicad_pcb) · [JLCPCB review](manufacturing/README.md) · [Validation](VALIDATION.md)
 
-![DFM3 warning, SWD, L1 and D8 details](checks/silkscreen.svg)
+[**Fabricator review sheet**](manufacturing/CAM-REVIEW.md) · [Sourcing exceptions](manufacturing/CAM-REVIEW.md#separately-sourced-parts)
+
+DFM3A supersedes the DFM3 artwork. Both bridge return channels now measure 0.375 mm along their parallel runs. H1–H8 use 3.40 mm plated holes at the original centres. The board, drawing and drill file must travel together. Discard earlier plots when reviewing this version.
+
+![DFM3A warning, SWD, L1 and D8 details](checks/silkscreen.svg)
 
 The detail drawing uses selected KiCad stroke paths moved to the edited coordinates. It omits surrounding graphics. Use the regenerated Gerber for artwork inspection.
 
-| Area | DFM3 change | Remaining check |
+| Area | Design change | Remaining check |
 | --- | --- | --- |
 | Silkscreen | The frame clears the warning triangle. D8 has one visible cathode mark. L1 and its ratings clear the body. SWD labels have more space. | Confirm the final print with actual parts fitted. |
 | Enable | Two local 4.7 kΩ pull-downs supplement R17. | Verify drive current and turn-off timing. Passive decay took up to 8.69 µs in the model. |

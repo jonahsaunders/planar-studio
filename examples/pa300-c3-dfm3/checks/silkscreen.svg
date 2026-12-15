@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
-<title id="title">PA300 C3 DFM3 silkscreen detail</title>
+<title id="title">PA300 C3 DFM3A silkscreen detail</title>
 <desc id="desc">Four selected top-side details. The border clears the electrical warning. D8 has one K marker by its square pad. Four programming points have separate labels. L1 markings sit above the body outline.</desc>
 <rect width="1200" height="700" fill="#0d1825"/>
 <g font-family="DejaVu Sans,Arial,sans-serif">
-<text x="36" y="48" fill="#f4f8fd" font-weight="700" font-size="28">PA300   /   C3 DFM3     •     Top silkscreen</text>
+<text x="36" y="48" fill="#f4f8fd" font-weight="700" font-size="28">PA300   /   C3 DFM3A     •     Top silkscreen</text>
 <text x="941" y="46" fill="#f6bf76" font-weight="700" font-size="17">ENGINEERING HOLD</text>
 <rect x="32" y="78" width="532" height="274" rx="14" fill="#17293a" stroke="#314859"/>
 <text x="56" y="115" fill="#63d7c5" font-weight="700" font-size="17">01</text>

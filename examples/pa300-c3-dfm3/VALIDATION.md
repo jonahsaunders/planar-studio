@@ -1,6 +1,20 @@
-# PA300 C3 DFM3 validation · December 14, 2026
+# PA300 C3 DFM3A validation · December 14, 2026
 
-**Engineering hold.** No board has been built, programmed or energized. After the local session disconnected, the edits were recovered and tested in a clean repository checkout. The [first independent CAD run](https://github.com/jonahsaunders/planar-studio/actions/runs/49283706550) passed the zone refill, schematic and layout audit, plot checks, mechanical model and legend tests. [Reproduction instructions](README.md#reproduction) cover the current checkout. The earlier power-stage data remain [reference results](../pa300-c3/VALIDATION.md).
+**Engineering hold.** No board has been built, programmed or energized.
+
+## DFM3A manufacturing pass
+
+[Fabricator review and open decisions](manufacturing/CAM-REVIEW.md)
+
+- KiCad 10.0.6 refilled and checked the revised board. ERC, DRC, unconnected items and schematic parity all returned zero. The negative fixtures still reject seven spacing and four legend faults. The updated revision text clears Q4 by 9.09595 mm in the projected model.
+- A pair of 0.60 mm returns and their adjacent 3.60 mm runs share a net on each bridge leg. The straight parallel portions had 0.02132 mm edge clearance. Moving both bends of each return 0.50 mm toward the drivers gives 0.374873 mm in KiCad. Each route retains its endpoints, widths and total centreline length. This does not establish dynamic behaviour. The audit locks the revised segments and 567 unchanged power tracks and vias against the reference.
+- Eight mounting holes increased from 3.20 to 3.40 mm. The [nominal fit table](checks/fit.csv) uses a 2.90 mm model. The [tolerance screen](manufacturing/CAM-REVIEW.md#mechanical-fit) uses a 3.00 mm stud. Neither establishes a chassis fit or a protective bond.
+- The CAM check reads the exported stack, verifies all nine U4 component holes independently of 66 same-size vias, and checks the eight mount coordinates. The source check now reconciles all 102 part candidates, including the 20 through-hole positions. A swapped tool type and a thinner inner foil can fail these checks even if hole counts and overall thickness stay fixed.
+- Repeating the averaged calculation at 16 and 32 steps reproduced the failure classification in all 960 cases. At 32 steps unannounced changes peaked at 1,732.89 W per cycle and 7.1443 A head current. The cable-loss input table still peaks at 350.76 V. The models omit the physical return geometry. No hardware or supplier qualification follows.
+
+## DFM3 baseline and retained limitations
+
+The [first independent CAD run](https://github.com/jonahsaunders/planar-studio/actions/runs/49283706550) passed the zone refill, schematic and layout audit, plot checks, mechanical model and legend tests. [Reproduction instructions](README.md#reproduction) cover the current checkout. The earlier power-stage data remain [reference results](../pa300-c3/VALIDATION.md).
 
 KiCad 10.0.6 reported zero ERC and DRC violations, zero unconnected pads and zero schematic parity errors on the working design. Its audit counted 133 footprints and 372 numbered terminals. All seven deliberately introduced spacing violations were detected. The assembly export had 298 paste flashes and 340 plated hits. The 117 model boxes separated in all 6,786 pair checks. These tests cannot establish insulation, thermal performance or finished assembly clearance.
 
@@ -38,7 +52,7 @@ The [separate transfer sensitivity](scripts/head_step.py) holds the terminal vol
 
 The [outgoing branch study](scripts/outlet.py) adds an external series switch, inductor, return path and independent source-cut request. The proposed assembly is absent from CAD. In the 60 downstream shorts, current supplied through the series branch fell below 1 mA by the late observation interval. The greatest forward energy supplied by the board after the fault was 0.724 mJ or less in the simulated interval. The modeled terminal fault still reached **108.09 A**, including reverse current from the distal network. The six local shorts bypassed the added branch. They reached about 1.19 kA and the unclamped switch model reached about 3.91 kV. These extreme values flag an invalid physical operating region. No actual short current or voltage rating follows. With a failed-closed outlet switch, disabling drive did not remove the capacitor feed.
 
-A [separate return-path experiment](scripts/returns.py) adds idealized diode paths and smooths contact closure after a convergence failure. The local repeat was interrupted before the full 78-case result could be verified. No protection credit is taken.
+A [separate return-path experiment](scripts/returns.py) adds idealized diode paths and smooths contact closure after a convergence failure. The [completed DFM3 replay](https://github.com/jonahsaunders/planar-studio/pull/37) covered 78 cases. Simulated reverse diode stress reached 744.55 V, six local faults bypassed the branch and six failed-closed cases continued to draw current. The added devices exist only in the model. No protection credit is taken.
 
 ### Power-stage reference
 

@@ -35,3 +35,32 @@ class EvidenceTests(unittest.TestCase):
                             cwd=ROOT,capture_output=True,text=True)
         self.assertEqual(proc.returncode,2,proc.stderr)
         self.assertIn("HOLD",proc.stdout)
+
+    def test_all_population_lines(self):
+        asm = runpy.run_path(str(ROOT/"scripts/assembly_review.py"))
+        parts = asm["rows"]("population-review.csv")
+        bom = asm["rows"]("bom-review.csv")
+        asm["reconcile"](parts, bom)
+        row = next(r for r in bom if r["References"] == "C35 C36")
+        for key, bad in (("Status", "ORDER"), ("Qty", "1"), ("Candidate MPN", "other"),
+                         ("References", "C35 C35"), ("Footprint", "wrong")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                asm["reconcile"](parts, [dict(r, **{key: bad}) if r is row else r for r in bom])
+
+    def test_stack_drift(self):
+        check = runpy.run_path(str(ROOT/"scripts/dfm.py"))["stackup"]
+        layers = [{"Type":"SolderMask", "Color":"Black"}]
+        for i, t in enumerate((.07,.24,.07,1.24,.07,.24,.07)):
+            if i % 2:
+                layers.append({"Type":"Dielectric", "Thickness":t, "Material":"FR4"})
+            else:
+                layers.append({"Type":"Copper", "Thickness":t})
+        layers.append(dict(layers[0]))
+        job = {"GeneralSpecs":{"ProjectId":{"Revision":"C3 DFM3A"}, "LayerNumber":4,
+                               "BoardThickness":2, "Finish":"ENIG", "EdgePlating":True},
+               "MaterialStackup":layers}
+        check(job)
+        layers[3]["Thickness"] = .035
+        layers[4]["Thickness"] = 1.275
+        with self.assertRaises(ValueError):
+            check(job)

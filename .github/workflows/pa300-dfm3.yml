@@ -1,4 +1,4 @@
-name: PA300 DFM3 engineering review
+name: PA300 DFM3A engineering review
 
 on:
   pull_request:
@@ -60,7 +60,7 @@ jobs:
       - name: Save review evidence only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: pa300-dfm3-engineering-HOLD
+          name: pa300-dfm3a-engineering-HOLD
           path: |
             examples/pa300-c3-dfm3/REVIEW.txt
             examples/pa300-c3-dfm3/SHA256SUMS
@@ -70,6 +70,7 @@ jobs:
             examples/pa300-c3-dfm3/checks/
             examples/pa300-c3-dfm3/manufacturing/*.csv
             examples/pa300-c3-dfm3/manufacturing/README.md
+            examples/pa300-c3-dfm3/manufacturing/CAM-REVIEW.md
             examples/pa300-c3-dfm3/manufacturing/PA300-C3-JLCPCB.pdf
             examples/pa300-c3-dfm3/manufacturing/cam-review/PA300-F_Silkscreen.gto
           include-hidden-files: true

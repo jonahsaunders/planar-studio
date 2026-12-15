@@ -50,26 +50,65 @@ def check_paste(text, expected):
     return actual.total()
 
 
-def drill_hits(text):
+def drill_hits(text, *, classified=False):
     """KiCad metric Excellon with G85 slots. Retain the actual diameters and centres."""
     require("METRIC" in text and "G90" in text and "decimal" in text, "Drill format changed")
     tools, hits = {}, Counter()
-    tool = None
+    tool = kind = None
     for line in text.splitlines():
+        if line.startswith("; #@! TA.AperFunction,"):
+            kind = line.rsplit(",", 1)[-1]
         if line.startswith("T"):
             name, sep, diameter = line.partition("C")
             if sep:
-                tools[name] = round(float(diameter)*1000)
+                require(name not in tools, f"Duplicate tool {name}")
+                tools[name] = round(float(diameter)*1000), kind
+                kind = None
             else:
-                tool = tools[name]
+                tool, purpose = tools[name]
         if line.startswith("X"):
             match = re.fullmatch(r"X([\d.]+)Y([\d.]+)(?:G85X([\d.]+)Y([\d.]+))?", line)
             require(tool and match, f"Unexpected drill hit {line}")
             x, y, x2, y2 = [round(float(t)*1000) if t else None for t in match.groups()]
             if x2 is None:
                 x2, y2 = x, y
-            hits[(x+x2)/2, (y+y2)/2, tool+abs(x-x2), tool+abs(y-y2)] += 1
+            hit = ((x+x2)/2, (y+y2)/2, tool+abs(x-x2), tool+abs(y-y2))
+            hits[(*hit, purpose) if classified else hit] += 1
     return hits
+
+
+def special_drills(text):
+    """Equal diameters can refer to radically different hole treatments."""
+    require("; #@! TF.FileFunction,Plated,1,4,PTH" in text, "Expected plated through holes")
+    hits = drill_hits(text, classified=True)
+    kinds = Counter(h[-1] for h in hits.elements())
+    require(kinds == {"ViaDrill": 259, "ComponentDrill": 81}, f"Drill purposes {kinds}")
+    caps = {(x, y) for x in (22700, 24000, 25300) for y in (114700, 116000, 117300)}
+    found = Counter((x, y) for x,y,w,h,kind in hits.elements()
+                    if w == h == 250 and kind == "ComponentDrill")
+    require(found == Counter(caps), "Wrong U4 fill locations or tool type")
+    require(sum(w == h == 250 and kind == "ViaDrill"
+                for x,y,w,h,kind in hits.elements()) == 66, "Check 0.25 mm vias")
+    mounts = Counter((x, y) for x,y,w,h,kind in hits.elements()
+                     if w == h == 3400 and kind == "ComponentDrill")
+    require(mounts == Counter((x,y) for x in (9000,155000,294000,475000) for y in (8000,152000)),
+            "Check eight 3.4 mm finished mounting holes")
+
+
+def stackup(job):
+    """Verify the individual materials in the job, independently of total thickness."""
+    specs = job["GeneralSpecs"]
+    require((specs["ProjectId"]["Revision"], specs["LayerNumber"], specs["BoardThickness"],
+             specs["Finish"], specs["EdgePlating"]) == ("C3 DFM3A", 4, 2, "ENIG", True), "Wrong job")
+    layers = job["MaterialStackup"]
+    build = [(item["Type"], item["Thickness"], item.get("Material"))
+             for item in layers if item["Type"] in ("Copper", "Dielectric")]
+    foil = ("Copper", .07, None)
+    outer = ("Dielectric", .24, "FR4")
+    require(build == [foil, outer, foil, ("Dielectric", 1.24, "FR4"), foil, outer, foil],
+            f"Wrong copper or dielectric construction {build}")
+    require([a["Color"] for a in layers if a["Type"] == "SolderMask"] == ["Black", "Black"],
+            "Check mask colours")
 
 
 def profile(text):
@@ -228,6 +267,19 @@ def jlcpcb(board, k):
     for t in board.GetTracks():
         if not isinstance(t, k.PCB_VIA):
             require(t.GetWidth() >= 160000, f"Trace width {t.GetNetname()}")
+    # Screen the two distinct parallel legs before their intentional junctions.
+    # Ordinary net-to-net clearance rules do not catch a thin same-net channel.
+    for branch in ("A", "B"):
+        net = "/SW_"+branch
+        tracks = [t for t in board.GetTracks() if not isinstance(t, k.PCB_VIA)
+                  and t.GetNetname() == net and t.GetLayer() == k.F_Cu]
+        diagonal = next(t for t in tracks if t.GetWidth() == 600000
+                        and abs(t.GetEndY()-t.GetStartY()) == 2410000)
+        trunk = next(t for t in tracks if t.GetWidth() == 3600000
+                     and abs(t.GetEndY()-t.GetStartY()) == 5450000)
+        gap = diagonal.GetEffectiveShape(k.F_Cu).GetClearance(trunk.GetEffectiveShape(k.F_Cu))
+        require(gap >= 250000, f"{net} HS return channel below 0.25 mm")
+        print(net, "parallel gap (mm)", gap/1e6)
     # The three fiducials have enlarged mask openings.
     for layer, mask in [(k.F_Cu, k.F_Mask), (k.B_Cu, k.B_Mask)]:
         windows = []
@@ -280,9 +332,7 @@ def run(write=False):
             "--excellon-units", "mm", "--excellon-oval-format", "alternate", "-o", tmp, BOARD)
         def read(name):
             return (path/("PA300-"+name)).read_text(encoding="utf8")
-        specs = json.loads(read("job.gbrjob"))["GeneralSpecs"]
-        require((specs["ProjectId"]["Revision"], specs["LayerNumber"], specs["BoardThickness"],
-                 specs["Finish"], specs["EdgePlating"]) == ("C3 DFM3", 4, 2, "ENIG", True), "Wrong job")
+        stackup(json.loads(read("job.gbrjob")))
         for file in ("F_Cu.gtl", "In1_Cu.g1", "In2_Cu.g2", "B_Cu.gbl", "F_Mask.gts",
                      "B_Mask.gbs", "F_Silkscreen.gto"):
             require("D03*" in read(file) or "D01*" in read(file), f"Empty {file}")
@@ -291,6 +341,7 @@ def run(write=False):
         require(strokes and min(map(float, strokes)) >= 0.15, "Thin legend stroke")
         require(check_paste(read("F_Paste.gtp"), expected) == 298, "Paste count changed")
         require(not drill_hits(read("NPTH.drl")), "Unexpected NPTH holes")
+        special_drills(read("PTH.drl"))
         holes = drill_hits(read("PTH.drl"))
         wanted = drilling(board, k)
         compare_drills(holes, wanted)

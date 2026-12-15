@@ -79,6 +79,17 @@ class ManufacturingTests(unittest.TestCase):
             self.assertAlmostEqual(float(row["radial_room_mm"]),
                                    (d-float(row["nominal_lead_envelope_mm"]))/2, places=5)
 
+    def test_special_tools(self):
+        raw = (REVIEW/"cam-review/PA300-PTH.drl").read_text()
+        DFM["special_drills"](raw)
+        # Same dimensions and XYs, wrong hole purpose.
+        swapped = raw.replace("ViaDrill", "Unknown", 1).replace(
+            "ComponentDrill", "ViaDrill", 1).replace("Unknown", "ComponentDrill", 1)
+        self.assertEqual(DFM["drill_hits"](raw), DFM["drill_hits"](swapped))
+        for bad in (swapped, raw.replace("C3.400", "C3.200")):
+            with self.assertRaises(ValueError):
+                DFM["special_drills"](bad)
+
     def test_cutouts(self):
         text = (REVIEW/"cam-review/PA300-Edge_Cuts.gm1").read_text()
         DFM["profile"](text)

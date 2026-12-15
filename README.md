@@ -210,9 +210,9 @@ manufacturing holds before ordering boards. The stated ratings are design target
 · [Compare four-channel captures](examples/validation/README.md#collect-new-observations)
 · [Assembly notes](examples/coil-tile/manufacturing/ORDER-NOTES.md)
 
-### PA300 C3 DFM3 · Planar plasma power supply
+### PA300 C3 DFM3A · Planar plasma power supply
 
-[![PA300 DFM3 top silkscreen details](examples/pa300-c3-dfm3/checks/silkscreen.svg)](examples/pa300-c3-dfm3/README.md)
+[![PA300 DFM3A top silkscreen details](examples/pa300-c3-dfm3/checks/silkscreen.svg)](examples/pa300-c3-dfm3/README.md)
 
 [Design review](examples/pa300-c3-dfm3/README.md)
 · [KiCad PCB](examples/pa300-c3-dfm3/hardware/PA300.kicad_pcb)
@@ -220,8 +220,8 @@ manufacturing holds before ordering boards. The stated ratings are design target
 · [JLCPCB review](examples/pa300-c3-dfm3/manufacturing/README.md)
 · [Test results and limits](examples/pa300-c3-dfm3/VALIDATION.md)
 
-This 300 W prototype has revised silkscreen and two local gate-driver enable
-pull-downs. **Engineering hold. Do not order, assemble or energize.**
+This 300 W prototype has wider bridge return clearances and revised M3
+mounts. See the [fabricator review sheet](examples/pa300-c3-dfm3/manufacturing/CAM-REVIEW.md). **Engineering hold. Do not order, assemble or energize.**
 Abrupt load changes and fault cases exceed design limits. Independent shutdown
 and supplier acceptance remain open.
 

@@ -59,12 +59,16 @@ def source():
     runpy.run_path(str(ROOT/"scripts/permit.py"))["validate"]()
     for ext in ("pcb", "sch"):
         text = (ROOT/"hardware"/("PA300.kicad_"+ext)).read_text(encoding="utf8")
-        assert "C3 DFM3" in text
+        assert '(rev "C3 DFM3A")' in text
+        assert text.count('"PA:MountingHole_3.4mm_M3_Pad"') == 8
+        if ext == "pcb":
+            assert 'LAB HOLD   /   C3 DFM3A"' in text and '(useauxorigin yes)' in text
+            assert text.count('(drill 3.4)') == 8
         uuids = re.findall(r'\(uuid\s+"?([0-9a-f-]{36})"?\)', text)
         assert uuids and len(uuids) == len(set(uuids)), f"Duplicate object IDs in {ext}"
         for ref in ("R47", "R48"):
             assert text.count('(property "Reference" "'+ref+'"') == 1, ref
-    with (ROOT/"manufacturing/population-review.csv").open() as f:
+    with (ROOT/"manufacturing/population-review.csv").open(encoding="utf8") as f:
         pop = list(csv.DictReader(f))
     assert len({r["Reference"] for r in pop}) == len(pop) == 133
     assert {r["Reference"] for r in pop if r["Process"]=="DNP"} == {"J7","R31","R32","R33","R34"}

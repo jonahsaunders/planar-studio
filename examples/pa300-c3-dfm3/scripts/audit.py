@@ -133,7 +133,8 @@ for r in places:
 print(len(places),"exported poses matched the PCB and assembly exclusions")
 base=k.LoadBoard("../pa300-b3/design/PA300/PA300.kicad_pcb")
 # Only the specified finished bores may differ on inherited power footprints.
-bores = {"C4": (1.2, 1.6), "C8": (1.2, 1.6), "D8": (1.6, 1.8),
+bores = {**{f"H{i}": (3.2, 3.4) for i in range(1,9)},
+         "C4": (1.2, 1.6), "C8": (1.2, 1.6), "D8": (1.6, 1.8),
          **{f"Q{i}": (1.8, 2.1) for i in range(1,5)},
          **{f"D{i}": (1.8, 2.0) for i in range(3,8)}}
 for f in base.GetFootprints():
@@ -155,8 +156,21 @@ def fixed(board):
     return Counter(out)
 def cut(board):
     return Counter((d.GetClass(),xy(d.GetStart()),xy(d.GetEnd()),d.GetWidth()) for d in board.GetDrawings() if d.GetLayer()==k.Edge_Cuts)
-assert not (fixed(base)-fixed(b)) and cut(b)==cut(base)
-extra = fixed(b)-fixed(base)
+# DFM3A moves only the two 0.6 mm HS return doglegs on the bridge.
+# Keep the entire rest of the reference routing locked, including the 3.6 mm trunks.
+def returns(shift):
+    tracks = Counter()
+    for branch, dy in (("A", 0), ("B", 58)):
+        path = [(98, 51.41+dy), (round(116.49-shift, 2), 51.41+dy),
+                (round(118.9-shift, 2), 49+dy), (121.9, 49+dy)]
+        for a, end in zip(path, path[1:]):
+            tracks[("PCB_TRACK", "/SW_"+branch, k.F_Cu, a, end, 600000, 0)] += 1
+    return tracks
+
+inherited, revised = fixed(base), fixed(b)
+assert inherited-revised == returns(0) and cut(b)==cut(base)
+assert not (returns(.5) - (revised-inherited))
+extra = revised-inherited-returns(.5)
 local=Counter()
 for dy in (0,58):
     for net,x,y,ex,ey in (("/PERMIT",82.1125,50.4,83.5,50.4),
@@ -190,5 +204,5 @@ for i,letter in enumerate(("A","B")):
     for n in nets[1:3]:
         assert list(pins.values()).count("/"+n)==2
 print("C35/C36 and two separate three-resistor bleed paths match the model")
-print(sum(fixed(base).values()),"inherited power tracks and vias matched. Pad maps, revised drills and cuts checked.")
+print((inherited & revised).total(), "unchanged power tracks and vias, six revised return segments. Drills and cuts checked.")
 print("Engineering hold. No powered tests, EMC measurement or procurement release.")

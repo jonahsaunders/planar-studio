@@ -17,7 +17,7 @@
   JLCPCB assembly files, a coupling model and a bench procedure.
   **Unbuilt prototype. Performance and factory acceptance remain open.**
 
-- [PA300 C3 DFM3 planar plasma power supply](pa300-c3-dfm3/README.md) targets 300 W.
+- [PA300 C3 DFM3A planar plasma power supply](pa300-c3-dfm3/README.md) targets 300 W.
   [JLCPCB review](pa300-c3-dfm3/manufacturing/README.md) · [Simulation limits](pa300-c3-dfm3/VALIDATION.md).
   **On hold. Do not order, assemble or energize.** Shutdown and load changes remain unresolved.
 

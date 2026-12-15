@@ -46,14 +46,14 @@ HOLD,D9,SMT,APT1608LSECK/J3-PRV,CTRL:LED_0603_1608Metric,Kingbright,APT1608LSECK
 HOLD,FID1,Fiducial,Fiducial_1mm_Mask3mm,PA:Fiducial_1mm_Mask3mm,,,18.0,145.0,0.0,0
 HOLD,FID2,Fiducial,Fiducial_1mm_Mask3mm,PA:Fiducial_1mm_Mask3mm,,,466.0,145.0,0.0,0
 HOLD,FID3,Fiducial,Fiducial_1mm_Mask3mm,PA:Fiducial_1mm_Mask3mm,,,18.0,15.0,0.0,0
-HOLD,H1,Chassis,PE stud,PA:MountingHole_3.2mm_M3_Pad,,,9.0,152.0,0.0,0
-HOLD,H2,Chassis,PE stud,PA:MountingHole_3.2mm_M3_Pad,,,155.0,152.0,0.0,0
-HOLD,H3,Chassis,PE stud,PA:MountingHole_3.2mm_M3_Pad,,,294.0,152.0,0.0,0
-HOLD,H4,Chassis,PE stud,PA:MountingHole_3.2mm_M3_Pad,,,475.0,152.0,0.0,0
-HOLD,H5,Chassis,PE stud,PA:MountingHole_3.2mm_M3_Pad,,,9.0,8.0,0.0,0
-HOLD,H6,Chassis,PE stud,PA:MountingHole_3.2mm_M3_Pad,,,155.0,8.0,0.0,0
-HOLD,H7,Chassis,PE stud,PA:MountingHole_3.2mm_M3_Pad,,,294.0,8.0,0.0,0
-HOLD,H8,Chassis,PE stud,PA:MountingHole_3.2mm_M3_Pad,,,475.0,8.0,0.0,0
+HOLD,H1,Chassis,PE stud,PA:MountingHole_3.4mm_M3_Pad,,,9.0,152.0,0.0,0
+HOLD,H2,Chassis,PE stud,PA:MountingHole_3.4mm_M3_Pad,,,155.0,152.0,0.0,0
+HOLD,H3,Chassis,PE stud,PA:MountingHole_3.4mm_M3_Pad,,,294.0,152.0,0.0,0
+HOLD,H4,Chassis,PE stud,PA:MountingHole_3.4mm_M3_Pad,,,475.0,152.0,0.0,0
+HOLD,H5,Chassis,PE stud,PA:MountingHole_3.4mm_M3_Pad,,,9.0,8.0,0.0,0
+HOLD,H6,Chassis,PE stud,PA:MountingHole_3.4mm_M3_Pad,,,155.0,8.0,0.0,0
+HOLD,H7,Chassis,PE stud,PA:MountingHole_3.4mm_M3_Pad,,,294.0,8.0,0.0,0
+HOLD,H8,Chassis,PE stud,PA:MountingHole_3.4mm_M3_Pad,,,475.0,8.0,0.0,0
 HOLD,J1,Harness,LINK_P,PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,,,132.0,133.0,0.0,0
 HOLD,J2,Harness,PRI_GND,PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,,,132.0,27.0,0.0,0
 HOLD,J3,Mixed,USB Micro-B,CTRL:USB_Micro-B_Amphenol_10103594-0001LF_Horizontal,Amphenol,10103594-0001LF,2.835,115.975,-90.0,7

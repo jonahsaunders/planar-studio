@@ -10,7 +10,7 @@ from dfm import EDGES, ROOT, REVIEW
 
 W, H = landscape(A3)
 doc = canvas.Canvas(str(REVIEW / "PA300-C3-JLCPCB.pdf"), pagesize=(W, H), invariant=1)
-doc.setTitle("PA300 C3 DFM3 | Selective plating and drill review | HOLD")
+doc.setTitle("PA300 C3 DFM3A | Selective plating and drill review | HOLD")
 doc.setAuthor("Planar Studio")
 ink, grey, teal, red = "#142D43", "#4D6474", "#00786D", "#A43021"
 blue, pale = "#1B5793", "#EEF4F7"
@@ -66,7 +66,7 @@ u4 = sorted((float(r["x"]), float(r["y"])) for r in pads
 if u4 != [(x, y) for x in (22.7, 24, 25.3) for y in (114.7, 116, 117.3)]:
     raise ValueError("Recheck exposed pad detail")
 
-label(44, 798, "PLANAR STUDIO    /    PA300 C3 DFM3     •     JLCPCB FABRICATION REVIEW", 11, teal, True)
+label(44, 798, "PLANAR STUDIO    /    PA300 C3 DFM3A     •     JLCPCB FABRICATION REVIEW", 11, teal, True)
 label(44, 753, "Selective edge plating and filled holes", 31, ink, True)
 rect(865, 748, 280, 59, "#FBEDE9")
 label(883, 782, "ENGINEERING HOLD", 15, red, True)
@@ -89,7 +89,9 @@ for y in (0, 160):
               "X %d to %d" % (left,right), 11, teal, True, True)
 for r in pads:
     if r["ref"].startswith("H"):
-        ring(xpos(float(r["x"])), ypos(float(r["y"])), 3.2, grey)
+        ring(xpos(float(r["x"])), ypos(float(r["y"])), 3.4, grey)
+label(232, 606, "H1-H8    /    8 x Ø3.40 plated    /    Ø6.40 land", 11, grey, True)
+label(232, 590, "X 9, 155, 294, 475   at   Y 8 and 152", 11, grey)
 label(232, 625, "CASE_N    /    Y 160", 11, teal, True)
 label(232, 375, "CASE_S    /    Y 0", 11, teal, True)
 line(80, oy, 80, oy+320, 0.7, grey)
@@ -152,6 +154,6 @@ block(837, 220, ["CNC route the profile. No V-score.",
                  "Check both chassis rails separately and",
                  "verify T1 pairs 1-2 and 3-4 separately."])
 line(44, 49, 1145, 49, .8, grey)
-label(44, 26, "PA300    /    C3 DFM3    /    FAB-01      •      Review dimensions only. See the KiCad profile and manufacturing notes.", 10, ink, True)
+label(44, 26, "PA300    /    C3 DFM3A    /    FAB-01      •      Review dimensions only. See the KiCad profile and manufacturing notes.", 10, ink, True)
 label(1074, 26, "1   /   1", 10, grey, True)
 doc.save()

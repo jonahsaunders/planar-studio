@@ -72,7 +72,7 @@
 				)
 			)
 		)
-		(property "ki_fp_filters" "Connector*:*_1x??_* MountingHole_3.2mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"
+		(property "ki_fp_filters" "Connector*:*_1x??_* MountingHole_3.4mm_M3_Pad SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
