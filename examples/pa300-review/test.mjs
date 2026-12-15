@@ -6,7 +6,7 @@ import { gunzipSync } from 'node:zlib';
 const dfm4 = process.argv.includes('--dfm4');
 const file = new URL(dfm4 ? '../pa300-dfm4/PA300-DFM4.html' : './PA300-explorer.html', import.meta.url);
 let template = await readFile(new URL('./viewer.template.html', import.meta.url), 'utf8');
-if (dfm4) template = template.replaceAll('C3 DFM3B','C3 DFM4');
+if (dfm4) template = template.replaceAll('C3 DFM3B','C3 DFM4C');
 const html = await readFile(file,'utf8');
 const payload = html.match(/const boards = (\[.*\]);/)[1];
 assert.equal(html, template.replace('/*DATA*/null', () => payload));
@@ -87,7 +87,15 @@ try {
     await page.locator('.pin[data-net="PERMIT"]').click();
     await page.locator('#netbox [data-part="U3"]').click();
     await assertPart('U3');
-    assert.equal(boards[0].parts.J3.pads.length,11);
+    assert.equal(boards[0].parts.J3.pads.length,20);
+    for (const [signal, ref] of [['CC1','R51'],['CC2','R52'],['USB_DM','D10'],['USB_DP','D10']]) {
+      await element('find').fill('J3');
+      await element('find').press('Enter');
+      await assertPart('J3');
+      await page.locator('.pin[data-net="'+signal+'"]').first().click();
+      await page.locator('#netbox [data-part="'+ref+'"]').first().click();
+      await assertPart(ref);
+    }
   }
   await element('guard').click();
   await page.locator('#value',{hasText:'TLV3201'}).waitFor();

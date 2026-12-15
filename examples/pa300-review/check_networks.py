@@ -31,12 +31,12 @@ class Network:
                             '-o',out,BASE/path], check=True)
             root = ET.parse(out)
         self.components = {c.get('ref'):c for c in root.findall('./components/comp')}
-        self.names = {(p.get('ref'),int(p.get('pin'))):n.get('name').removeprefix('/')
+        self.names = {(p.get('ref'),p.get('pin')):n.get('name').removeprefix('/')
                       for n in root.findall('./nets/net') for p in n.findall('node')}
         self.ground = ground
 
     def node(self, ref, pin=1):
-        name = self.names[ref,pin]
+        name = self.names[ref,str(pin)]
         require(re.fullmatch(r'[a-zA-Z0-9_]+',name), (ref,pin,name))
         return '0' if name==self.ground else name.lower()
 

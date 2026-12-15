@@ -1,4 +1,4 @@
-"""Rebuild DFM4 engineering evidence. Temporary CAM only, no order package."""
+"""Rebuild DFM4C engineering evidence. Temporary CAM only, no order package."""
 from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -49,30 +49,40 @@ def routes(board):
     return records
 
 
+USB = {"A1":"/DGND","A12":"/DGND","B1":"/DGND","B12":"/DGND","SH":"/DGND",
+       "A4":"/VBUS","A9":"/VBUS","B4":"/VBUS","B9":"/VBUS",
+       "A5":"/CC1","B5":"/CC2","A6":"/USB_DP","B6":"/USB_DP","A7":"/USB_DM","B7":"/USB_DM",
+       "A8":"unconnected-(J3-SBU1-PadA8)", "B8":"unconnected-(J3-SBU2-PadB8)"}
+SHARED = {"B12":"A1","B9":"A4","B4":"A9","B1":"A12"}
+
+
 def delta(board, path):
     doc, new = nets(SCHEMATIC, path/"net.xml")
     _, old = nets(OLD/"hardware/PA300.kicad_sch", path/"previous.xml")
     expected = old.copy()
     del expected["J4","3","/PERMIT"]
-    for ref, names in {"J4":{3:"/EXT_EN"}, "R49":{1:"/EXT_EN",2:"/PRI_GND"},
+    expected = Counter({p:n for p,n in expected.items() if p[0]!="J3"})
+    for ref, names in {"J3":USB, "R51":{1:"/CC1",2:"/DGND"}, "R52":{1:"/CC2",2:"/DGND"},
+                       "D10":{1:"/USB_DM",2:"/DGND",3:"/USB_DP",4:"/USB_DP",5:"/VBUS",6:"/USB_DM"},
+                       "J4":{3:"/EXT_EN"}, "R49":{1:"/EXT_EN",2:"/PRI_GND"},
                        "R50":{1:"/EXT_EN",2:"/PRI_GND"}, "C37":{1:"/VHOT",2:"/PRI_GND"},
                        "U8":{1:"unconnected-(U8-NC-Pad1)",2:"/EXT_EN",3:"/PRI_GND",
                              4:"/PERMIT",5:"/VHOT"}}.items():
         for pin, net in names.items():
             expected[ref,str(pin),net] += 1
-    require(len(new)==383 and expected == new, f"Pin difference {new-expected} {expected-new}")
+    require(len(new)==404 and expected == new, f"Pin difference {new-expected} {expected-new}")
     before, after = routes(k.LoadBoard(str(OLD/"hardware/PA300.kicad_pcb"))), routes(board)
     removed, added = before-after, after-before
-    require(removed.total() == 5 and added.total() == 29, "Local reroutes changed")
+    require(removed.total() == 17 and added.total() == 87, "Local reroutes changed")
     for net, a, b, _, _, _ in (removed+added):
-        if net in ("/USB_DP", "/USB_DM", "/DGND"):
-            local = all(0 < x <= 13000000 and 38000000 <= y <= 50000000 for x,y in (a,b))
+        if net in ("/USB_DP", "/USB_DM", "/DGND", "/VBUS", "/CC1", "/CC2"):
+            local = all(0 < x <= 17000000 and 33000000 <= y <= 50000000 for x,y in (a,b))
         else:
             local = (net in ("/VHOT","/PRI_GND","/EXT_EN","/PERMIT")
                      and all(70000000 <= x <= 84000000 and 29000000 <= y <= 47000000
                              for x,y in (a,b)))
         require(local, f"Unexpected trace or via change {net} {a} {b}")
-    print(len(new), "schematic pin assignments. Only J4.3 moved among existing pins.")
+    print(len(new), "schematic pin assignments. Changes confined to USB and the local enable receiver.")
     return doc
 
 
@@ -83,20 +93,30 @@ def lands(fp):
     require(fp["U8"].GetFieldText("MPN") == "SN74LVC1G17DBVR" and
             fp["C37"].GetValue() == "100n 50V", "Enable receiver")
     usb = fp["J3"]
-    require((usb.GetFieldText("Manufacturer"), usb.GetFieldText("MPN")) ==
-            ("Molex", "47346-0001"), "J3 source")
+    for ref, vendor, part in [("J3","GCT","USB4110-GF-A"), ("D10","STMicroelectronics","USBLC6-2SC6"),
+                              ("R51","Yageo","RC0603FR-075K1L"), ("R52","Yageo","RC0603FR-075K1L")]:
+        require((fp[ref].GetFieldText("Manufacturer"),fp[ref].GetFieldText("MPN")) ==
+                (vendor,part), f"Source {ref}")
     pins = list(usb.Pads())
-    require(len(pins) == 11 and all(p.GetDrillSize().x == 0 for p in pins), "J3 retention")
-    sig = sorted((p.GetNumber(), p.GetNetname(), tuple(p.GetPosition()), tuple(p.GetSize()))
-                 for p in pins if p.GetNumber() != "6")
-    require(sig == [(str(i+1), name, (4110000, 42700000+i*650000), (450000,1380000))
-                    for i,name in enumerate(("/VBUS","/USB_DM","/USB_DP",
-                                             "unconnected-(J3-ID-Pad4)","/DGND"))], "J3 pinout")
-    shell = [p for p in pins if p.GetNumber() == "6"]
-    require(len(shell) == 6 and all(p.GetNetname() == "/DGND" for p in shell), "J3 shell")
-    edge = min(p.GetPosition().x - p.GetSize().y/2 for p in shell)
-    require(edge == 500000 and all(p.GetOrientationDegrees()%180 == 90 for p in pins),
-            "J3 to board edge")
+    require(len(pins)==22 and all(p.GetNetname()==USB[p.GetNumber()] for p in pins if p.GetNumber()),
+            "Type-C contacts")
+    by_pin = {p.GetNumber():p for p in pins}
+    require(set(by_pin)==set(USB)|{""}, "J3 missing pins")
+    for b,a in SHARED.items():
+        left,right = by_pin[b],by_pin[a]
+        require(tuple(left.GetPosition())==tuple(right.GetPosition()) and
+                tuple(left.GetSize())==tuple(right.GetSize())==(600000,1150000), "Common terminal")
+    for name,y in zip(("A1","A4","B8","A5","B7","A6","A7","B6","A8","B5","A9","A12"),
+                      (36950,37750,38400,38900,39400,39900,40400,40900,41400,41900,42550,43350)):
+        p = by_pin[name]
+        large = name in SHARED.values()
+        require(tuple(p.GetPosition())==((7475000 if large else 7355000),y*1000)
+                and tuple(p.GetSize())==((600000 if large else 300000),1150000),name)
+    shell = [p for p in pins if p.GetNumber()=="SH"]
+    require({tuple(p.GetPosition()) for p in shell}==
+            {(x,y) for x in (2850000,6780000) for y in (35040000,45260000)}
+            and all(tuple(p.GetSize())==(2180000,2000000) for p in shell),"USB-C anchors")
+    require(all(p.GetOrientationDegrees()%180==90 for p in pins if p.GetNumber()),"USB-C angle")
     for ref, arm in [("D1","A"),("D2","B")]:
         f = fp[ref]
         require((f.GetFieldText("Manufacturer"), f.GetFieldText("MPN")) ==
@@ -112,7 +132,7 @@ def lands(fp):
 
 def assembly(fp, doc, write):
     parts = {s.get("ref"):s for s in doc.findall("components/comp")}
-    require(len(fp) == 137 and set(parts) == set(fp)-{"FID1","FID2","FID3"}, "References")
+    require(len(fp) == 140 and set(parts) == set(fp)-{"FID1","FID2","FID3"}, "References")
     require({r for r,f in fp.items() if f.IsDNP()} == dfm.DNP, "Open links and J7")
     rows, bom, paste = [], defaultdict(list), Counter()
     for ref in sorted(fp, key=dfm.reference):
@@ -139,6 +159,9 @@ def assembly(fp, doc, write):
         count = 0
         for pad in f.Pads():
             needed = process == "SMT" and not (ref == "U4" and pad.GetNumber() == "61")
+            if ref=="J3":
+                # Four pairs share one physical contact each. Never double-print.
+                needed = bool(pad.GetNumber()) and pad.GetNumber() not in SHARED
             require(pad.IsOnLayer(k.F_Paste) == needed and not pad.IsOnLayer(k.B_Paste),
                     f"Paste layer {ref}.{pad.GetNumber()}")
             if needed:
@@ -146,13 +169,13 @@ def assembly(fp, doc, write):
                 paste[ref, p.x, 160000000-p.y] += 1
                 count += 1
         if ref in ("U4","J3"):
-            require(count == {"U4":64, "J3":11}[ref], f"Stencil {ref}")
+            require(count == {"U4":64, "J3":16}[ref], f"Stencil {ref}")
         p = f.GetPosition()
         require(not f.IsFlipped(), f"Assembly side {ref}")
         rows.append(["HOLD", ref, process, value, footprint, vendor, mpn,
                      p.x/1e6, (160000000-p.y)/1e6, f.GetOrientationDegrees(), count])
     require(Counter(row[2] for row in rows) ==
-            {"SMT":86,"Through-hole":20,"DNP":5,"Probe pad":8,
+            {"SMT":89,"Through-hole":20,"DNP":5,"Probe pad":8,
              "Fiducial":3,"Chassis":8,"Magnetics":2,"Harness":5}, "Population")
     grouped = [["HOLD"," ".join(refs),len(refs),*key] for key,refs in bom.items()]
     dfm.table("population.csv", ["Status","Reference","Process","Value","Footprint",
@@ -160,20 +183,20 @@ def assembly(fp, doc, write):
               rows, write)
     dfm.table("bom.csv", ["Status","References","Qty","Process","Value","Footprint",
               "Manufacturer","Candidate MPN"], grouped, write)
-    print(len(grouped), "lines, 86 SMT and 20 through-hole candidates")
+    print(len(grouped), "lines, 89 SMT and 20 through-hole candidates")
     return paste
 
 
 def drilling(board, text, write):
     require("; #@! TF.FileFunction,Plated,1,4,PTH" in text, "Drill span")
     hits = dfm.drill_hits(text, classified=True)
-    require(Counter(h[-1] for h in hits.elements()) == {"ViaDrill":265, "ComponentDrill":77},
+    require(Counter(h[-1] for h in hits.elements()) == {"ViaDrill":269, "ComponentDrill":77},
             "Drill classes")
     require(all(w == h for x,y,w,h,kind in hits), "Slot found")
     caps = [(x,y) for x in (22700,24000,25300) for y in (114700,116000,117300)]
     holes = Counter((x,y) for x,y,w,h,kind in hits.elements() if w == 250 and kind == "ComponentDrill")
     require(holes == Counter(caps), "U4 cap locations")
-    require(sum(w == 250 and kind == "ViaDrill" for x,y,w,h,kind in hits.elements()) == 66,
+    require(sum(w == 250 and kind == "ViaDrill" for x,y,w,h,kind in hits.elements()) == 65,
             "Ordinary vias with same drill")
     mounts = Counter((x,y) for x,y,w,h,kind in hits.elements() if w == 3400 and kind == "ComponentDrill")
     require(mounts == Counter((x,y) for x in (9000,155000,294000,475000) for y in (8000,152000)),
@@ -182,6 +205,10 @@ def drilling(board, text, write):
     for f in board.GetFootprints():
         for p in f.Pads():
             d = p.GetDrillSize()
+            if p.GetAttribute()==k.PAD_ATTRIB_NPTH:
+                require(f.GetReference()=="J3" and d.x==d.y==650000 and not p.GetNumber(),
+                        "Unplated locating holes")
+                continue
             if d.x:
                 require(p.GetAttribute() == k.PAD_ATTRIB_PTH and d.x == d.y, "Round PTH")
                 q = p.GetPosition()
@@ -196,9 +223,57 @@ def drilling(board, text, write):
                for x,y in caps], write)
 
 
+# Extend the DFM3B checks to cover unplated keys and paired shared pads.
+
+def jlcpcb(board, k):
+    """Project checks against the published four-layer, 2 oz process limits."""
+    require(board.GetCopperLayerCount() == 4, "Check stack")
+    pads = [(f.GetReference(), p) for f in board.GetFootprints() for p in f.Pads()]
+    for ref, p in pads:
+        if p.GetDrillSize().x and p.GetAttribute()!=k.PAD_ATTRIB_NPTH:
+            ring = min(a-b for a, b in zip(p.GetSize(), p.GetDrillSize())) / 2e6
+            require(ring >= 0.254, f"Annular ring {ref}.{p.GetNumber()}")
+    settings = json.loads(BOARD.with_suffix(".kicad_pro").read_text(encoding="utf8"))
+    rules = settings["board"]["design_settings"]["rules"]
+    require(min(rules["min_clearance"], rules["min_track_width"]) >= .16, "2 oz floor")
+    require(all(min(z.GetLocalClearance(),z.GetMinThickness()) >= 160000
+                for z in board.Zones()), "Pour rules below fabrication floor")
+    for t in board.GetTracks():
+        if not isinstance(t, k.PCB_VIA):
+            require(t.GetWidth() >= 160000, f"Trace width {t.GetNetname()}")
+    # Screen the two distinct parallel legs before their intentional junctions.
+    # Ordinary net-to-net clearance rules do not catch a thin same-net channel.
+    for branch in ("A", "B"):
+        net = "/SW_"+branch
+        tracks = [t for t in board.GetTracks() if not isinstance(t, k.PCB_VIA)
+                  and t.GetNetname() == net and t.GetLayer() == k.F_Cu]
+        diagonal = next(t for t in tracks if t.GetWidth() == 600000
+                        and abs(t.GetEndY()-t.GetStartY()) == 2410000)
+        trunk = next(t for t in tracks if t.GetWidth() == 3600000
+                     and abs(t.GetEndY()-t.GetStartY()) == 5450000)
+        gap = diagonal.GetEffectiveShape(k.F_Cu).GetClearance(trunk.GetEffectiveShape(k.F_Cu))
+        require(gap >= 250000, f"{net} HS return channel below 0.25 mm")
+        print(net, "parallel gap (mm)", gap/1e6)
+    # The three fiducials have enlarged mask openings.
+    for layer, mask in [(k.F_Cu, k.F_Mask), (k.B_Cu, k.B_Mask)]:
+        windows = []
+        for ref, p in pads:
+            if p.IsOnLayer(mask) and p.IsOnLayer(layer):
+                margin = p.GetSolderMaskExpansion(mask)
+                require(margin == (1000000 if ref.startswith("FID") else 0), f"Mask at {ref}")
+                number = p.GetNumber()
+                if ref == "J3":
+                    number = SHARED.get(number,number)
+                windows.append(((ref, number), p.GetEffectiveShape(layer), margin))
+        for (a, x, mx), (b, y, my) in combinations(windows, 2):
+            if a != b:
+                require(x.GetClearance(y) - mx - my >= 200000, f"Mask web {a} to {b}")
+    print("JLCPCB four-layer screen. 0.16 mm minimum track width. Confirm 0.20 mm QFN lands with CAM.")
+
+
 def cam(board, path, paste, write):
     dfm.check_edges(board,k)
-    dfm.jlcpcb(board,k)
+    jlcpcb(board,k)
     cli("pcb", "export", "gerbers", "--use-drill-file-origin", "--check-zones",
         "--layers", dfm.LAYERS, "-o", path, BOARD)
     cli("pcb", "export", "drill", "--drill-origin", "plot", "--excellon-separate-th",
@@ -210,7 +285,7 @@ def cam(board, path, paste, write):
     job = json.loads(read("job.gbrjob"))
     s = job["GeneralSpecs"]
     require((s["ProjectId"]["Revision"],s["LayerNumber"],s["BoardThickness"],
-             s["Finish"],s["EdgePlating"]) == ("C3 DFM4",4,2,"ENIG",True), "Job settings")
+             s["Finish"],s["EdgePlating"]) == ("C3 DFM4C",4,2,"ENIG",True), "Job settings")
     stack = job["MaterialStackup"]
     require([(i["Type"],i["Thickness"],i.get("Material")) for i in stack
              if i["Type"] in ("Copper","Dielectric")] ==
@@ -222,11 +297,12 @@ def cam(board, path, paste, write):
     dfm.profile(read("Edge_Cuts.gm1"))
     strokes = re.findall(r"%ADD\d+C,([\d.]+)\*%", read("F_Silkscreen.gto"))
     require(strokes and min(map(float,strokes)) >= .15, "Thin legend")
-    require(dfm.check_paste(read("F_Paste.gtp"), paste) == 313, "Stencil")
-    require(not dfm.drill_hits(read("NPTH.drl")), "NPTH")
+    require(dfm.check_paste(read("F_Paste.gtp"), paste) == 328, "Stencil")
+    require(dfm.drill_hits(read("NPTH.drl")) ==
+            Counter((6280,y,650,650) for y in (116960,122740)), "USB-C locator drills")
     area = dfm.qfn_area(read("F_Paste.gtp"),read("F_Mask.gts"))
     drilling(board,read("PTH.drl"),write)
-    print(f"342 round plated holes. 313 stencil apertures. U4 centre {area:.2%}.")
+    print(f"346 plated holes and two NPTH. 328 stencil apertures. U4 centre {area:.2%}.")
 
 
 # Adapted from DFM3B bodies.py for the new inventory and flange check.
@@ -276,11 +352,15 @@ def boxes(path, poses):
         if not np.isfinite(a).all():
             raise ValueError(ref)
         if ref == "J3":
-            below = a[a[:,1]<1.979]
-            require(len(below) and np.max(below[:,0]) < 0, "J3 below board plane")
-            print("J3 furthest inboard vertex below seating plane, mm", np.max(below[:,0]))
+            # Only the two polymer guides may extend through the board.
+            below = a[a[:,1]<1.979][:,[0,2]]
+            distances = np.array([np.linalg.norm(below-(6.28,z),axis=1) for z in (-116.96,-122.74)])
+            require(len(below)>0 and np.all(distances.min(0)<.251)
+                    and np.all(distances.min(1)<.251),"USB-C locating pegs")
+            require(np.allclose(a.min(0),(0,1.28,-125.5),atol=.002)
+                    and np.allclose(a.max(0),(7.7,5.24,-114.2),atol=.002),"USB envelope")
         out[ref] = (a.min(axis=0), a.max(axis=0))
-    if set(out)!=set(poses) or len(out)!=121:
+    if set(out)!=set(poses) or len(out)!=124:
         raise ValueError(set(poses)^set(out))
     return out
 
@@ -301,16 +381,16 @@ def geometry(board, fp, path, write):
              for ref,f in fp.items() if len(f.Models())}
     box = boxes(model,poses)
     pairs = list(gaps(box))
-    require(len(pairs) == 7260 and all(d > 0 for a,b,d in pairs), "Body collision")
+    require(len(pairs) == 7626 and all(d > 0 for a,b,d in pairs), "Body collision")
     near = sorted((d, b if a == "J3" else a) for a,b,d in pairs if "J3" in (a,b))
-    require(near[0][0] >= 2.5, "USB body clearance")
+    require(near[0][0] >= 1.4, "USB body clearance")
     shapes = [(ref,(u[0],160+u[2],v[0],160+v[2])) for ref,(u,v) in box.items()]
     items = list(board.GetDrawings())
     for f in fp.values():
         items.extend([*f.GraphicalItems(), f.Reference(), f.Value()])
     labels = [d for d in items if d.GetLayer() == k.F_SilkS and hasattr(d,"GetText") and d.IsVisible()]
     marks = [d for d in items if d.GetLayer() == k.F_SilkS and not hasattr(d,"GetText")]
-    require((len(labels),len(marks)) == (140,581), "Top legend count")
+    require((len(labels),len(marks)) == (143,591), "Top legend count")
     for d in labels:
         rect = legend.rect(d)
         require(legend.closest(rect,shapes)[0] >= .2, d.GetShownText(False))
@@ -326,6 +406,9 @@ def geometry(board, fp, path, write):
 
 
 def run(write):
+    from connector_model import generate
+    require((ROOT/"hardware/USB4110-envelope.step").read_text(encoding="ascii")==generate(),
+            "Stale J3 envelope")
     dfm.REVIEW, dfm.BOARD = ROOT/"evidence", BOARD
     with TemporaryDirectory() as tmp:
         path = Path(tmp)
@@ -347,7 +430,7 @@ def run(write):
         paste = assembly(fp,doc,write)
         cam(board,path,paste,write)
         geometry(board,fp,path,write)
-        print("DFM4 engineering checks complete. HOLD.")
+        print("DFM4C engineering checks complete. HOLD.")
 
 
 if __name__ == "__main__":

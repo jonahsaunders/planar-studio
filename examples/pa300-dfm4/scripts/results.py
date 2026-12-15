@@ -22,13 +22,28 @@ def require(ok,msg):
 
 def verify():
     require("ENGINEERING HOLD" in (ROOT/"README.md").read_text(encoding="utf8"),"Missing warning")
-    parts = rows("population",137)
-    bom = rows("bom",42)
+    parts = rows("population",140)
+    bom = rows("bom",44)
     require(all(r["Status"]=="HOLD" for r in parts+bom),"Assembly release")
-    require(sum(int(r["Qty"]) for r in bom)==106 and
-            sum(int(r["Paste flashes"]) for r in parts)==313,"Inventory")
+    require(sum(int(r["Qty"]) for r in bom)==109 and
+            sum(int(r["Paste flashes"]) for r in parts)==328,"Inventory")
     require({r["Reference"] for r in parts if r["Process"]=="DNP"} ==
             {"R31","R32","R33","R34","J7"},"Isolation links")
+    require(next(r for r in parts if r["Reference"]=="J3")["Paste flashes"]=="16","USB stencil")
+    ports = rows("usb-cc",114)
+    for pin in ("A5","B5"):
+        group = [r for r in ports if r["active_J3"]==pin]
+        require(Counter(r["fault"] for r in group)=={"none":48,"open":3,"bridge":3,"short":3},
+                "CC fault coverage")
+        require(all(int(r["valid"])==int(r["fault"]=="none") for r in group),"CC response")
+        for source in ("default","1.5A","3A"):
+            normal = [r for r in group if r["fault"]=="none" and r["source"]==source]
+            require(len({(r["pullup_V"],r["Rp_ohm"],r["Rd_error_percent"],r["C_pF"])
+                         for r in normal})==16 and all(0<float(r["rise90_us"])<2.21 for r in normal),
+                    "CC corner grid")
+    traces = rows("usb-routes",4)
+    require({r["J3"] for r in traces}=={"A6","B6","A7","B7"} and
+            all(0<float(r["join_mm"])<=3.5 for r in traces),"Data shorting length")
     for r in rows("receiver-release",28):
         require(0<float(r["spice_us"])<1.27 and
                 abs(float(r["spice_us"])-float(r["math_us"]))<.0001,"Passive release")

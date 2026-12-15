@@ -477,10 +477,6 @@
       },
       {
         "netclass": "Logic",
-        "pattern": "unconnected-(J3-ID-Pad4)"
-      },
-      {
-        "netclass": "Logic",
         "pattern": "unconnected-(U4-GPIO0-Pad2)"
       },
       {
@@ -578,6 +574,22 @@
       {
         "netclass": "Logic",
         "pattern": "unconnected-(U5-NC-Pad4)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/CC1"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/CC2"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(J3-SBU1-PadA8)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "unconnected-(J3-SBU2-PadB8)"
       }
     ]
   },

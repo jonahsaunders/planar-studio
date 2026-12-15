@@ -18,7 +18,7 @@
 | [FieldBuck Crossover](field-buck-crossover/README.md) | Compare crossed, parallel and spiral windings. | [KiCad](field-buck-crossover/Crossover-review.zip?raw=true) · [Assembly](field-buck-crossover/ASSEMBLY.md) · [Test](field-buck-crossover/TEST.md) |
 | [5 W flyback](planar-flyback-5w/README.md) | Inspect winding clearances on a six-layer board. | [A10 package](PS-FLYBACK-5W-A10-review-package.zip?raw=true) · [Validation](planar-flyback-5w/VALIDATION.md) |
 | [60 W GaN LLC](planar-gan-60w/README.md) | Trace the transformer windings through eight layers. | [A14 package](PS-GAN-60W-A14-KiCad.zip?raw=true) · [Supplier review](planar-gan-60w/TURNKEY-READINESS.html) |
-| [PA300 plasma supply · DFM4](pa300-dfm4/README.md) | [Trace signals and locate parts](pa300-dfm4/PA300-DFM4.html?raw=true) · [Schematic](pa300-dfm4/evidence/PA300-DFM4.pdf) | [Fabrication hold](pa300-dfm4/REVIEW.md) · [Drawing](pa300-dfm4/evidence/PA300-DFM4-FAB.pdf) · [G1 guard](pa300-guard/README.md) |
+| [PA300 plasma supply · USB-C DFM4C](pa300-dfm4/README.md) | [Trace signals and locate parts](pa300-dfm4/PA300-DFM4.html?raw=true) · [Schematic](pa300-dfm4/evidence/PA300-DFM4.pdf) | [Fabrication hold](pa300-dfm4/REVIEW.md) · [Drawing](pa300-dfm4/evidence/PA300-DFM4-FAB.pdf) · [G1 guard](pa300-guard/README.md) |
 
 CoilTile and the converters are unbuilt prototypes. Supplier approval and hardware testing remain open. Power ratings are design targets.
 

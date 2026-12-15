@@ -1,4 +1,4 @@
-# PA300 DFM4 verification record
+# PA300 DFM4C verification record
 
 **ENGINEERING HOLD** · All results are from CAD, analysis or simulation. There is no inspected board, verified plasma load, qualified independent power interruption or supplier acceptance. Leave J7 and R31–R34 unpopulated. No ordering, assembly, programming or energization.
 
@@ -6,23 +6,39 @@
 
 ## What the routing changes cover
 
-The [CAD check](scripts/check.py) exports both netlists and compares all pin assignments. Of the previous 372 assignments, only J4.3 moves. The 11 additional pins belong to U8, R49, R50 and C37. The trace and via comparison limits changes to the two local routing areas. No bridge, transformer, rectifier or filter trace was rerouted. The converter therefore retains the earlier power-stage limitations. Refill copper before checking either layout.
+The [CAD check](scripts/check.py) exports both netlists and compares all pin assignments. The 404 assignments include J3's 17 electrical pins, D10, R51, R52 and the local enable changes. The trace and via comparison limits changes to the two local routing areas. No bridge, transformer, rectifier or filter trace was rerouted. The converter therefore retains the earlier power-stage limitations. Refill copper before checking either layout.
 
-| Check | DFM4 result |
+| Check | DFM4C result |
 | --- | --- |
 | [ERC](evidence/erc.rpt) and [DRC with parity](evidence/drc.rpt) | Zero violations, warnings, ignored categories, unattached pads or parity errors |
-| [Population](evidence/population.csv) | 137 footprints. 86 SMT and 20 through-hole candidates on [42 BOM lines](evidence/bom.csv). Five open positions, eight probe pads, three fiducials, eight mounts, two magnetics and five harness positions |
-| Temporary CAM exports | Four copper layers, two masks, top silk and four closed profile loops. 265 vias and 77 component drills. 342 round plated hits in total, zero slots and zero NPTH hits |
-| Paste | 313 top flashes compared by reference, position and multiplicity. J3 has 11. U4 has 60 perimeter and four central windows. No bottom paste or paste at the five open positions |
-| Mechanical and legend | 121 modeled parts including DNP positions, 7,260 axis-aligned box pairs, 0.45 mm minimum gap at C16–C17. 140 top labels checked against each other, bodies and graphics. [J3 to C12](evidence/j3-gaps.csv) is 2.652 mm |
+| [Population](evidence/population.csv) | 140 footprints. 89 SMT and 20 through-hole candidates on [44 BOM lines](evidence/bom.csv). Five open positions, eight probe pads, three fiducials, eight mounts, two magnetics and five harness positions |
+| Temporary CAM exports | Four copper layers, two masks, top silk and four closed profile loops. 269 vias and 77 component drills. 346 round plated hits, zero slots and two Ø0.65 mm nonplated USB locators |
+| Paste | 328 top flashes compared by reference, position and multiplicity. J3 has 16. U4 has 60 perimeter and four central windows. No bottom paste or paste at the five open positions |
+| Mechanical and legend | 124 modeled parts including DNP positions, 7,626 axis-aligned box pairs, 0.45 mm minimum gap at C16–C17. 143 top labels checked against each other, bodies and graphics. [J3 to R52](evidence/j3-gaps.csv) is 1.45 mm |
 | Stack target | 484 × 160 mm, four 70 µm finished copper layers, 0.24 / 1.24 / 0.24 mm FR-4 dielectrics, nominal 2.00 mm, ENIG, black mask and white top legend |
 
 ### Assembly exceptions
 
-- **USB.** The [Molex drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/473/47346/473460001_sd.pdf) is the source for candidate 47346-0001. The project uses the KiCad 10 flanged model, pin 6 for the shield, 0.15 mm legend strokes and a 0.015 mm Z correction to the 3D model only. The most inboard model vertex below the 1.98 mm seating datum is 0.759 mm outside the board. Confirm the current supplier drawing, stencil shape, connector retention, enclosure opening, cable access and differential impedance. A model vertex check cannot establish fit under tolerance or insertion load.
+- **USB-C.** Compare [sheet 2](evidence/PA300-DFM4-FAB.pdf#page=2) with the [GCT USB4110 drawing](https://www.mouser.lt/datasheet/2/837/GCT_32823_usb4110-3134485.pdf). The four 0.60 × 1.15 mm shared power and return lands move 0.12 mm inboard to clear the locating holes under the existing 0.30 mm rule. Each A/B pair shares one stencil opening. Require supplier confirmation of the revised pad-to-tail overlap, finished holes, solder fillets, mask registration, shell attachment, cable overmould clearance and retention on the 2.00 mm board. The [local STEP envelope](hardware/USB4110-envelope.step) uses nominal dimensions with simplified details. It checks body space and peg locations. Obtain a supplier model or measurements for a tolerance review.
 - **Diodes.** [Taiwan Semiconductor ES2 series, page 5](https://services.taiwansemi.com/storage/resources/datasheet/ES2A%20SERIES_L2102.pdf) gives the SMB land dimensions. The 1.80 mm gap and 6.80 mm span agree with D1/D2. Verify cathode orientation, tape suffix, reverse recovery, surge, temperature and the actual package. The model is generic.
-- **U4.** The 0.20 × 0.875 mm perimeter lands at 0.40 mm pitch need a written exception or a qualified process against [published fabrication limits](https://jlcpcb.com/capabilities/Capabilities). Widening to 0.25 would reduce the adjacent 0.20 mm gap to 0.15 mm. Confirm 57.39% nominal centre aperture coverage, registration, solder void limits and X-ray. Identify the [nine pad 61 component drills](evidence/u4-fill-review.csv) by position for epoxy fill, planarization and copper caps. Keep the other 66 vias of the same diameter separate.
+- **U4.** The 0.20 × 0.875 mm perimeter lands at 0.40 mm pitch need a written exception or a qualified process against [published fabrication limits](https://jlcpcb.com/capabilities/Capabilities). Widening to 0.25 would reduce the adjacent 0.20 mm gap to 0.15 mm. Confirm 57.39% nominal centre aperture coverage, registration, solder void limits and X-ray. Identify the [nine pad 61 component drills](evidence/u4-fill-review.csv) by position for epoxy fill, planarization and copper caps. Keep the other 65 vias of the same diameter separate.
 - **Panel and assembly.** Require a signed layer stack, finish and thickness tolerances, same-net etch review, panel support, flatness, three unplated T1 openings and six selective plated sections. Verify the two chassis rails separately. The placement table lists footprint origins in millimetres from the lower-left datum, positive Y up, with KiCad angles. Confirm actual pickup points, feeder rotation, solder profiles, lead forming, insulated mounts, heatsinks and external hardware. The [earlier sourcing exceptions](../pa300-c3-dfm3/manufacturing/CAM-REVIEW.md#separately-sourced-parts) still need disposition for unchanged parts. Reject prior artwork and supplier mappings for changed parts.
+
+## USB-C controller interface
+
+The 5 V USB 2.0 device connection ends in the isolated controller domain. J3's four shell anchors return to DGND. The two SBU contacts are deliberately open. R51 and R52 independently terminate CC1 and CC2. The [ST USBLC6-2SC6](https://www.st.com/resource/en/datasheet/usblc6-2.pdf) sits in the two data routes before R28 (D−) and R27 (D+). Its pin 5 connects to VBUS and pin 2 to DGND. It does not protect CC against a VBUS short. Review CC exposure, VBUS faults and backfeed separately.
+
+[USB tests](scripts/usb.py) use the exported KiCad netlist and the routed board. The [A6/B6 and A7/B7 joins](evidence/usb-routes.csv) are each 2.532 mm on top copper, below the [USB-IF 3.5 mm guidance](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf). Each path passes through its D10 pads and reaches the correct resistor. The controller-side nets reach RP2350 pins 51 and 52 respectively for DM and DP. The route table stops at the connector-side resistor lands. Confirm 90 Ω differential impedance with the approved stack and review the transitions at the receptacle and D10 against the [RP2350 hardware guide](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf).
+
+The [ngspice CC screen](evidence/usb-cc.csv) models one source resistor connected through the cable at a time. It uses 4.75 and 5.25 V, the three 5 V pull-up ranges in [TI SDAA284, figures 1-6 and 1-7](https://www.ti.com/lit/an/sdaa284/sdaa284.pdf), ±1% termination error and 50 or 200 pF loading. The other CC contact is undriven. Each group covers 16 corners per orientation.
+
+| Source indication | Modelled active CC | Cases inside screen |
+| --- | --- | ---: |
+| Default | 0.332–0.541 V | 32 / 32 |
+| 1.5 A | 0.852–1.038 V | 32 / 32 |
+| 3 A | 1.542–1.846 V | 32 / 32 |
+
+Worst simulated time to 90% of steady voltage was 2.204 µs. The analysis rejected all 18 open, short and bridged fault controls. These are numerical checks of two passive terminations. The PCB has no active CC fault detector, current advertisement decoder or PD controller. The source labels grant no increased current budget. Verify unconfigured and suspend current, inrush, enumeration, cable reversal, signal integrity, ESD and rail sequencing physically before release.
 
 ## Local enable and cable loss
 
@@ -81,6 +97,7 @@ Use a disposable full checkout with KiCad 10, matching Python bindings, footprin
 ```sh
 python3 scripts/check.py
 python3 ../pa300-review/build.py --dfm4 --check
+python3 scripts/usb.py
 python3 scripts/receiver.py
 python3 scripts/cable_response.py
 python3 scripts/limiter.py

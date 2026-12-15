@@ -180,7 +180,7 @@ def extract(folder, stem, temp):
     sections.sort()
     expected = (130,372,10) if stem=='PA300' else (84,211,6)
     if folder == 'pa300-dfm4':
-        expected = (134,383,10)
+        expected = (137,404,10)
     if (len(parts),len(nets),len(sections)) != expected:
         raise ValueError('Unexpected project inventory')
     print(stem,len(parts),'parts,',len(nets),'pins,',sum(map(len,wires.values())),'wire segments')
@@ -219,5 +219,5 @@ if __name__ == '__main__':
     tpl = (ROOT/'viewer.template.html').read_text(encoding='utf8')
     payload = json.dumps(data,ensure_ascii=True,separators=(',',':')).replace('<',r'\u003c')
     if args.dfm4:
-        tpl = tpl.replace('C3 DFM3B','C3 DFM4')
+        tpl = tpl.replace('C3 DFM3B','C3 DFM4C')
     destination.write_text(tpl.replace('/*DATA*/null',payload),encoding='utf8',newline='\n')
