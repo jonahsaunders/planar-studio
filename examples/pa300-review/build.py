@@ -179,6 +179,8 @@ def extract(folder, stem, temp):
         raise ValueError('Unassigned part')
     sections.sort()
     expected = (130,372,10) if stem=='PA300' else (84,211,6)
+    if folder == 'pa300-dfm4':
+        expected = (134,383,10)
     if (len(parts),len(nets),len(sections)) != expected:
         raise ValueError('Unexpected project inventory')
     print(stem,len(parts),'parts,',len(nets),'pins,',sum(map(len,wires.values())),'wire segments')
@@ -189,11 +191,16 @@ def extract(folder, stem, temp):
 if __name__ == '__main__':
     options = argparse.ArgumentParser(description=__doc__)
     options.add_argument('--check', action='store_true', help='verify the saved interactive maps without writing')
+    options.add_argument('--dfm4', action='store_true', help='use the revised input and connector')
     args = options.parse_args()
+    destination = ROOT/'PA300-explorer.html'
+    if args.dfm4:
+        PROJECTS[0] = ('pa300-dfm4', 'PA300')
+        destination = ROOT.parent/'pa300-dfm4'/'PA300-DFM4.html'
     with TemporaryDirectory() as directory:
         data = [extract(name, stem, Path(directory)/stem) for name,stem in PROJECTS]
     if args.check:
-        source = (ROOT/'PA300-explorer.html').read_text(encoding='utf8')
+        source = destination.read_text(encoding='utf8')
         saved = json.loads(source.split('const boards = ',1)[1].split(';\n',1)[0])
         if len(saved)!=len(data):
             raise ValueError('Missing project')
@@ -211,4 +218,6 @@ if __name__ == '__main__':
         raise SystemExit(0)
     tpl = (ROOT/'viewer.template.html').read_text(encoding='utf8')
     payload = json.dumps(data,ensure_ascii=True,separators=(',',':')).replace('<',r'\u003c')
-    (ROOT/'PA300-explorer.html').write_text(tpl.replace('/*DATA*/null',payload),encoding='utf8',newline='\n')
+    if args.dfm4:
+        tpl = tpl.replace('C3 DFM3B','C3 DFM4')
+    destination.write_text(tpl.replace('/*DATA*/null',payload),encoding='utf8',newline='\n')

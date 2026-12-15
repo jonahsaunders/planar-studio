@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 
-const file = new URL('./PA300-explorer.html', import.meta.url);
-const template = await readFile(new URL('./viewer.template.html', import.meta.url), 'utf8');
+const dfm4 = process.argv.includes('--dfm4');
+const file = new URL(dfm4 ? '../pa300-dfm4/PA300-DFM4.html' : './PA300-explorer.html', import.meta.url);
+let template = await readFile(new URL('./viewer.template.html', import.meta.url), 'utf8');
+if (dfm4) template = template.replaceAll('C3 DFM3B','C3 DFM4');
 const html = await readFile(file,'utf8');
 const payload = html.match(/const boards = (\[.*\]);/)[1];
 assert.equal(html, template.replace('/*DATA*/null', () => payload));
@@ -76,6 +78,17 @@ try {
   await element('find').fill('R31');
   await element('find').press('Enter');
   assert.equal(await page.locator('.badge').innerText(),'DO NOT FIT');
+  if (dfm4) {
+    await element('find').fill('J4');
+    await element('find').press('Enter');
+    await page.locator('.pin[data-net="EXT_EN"]').click();
+    await page.locator('#netbox [data-part="U8"]').click();
+    await assertPart('U8');
+    await page.locator('.pin[data-net="PERMIT"]').click();
+    await page.locator('#netbox [data-part="U3"]').click();
+    await assertPart('U3');
+    assert.equal(boards[0].parts.J3.pads.length,11);
+  }
   await element('guard').click();
   await page.locator('#value',{hasText:'TLV3201'}).waitFor();
   await assertPart('U1');
@@ -92,7 +105,7 @@ try {
   await page.locator('.pin[data-net="READY"]').first().click();
   await shot('phone');
   assert.deepEqual(errors,[]);
-  console.log('Verified both standalone SVG pairs, 214 locations, schematic and PCB clicks, pin navigation, open links and phone view.');
+  console.log('Verified both standalone SVG pairs, all component locations, schematic and PCB clicks, pin navigation, open links and phone view.');
 } finally {
   await browser.close();
 }

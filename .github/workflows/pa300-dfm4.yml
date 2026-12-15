@@ -1,0 +1,86 @@
+name: PA300 DFM4 design checks
+
+on:
+  push:
+    branches: [experimental]
+    paths:
+      - 'examples/pa300-dfm4/**'
+      - 'examples/pa300-review/**'
+      - 'examples/pa300-c3-dfm3/**'
+      - 'examples/pa300-guard/**'
+      - '.github/workflows/pa300-dfm4.yml'
+  pull_request:
+    paths:
+      - 'examples/pa300-dfm4/**'
+      - 'examples/pa300-review/**'
+      - 'examples/pa300-c3-dfm3/**'
+      - 'examples/pa300-guard/**'
+      - '.github/workflows/pa300-dfm4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: bash scripts/ci_browser.sh
+      - run: node examples/pa300-review/test.mjs --dfm4
+
+  engineering:
+    runs-on: ubuntu-24.04
+    container: debian:forky-slim
+    timeout-minutes: 25
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      OPENBLAS_NUM_THREADS: '1'
+      KICAD10_3DMODEL_DIR: /usr/share/kicad/3dmodels
+      KICAD10_FOOTPRINT_DIR: /usr/share/kicad/footprints
+      NGSPICE_LIB: libngspice.so.0
+    defaults:
+      run:
+        working-directory: examples/pa300-dfm4
+    steps:
+      - name: Install tools
+        working-directory: .
+        run: |
+          apt-get -o Acquire::Retries=3 update
+          apt-get -o Acquire::Retries=3 install --yes --no-install-recommends ca-certificates git kicad kicad-footprints kicad-packages3d python3-numpy python3-scipy libngspice0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refill copper and check drill, stencil, schematic, placement and body clearances
+        run: |
+          python3 scripts/check.py
+          python3 ../pa300-review/build.py --dfm4 --check
+      - name: Check the local receiver and cable loss
+        run: |
+          python3 scripts/receiver.py
+          python3 scripts/cable_response.py
+      - name: Reproduce the reduced-power study and its failure controls
+        run: |
+          python3 scripts/limiter.py
+          python3 scripts/spice.py
+          python3 scripts/results.py
+      - name: Collect engineering records and shared CAD dependencies
+        run: |
+          mkdir -p ../../review/pa300-dfm4 ../../review/pa300-c3-dfm3/hardware
+          cp -r hardware evidence *.md PA300-DFM4.html ../../review/pa300-dfm4/
+          cp -r ../pa300-c3-dfm3/hardware/*.pretty ../pa300-c3-dfm3/hardware/*.kicad_sym ../pa300-c3-dfm3/hardware/models ../../review/pa300-c3-dfm3/hardware/
+          cd ../../review
+          printf 'ENGINEERING HOLD. No fabrication, assembly, programming or energization.\nCommit %s\n' "$GITHUB_SHA" > HOLD.txt
+          find pa300-dfm4 pa300-c3-dfm3 -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: PA300-DFM4-engineering-HOLD
+          path: review/
+          retention-days: 14
