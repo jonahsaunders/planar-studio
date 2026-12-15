@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PA300 · Circuit explorer</title>
+<style>
+:root{--ink:#153044;--dim:#4b6476;--rule:#cedadf;--sea:#006f69;--paper:#f5f4ef;--dark:#102237;font:14px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;background:#eaf0f2}
+header,.row,.bar,.stats,.nav{display:flex;align-items:center;gap:10px}
+header{background:var(--dark);color:white;padding:0 20px;min-height:64px;gap:24px}
+.logo{width:34px;height:34px;color:#61d9c3}
+h1,h2,h3,p{margin:0}
+h1{font-size:18px;letter-spacing:-.35px;font-weight:640}
+h2{font-size:14px;font-weight:650}
+h3,.small{font-size:11px;color:var(--dim);letter-spacing:1.1px;text-transform:uppercase;font-weight:680}
+.dim{font-size:12px;color:var(--dim)}
+button,input,select{color:inherit;font:inherit;border:1px solid var(--rule);background:white;border-radius:6px;padding:6px 10px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #efac3d}
+button:hover{background:#e5f3f2;color:#004d48}
+.nav{gap:3px;background:#243951;border-radius:8px;padding:4px}
+.nav button{border:0;color:#d2dfea;background:transparent;font-size:13px;font-weight:600}
+.nav button[aria-pressed=true]{background:#fff;color:#133547}
+.nav button:hover{background:#36546c;color:white}
+.hold{margin-left:auto;color:#ffda9d;font-weight:600;font-size:12px}
+.hold b{display:inline-block;width:7px;height:7px;background:#ffb549;border-radius:50%;margin-right:6px}
+main{display:grid;grid-template-columns:224px minmax(0,1fr) 270px;gap:12px;padding:12px;height:calc(100dvh - 64px);min-height:605px;max-width:2200px;margin:auto}
+aside,.canvas{background:white;border:1px solid var(--rule);border-radius:10px;overflow:hidden;min-width:0}
+aside{display:flex;flex-direction:column}
+#entry{padding:15px 13px 9px}
+input{width:100%;cursor:text;padding:9px 10px;font-size:13px;background:#fafcfd}
+#groups,#details{overflow:auto;scrollbar-width:thin}
+#groups{padding:3px 8px 12px}
+#groups h3{padding:7px 7px}
+.option{display:flex;align-items:center;text-align:left;width:100%;gap:9px;border:0;padding:8px 7px;font-size:13px;margin:1px 0}
+.option .n{font:600 12px ui-monospace,Consolas,monospace;color:var(--dim);min-width:21px}
+.option.sel,.pin.sel,.chip.sel{background:#d8eeeb;color:#075e5a}
+.option.sel .n{color:#076d68}
+.option span:last-child{overflow-wrap:anywhere}
+.below{margin-top:auto;border-top:1px solid var(--rule);padding:13px 14px}
+#help{font-size:12px;color:var(--dim)}
+.center{display:grid;grid-template-rows:minmax(300px,1fr) minmax(172px,30%);gap:12px;min-width:0;min-height:0}
+.canvas{display:flex;flex-direction:column}
+.bar{border-bottom:1px solid var(--rule);padding:8px 12px;min-height:46px}
+.bar h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .row{margin-left:auto;gap:5px}
+.bar button{font:600 12px "Segoe UI",system-ui;min-width:28px;height:28px;padding:3px 8px;white-space:nowrap}
+.bar .zoom{font-size:17px;font-weight:450;line-height:17px;padding:0 7px}
+.view{width:100%;flex:1;min-height:0;background:var(--paper);touch-action:none;cursor:grab;user-select:none}
+.view:active{cursor:grabbing}
+#pcb{background:#112338}
+#identity{padding:15px;border-bottom:1px solid var(--rule)}
+#identity h2{font-size:25px;letter-spacing:-.6px;line-height:1.2;margin:4px 0}
+#value{font:13px/1.55 Consolas,monospace;word-break:break-all}
+.stats{margin-top:12px;gap:7px;flex-wrap:wrap}
+.stats span,.badge{font:600 12px Consolas,monospace;background:#eff3f6;padding:4px 6px;border-radius:4px;white-space:nowrap}
+.badge{background:#fee6de;color:#942e17;font-size:11px;vertical-align:middle}
+#details{padding:12px 13px;flex:1}
+#details h3{margin:2px 0 8px}
+.pin{display:grid;width:100%;grid-template-columns:22px 1fr 1.1fr;gap:5px;text-align:left;align-items:center;border:0;border-bottom:1px solid #edf1f3;border-radius:0;padding:7px 3px;font-size:12px}
+.pin span{overflow-wrap:anywhere}
+.pin strong{font-weight:650;text-align:right;color:var(--sea)}
+.pin:disabled{color:#748795;background:#fafafa;cursor:default}
+.pin:disabled strong{color:#748795;font-weight:400}
+.pin i{font:12px Consolas,monospace;color:#586c7d}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.chip{padding:4px 7px;font:600 12px Consolas,monospace}
+.netbox{padding:11px 14px 6px;border-bottom:1px solid var(--rule);background:#f5fbfa}
+.netbox[hidden]{display:none}
+.netbox .chips{max-height:95px;overflow:auto}
+.netbox b{flex:1;font-size:13px;color:var(--sea);overflow-wrap:anywhere}
+.netbox .row button{font-size:11px;padding:3px 7px}
+#links{display:block;margin-top:6px}
+#links button{font-size:12px;padding:5px 7px}
+#mob{display:none}
+@media(max-width:1120px){main{grid-template-columns:192px minmax(0,1fr) 230px;gap:8px;padding:8px}.hold{max-width:175px}header{gap:15px;padding:0 13px}.center{gap:8px}.bar{padding:7px}.option{font-size:12px}}
+@media(max-width:885px){main{grid-template-columns:minmax(0,1fr) 225px;height:auto;min-height:0}.center{height:calc(100dvh - 148px);min-height:550px}.rail{grid-column:1/-1;display:block;overflow:visible;position:relative}#entry{display:flex;gap:9px;padding:8px}#mob{display:block;width:50%;font-size:12px}#entry input{width:50%}#groups:empty,.rail .below{display:none}#groups{position:absolute;left:8px;top:48px;width:60%;max-height:48vh;background:white;z-index:5;box-shadow:0 10px 22px #1022372b}#details{max-height:49vh}header{flex-wrap:wrap;gap:8px;padding:10px}h1{font-size:16px}.hold{max-width:100%;font-size:11px}.logo{width:24px;height:24px}}
+@media(max-width:640px){main{display:block}.center{margin:8px 0;min-height:495px;height:68dvh;grid-template-rows:1fr 165px}#groups{width:90%}.bar h2{font-size:12px}.bar{gap:4px}.bar .row{gap:3px}.bar button{font-size:11px;padding:2px 6px}header .row{width:100%;justify-content:center}.nav{margin:auto}.hold{margin:auto}.nav button{font-size:12px}#details{overflow:visible;max-height:none}.pin{font-size:13px}.nav button{padding:6px 10px}}
+</style>
+</head>
+<body>
+<header>
+<div class="row"><svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M2 24h4V8h20v16H11V13h10v6h-5"/><circle cx="16" cy="19" r="1.4"/></svg><h1>PA300 · Circuit explorer</h1></div>
+<div class="nav" aria-label="Board"><button id="main">Power board</button><button id="guard">Guard G1</button></div>
+<div class="hold"><b></b>Engineering hold · Do not build or power</div>
+</header>
+<main>
+<aside class="rail">
+<div id="entry"><input type="search" id="find" placeholder="Find a part or net" aria-label="Find a component, value or net" autocomplete="off" spellcheck="false"><select id="mob" aria-label="Schematic section"></select></div>
+<div id="groups"></div>
+<div class="below"><p id="help">Select a symbol or board location. Choose a pin to trace its net. Drag to pan and scroll to zoom.</p><div id="links"></div></div>
+</aside>
+<section class="center">
+<div class="canvas"><div class="bar"><h2 id="section">Schematic</h2><div class="row"><button id="sheet">Full sheet</button><button data-home="0">Section</button><button class="zoom" data-scale="0,-" aria-label="Zoom schematic out">−</button><button class="zoom" data-scale="0,+" aria-label="Zoom schematic in">+</button></div></div>
+<svg class="view" id="sch" aria-label="Circuit schematic"><image/><g/></svg></div>
+<div class="canvas"><div class="bar"><h2>PCB · Top view</h2><span class="dim" id="dims"></span><div class="row"><button data-home="1">Fit board</button><button id="locate">Locate</button><button class="zoom" data-scale="1,-" aria-label="Zoom board out">−</button><button class="zoom" data-scale="1,+" aria-label="Zoom board in">+</button></div></div>
+<svg class="view" id="pcb" aria-label="Board legend and pad openings"><image/><g/></svg></div>
+</section>
+<aside id="inspector">
+<div id="identity" aria-live="polite"><h3 id="partLabel">Component</h3><h2 id="ref">Loading…</h2><div id="value"></div><div id="stats" class="stats"></div></div>
+<div class="netbox" id="netbox" hidden></div><div id="details"></div>
+<div class="below dim">X and Y mark the footprint origin in mm from the board’s top left. Y increases downward. Highlighted pads share a net.</div>
+</aside>
+</main>
+<script>
+'use strict';
+const boards = /*DATA*/null;
+const $=id=>document.getElementById(id);
+const views=[$('sch'),$('pcb')], ns='http://www.w3.org/2000/svg';
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const natural=(a,b)=>a.localeCompare(b,'en',{numeric:true});
+const mobile=matchMedia('(max-width:885px)');
+const num=n=>String(n).padStart(2,'0');
+const nc=n=>n.startsWith('unconnected-');
+const groups=[['Q1','Q3','C35','U7','U3','J4','H1','J3','U4','L2'],['U1','U5','U6','U7','U9','U12']];
+let idx, data, ref, section, net, boxes=[], cycles=0;
+const refs=()=>Object.keys(data.parts).sort(natural);
+const active=()=>data.parts[ref];
+const current=()=>data.sections[section-1];
+const chips=(list,prefix='')=>'<div class="chips">'+list.map(t=>'<button class="chip '+(t.split('.')[0]===ref?'sel':'')+'" data-part="'+esc(t.split('.')[0])+'">'+esc(prefix+t)+'</button>').join('')+'</div>';
+function toggleGroup(){
+  const q=$('find').value.trim().toLowerCase();
+  if(!q){
+    $('groups').innerHTML=mobile.matches?'':'<h3>Sections</h3>'+data.sections.map(([n,title])=>'<button class="option '+(n===section?'sel':'')+'" data-section="'+n+'"><span class="n">'+num(n)+'</span><span>'+esc(title)+'</span></button>').join('');
+  }else{
+    const parts=refs().filter(k=>k.toLowerCase().includes(q)||data.parts[k].val.toLowerCase().includes(q));
+    parts.sort((a,b)=>Number(b.toLowerCase()===q)-Number(a.toLowerCase()===q));
+    const nets=Object.keys(data.wires).filter(k=>k.toLowerCase().includes(q)).sort(natural);
+    $('groups').innerHTML=(parts.length?'<h3>Parts · '+parts.length+'</h3>':'')+parts.map(k=>'<button class="option" data-part="'+k+'"><span class="n">'+k+'</span><span>'+esc(data.parts[k].val)+'</span></button>').join('')+(nets.length?'<h3>Nets · '+nets.length+'</h3>':'')+nets.map(n=>'<button class="option" data-net="'+esc(n)+'">'+esc(n)+'</button>').join('')+(!parts.length&&!nets.length?'<p class="dim">No matching parts or nets</p>':'');
+  }
+}
+function update(){
+  $('section').textContent=section?num(section)+'  '+current()[1]:'Full schematic';
+  $('mob').value=section;
+  toggleGroup();
+  const p=active();
+  $('partLabel').textContent=(idx?'Guard G1':'C3 DFM3B')+'   /   '+(section?'Section '+num(section):'All sections');
+  $('ref').innerHTML=p?ref+(p.dnp?' <span class="badge">DO NOT FIT</span>':''):(idx?'Guard G1':'PA300');
+  $('value').textContent=p?p.val:refs().length+' parts and lands';
+  $('stats').innerHTML=p?['X '+p.pos[0].toFixed(3),'Y '+p.pos[1].toFixed(3),p.angle+'°'].map(s=>'<span>'+s+'</span>').join(''):'';
+  $('netbox').hidden=!net;
+  if(net){
+    const ends=[];
+    for(const k of refs())for(const [n,[,sig]] of Object.entries(data.parts[k].pins))if(sig===net)ends.push(k+'.'+n);
+    $('netbox').innerHTML='<div class="row"><b>'+esc(net)+' · '+ends.length+' pins</b><button id="clear">Clear</button></div>'+chips(ends);
+  }
+  const visible=refs().filter(k=>!section||data.parts[k].section===section);
+  $('details').innerHTML=(p?'<h3>Pin &nbsp; / &nbsp; Signal &nbsp; / &nbsp; Net</h3>'+Object.entries(p.pins).map(([n,[name,s]])=>{
+    const text=name.replace(/[~{}]/g,'').replaceAll('_CC','CC');
+    return '<button class="pin '+(s===net?'sel':'')+'" '+(nc(s)?'disabled':'data-net="'+esc(s)+'"')+'><i>'+n+'</i><span>'+esc(text===n||!text?'—':text)+'</span><strong>'+esc(nc(s)?'NC':s)+'</strong></button>'
+  }).join(''):'')+'<h3 style="margin-top:15px">'+(section?'In this section':'All parts')+'</h3>'+chips(visible);
+  $('links').innerHTML='<button data-part="'+(idx?'U7':'U4')+'">'+(idx?'Isolator U7':'Controller U4')+'</button> <button data-part="'+(idx?'J8':'J5')+'">'+(idx?'Permit J8':'Output J5')+'</button>';
+  paint();
+}
+function setView(i,x,y,w,h){
+  const el=views[i],ratio=Math.max(.1,el.clientWidth/el.clientHeight),cx=x+w/2,cy=y+h/2;
+  const [W,H]=(i?data.board:data.drawing)[0];
+  w=Math.max(9,Math.min(Math.max(w,h*ratio),Math.max(W,H*ratio)*1.1));h=w/ratio;
+  x=w>=W?(W-w)/2:Math.max(-w*.08,Math.min(cx-w/2,W-w*.92));
+  y=h>=H?(H-h)/2:Math.max(-h*.08,Math.min(cy-h/2,H-h*.92));
+  boxes[i]=[x,y,w,h];
+  el.setAttribute('viewBox',boxes[i].join(' '));
+}
+function fit(i){
+  const [W,H]=(i?data.board:data.drawing)[0];
+  const [x,y,w,h]=i||!section?[0,0,W,H]:current()[2];
+  const a=i ? .035 : .027;
+  setView(i,x-w*a,y-h*a,w*(1+2*a),h*(1+2*a));
+}
+function locate(){
+  const p=active();if(!p){fit(1);return}
+  const [x,y]=p.pos, ratio=views[1].clientWidth/views[1].clientHeight;
+  const width=Math.max(34,...p.pads.map(([,a,b])=>Math.max(Math.abs(a-x),Math.abs(b-y)*ratio)*2.75));
+  setView(1,x-width/2,y-width/ratio/2,width,width/ratio);
+}
+function zoom(i,f,at){
+  const [x,y,w,h]=boxes[i], [cx,cy]=at||[x+w/2,y+h/2];
+  setView(i,cx+(x-cx)*f,cy+(y-cy)*f,w*f,h*f);paint();
+}
+function paint(){
+  for(const i of [0,1]){
+    const g=views[i].querySelector('g');g.replaceChildren();
+    const unit=boxes[i][2]/views[i].clientWidth;
+    function draw(tag,props){
+      const e=document.createElementNS(ns,tag);
+      for(const k in props)e.setAttribute(k,props[k]);
+      g.append(e);
+    }
+    if(net&&!i)for(const [x1,y1,x2,y2] of data.wires[net]||[])draw('line',{x1,y1,x2,y2,stroke:'#e36200','stroke-width':Math.max(.4,unit*3),'stroke-opacity':.88,'stroke-linecap':'round'});
+    for(const [k,p] of Object.entries(data.parts)){
+      if(!i&&ref===k){
+        const xs=[p.x,...Object.values(p.pins).map(a=>a[2])],ys=[p.y,...Object.values(p.pins).map(a=>a[3])];
+        const x=Math.min(...xs)-2.1,y=Math.min(...ys)-2.1;
+        draw('rect',{x,y,width:Math.max(...xs)-x+2.1,height:Math.max(...ys)-y+2.1,rx:1.5,fill:'#f7ac23','fill-opacity':.16,stroke:'#d05a0b','stroke-width':Math.max(unit*1.8,.23)});
+      }
+      if(i&&k===ref){
+        const [cx,cy]=p.pos;
+        draw('circle',{cx,cy,r:unit*10,fill:'#ffb22d','fill-opacity':.15,stroke:'#ffc75d','stroke-width':unit*2});
+        draw('circle',{cx,cy,r:unit*2.4,fill:'#ffe790'});
+      }
+      if(net){
+        const positions=i?p.pads.map(([a,x,y])=>[p.pins[a][1],x,y]):Object.values(p.pins).map(([,n,x,y])=>[n,x,y]);
+        for(const [n,cx,cy] of positions)if(n===net)draw('circle',{cx,cy,r:i?Math.max(unit*3.7,.24):Math.max(unit*3,.52),fill:i?'#55ead3':'#b03600',stroke:i?'#052b3a':'#fff','stroke-width':unit*.8});
+      }
+    }
+    if(i&&active()){
+      const [x,y]=active().pos,[bx,by,bw,bh]=boxes[i];
+      const x1=x+(x>bx+bw*.76?-58:15)*unit,y1=y+(y<by+26*unit?9:-24)*unit;
+      draw('rect',{x:x1,y:y1,width:42*unit,height:19*unit,rx:4*unit,fill:'#ffd077'});
+      draw('text',{x:x1+unit*21,y:y1+unit*13,'font-size':12*unit,'font-weight':700,'text-anchor':'middle',fill:'#142639'});
+      g.lastChild.textContent=ref;
+    }
+  }
+}
+function choose(k,keep=false,origin=-1){
+  const last=section,was=ref;
+  if(!keep)net=null;
+  ref=k;section=data.parts[k].section;
+  $('find').value='';
+  if(origin!==0||last!==section)fit(0);
+  if(origin!==1&&was!==k)fit(1);
+  update();$('details').scrollTop=0;
+}
+function jump(n){
+  net=null;
+  if(n===0){section=0;ref='';$('find').value='';fit(0);fit(1);update();return}
+  choose(groups[idx][n-1]);
+}
+function trace(n){
+  $('find').value='';
+  if(n===net){net=null;update();return}
+  if(!active()||!Object.values(active().pins).some(a=>a[1]===n)){
+    const k=refs().find(k=>Object.values(data.parts[k].pins).some(a=>a[1]===n));
+    if(k)choose(k);
+  }
+  net=n;update();
+}
+function pick(i,x,y){
+  let best=Infinity,key='',signal='';
+  for(const [k,p] of Object.entries(data.parts)){
+    const pts=i?[p.pos,...p.pads.map(a=>a.slice(1))]:[[p.x,p.y],p.tag,...Object.values(p.pins).map(a=>a.slice(2))];
+    for(const [u,v] of pts){
+      const dist=Math.hypot(u-x,v-y);
+      if(dist<best){best=dist;key=k}
+    }
+    if(!i&&pts.length>6){
+      const xs=pts.slice(2).map(a=>a[0]),ys=pts.slice(2).map(a=>a[1]);
+      if(x>Math.min(...xs)+3&&x<Math.max(...xs)-3&&y>Math.min(...ys)&&y<Math.max(...ys)){best=0;key=k}
+    }
+  }
+  const radius=Math.max(i?1.5:3.2,boxes[i][2]/views[i].clientWidth*9);
+  if(!i&&best>2.5){
+    let d=Math.max(.58,boxes[0][2]/views[0].clientWidth*4);
+    for(const [n,wires] of Object.entries(data.wires))for(const [x1,y1,x2,y2] of wires){
+      const dist=Math.hypot(Math.max(Math.min(x1,x2)-x,x-Math.max(x1,x2),0),Math.max(Math.min(y1,y2)-y,y-Math.max(y1,y2),0));
+      if(dist<d){d=dist;signal=n}
+    }
+    if(signal)return trace(signal);
+  }
+  if(best<radius)return choose(key,false,i);
+  if(!i&&!section){
+    const s=data.sections.find(([,t,[l,u,w,h]])=>x>=l&&x<=l+w&&y>=u&&y<=u+h);
+    if(s)jump(s[0]);
+  }
+}
+views.forEach((el,i)=>{
+  const pos=e=>{const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(el.getScreenCTM().inverse());return [point.x,point.y]};
+  let drag=null;
+  el.onpointerdown=e=>{if(e.button!==0||drag||!boxes[i])return;el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,...boxes[i],e.pointerId]};
+  el.onpointermove=e=>{
+    if(!drag||drag[6]!==e.pointerId)return;
+    const [a,b,x,y,w,h]=drag;
+    if(Math.hypot(e.clientX-a,e.clientY-b)>3)setView(i,x+(a-e.clientX)*w/el.clientWidth,y+(b-e.clientY)*h/el.clientHeight,w,h);
+  };
+  el.onpointerup=e=>{if(!drag||drag[6]!==e.pointerId)return;
+    if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<=3)pick(i,...pos(e));drag=null;paint()};
+  el.onpointercancel=()=>drag=null;
+  el.addEventListener('wheel',e=>{e.preventDefault();if(boxes[i])zoom(i,e.deltaY>0?1.2:1/1.2,pos(e))},{passive:false});
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!data)return;
+  const d=b.dataset;
+  if(d.part)choose(d.part,!!b.closest('#netbox'));
+  if(d.net)trace(d.net);
+  if(d.section)jump(+d.section);
+  if(d.home){fit(+d.home);paint()}
+  if(d.scale)zoom(+d.scale[0],d.scale.endsWith('+')?.72:1/.72);
+  if(b.id==='sheet'){jump(0)};
+  if(b.id==='locate'){locate();paint()}
+  if(b.id==='clear'){net=null;update()}
+  if(['main','guard'].includes(b.id))load(b.id==='guard'?1:0);
+});
+$('find').oninput=toggleGroup;
+$('find').onkeydown=e=>{if(e.key==='Enter')$('groups').querySelector('button')?.click()};
+$('mob').onchange=e=>jump(+e.target.value);
+document.onkeydown=e=>{if(e.key==='Escape'){$('find').value='';net=null;update()}if(e.key==='/'&&document.activeElement!==$('find')){e.preventDefault();$('find').focus()}};
+window.onresize=()=>{if(data&&boxes.length){fit(0);fit(1);update()}};
+async function svgURL(pair){
+  if(pair.url)return pair.url;
+  const bytes=Uint8Array.from(atob(pair[1]),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  pair.url=URL.createObjectURL(new Blob([await new Response(stream).arrayBuffer()],{type:'image/svg+xml'}));
+  return pair.url;
+}
+async function load(which){
+  const token=++cycles,d=boards[which];
+  const sources=await Promise.all([svgURL(d.drawing),svgURL(d.board)]);
+  if(token!==cycles)return;
+  data=d;idx=which;net=null;ref='';
+  for(const i of [0,1]){
+    $(i?'guard':'main').setAttribute('aria-pressed',idx===i);
+    const img=views[i].querySelector('image'),[w,h]=(i?data.board:data.drawing)[0];
+    img.setAttribute('width',w);img.setAttribute('height',h);img.setAttribute('href',sources[i]);
+  }
+  $('dims').textContent=data.board[0].map(Math.round).join(' × ')+' mm';
+  $('mob').innerHTML='<option value="0">Full sheet</option>'+data.sections.map(([n,t])=>'<option value="'+n+'">'+num(n)+' '+esc(t)+'</option>').join('');
+  jump(which?1:3);
+  trace(which?'SENSE_A':'OUT_P');
+}
+load(0).catch(()=>{$('ref').textContent='Open in a current browser with SVG and gzip support.'});
+</script>
+</body>
+</html>
