@@ -1,6 +1,7 @@
 """Build an offline PA300 schematic and board cross-reference. KiCad 10.
 The schematic, KiCad XML and physical board must agree before export.
 """
+import argparse
 import base64
 from collections import defaultdict
 import gzip
@@ -182,12 +183,32 @@ def extract(folder, stem, temp):
         raise ValueError('Unexpected project inventory')
     print(stem,len(parts),'parts,',len(nets),'pins,',sum(map(len,wires.values())),'wire segments')
     return dict(parts=parts, sections=sections, wires=wires, drawing=plot(temp/(stem+'.svg')),
-                board=plot(temp/'board.svg'), sha=hashlib.sha256(sch.read_bytes()).hexdigest())
+                board=plot(temp/'board.svg'), sha=hashlib.sha256(sch.read_bytes().replace(b'\r\n',b'\n')).hexdigest())
 
 
 if __name__ == '__main__':
+    options = argparse.ArgumentParser(description=__doc__)
+    options.add_argument('--check', action='store_true', help='verify the saved interactive maps without writing')
+    args = options.parse_args()
     with TemporaryDirectory() as directory:
         data = [extract(name, stem, Path(directory)/stem) for name,stem in PROJECTS]
+    if args.check:
+        source = (ROOT/'PA300-explorer.html').read_text(encoding='utf8')
+        saved = json.loads(source.split('const boards = ',1)[1].split(';\n',1)[0])
+        if len(saved)!=len(data):
+            raise ValueError('Missing project')
+        for i,(existing,fresh) in enumerate(zip(saved,data)):
+            fresh = json.loads(json.dumps(fresh))
+            for bundle in (existing,fresh):
+                for part in bundle['parts'].values():
+                    part['pads'].sort()
+            # Exported SVG rendering differs across operating systems. Compare
+            # the actual project, all pin positions, net segments and PCB pads.
+            for field in ('sha','parts','sections','wires'):
+                if existing[field]!=fresh[field]:
+                    raise ValueError(f'Stale map {i} / {field}. Rebuild the offline viewer.')
+        print('Both interactive maps match the KiCad source.')
+        raise SystemExit(0)
     tpl = (ROOT/'viewer.template.html').read_text(encoding='utf8')
     payload = json.dumps(data,ensure_ascii=True,separators=(',',':')).replace('<',r'\u003c')
     (ROOT/'PA300-explorer.html').write_text(tpl.replace('/*DATA*/null',payload),encoding='utf8',newline='\n')

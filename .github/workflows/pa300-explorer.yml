@@ -3,9 +3,17 @@ name: PA300 offline circuit explorer
 on:
   push:
     branches: [experimental]
-    paths: ['examples/pa300-review/**', '.github/workflows/pa300-explorer.yml']
+    paths:
+      - 'examples/pa300-review/**'
+      - 'examples/pa300-c3-dfm3/hardware/**'
+      - 'examples/pa300-guard/hardware/**'
+      - '.github/workflows/pa300-explorer.yml'
   pull_request:
-    paths: ['examples/pa300-review/**', '.github/workflows/pa300-explorer.yml']
+    paths:
+      - 'examples/pa300-review/**'
+      - 'examples/pa300-c3-dfm3/hardware/**'
+      - 'examples/pa300-guard/hardware/**'
+      - '.github/workflows/pa300-explorer.yml'
   workflow_dispatch:
 
 permissions:
@@ -35,3 +43,24 @@ jobs:
             guard.png
             phone.png
           retention-days: 7
+
+  schematic:
+    runs-on: ubuntu-24.04
+    container: debian:forky-slim
+    timeout-minutes: 12
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      KICAD10_FOOTPRINT_DIR: /usr/share/kicad/footprints
+      NGSPICE_LIB: libngspice.so.0
+    steps:
+      - name: Install KiCad and simulation tools
+        run: |
+          apt-get -o Acquire::Retries=3 update
+          apt-get -o Acquire::Retries=3 install --yes --no-install-recommends ca-certificates git kicad kicad-footprints python3-numpy libngspice0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the saved component and wire maps against both PCBs
+        run: python3 examples/pa300-review/build.py --check
+      - name: Simulate the passive networks from the KiCad exports
+        run: python3 examples/pa300-review/check_networks.py
