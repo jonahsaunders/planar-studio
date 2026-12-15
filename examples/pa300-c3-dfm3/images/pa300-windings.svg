@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 704" width="1280" height="704" role="img" aria-labelledby="title desc">
+<title id="title">T1 winding stack on the PA300 PCB</title>
+<desc id="desc">Exploded view of the two primary and two secondary traces around the three core cutouts. Vertical spacing is exaggerated. Only the winding sections are shown.</desc>
+<!-- Trace points, widths and turns from examples/planar-plasma-300w/analysis/winding.json, verified against DFM3A by scripts/geometry.py. -->
+<defs>
+<radialGradient id="bg" cx=".26" cy=".35" r=".84"><stop stop-color="#213851"/><stop offset="1" stop-color="#0b1421"/></radialGradient>
+<linearGradient id="glass" x1="0" y1=".3" x2="1" y2=".5"><stop stop-color="#284762"/><stop offset=".56" stop-color="#192e46"/><stop offset="1" stop-color="#18293d"/></linearGradient>
+<linearGradient id="pri"><stop stop-color="#ff9553"/><stop offset=".55" stop-color="#ffcf8b"/><stop offset="1" stop-color="#ff994f"/></linearGradient>
+<linearGradient id="sec"><stop stop-color="#32d1c8"/><stop offset=".55" stop-color="#85f9e1"/><stop offset="1" stop-color="#36d5ca"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#94b3d8" opacity=".17"/></pattern>
+</defs>
+<rect width="1280" height="704" rx="18" fill="url(#bg)"/>
+<rect width="835" height="704" fill="url(#dots)"/>
+<g transform="translate(419 565)">
+<g transform="matrix(3.35 .37 -1.42 .98 0 0) translate(-221.5 -80)" stroke-linejoin="round" stroke-linecap="round">
+<path d="M136 20H307V140H136Z M204.7 26.5h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z M204.7 71.5h38.6l1.2 1.2v14.6l-1.2 1.2h-38.6l-1.2-1.2v-14.6z M204.7 121h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z" fill-rule="evenodd" transform="translate(2.2 5.2)" fill="#080f19" opacity=".76"/>
+<path d="M136 20H307V140H136Z M204.7 26.5h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z M204.7 71.5h38.6l1.2 1.2v14.6l-1.2 1.2h-38.6l-1.2-1.2v-14.6z M204.7 121h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z" fill="url(#glass)" fill-rule="evenodd" stroke="#6a91b3" stroke-width=".43" opacity=".9"/>
+<g fill="none" stroke-width="2.25"><polyline points="300,68 281,68 278,65 278,47.5 274,43.5 163,43.5 159,47.5 159,112.5 163,116.5 270.5,116.5 274.5,112.5 274.5,51 270.5,47 166.5,47 162.5,51 162.5,109 166.5,113 267,113 271,109 271,54.5 267,50.5 170,50.5 166,54.5 166,105.5 170,109.5 263.5,109.5 267.5,105.5 267.5,58 263.5,54 173.5,54 169.5,58 169.5,102 173.5,106 260,106 264,102 264,61.5 260,57.5 177,57.5 173,61.5 173,98.5 177,102.5 256.5,102.5 260.5,98.5 260.5,65 256.5,61 180.5,61 176.5,65 176.5,95 180.5,99 253,99 257,95 257,68.5 253,64.5 184,64.5 180,68.5 180,91.5 184,95.5 245,95.5 249,91.5 249,86" stroke="#137d80" transform="translate(.36 1)"/><polyline points="300,68 281,68 278,65 278,47.5 274,43.5 163,43.5 159,47.5 159,112.5 163,116.5 270.5,116.5 274.5,112.5 274.5,51 270.5,47 166.5,47 162.5,51 162.5,109 166.5,113 267,113 271,109 271,54.5 267,50.5 170,50.5 166,54.5 166,105.5 170,109.5 263.5,109.5 267.5,105.5 267.5,58 263.5,54 173.5,54 169.5,58 169.5,102 173.5,106 260,106 264,102 264,61.5 260,57.5 177,57.5 173,61.5 173,98.5 177,102.5 256.5,102.5 260.5,98.5 260.5,65 256.5,61 180.5,61 176.5,65 176.5,95 180.5,99 253,99 257,95 257,68.5 253,64.5 184,64.5 180,68.5 180,91.5 184,95.5 245,95.5 249,91.5 249,86" stroke="url(#sec)"/></g>
+</g>
+<path d="M338 -2h42l24 -24h45" stroke="#6aefdc" fill="none" stroke-width="1.6"/><circle cx="338" cy="-2" r="4.5" fill="#6aefdc"/>
+<g font-family="Segoe UI, DejaVu Sans, sans-serif"><text x="470" y="-19" font-size="19" letter-spacing="2.5" font-weight="600" fill="#6aefdc">B.CU   /   SECONDARY</text>
+<text x="470" y="23" font-size="32" font-weight="600" fill="#f3f7fd">7 turns</text>
+<text x="470" y="56" font-size="22" fill="#b1c7de">2.25 mm trace  ·  SEC_A</text></g>
+</g>
+<g transform="translate(419 417)">
+<g transform="matrix(3.35 .37 -1.42 .98 0 0) translate(-221.5 -80)" stroke-linejoin="round" stroke-linecap="round">
+<path d="M136 20H307V140H136Z M204.7 26.5h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z M204.7 71.5h38.6l1.2 1.2v14.6l-1.2 1.2h-38.6l-1.2-1.2v-14.6z M204.7 121h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z" fill-rule="evenodd" transform="translate(2.2 5.2)" fill="#080f19" opacity=".76"/>
+<path d="M136 20H307V140H136Z M204.7 26.5h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z M204.7 71.5h38.6l1.2 1.2v14.6l-1.2 1.2h-38.6l-1.2-1.2v-14.6z M204.7 121h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z" fill="url(#glass)" fill-rule="evenodd" stroke="#6a91b3" stroke-width=".43" opacity=".9"/>
+<g fill="none" stroke-width="2.25"><polyline points="300,92 281,92 278,95 278,112.5 274,116.5 163,116.5 159,112.5 159,47.5 163,43.5 270.5,43.5 274.5,47.5 274.5,109 270.5,113 166.5,113 162.5,109 162.5,51 166.5,47 267,47 271,51 271,105.5 267,109.5 170,109.5 166,105.5 166,54.5 170,50.5 263.5,50.5 267.5,54.5 267.5,102 263.5,106 173.5,106 169.5,102 169.5,58 173.5,54 260,54 264,58 264,98.5 260,102.5 177,102.5 173,98.5 173,61.5 177,57.5 256.5,57.5 260.5,61.5 260.5,95 256.5,99 180.5,99 176.5,95 176.5,65 180.5,61 253,61 257,65 257,91.5 253,95.5 184,95.5 180,91.5 180,68.5 184,64.5 245,64.5 249,68.5 249,74" stroke="#137d80" transform="translate(.36 1)"/><polyline points="300,92 281,92 278,95 278,112.5 274,116.5 163,116.5 159,112.5 159,47.5 163,43.5 270.5,43.5 274.5,47.5 274.5,109 270.5,113 166.5,113 162.5,109 162.5,51 166.5,47 267,47 271,51 271,105.5 267,109.5 170,109.5 166,105.5 166,54.5 170,50.5 263.5,50.5 267.5,54.5 267.5,102 263.5,106 173.5,106 169.5,102 169.5,58 173.5,54 260,54 264,58 264,98.5 260,102.5 177,102.5 173,98.5 173,61.5 177,57.5 256.5,57.5 260.5,61.5 260.5,95 256.5,99 180.5,99 176.5,95 176.5,65 180.5,61 253,61 257,65 257,91.5 253,95.5 184,95.5 180,91.5 180,68.5 184,64.5 245,64.5 249,68.5 249,74" stroke="url(#sec)"/></g>
+</g>
+<path d="M338 -2h42l24 -24h45" stroke="#6aefdc" fill="none" stroke-width="1.6"/><circle cx="338" cy="-2" r="4.5" fill="#6aefdc"/>
+<g font-family="Segoe UI, DejaVu Sans, sans-serif"><text x="470" y="-19" font-size="19" letter-spacing="2.5" font-weight="600" fill="#6aefdc">IN2.CU   /   SECONDARY</text>
+<text x="470" y="23" font-size="32" font-weight="600" fill="#f3f7fd">7 turns</text>
+<text x="470" y="56" font-size="22" fill="#b1c7de">2.25 mm trace  ·  SEC_B</text></g>
+</g>
+<g transform="translate(419 269)">
+<g transform="matrix(3.35 .37 -1.42 .98 0 0) translate(-221.5 -80)" stroke-linejoin="round" stroke-linecap="round">
+<path d="M136 20H307V140H136Z M204.7 26.5h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z M204.7 71.5h38.6l1.2 1.2v14.6l-1.2 1.2h-38.6l-1.2-1.2v-14.6z M204.7 121h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z" fill-rule="evenodd" transform="translate(2.2 5.2)" fill="#080f19" opacity=".76"/>
+<path d="M136 20H307V140H136Z M204.7 26.5h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z M204.7 71.5h38.6l1.2 1.2v14.6l-1.2 1.2h-38.6l-1.2-1.2v-14.6z M204.7 121h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z" fill="url(#glass)" fill-rule="evenodd" stroke="#6a91b3" stroke-width=".43" opacity=".9"/>
+<g fill="none" stroke-width="8"><polyline points="143,92 166,92 169,95 169,106.5 175,112.5 273,112.5 279,106.5 279,53.5 273,47.5 186.5,47.5 180.5,53.5 180.5,95 186.5,101 261.5,101 267.5,95 267.5,65 261.5,59 198,59 192,65 192,76.2" stroke="#a84e23" transform="translate(.36 1)"/><polyline points="143,92 166,92 169,95 169,106.5 175,112.5 273,112.5 279,106.5 279,53.5 273,47.5 186.5,47.5 180.5,53.5 180.5,95 186.5,101 261.5,101 267.5,95 267.5,65 261.5,59 198,59 192,65 192,76.2" stroke="url(#pri)"/></g>
+</g>
+<path d="M338 -2h42l24 -24h45" stroke="#ffb670" fill="none" stroke-width="1.6"/><circle cx="338" cy="-2" r="4.5" fill="#ffb670"/>
+<g font-family="Segoe UI, DejaVu Sans, sans-serif"><text x="470" y="-19" font-size="19" letter-spacing="2.5" font-weight="600" fill="#ffb670">IN1.CU   /   PRIMARY</text>
+<text x="470" y="23" font-size="32" font-weight="600" fill="#f3f7fd">2 turns</text>
+<text x="470" y="56" font-size="22" fill="#b1c7de">8 mm trace  ·  SW_B</text></g>
+</g>
+<g transform="translate(419 121)">
+<g transform="matrix(3.35 .37 -1.42 .98 0 0) translate(-221.5 -80)" stroke-linejoin="round" stroke-linecap="round">
+<path d="M136 20H307V140H136Z M204.7 26.5h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z M204.7 71.5h38.6l1.2 1.2v14.6l-1.2 1.2h-38.6l-1.2-1.2v-14.6z M204.7 121h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z" fill-rule="evenodd" transform="translate(2.2 5.2)" fill="#080f19" opacity=".76"/>
+<path d="M136 20H307V140H136Z M204.7 26.5h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z M204.7 71.5h38.6l1.2 1.2v14.6l-1.2 1.2h-38.6l-1.2-1.2v-14.6z M204.7 121h38.6l1.2 1.2v10.1l-1.2 1.2h-38.6l-1.2-1.2v-10.1z" fill="url(#glass)" fill-rule="evenodd" stroke="#6a91b3" stroke-width=".43" opacity=".9"/>
+<g fill="none" stroke-width="8"><polyline points="143,68 166,68 169,65 169,53.5 175,47.5 273,47.5 279,53.5 279,106.5 273,112.5 186.5,112.5 180.5,106.5 180.5,65 186.5,59 261.5,59 267.5,65 267.5,95 261.5,101 198,101 192,95 192,83.8" stroke="#a84e23" transform="translate(.36 1)"/><polyline points="143,68 166,68 169,65 169,53.5 175,47.5 273,47.5 279,53.5 279,106.5 273,112.5 186.5,112.5 180.5,106.5 180.5,65 186.5,59 261.5,59 267.5,65 267.5,95 261.5,101 198,101 192,95 192,83.8" stroke="url(#pri)"/></g>
+</g>
+<path d="M338 -2h42l24 -24h45" stroke="#ffb670" fill="none" stroke-width="1.6"/><circle cx="338" cy="-2" r="4.5" fill="#ffb670"/>
+<g font-family="Segoe UI, DejaVu Sans, sans-serif"><text x="470" y="-19" font-size="19" letter-spacing="2.5" font-weight="600" fill="#ffb670">F.CU   /   PRIMARY</text>
+<text x="470" y="23" font-size="32" font-weight="600" fill="#f3f7fd">2 turns</text>
+<text x="470" y="56" font-size="22" fill="#b1c7de">8 mm trace  ·  SW_A</text></g>
+</g>
+</svg>

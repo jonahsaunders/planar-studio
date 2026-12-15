@@ -1,24 +1,36 @@
-# Planar Studio
+<h1 align="center">Planar Studio</h1>
 
-[![KiCad installer](https://github.com/jonahsaunders/planar-studio/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/jonahsaunders/planar-studio/actions/workflows/release.yml)
-[![KiCad 9.0.1+](https://img.shields.io/badge/KiCad-9.0.1%2B-314CB0)](https://www.kicad.org/)
-[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+<p align="center">
+  Design PCB magnetics, motors, sensors and RF structures in KiCad.<br>
+  Compare designs on your layer stack, then place the copper in one undoable edit.
+</p>
 
-Design inductors, transformers, PCB motors, filters and antennas inside KiCad.
-Planar Studio also lays out wireless power links, current and position sensors,
-transmission lines and PCB heaters. Compare electrical estimates using your
-board’s layer stack, then place or replace the copper in one undoable edit.
+<p align="center">
+  <a href="https://github.com/jonahsaunders/planar-studio/actions/workflows/release.yml"><img src="https://github.com/jonahsaunders/planar-studio/actions/workflows/release.yml/badge.svg?branch=main" alt="KiCad installer build"></a>
+  <a href="https://www.kicad.org/"><img src="https://img.shields.io/badge/KiCad-9.0.1%2B-314CB0" alt="KiCad 9.0.1 or newer"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
 
-**[Download v2.0.0 for KiCad](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip)** (development preview)
-· [Install](#install) · [Offline demo](#offline-demo) · [Latest features](#latest-features)
-· [Gallery](docs/gallery.md) · [Hardware examples](#hardware-examples) · [Guides](#guides)
+<p align="center">
+  <a href="https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip"><strong>Download v2.0.0 preview</strong></a> ·
+  <a href="#install">Install</a> · <a href="#offline-demo">Offline demo</a> ·
+  <a href="#latest-features">What’s new</a> · <a href="docs/gallery.md">Gallery</a> ·
+  <a href="#hardware-examples">Hardware</a> · <a href="#guides">Guides</a>
+</p>
 
-[![Inductor, transformer, motor, filter and antenna layouts](docs/feature-overview.svg)](docs/gallery.md)
+[![KiCad rendering of the PA300 with the planar transformer in the centre of the four-layer board](examples/pa300-c3-dfm3/images/pa300-assembly.jpg)](examples/pa300-c3-dfm3/README.md)
+
+<p align="center">
+  <strong><a href="examples/pa300-c3-dfm3/README.md">PA300 · Planar plasma power supply</a></strong><br>
+  KiCad render of an unbuilt 300 W design. <strong>Engineering hold. Do not fabricate or energize.</strong><br>
+  <a href="examples/pa300-c3-dfm3/README.md#board-tour">Board tour</a> ·
+  <a href="examples/pa300-c3-dfm3/README.md#inside-the-planar-transformer">Winding layers</a> ·
+  <a href="examples/pa300-c3-dfm3/VALIDATION.md">Test results</a>
+</p>
 
 ## Latest features
 
-Version 2.0 brings the total to **ten design workspaces**. Open **More designs**
-to find the five new ones.
+Version 2.0 includes **ten design workspaces**. Open **More designs** for these five additions or [explore the original five](#explore-the-workspaces).
 
 | Workspace | What you can design and check |
 | --- | --- |
@@ -27,124 +39,6 @@ to find the five new ones.
 | **Position sensing** | Arrange four pickups for a linear or rotary encoder. Compare two differential signals as the target moves or its clearance changes. |
 | **Transmission lines** | Match trace width to a target impedance for microstrip, differential microstrip, stripline or coplanar waveguide. Check delay and phase against the selected stack. |
 | **PCB heater** | Solve for the meander length that gives a target resistance. Inspect current, power density and the effect of copper temperature at a fixed voltage. |
-
-### Try a design
-
-1. Open **Projects → Starter projects → Square impedance coupon**. Under
-   **Revisions**, name the starting design and choose **Keep revision**.
-2. Choose **Guided**, set **0.88 µH** and a **40 mm** maximum span, then
-   **Generate candidates**. Pick a point on the plot and choose **Overlay**
-   to compare the copper and electrical estimates.
-3. Choose **Apply candidate** to refine it in **Expert**. Press **D** for
-   live dimensions. Drag a handle or enter a value, then use **Revisions →
-   Compare with current** to see what changed.
-4. In **Verify → Requirements**, save your actual limits. Set process ranges
-   in **Design tools → Tolerances** and choose **Run yield study** in **Verify**.
-   Select a failed check to inspect its setting or use **Find alternative**.
-5. Save the project to keep named revisions. Export a board or review the
-   placement in KiCad. Refill zones and run KiCad DRC on the destination board.
-
-[Follow the verification walkthrough](docs/verification.md) · [Explore the desktop controls](docs/studio.md#desktop-controls)
-
-### Search, compare and recover designs
-
-- **Guided search** covers regular inductors, spiral rotary and dual-rotor
-  motors, LC and distributed filters, air-core transformers, rectangular
-  patches and NFC loops. Use **Expert** for the full range of constructions.
-  Lock dimensions in **Search settings**. **Quick** tries up to five variants.
-  **Adaptive** splits 24 or 80 trials between two workers.
-- **Candidate ranking** compares target error, footprint, electrical performance,
-  copper volume and estimated cost per board. Enter batch size and fabrication
-  rates to compare costs. A star means no other tested option improves one
-  metric without sacrificing another. Expand **Excluded options** to see
-  why candidates failed.
-- **Revisions** let you pin a design for this session or save named snapshots.
-  Compare copper at a common origin, frequency responses and, where available,
-  temperature maps on the same scale. Undo or redo edits, reapply a single
-  value from **Parameter history**, or open an autosave through
-  **Projects → Recover drafts**.
-- **Canvas controls** let you select a track, pad, via or layer and jump to its
-  parameters. Resize or collapse panels, press **Shift+F** to focus the canvas
-  and use **Ctrl+K** or **⌘K** to find a command or workspace.
-
-### Inspect and simulate the copper
-
-- Switch from **Layout** to an exploded **3D** view or slide a **Section**
-  through the board to inspect the layer stack. For inductors, wireless
-  transmitters and heaters, **Fields** shows the magnetic field above the
-  copper and **Thermal** estimates steady temperature rise from copper loss
-  and the cooling assumptions you supply.
-- In **Simulation**, compare lumped and distributed impedance for regular
-  single-layer and series spirals. Inspect current across the trace, mesh
-  refinement, via and contact losses, dielectric effects, plane capacitance
-  and coupling to a nearby shorted loop.
-- [Export solver inputs](docs/experimental.md#export-a-solver-project) or run
-  installed copies of **FastHenry** for winding impedance, **FEMM** for
-  whole-turn, single-layer circular coils and **openEMS** for edge-fed
-  rectangular patches. Monitor or cancel jobs, import results and attach
-  studies to a design. Changed inputs flag older results as stale.
-
-### Verify against process limits and measurements
-
-- Set limits for inductance, Q, self-resonance margin, span,
-  temperature rise, winding loss and yield. Rank inductors by estimated
-  yield using a 12-sample screen. Reuse the same process settings and saved
-  requirements in a larger study to identify failing limits and see which
-  inputs matter most.
-- [Tolerance studies](docs/design-tools.md#manufacturing-tolerances) use
-  repeatable samples of etch width, foil thickness, dielectric thickness and
-  permittivity. Set the correlation between etch and copper thickness,
-  inspect response percentiles and check distributed filters against an S21
-  mask. The 95% Wilson interval measures sampling uncertainty under the
-  chosen assumptions.
-- Import CSV or Touchstone sweeps, or read a paused **NanoVNA-H** over Web Serial.
-  Record the fixture and calibration plane, compensate with open and short
-  standards and compare measured resistance, reactance and phase with the model.
-  **Prototype calibration** scores the correction on withheld frequencies
-  without changing the design or pass criteria.
-- Check [published measurements and model errors](examples/validation/README.md).
-  The 21 oval and square comparisons are separate from the 16 unmeasured process
-  cases. For a worked example, the [TxB coil](examples/measured-inductor/README.md)
-  clears a 3× resonance requirement at 25 MHz in the model (3.42×) but misses it
-  on the bench (2.82×).
-
-### Review placement and prepare manufacturing files
-
-- **Fabrication profiles** capture a KiCad stack or start from editable two-,
-  four- and six-layer examples. Search the material and core library, check
-  JLCPCB or PCBWay process limits and confirm the actual stack with your supplier.
-  Design JSON (schema 2) preserves effective RF spacing and foil dimensions.
-- **Manufacturing → Board copper and placement** reads an open or imported board.
-  Inspect routed length and estimated resistance by net and layer, compare
-  locations and orientations, and select conflicts in KiCad. Route inductors
-  around existing tracks, pads, vias, drills, cutouts and supported keepouts.
-- **Review placement** shows old and proposed copper. Check layer availability,
-  net mappings, clearances, winding bypasses and changes to the board.
-  **Check KiCad rules** compares DRC findings before and after the proposed edit.
-- **Edit KiCad selection** reopens a placement from selected copper or a label.
-  **Select on board** locates it in PCB Editor. Use **Import track settings**
-  to recover a position shift or uniform inductor width change when the traces
-  match. Review missing or modified items before replacement, or open a
-  separate copy to preserve manual routing.
-- **Build package** bundles the standalone KiCad board, design and geometry
-  JSON, SVG drawing, vector PDF and review results. Export a separate four-wire
-  measurement coupon, inspect a standard Gerber layer, link a schematic symbol
-  by sheet and UUID, or move a linked project with its unchanged KiCad board.
-  Run DRC on a temporary copy and repeat it on the final board.
-
-## Explore the workspaces
-
-The five original workspaces share the new editor, revision and review tools.
-
-| Workspace | Design options |
-| --- | --- |
-| [Inductors](docs/winding-obstacles.md) | Shape single-layer and multilayer spirals, route series transitions, model coupled coils and compare impedance sweeps. |
-| [Transformers](docs/transformer-design.md) | Edit air-core pairs or ferrite winding stacks, compare loaded designs, check operating envelopes and export build packages. |
-| [PCB motors](docs/motor-families.md) | Design rotary, stepper, linear, dual-rotor and planar motors. Compare six planar constructions, route radial wave windings and study sizing, field maps, loaded moves and microstep calibration. |
-| [Filters](docs/design-tools.md#filter-tuning) | Synthesize LC, EMI and distributed networks. Select signal and reference layers, tune hairpin taps and resonators, and compare loss and mask compliance. |
-| [Antennas](docs/gallery.md#antenna-types) | Explore 29 layouts including patches, arrays, slots, dipoles, directional antennas and NFC loops. Review surface or drilled feeds and reference-plane clearance. |
-
-[Workspace screenshots](docs/workspace-tour.md) · [Motor studies](docs/design-tools.md#motor-sizing) · [Antenna families](docs/creator-families.md#antenna-families)
 
 ## Install
 
@@ -181,10 +75,140 @@ also cover the KiCad 9 and 10 installers, desktop and compact layouts, validatio
 data and an openEMS patch benchmark. To build the demo yourself, see the [offline build instructions](docs/development.md#build-the-offline-demo)
 and [optional Rust/WebAssembly acceleration](docs/studio.md#reproduce-and-extend).
 
+## Try a design
+
+1. Open **Projects → Starter projects → Square impedance coupon**. Under
+   **Revisions**, name the starting design and choose **Keep revision**.
+2. Choose **Guided**, set **0.88 µH** and a **40 mm** maximum span, then
+   **Generate candidates**. Pick a point on the plot and choose **Overlay**
+   to compare the copper and electrical estimates.
+3. Choose **Apply candidate** to refine it in **Expert**. Press **D** for
+   live dimensions. Drag a handle or enter a value, then use **Revisions →
+   Compare with current** to see what changed.
+4. In **Verify → Requirements**, save your actual limits. Set process ranges
+   in **Design tools → Tolerances** and choose **Run yield study** in **Verify**.
+   Select a failed check to inspect its setting or use **Find alternative**.
+5. Save the project to keep named revisions. Export a board or review the
+   placement in KiCad. Refill zones and run KiCad DRC on the destination board.
+
+[Follow the verification walkthrough](docs/verification.md) · [Explore the desktop controls](docs/studio.md#desktop-controls)
+
+<a name="search-compare-and-recover-designs"></a>
+<details>
+<summary><strong>Search, compare and recover designs</strong></summary>
+
+- **Guided search** covers regular inductors, spiral rotary and dual-rotor
+  motors, LC and distributed filters, air-core transformers, rectangular
+  patches and NFC loops. Use **Expert** for the full range of constructions.
+  Lock dimensions in **Search settings**. **Quick** tries up to five variants.
+  **Adaptive** splits 24 or 80 trials between two workers.
+- **Candidate ranking** compares target error, footprint, electrical performance,
+  copper volume and estimated cost per board. Enter batch size and fabrication
+  rates to compare costs. A star means no other tested option improves one
+  metric without sacrificing another. Expand **Excluded options** to see
+  why candidates failed.
+- **Revisions** let you pin a design for this session or save named snapshots.
+  Compare copper at a common origin, frequency responses and, where available,
+  temperature maps on the same scale. Undo or redo edits, reapply a single
+  value from **Parameter history**, or open an autosave through
+  **Projects → Recover drafts**.
+- **Canvas controls** let you select a track, pad, via or layer and jump to its
+  parameters. Resize or collapse panels, press **Shift+F** to focus the canvas
+  and use **Ctrl+K** or **⌘K** to find a command or workspace.
+
+</details>
+
+<a name="inspect-and-simulate-the-copper"></a>
+<details>
+<summary><strong>Inspect and simulate the copper</strong></summary>
+
+- Switch from **Layout** to an exploded **3D** view or slide a **Section**
+  through the board to inspect the layer stack. For inductors, wireless
+  transmitters and heaters, **Fields** shows the magnetic field above the
+  copper and **Thermal** estimates steady temperature rise from copper loss
+  and the cooling assumptions you supply.
+- In **Simulation**, compare lumped and distributed impedance for regular
+  single-layer and series spirals. Inspect current across the trace, mesh
+  refinement, via and contact losses, dielectric effects, plane capacitance
+  and coupling to a nearby shorted loop.
+- [Export solver inputs](docs/experimental.md#export-a-solver-project) or run
+  installed copies of **FastHenry** for winding impedance, **FEMM** for
+  whole-turn, single-layer circular coils and **openEMS** for edge-fed
+  rectangular patches. Monitor or cancel jobs, import results and attach
+  studies to a design. Changed inputs flag older results as stale.
+
+</details>
+
+<a name="verify-against-process-limits-and-measurements"></a>
+<details>
+<summary><strong>Verify against process limits and measurements</strong></summary>
+
+- Set limits for inductance, Q, self-resonance margin, span,
+  temperature rise, winding loss and yield. Rank inductors by estimated
+  yield using a 12-sample screen. Reuse the same process settings and saved
+  requirements in a larger study to identify failing limits and see which
+  inputs matter most.
+- [Tolerance studies](docs/design-tools.md#manufacturing-tolerances) use
+  repeatable samples of etch width, foil thickness, dielectric thickness and
+  permittivity. Set the correlation between etch and copper thickness,
+  inspect response percentiles and check distributed filters against an S21
+  mask. The 95% Wilson interval measures sampling uncertainty under the
+  chosen assumptions.
+- Import CSV or Touchstone sweeps, or read a paused **NanoVNA-H** over Web Serial.
+  Record the fixture and calibration plane, compensate with open and short
+  standards and compare measured resistance, reactance and phase with the model.
+  **Prototype calibration** scores the correction on withheld frequencies
+  without changing the design or pass criteria.
+- Check [published measurements and model errors](examples/validation/README.md).
+  The 21 oval and square comparisons are separate from the 16 unmeasured process
+  cases. For a worked example, the [TxB coil](examples/measured-inductor/README.md)
+  clears a 3× resonance requirement at 25 MHz in the model (3.42×) but misses it
+  on the bench (2.82×).
+
+</details>
+
+<a name="review-placement-and-prepare-manufacturing-files"></a>
+<details>
+<summary><strong>Review placement and prepare manufacturing files</strong></summary>
+
+- **Fabrication profiles** capture a KiCad stack or start from editable two-,
+  four- and six-layer examples. Search the material and core library, check
+  JLCPCB or PCBWay process limits and confirm the actual stack with your supplier.
+  Design JSON (schema 2) preserves effective RF spacing and foil dimensions.
+- **Manufacturing → Board copper and placement** reads an open or imported board.
+  Inspect routed length and estimated resistance by net and layer, compare
+  locations and orientations, and select conflicts in KiCad. Route inductors
+  around existing tracks, pads, vias, drills, cutouts and supported keepouts.
+- **Review placement** shows old and proposed copper. Check layer availability,
+  net mappings, clearances, winding bypasses and changes to the board.
+  **Check KiCad rules** compares DRC findings before and after the proposed edit.
+- **Edit KiCad selection** reopens a placement from selected copper or a label.
+  **Select on board** locates it in PCB Editor. Use **Import track settings**
+  to recover a position shift or uniform inductor width change when the traces
+  match. Review missing or modified items before replacement, or open a
+  separate copy to preserve manual routing.
+- **Build package** bundles the standalone KiCad board, design and geometry
+  JSON, SVG drawing, vector PDF and review results. Export a separate four-wire
+  measurement coupon, inspect a standard Gerber layer, link a schematic symbol
+  by sheet and UUID, or move a linked project with its unchanged KiCad board.
+  Run DRC on a temporary copy and repeat it on the final board.
+
+</details>
+
 ## Hardware examples
 
-These are **unbuilt prototypes**. Review the validation records and
-manufacturing holds before ordering boards. The stated ratings are design targets.
+These boards are **unbuilt prototypes**. The stated ratings are design targets. Read the validation records and manufacturing holds before considering a build.
+
+### PA300 C3 DFM3A · Planar plasma power supply
+
+The board’s four copper layers form a transformer with four primary turns and fourteen secondary turns. [See the windings layer by layer](examples/pa300-c3-dfm3/README.md#inside-the-planar-transformer) or [inspect the silkscreen](examples/pa300-c3-dfm3/checks/silkscreen.svg).
+
+[![PA300 component layout from the controller at left to the output filter at right](examples/pa300-c3-dfm3/images/pa300-top.jpg)](examples/pa300-c3-dfm3/README.md)
+
+> [!CAUTION]
+> **Engineering hold. Do not order, assemble or energize.** The PA300 exceeds its limits in load and fault simulations. Independent hardware shutdown, thermal and insulation checks, and supplier approval remain open.
+
+[Design review](examples/pa300-c3-dfm3/README.md) · [KiCad PCB](examples/pa300-c3-dfm3/hardware/PA300.kicad_pcb) · [Schematic](examples/pa300-c3-dfm3/hardware/PA300.kicad_sch) · [Fabricator review sheet](examples/pa300-c3-dfm3/manufacturing/CAM-REVIEW.md) · [JLCPCB review](examples/pa300-c3-dfm3/manufacturing/README.md) · [Validation](examples/pa300-c3-dfm3/VALIDATION.md)
 
 | 5 W flyback | 60 W GaN converter | CoilTile sensor |
 | --- | --- | --- |
@@ -210,20 +234,23 @@ manufacturing holds before ordering boards. The stated ratings are design target
 · [Compare four-channel captures](examples/validation/README.md#collect-new-observations)
 · [Assembly notes](examples/coil-tile/manufacturing/ORDER-NOTES.md)
 
-### PA300 C3 DFM3A · Planar plasma power supply
+[Browse all hardware examples](examples/README.md)
 
-[![PA300 DFM3A top silkscreen details](examples/pa300-c3-dfm3/checks/silkscreen.svg)](examples/pa300-c3-dfm3/README.md)
+## Explore the workspaces
 
-[Design review](examples/pa300-c3-dfm3/README.md)
-· [KiCad PCB](examples/pa300-c3-dfm3/hardware/PA300.kicad_pcb)
-· [Schematic](examples/pa300-c3-dfm3/hardware/PA300.kicad_sch)
-· [JLCPCB review](examples/pa300-c3-dfm3/manufacturing/README.md)
-· [Test results and limits](examples/pa300-c3-dfm3/VALIDATION.md)
+The five original workspaces share the same editor, revision history and review tools. Select the illustration to open the gallery.
 
-This 300 W prototype has wider bridge return clearances and revised M3
-mounts. See the [fabricator review sheet](examples/pa300-c3-dfm3/manufacturing/CAM-REVIEW.md). **Engineering hold. Do not order, assemble or energize.**
-Abrupt load changes and fault cases exceed design limits. Independent shutdown
-and supplier acceptance remain open.
+[![Inductor, transformer, motor, filter and antenna layouts](docs/feature-overview.svg)](docs/gallery.md)
+
+| Workspace | Design options |
+| --- | --- |
+| [Inductors](docs/winding-obstacles.md) | Shape single-layer and multilayer spirals, route series transitions, model coupled coils and compare impedance sweeps. |
+| [Transformers](docs/transformer-design.md) | Edit air-core pairs or ferrite winding stacks, compare loaded designs, check operating envelopes and export build packages. |
+| [PCB motors](docs/motor-families.md) | Design rotary, stepper, linear, dual-rotor and planar motors. Compare six planar constructions, route radial wave windings and study sizing, field maps, loaded moves and microstep calibration. |
+| [Filters](docs/design-tools.md#filter-tuning) | Synthesize LC, EMI and distributed networks. Select signal and reference layers, tune hairpin taps and resonators, and compare loss and mask compliance. |
+| [Antennas](docs/gallery.md#antenna-types) | Explore 29 layouts including patches, arrays, slots, dipoles, directional antennas and NFC loops. Review surface or drilled feeds and reference-plane clearance. |
+
+[Workspace screenshots](docs/workspace-tour.md) · [Motor studies](docs/design-tools.md#motor-sizing) · [Antenna families](docs/creator-families.md#antenna-families)
 
 ## Guides
 
