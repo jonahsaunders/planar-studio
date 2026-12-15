@@ -111,55 +111,92 @@ for (const [name, ws, patch, color, label, key = label] of designs) {
   await writeFile(new URL(name + '.svg', dir), svg);
 }
 
-// Draw the same winding in four views. Quantise the app's surface colours
-// so cells with the same fill share a path instead of thousands of elements.
-function map(frame, thermal) {
-  const { n, values, peak, lines } = frame;
-  const fills = new Map();
-  values.forEach((v, i) => {
-    const f = Math.round(100 * v / peak) / 100;
-    const hue = thermal ? 228 - 210 * f : f < 0 ? 210 : 20;
-    const light = thermal ? 18 + 48 * f : 12 + 55 * Math.sqrt(Math.abs(f));
-    const color = `hsl(${hue.toFixed(1)},${thermal ? 78 : 82}%,${light.toFixed(1)}%)`;
-    // A slight overlap prevents seams in rasterisers that anti-alias cell edges.
-    fills.set(color, (fills.get(color) || '') + `M${i % n} ${Math.floor(i / n)}h1.15v1.15h-1.15Z`);
-  });
-  const cells = Array.from(fills, ([fill, d]) => `<path fill="${fill}" d="${d}"/>`);
-  const curves = lines.map(line => line.map(([x, y], i) =>
-    (i ? 'L' : 'M') + (x * n).toFixed(2) + ' ' + (y * n).toFixed(2)).join('')).join('');
-  return `<g transform="translate(-100 -100) scale(${200 / n})">
-    <g shape-rendering="crispEdges">${cells.join('\n')}</g>
-    <path fill="none" stroke="#fff" stroke-opacity=".72" stroke-width=".3" d="${curves}"/>
-  </g>`;
-}
-
 const coil = { ...inductor.defaults(), shape: 'polygon', sides: 6, dOuter: 38, turns: 10, current: 0.5 };
 const sample = inductor.compute(coil, { board: null, name: 'L1', net: 'PREVIEW' });
 const scene = geometry(coil, sample, null);
 const { w, h, cx, cy } = scene.bounds;
-const fit = `scale(${222 / Math.max(w, h)}) translate(${-cx} ${cy})`;
+const overviewScale = 222 / Math.max(w, h);
+const fit = `scale(${overviewScale}) translate(${-cx} ${cy})`;
 const stack = ['B.Cu', 'F.Cu'].map((layer, i) => {
   const tracks = sample.art.tracks.filter(t => t.layer === layer);
   return artwork({ ...sample.art, tracks, vias: [], pads: [] }, copper,
     `translate(0 ${i ? -43 : 43}) scale(1 .51) rotate(15) ${fit}`, 'stack-');
 }).join('');
+
+// Use the same winding silhouette in the two analysis icons. The flux loops
+// are schematic so the direction stays legible at README scale.
+const winding = sample.art.tracks.filter(t => t.layer === 'F.Cu' && t.role === 'winding');
+const trace = { ...sample.art, tracks: winding, pads: [], vias: [] };
+
+function fieldIcon() {
+  const size = 218 / boundsCopper(trace).w;
+  const loops = ['#579de2', '#5cc6ef', '#71e1d9', '#9af4db'].map((color, i) => {
+    const inner = 9 + i * 10, outer = 112 - i * 9, bend = 120 - i * 21;
+    return `<path d="M${inner} 0 C${inner} ${-bend} ${outer} ${-bend} ${outer} 0
+      C${outer} ${bend} ${inner} ${bend} ${inner} 0Z"
+      stroke="${color}" stroke-width="2.4"/>`;
+  }).join('');
+  const arrows = '<path fill="#87ddf9" d="M55 -96l13 6-13 6zm13 180-13 6 13 6z"/>';
+  // Place the returning flux behind the front edge of the projected coil.
+  const coilView = id => artwork(trace, copper, `scale(${size * .78} ${size * .43}) rotate(15)`, id);
+  return `<g clip-path="url(#rear)">${coilView('rear-')}</g>
+    <g fill="none">${loops}${arrows}<g transform="scale(-1 1)">${loops}${arrows}</g></g>
+    <g clip-path="url(#front)">${coilView('front-')}</g>`;
+}
+
+// Sample the simulated plate temperature along the copper. Group segments
+// by colour to keep the vector illustration small.
+function heatIcon() {
+  const { n, side, values, peak } = surface('inductor', coil, sample, scene, 'thermal', { k: 0.45, h: 18 });
+  const terminals = { ...sample.art, tracks: sample.art.tracks.filter(t => t.role === 'lead') };
+  const palette = ['#ff655d', '#ff7846', '#ff9144', '#ffab53', '#ffca65', '#ffea99'];
+  const strokes = palette.map(() => '');
+  const cell = v => Math.max(0, Math.min(n - 1, Math.floor((v / side + .5) * n)));
+  for (const { pts } of winding) {
+    let last = -1;
+    for (let i = 1; i < pts.length; i++) {
+      const [x, y] = pts[i], [px, py] = pts[i - 1];
+      const rise = values[cell(x - cx) + n * cell(cy - y)];
+      // Highlight the upper 35% of the range where the winding lies.
+      const index = Math.max(0, Math.round((rise / peak - .65) * (palette.length - 1) / .35));
+      if (last !== index) strokes[index] += `M${px.toFixed(2)} ${(-py).toFixed(2)}`;
+      strokes[index] += `L${x.toFixed(2)} ${(-y).toFixed(2)}`;
+      last = index;
+    }
+  }
+  const paths = strokes.map((d, i) => `<path stroke="${palette[i]}" d="${d}"/>`).join('');
+  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="${fit}" stroke-width="${coil.traceW}">${paths}</g>
+    ${artwork(terminals, copper, fit, 'thermal-')}
+    <g transform="translate(${-cx * overviewScale} ${cy * overviewScale})" stroke="url(#heat)" stroke-width="5">
+      <path d="M-24 26C-47 4 -7 -4 -28 -26"/>
+      <path d="M2 37C-23 7 22 -6 -2 -37"/>
+      <path d="M28 26C5 4 45 -4 24 -26"/>
+    </g>
+  </g>`;
+}
+
 const views = [
   ['Layout', artwork(sample.art, copper, fit)],
   ['Layer stack', stack],
-  ['Magnetic field', map(surface('inductor', coil, sample, scene, 'fields', { height: 2 }), false)],
-  ['Temperature rise', map(surface('inductor', coil, sample, scene, 'thermal', { k: 0.45, h: 18 }), true)],
+  ['Magnetic field', fieldIcon()],
+  ['Temperature rise', heatIcon()],
 ];
 const overview = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="312" viewBox="0 0 1200 312">
 <title>One inductor in four views</title>
-<desc>Two-layer hexagonal spiral at 0.5 A. Layers separated for display. The field shows Bz at 2 mm with projected field lines. The thermal estimate assumes a uniform plate with conductivity 0.45 W/(m·K) and combined cooling 18 W/(m²·K).</desc>
+<desc>Two-layer hexagonal spiral at 0.5 A. Layers separated for display. Schematic magnetic flux loops. Warm colours on the winding show relative temperature rise. The thermal estimate assumes a uniform plate with conductivity 0.45 W/(m·K) and combined cooling 18 W/(m²·K).</desc>
 <defs>
   <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#182c42"/><stop offset="1" stop-color="#0c1524"/></linearGradient>
-  <clipPath id="viewport"><rect x="-100" y="-100" width="200" height="200" rx="12"/></clipPath>
+  <clipPath id="rear"><rect x="-100" y="-55" width="200" height="55"/></clipPath>
+  <clipPath id="front"><rect x="-100" y="0" width="200" height="55"/></clipPath>
+  <linearGradient id="heat" x1="0" y1="1" x2="0" y2="0">
+    <stop stop-color="#ff6953"/><stop offset=".52" stop-color="#ffad54"/><stop offset="1" stop-color="#ffe796"/>
+  </linearGradient>
 </defs>
 <rect width="1200" height="312" rx="20" fill="url(#bg)"/>
 <path d="M300 38v236M600 38v236M900 38v236" fill="none" stroke="#32445a"/>
 ${views.map(([title, image], i) => `<g transform="translate(${150 + i * 300} 130)">
-  <g${i > 1 ? ' clip-path="url(#viewport)"' : ''}>${image}</g>
+  ${image}
   <text y="146" fill="#f0f6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold">${title}</text>
 </g>`).join('\n')}
 </svg>
