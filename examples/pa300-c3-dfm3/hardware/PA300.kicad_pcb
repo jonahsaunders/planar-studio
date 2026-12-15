@@ -9,8 +9,8 @@
 	(paper "A2")
 	(title_block
 		(title "PA300 planar power stage")
-		(date "2026-12-14")
-		(rev "C3 DFM3A")
+		(date "2026-12-15")
+		(rev "C3 DFM3B")
 		(company "Engineering hold")
 	)
 	(layers
@@ -4275,34 +4275,34 @@
 			)
 		)
 		(pad "" smd roundrect
-			(at -0.65 -0.65 90)
-			(size 1.14 1.14)
+			(at -0.775 -0.775 90)
+			(size 1.3 1.3)
 			(layers "F.Paste")
-			(roundrect_rratio 0.2083333333)
+			(roundrect_rratio 0.1538461538)
 			(zone_connect 2)
 			(uuid "449eded0-74ce-4446-9d32-816e73ad17d8")
 		)
 		(pad "" smd roundrect
-			(at -0.65 0.65 90)
-			(size 1.14 1.14)
+			(at -0.775 0.775 90)
+			(size 1.3 1.3)
 			(layers "F.Paste")
-			(roundrect_rratio 0.2083333333)
+			(roundrect_rratio 0.1538461538)
 			(zone_connect 2)
 			(uuid "00d4d573-8f5a-4d2a-a2e7-a54ee5c4e104")
 		)
 		(pad "" smd roundrect
-			(at 0.65 -0.65 90)
-			(size 1.14 1.14)
+			(at 0.775 -0.775 90)
+			(size 1.3 1.3)
 			(layers "F.Paste")
-			(roundrect_rratio 0.2083333333)
+			(roundrect_rratio 0.1538461538)
 			(zone_connect 2)
 			(uuid "b51cafc9-72a2-43d0-93e4-7ef627a80c8b")
 		)
 		(pad "" smd roundrect
-			(at 0.65 0.65 90)
-			(size 1.14 1.14)
+			(at 0.775 0.775 90)
+			(size 1.3 1.3)
 			(layers "F.Paste")
-			(roundrect_rratio 0.2083333333)
+			(roundrect_rratio 0.1538461538)
 			(zone_connect 2)
 			(uuid "b429b518-ea93-4a40-94ee-117d9f7049e8")
 		)
@@ -13118,7 +13118,7 @@
 				)
 			)
 		)
-		(property "Value" "4k7"
+		(property "Value" "1k"
 			(at 0 1.65 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13176,7 +13176,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F4701T5E"
+		(property "MPN" "0805W8F1001T5E"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13188,7 +13188,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17673"
+		(property "LCSC" "C17513"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13302,7 +13302,7 @@
 				)
 			)
 		)
-		(property "Value" "4k7"
+		(property "Value" "1k"
 			(at 0 1.65 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13360,7 +13360,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F4701T5E"
+		(property "MPN" "0805W8F1001T5E"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13372,7 +13372,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17673"
+		(property "LCSC" "C17513"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -32339,7 +32339,7 @@
 			)
 		)
 	)
-	(gr_text "LAB HOLD   /   C3 DFM3A"
+	(gr_text "LAB HOLD   /   C3 DFM3B"
 		(at 105 134 0)
 		(layer "F.SilkS")
 		(uuid "6bc216af-8bae-425b-a535-6121cbaa2e15")

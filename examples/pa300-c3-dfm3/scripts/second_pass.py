@@ -76,6 +76,14 @@ def outlet(data):
             require(a["late_feed_A"]>1,"Failed-closed current missing")
 
 
+def return_paths(data):
+    # Same event grid with an extra head diode and two energy return paths.
+    outlet(data)
+    stress = [a["reverse_diode_V"] for a in data if a["mode"] == 1]
+    require(max(stress) > 700, "Reverse diode stress missing")
+    require(all(a["abs_head_V"] > 0 for a in data), "Head voltage not recorded")
+
+
 def step(data):
     expected=product((115,125),(34,300,375),(34,300,375),(1.76,2.64),
                      (4227,4667),(1.125,1.875),(-1,1),(0,1),(.25,.5,1,2))
@@ -89,10 +97,49 @@ def step(data):
                     ((a["rolling_W"]>300)==(a["initial_ohm"]==34)),"Transfer sensitivity changed")
 
 
+def stored_energy(data, steps):
+    keys = "vin initial_ohm final_ohm L1_mH total_nF head_mH sense_sign delay_cycles"
+    def ident(r):
+        return tuple(r[k] for k in keys.split())
+    inputs = {ident(a):a for a in steps if a["latency_us"] == .25}
+    grid(data,keys,inputs)
+    for r in data:
+        s = inputs[ident(r)]
+        r0, r1 = r["initial_ohm"], r["final_ohm"]
+        require(abs(r["bank_mJ"]-.5e-6*r["total_nF"]*s["board_V"]**2)<1e-5 and
+                abs(r["head_mJ"]-s["stored_head_mJ"])<1e-5, "Wrong stored energy")
+        require(0 < r["delivered_mJ"] <= r["bank_mJ"]+r["head_mJ"] and
+                0 <= r["balance_nJ"] <= 1, "Discharge balance")
+        require(r["peak_cycle_W"] >= r["first_W"] >= s["first_cycle_floor_W"] and
+                (r["first_W"] > 300) == (r0 == 34) and
+                (r["peak_cycle_W"] > 300) == ((r0,r1) != (300,375)) and
+                (r["peak_A"] > 3) == (r1 == 34), "Ideal isolation failure changed")
+    print("Perfect source cut, bank connected:",sum(r["peak_cycle_W"]>300 for r in data),
+          "of 384 exceed 300 W. Peak cycle W",max(r["peak_cycle_W"] for r in data))
+
+
+def cable_replay(data, baseline):
+    inputs = "vin ohm leak_x edge_ns charge_x cycles target_W DCR_ohm gain offset_A voltage_gain tau_us bank_nF"
+    def key(r):
+        return tuple(r[k] for k in inputs.split())
+    grid(data,inputs+" maxstep_ns",(key(r)+(dt,) for r in baseline for dt in (.5,1,2)))
+    for r in data:
+        failed = r["ohm"] == 375
+        require(0 < r["peak_A"] < 4 and r["above_4A_us"] == -1 and
+                0 < r["start_V"] <= r["peak_V"] and (r["peak_V"] > 340) == failed and
+                (r["above_340_us"] > 0) == failed, "Check open-cable replay")
+    print("Open cable, failures in 18 replays:", sum(r["peak_V"]>340 for r in data),
+          "peak V", max(r["peak_V"] for r in data))
+
+
 def check(rows):
     legend()
     runpy.run_path(str(ROOT/"scripts/permit.py"))["validate"]()
     backup(rows("backup"))
     outlet(rows("outlet"))
-    step(rows("head-step"))
+    return_paths(rows("return-paths"))
+    cable_replay(rows("open-steps"),rows("no-trip"))
+    steps = rows("head-step")
+    step(steps)
+    stored_energy(rows("stored-energy"),steps)
     print("DFM3 retains failed-switch, internal storage and load-step blockers. HOLD.")

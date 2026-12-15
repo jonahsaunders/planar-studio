@@ -10,7 +10,7 @@ from dfm import EDGES, ROOT, REVIEW
 
 W, H = landscape(A3)
 doc = canvas.Canvas(str(REVIEW / "PA300-C3-JLCPCB.pdf"), pagesize=(W, H), invariant=1)
-doc.setTitle("PA300 C3 DFM3A | Selective plating and drill review | HOLD")
+doc.setTitle("PA300 C3 DFM3B | Selective plating and drill review | HOLD")
 doc.setAuthor("Planar Studio")
 ink, grey, teal, red = "#142D43", "#4D6474", "#00786D", "#A43021"
 blue, pale = "#1B5793", "#EEF4F7"
@@ -66,7 +66,7 @@ u4 = sorted((float(r["x"]), float(r["y"])) for r in pads
 if u4 != [(x, y) for x in (22.7, 24, 25.3) for y in (114.7, 116, 117.3)]:
     raise ValueError("Recheck exposed pad detail")
 
-label(44, 798, "PLANAR STUDIO    /    PA300 C3 DFM3A     •     JLCPCB FABRICATION REVIEW", 11, teal, True)
+label(44, 798, "PLANAR STUDIO    /    PA300 C3 DFM3B     •     JLCPCB FABRICATION REVIEW", 11, teal, True)
 label(44, 753, "Selective edge plating and filled holes", 31, ink, True)
 rect(865, 748, 280, 59, "#FBEDE9")
 label(883, 782, "ENGINEERING HOLD", 15, red, True)
@@ -154,6 +154,6 @@ block(837, 220, ["CNC route the profile. No V-score.",
                  "Check both chassis rails separately and",
                  "verify T1 pairs 1-2 and 3-4 separately."])
 line(44, 49, 1145, 49, .8, grey)
-label(44, 26, "PA300    /    C3 DFM3A    /    FAB-01      •      Review dimensions only. See the KiCad profile and manufacturing notes.", 10, ink, True)
+label(44, 26, "PA300    /    C3 DFM3B    /    FAB-01      •      Review dimensions only. See the KiCad profile and manufacturing notes.", 10, ink, True)
 label(1074, 26, "1   /   1", 10, grey, True)
 doc.save()

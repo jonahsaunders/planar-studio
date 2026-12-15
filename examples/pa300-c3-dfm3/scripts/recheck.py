@@ -56,7 +56,7 @@ def cad():
 
 def simulations():
     for study in ("permit", "permit_spice", "averaged", "head_step", "supervisor",
-                  "backup", "outlet"):
+                  "backup", "outlet", "returns", "stored_energy", "open_steps"):
         py(study)
 
 

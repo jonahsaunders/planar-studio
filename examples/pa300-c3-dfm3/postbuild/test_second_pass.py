@@ -23,8 +23,24 @@ class SecondPassTests(unittest.TestCase):
         cases=list(permit["releases"]())
         self.assertEqual(len(cases),40)
         self.assertEqual(sum(c[0]=="R17" for c in cases),4)
-        self.assertLess(max(c[5] for c in cases),.5)
-        self.assertGreater(max(c[-1] for c in cases),8)
+        self.assertLess(max(c[5] for c in cases), .11)
+        self.assertAlmostEqual(max(c[-1] for c in cases), 1.5525854, places=5)
+        self.assertLess(max(c[-1] for c in cases if c[0] == "none"), .52)
+        # Preserve DFM3A as a negative control for separated driver branches.
+        old = list(permit["releases"]({"R17":1000, "R47":4700, "R48":4700}))
+        self.assertAlmostEqual(max(c[-1] for c in old), 8.6923374, places=5)
+        self.assertTrue(all(b[-1] <= a[-1] for a,b in zip(old,cases)))
+
+    def test_invalid_return_path(self):
+        data = rows("return-paths")
+        validation["return_paths"](data)
+        for key, mode in (("fault_A",2),("late_feed_A",3)):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                damaged = [dict(r) for r in data]
+                next(r for r in damaged if r["mode"]==mode)[key] = 0
+                validation["return_paths"](damaged)
+        with self.assertRaises(ValueError):
+            validation["return_paths"](data[:-1])
 
     def test_backup(self):
         validation["backup"](rows("backup"))
@@ -73,3 +89,26 @@ class SecondPassTests(unittest.TestCase):
         a[0]["final_ohm"]=a[0]["initial_ohm"]
         with self.assertRaises(ValueError):
             validation["step"](a)
+
+    def test_discharge_cannot_hide_a_late_violation(self):
+        data = rows("stored-energy")
+        steps = rows("head-step")
+        validation["stored_energy"](data,steps)
+        r = next(r for r in data if r["final_ohm"] == 34)
+        self.assertLess(r["first_W"], 300)
+        self.assertGreater(r["peak_cycle_W"], 300)
+        for key in ("peak_cycle_W","bank_mJ","delivered_mJ","peak_A","balance_nJ"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                bad = [dict(a) for a in data]
+                bad[data.index(r)][key] = 2 if key == "balance_nJ" else 0
+                validation["stored_energy"](bad,steps)
+
+    def test_cable_replay_inputs_and_failures(self):
+        data = rows("open-steps")
+        baseline = rows("no-trip")
+        validation["cable_replay"](data, baseline)
+        for key in ("maxstep_ns", "target_W", "peak_V", "above_340_us"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                damaged = [dict(r) for r in data]
+                next(r for r in damaged if r["ohm"]==375)[key] = 0
+                validation["cable_replay"](damaged, baseline)

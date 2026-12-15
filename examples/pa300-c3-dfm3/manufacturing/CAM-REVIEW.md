@@ -1,8 +1,8 @@
-# PA300 C3 DFM3A fabrication review
+# PA300 C3 DFM3B fabrication review
 
 **Engineering hold. No fabrication, assembly, programming or power test.** This sheet requests a feasibility decision. The power design still fails its own limits. [Electrical evidence](../VALIDATION.md) · [Process details](README.md) · [Parts](bom-review.csv) · [Placement](smt-cpl-review.csv)
 
-Review files rebuilt together with **C3 DFM3A** in the PCB title and top legend. Refer to the generated FAB-01 drawing for the plated spans and U4 detail. The earlier C3 ZIP and the DFM3 plots have different drills or copper. Keep J7 and R31–R34 empty and free of paste.
+Review files rebuilt together with **C3 DFM3B** in the PCB title and top legend. Refer to the generated FAB-01 drawing for the plated spans and U4 detail. The C3 ZIP, DFM3 and DFM3A review files are superseded. Keep the revised BOM and stencil together. Keep J7 and R31–R34 empty and free of paste.
 
 ## CAM questions
 
@@ -33,7 +33,9 @@ All dimensions are in mm. View from the component side with the lower-left datum
 
 **J3 shell retention.** [Amphenol's 10103594-0001LF listing](https://www.amphenol-cs.com/product/101035940001lf.html) specifies a 0.60 mm PCB. This design uses 2.00 mm. The [mechanical drawing](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/10103594.pdf) shows short shell tabs. Matching XY centres alone cannot qualify the joint. Obtain written acceptance of the thickness, finished slot tolerances and soldering method. Verify insertion, retention and connector access on a representative mechanical sample. If rejected, review a different connector and footprint before committing the board. Changing the full stack affects T1.
 
-**U4 exposed pad.** The F.Paste Gerber has four 1.14 mm square openings with 0.2375 mm corner radii over the 3.40 mm square mask opening with 0.153 mm radii. With area = side² − (4 − π) × radius², nominal coverage is 5.005 / 11.540 mm² or **43.37%**. [TI's general QFN guidance, §4.4](https://www.ti.com/lit/an/slua271c/slua271c.pdf#page=11) gives a typical 50–70% range. Use this as a comparison only. Obtain RP2350A-specific process approval, stencil thickness and actual paste inspection and X-ray criteria. The area calculation cannot predict solder transfer or voiding.
+**U4 exposed pad.** In the F.Paste Gerber, four 1.30 mm rounded squares (0.20 mm corner radius) sit at X 23.225 and 24.775, Y 115.225 and 116.775. This leaves a 0.25 mm stencil web and 0.275 mm nominal outer margin. The 3.40 mm square mask opening has 0.153 mm radii. Using area = side² − (4 − π) × radius² gives 6.623 / 11.540 mm² or **57.39%**. The apertures require filled, planarized and capped holes. [TI's general QFN guidance, §4.4](https://www.ti.com/lit/an/slua271c/slua271c.pdf#page=11) gives a typical 50–70% range. Use this as a comparison only. Obtain RP2350A-specific process approval, stencil thickness and actual paste inspection and X-ray criteria. The area calculation cannot predict solder transfer or voiding.
+
+**J4 interface.** R17, R47 and R48 are now C17513. The [source sweep](../checks/permit-drive.csv) includes high-level failures with finite source resistance. Require a controlled external interface drawing and measured timing and margins. Never treat passive gate disable as independent source isolation.
 
 ## Mechanical fit
 

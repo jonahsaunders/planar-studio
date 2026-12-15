@@ -82,10 +82,10 @@ class ManufacturingTests(unittest.TestCase):
     def test_qfn_area(self):
         paste = (REVIEW/"stencil-review.gtp").read_text()
         mask = (REVIEW/"cam-review/PA300-F_Mask.gts").read_text()
-        self.assertAlmostEqual(DFM["qfn_area"](paste, mask), .43368828)
+        self.assertAlmostEqual(DFM["qfn_area"](paste, mask), 0.573891597)
         # Flash count and centres survive a bad stencil aperture edit.
         with self.assertRaises(ValueError):
-            DFM["qfn_area"](paste.replace("0.237500X", "0.225000X"), mask)
+            DFM["qfn_area"](paste.replace("0.200000X", "0.225000X"), mask)
 
     def test_special_tools(self):
         raw = (REVIEW/"cam-review/PA300-PTH.drl").read_text()

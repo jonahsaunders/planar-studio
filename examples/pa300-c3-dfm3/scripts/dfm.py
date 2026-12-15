@@ -111,7 +111,7 @@ def qfn_area(paste, mask):
         require(found.keys() == sites.keys(), "Missing U4 exposed-pad openings")
         return sum(found.values())
 
-    windows = {(x,y): (1.14,.2375) for x in (23350000,24650000) for y in (115350000,116650000)}
+    windows = {(x,y): (1.3,.2) for x in (23225000,24775000) for y in (115225000,116775000)}
     return areas(paste, windows) / areas(mask, {(24000000,116000000): (3.4,.153)})
 
 
@@ -140,7 +140,7 @@ def stackup(job):
     """Verify the individual materials in the job, independently of total thickness."""
     specs = job["GeneralSpecs"]
     require((specs["ProjectId"]["Revision"], specs["LayerNumber"], specs["BoardThickness"],
-             specs["Finish"], specs["EdgePlating"]) == ("C3 DFM3A", 4, 2, "ENIG", True), "Wrong job")
+             specs["Finish"], specs["EdgePlating"]) == ("C3 DFM3B", 4, 2, "ENIG", True), "Wrong job")
     layers = job["MaterialStackup"]
     build = [(item["Type"], item["Thickness"], item.get("Material"))
              for item in layers if item["Type"] in ("Copper", "Dielectric")]

@@ -185,7 +185,7 @@ assert len(fp)==133 and len(pins)==372
 for ref,driver in (("R47","U1"), ("R48","U2")):
     expect(ref,{1:"PERMIT",2:"PRI_GND"})
     expect(driver,{4:"PERMIT",3:"PRI_GND",5:"PRI_GND"})
-    assert fp[ref].GetValue()=="4k7" and fp[ref].GetFieldText("MPN")=="0805W8F4701T5E"
+    assert fp[ref].GetValue()=="1k" and fp[ref].GetFieldText("MPN")=="0805W8F1001T5E"
     assert not fp[ref].IsDNP() and not fp[ref].IsExcludedFromBOM()
     assert math.dist(xy(fp[ref].GetPosition()), xy(fp[driver].GetPosition())) < 10
 expect("R17",{1:"PERMIT",2:"PRI_GND"})

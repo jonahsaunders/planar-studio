@@ -10,18 +10,22 @@ ROOT=Path(__file__).resolve().parents[1]
 HEADER="open_ref attached_drivers isolator Rmax_ohm source_uA passive_V capacitance_pF low_us".split()
 
 
-def releases():
+PULLS = {"R17": 1000, "R47": 1000, "R48": 1000}
+
+
+def releases(pulls=PULLS):
     # R17 remains on the common node. A broken branch upstream of a local
     # pull leaves its resistor and one driver together on the island.
-    resistors = {"R17":1000, "R47":4700, "R48":4700}
     for missing in ("none","R17","R47","R48","A_feed","B_feed","isolator_feed"):
         for cap in (50,200,500,1000):
             if missing in ("A_feed","B_feed"):
-                cases = [(1,0,[4700]), (1,1,[4700,1000])]
+                local = "R47" if missing == "A_feed" else "R48"
+                other = "R48" if local == "R47" else "R47"
+                cases = [(1,0,[pulls[local]]), (1,1,[pulls[other],pulls["R17"]])]
             elif missing=="isolator_feed":
-                cases = [(2,0,[4700,4700]), (0,1,[1000])]
+                cases = [(2,0,[pulls["R47"],pulls["R48"]]), (0,1,[pulls["R17"]])]
             else:
-                cases = [(2,1,[v for r,v in resistors.items() if r!=missing])]
+                cases = [(2,1,[v for r,v in pulls.items() if r!=missing])]
             for drivers,iso,parts in cases:
                 ohm=1/sum(1/(1.01*r) for r in parts)
                 bias=drivers*90+iso*30
@@ -30,6 +34,19 @@ def releases():
                     raise ArithmeticError("no guaranteed low margin in assumed model")
                 delay=ohm*cap*1e-6*math.log((5.25-floor)/(1.2-floor))
                 yield (missing,drivers,iso,round(ohm,6),bias,round(floor,7),cap,round(delay,7))
+
+
+DRIVE_HEADER = "source_V VHOT_V source_ohm enable_V required_V margin_V source_mA".split()
+
+
+def drive():
+    # Sensitivity, not a source specification. Ignore the drivers' pull-up
+    # assistance and budget 30 uA sink at U3. Use minimum pull resistances.
+    g = sum(1/(r*.99) for r in PULLS.values())
+    for src, rail, z in product((4.75,5,5.25), (4.75,5,5.25), (0,25,50,75,100,150,220)):
+        v = (src-z*30e-6)/(1+z*g)
+        high = max(2.7,.7*rail)
+        yield (src,rail,z,round(v,6),round(high,6),round(v-high,6),round(v*g*1000+.03,6))
 
 
 def transient():
@@ -49,6 +66,9 @@ def validate():
         raise ValueError("Stale enable transient")
     if data!=[HEADER]+[list(map(str,r)) for r in releases()]:
         raise ValueError("Stale enable screen")
+    with (ROOT/"checks/permit-drive.csv").open() as f:
+        if list(csv.reader(f)) != [DRIVE_HEADER]+[list(map(str,r)) for r in drive()]:
+            raise ValueError("Stale enable source sweep")
     with (ROOT/"checks/pads.csv").open() as f:
         pins={(row["ref"],row["pin"]):row["net"] for row in csv.DictReader(f)}
     with (ROOT/"manufacturing/population-review.csv").open() as f:
@@ -57,7 +77,7 @@ def validate():
         if [pins[r,str(p)] for p in (1,2)]!=["/PERMIT","/PRI_GND"]:
             raise ValueError("Incorrect enable return "+r)
         if (pop[r]["Value"],pop[r]["Process"],pop[r]["Candidate MPN"])!=(
-            ("1k","SMT","0805W8F1001T5E") if r=="R17" else ("4k7","SMT","0805W8F4701T5E")):
+            "1k","SMT","0805W8F1001T5E"):
             raise ValueError("Enable part mismatch "+r)
     if any(pins[k]!="/PERMIT" for k in (("U1","4"),("U2","4"),("U3","10"),("J4","3"))):
         raise ValueError("Missing enable node")
@@ -69,8 +89,12 @@ if __name__=="__main__":
         w=csv.writer(f,lineterminator="\n")
         w.writerow(HEADER)
         w.writerows(values)
+    with (ROOT/"checks/permit-drive.csv").open("w",newline="") as f:
+        w=csv.writer(f,lineterminator="\n")
+        w.writerow(DRIVE_HEADER)
+        w.writerows(drive())
     (ROOT/"checks/permit.cir").write_bytes(transient().encode())
     validate()
     print(len(values),"open-path and lumped capacitance cases. Highest V, slowest us",
           max(x[5] for x in values),max(x[-1] for x in values))
-    print("Worst pull current at 5.25 V, mA",5250*(1/990+2/4653))
+    print("Worst pull current at 5.25 V, mA",sum(5250/(r*.99) for r in PULLS.values()))

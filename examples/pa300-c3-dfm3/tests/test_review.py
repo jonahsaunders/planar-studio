@@ -56,7 +56,7 @@ class EvidenceTests(unittest.TestCase):
             else:
                 layers.append({"Type":"Copper", "Thickness":t})
         layers.append(dict(layers[0]))
-        job = {"GeneralSpecs":{"ProjectId":{"Revision":"C3 DFM3A"}, "LayerNumber":4,
+        job = {"GeneralSpecs":{"ProjectId":{"Revision":"C3 DFM3B"}, "LayerNumber":4,
                                "BoardThickness":2, "Finish":"ENIG", "EdgePlating":True},
                "MaterialStackup":layers}
         check(job)
@@ -64,3 +64,25 @@ class EvidenceTests(unittest.TestCase):
         layers[4]["Thickness"] = 1.275
         with self.assertRaises(ValueError):
             check(job)
+
+    def test_enable_source_sensitivity(self):
+        permit = runpy.run_path(str(ROOT/"scripts/permit.py"))
+        cases = list(permit["drive"]())
+        self.assertEqual(len(cases), 63)
+        self.assertEqual(len({c[:3] for c in cases}), 63)
+        for src, rail, z, volts, threshold, margin, ma in cases:
+            self.assertAlmostEqual(volts + z*ma/1000, src, places=5)
+            self.assertAlmostEqual(volts - threshold, margin, places=5)
+            self.assertGreaterEqual(threshold, .7*rail - 1e-6)
+        self.assertAlmostEqual(max(c[-1] for c in cases), 15.939091, places=5)
+        self.assertTrue(all(c[-2] > 0 for c in cases if c[2] <= 75))
+        self.assertLess(next(c[-2] for c in cases if c[:3] == (4.75,5.25,100)), 0)
+
+    def test_qfn_library_and_board(self):
+        for path in ("hardware/PA300.kicad_pcb",
+                     "hardware/CTRL.pretty/RP2350-QFN-60-1EP_7x7_P0.4mm_EP3.4x3.4mm_ThermalVias.kicad_mod"):
+            text = (ROOT/path).read_text(encoding="utf8")
+            v["qfn_windows"](text)
+            for old, new in (("1.3 1.3)", "1.14 1.14)"), ("0.775 0.775", "0.65 0.65")):
+                with self.subTest(file=path, field=old), self.assertRaises(ValueError):
+                    v["qfn_windows"](text.replace(old,new))

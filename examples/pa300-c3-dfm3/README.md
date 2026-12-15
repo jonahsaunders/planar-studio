@@ -1,13 +1,13 @@
 # PA300 · Planar plasma power supply
 
-**C3 DFM3A** · 300 W design target · 115–125 V DC input · 130 kHz · 484 × 160 mm
+**C3 DFM3B** · 300 W design target · 115–125 V DC input · 130 kHz · 484 × 160 mm
 
 > [!CAUTION]
 > **Engineering hold. Do not order, assemble, program or energize this board.** Leave J7 and R31–R34 open. The board has no independent hardware shutdown. [Review the failed simulations](#what-still-blocks-fabrication).
 
 [![KiCad rendering of the PA300 with the USB controller at left, planar transformer in the middle and output filter at right](images/pa300-assembly.jpg)](images/pa300-assembly.jpg)
 
-*KiCad model of the unbuilt board.* [Full-size top view](images/pa300-top.jpg) · [KiCad project](hardware/PA300.kicad_pro) · [Schematic](hardware/PA300.kicad_sch) · [PCB](hardware/PA300.kicad_pcb)
+*DFM3A rendering. DFM3B keeps the same component locations.* [Full-size top view](images/pa300-top.jpg) · [KiCad project](hardware/PA300.kicad_pro) · [Schematic](hardware/PA300.kicad_sch) · [PCB](hardware/PA300.kicad_pcb)
 
 ## Board tour
 
@@ -36,13 +36,14 @@ Three openings let the ferrite core pass through the board. T1 has a **4-turn pr
 
 *The drawing uses the [winding coordinates](../planar-plasma-300w/analysis/winding.json) checked against this board. It shows only the winding sections, with the layers spread apart for clarity.* [Geometry check](scripts/geometry.py)
 
-## Layout revisions through DFM3A
+## Layout revisions through DFM3B
 
 | Feature | Change | Review still needed |
 | --- | --- | --- |
 | Bridge returns | Both parallel gaps increased from 0.021 to 0.375 mm. | Confirm etched spacing and switching behaviour. |
 | Chassis | H1–H8 now have 3.40 mm plated holes at the original centres. | Confirm mechanical fit and protective bonding. |
-| Gate enable | Two local 4.7 kΩ pull-downs supplement R17. | Passive decay took up to 8.69 µs in the model. Verify drive current and turn-off timing. |
+| Gate enable | R17, R47 and R48 now share one 1 kΩ part. Worst modeled passive decay fell from 8.69 to 1.55 µs. | Verify J4 drive strength, sequencing and actual shutdown time. |
+| Controller stencil | Four U4 windows cover 57.39% of the exposed pad, up from 43.37%. | Confirm fill, cap, mask web, paste transfer and X-ray limits. |
 | Silkscreen | The warning triangle clears its border, D8 has one cathode mark, and L1 and SWD labels have more space. | Inspect the final print with actual parts fitted. |
 
 <details>
@@ -56,12 +57,13 @@ This illustration shows selected KiCad strokes at the edited coordinates. It omi
 
 ## What still blocks fabrication
 
-The [DFM3A review run](https://github.com/jonahsaunders/planar-studio/actions/runs/49447164152) found no KiCad electrical, layout, connectivity or schematic-parity errors. All 19 source tests and 25 rebuilt-evidence tests passed. Some of those tests explicitly check that the following failures remain visible.
+DFM3B passed the KiCad checks and 49 source and evidence tests. Those tests verify the records, including the failures below.
 
 | Simulation | Result |
 | --- | --- |
 | Abrupt load changes | 320 of 384 exceeded a limit. Worst cycle power reached 1,733 W against the 300 W target. |
-| Cable loss | Two of six cases exceeded 340 V. The highest reached 350.76 V. |
+| Ideal source isolation | With the output capacitors still connected, 320 of 384 cases exceeded 300 W. Peak cycle power reached 1,625 W. |
+| Cable loss | Two of six cases exceeded 340 V at each of three simulation time steps. The highest reached 351.42 V. |
 | Current sensor stuck high | The simulated supervisor missed eight of twelve cases. The independent interruption circuit exists only in simulation. |
 
 Independent shutdown, stored energy, insulation and cooling still need hardware review. The assembler must also confirm J3 retention on the 2.00 mm board and the U4 land and stencil geometry.
@@ -70,7 +72,7 @@ Independent shutdown, stored energy, insulation and cooling still need hardware 
 
 ## Reproduction
 
-DFM3A supersedes the earlier artwork. Regenerate the board, drawing and drill files together from the same revision. The [review workflow](../../.github/workflows/pa300-dfm3.yml) produces a temporary archive with the refilled project, schematic PDF, assembly model, top legend, simulation tables and SHA-256 checksums. It excludes the complete production artwork and stencil.
+DFM3B supersedes the earlier artwork. Regenerate the board, drawing and drill files together from the same revision. The [review workflow](../../.github/workflows/pa300-dfm3.yml) produces a temporary archive with the refilled project, schematic PDF, assembly model, top legend, simulation tables and SHA-256 checksums. It excludes the complete production artwork and stencil.
 
 Run these commands from `examples/pa300-c3-dfm3` in a disposable checkout of the full repository. Run the first two commands with Python 3.10 or later. The order check returns 2 for a hold or 1 on invalid evidence.
 
@@ -85,11 +87,10 @@ Install KiCad 10 with matching Python bindings, kicad-cli and 3D libraries, NumP
 python3 scripts/recheck.py cad
 python3 scripts/recheck.py simulation
 python3 scripts/recheck.py results
-python3 scripts/returns.py
 ```
 
 The CAD stage compares the saved tables to fresh exports and checks ERC, DRC, parity, copper, windings, paste, drills, bodies and legend. It injects seven spacing and four legend faults. Inspect the generated assembly.glb, legend.csv and PA300-F_Silkscreen.gto together.
 
-The simulation stage uses [six prior open-load cases](checks/no-trip.csv) as inputs. It repeats the passive, averaged, head-step, supervisor, backup and outlet sweeps. The results check includes [reference data](../pa300-c3/VALIDATION.md) for unchanged power-stage studies. The last return-path experiment is separate. Expected failures are retained as regression controls.
+The simulation stage uses [six prior open-load cases](checks/no-trip.csv) as inputs. It repeats the passive, averaged, head-step, supervisor, backup, outlet, return-path, stored-energy and cable-loss studies. The results check includes [reference data](../pa300-c3/VALIDATION.md) for unchanged power-stage studies. Expected failures are retained as regression controls.
 
 [All hardware examples](../README.md) · [Planar Studio](../../README.md)

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # study. Missing current CAD, assembly and protection evidence must fail.
 REFERENCE = ROOT.parent / "pa300-c3"
 PRIOR = frozenset(("matched request first-extended limited spread extended bulk edge stuck "
-                   "interlock latched connected dropout decay open-steps").split())
+                   "interlock latched connected dropout decay").split())
 
 
 def rows(name):
@@ -51,23 +51,40 @@ def edges(data):
     assert max(r["bound_A"] for r in data if r["load_ohm"] and r["drive_us"]==10)>4
     return max(r["bound_V"] for r in revised)
 
+def qfn_windows(text):
+    """Pin both the library footprint and the copy embedded in the board."""
+    pattern = (r'\(pad "" smd roundrect\s+\(at (-?[\d.]+) (-?[\d.]+)(?: 90)?\)'
+               r'\s+\(size 1\.3 1\.3\)\s+\(layers "F.Paste"\)'
+               r'\s+\(roundrect_rratio 0\.1538461538\)')
+    actual = sorted((float(x),float(y)) for x,y in re.findall(pattern,text))
+    if actual != list(product((-.775,.775),repeat=2)):
+        raise ValueError("Stale or missing U4 stencil window")
+
+
 def source():
     import runpy
     if not __debug__:
         raise RuntimeError("Do not disable assertions")
     runpy.run_path(str(ROOT/"scripts/assembly_review.py"))["check"]()
     runpy.run_path(str(ROOT/"scripts/permit.py"))["validate"]()
+    fp = ROOT/"hardware/CTRL.pretty/RP2350-QFN-60-1EP_7x7_P0.4mm_EP3.4x3.4mm_ThermalVias.kicad_mod"
+    qfn_windows(fp.read_text(encoding="utf8"))
     for ext in ("pcb", "sch"):
         text = (ROOT/"hardware"/("PA300.kicad_"+ext)).read_text(encoding="utf8")
-        assert '(rev "C3 DFM3A")' in text
+        assert '(rev "C3 DFM3B")' in text
         assert text.count('"PA:MountingHole_3.4mm_M3_Pad"') == 8
         if ext == "pcb":
-            assert 'LAB HOLD   /   C3 DFM3A"' in text and '(useauxorigin yes)' in text
+            assert 'LAB HOLD   /   C3 DFM3B"' in text and '(useauxorigin yes)' in text
             assert text.count('(drill 3.4)') == 8
+            qfn_windows(text)
         uuids = re.findall(r'\(uuid\s+"?([0-9a-f-]{36})"?\)', text)
         assert uuids and len(uuids) == len(set(uuids)), f"Duplicate object IDs in {ext}"
-        for ref in ("R47", "R48"):
-            assert text.count('(property "Reference" "'+ref+'"') == 1, ref
+        for ref in ("R17", "R47", "R48"):
+            reftext = '(property "Reference" "'+ref+'"'
+            assert text.count(reftext) == 1, ref
+            props = text.split(reftext)[1].split('(property "Reference"')[0]
+            for key, value in (("Value","1k"),("MPN","0805W8F1001T5E"),("LCSC","C17513")):
+                assert f'(property "{key}" "{value}"' in props, (ref,key)
     with (ROOT/"manufacturing/population-review.csv").open(encoding="utf8") as f:
         pop = list(csv.DictReader(f))
     assert len({r["Reference"] for r in pop}) == len(pop) == 133
@@ -121,7 +138,7 @@ def check():
     fail=rows("no-trip")
     assert len(fail)==6 and sum(r["peak_V"]>340 for r in fail)==2
     assert all(r["ohm"]==375 for r in fail if r["peak_V"]>340)
-    print("Failed screens: 91/162 above 300 W in any complete cycle. Open-cable peak V",
+    print("Failed screens: 91/162 above 300 W in any complete cycle. Reference open-cable peak V",
           max(r["peak_V"] for r in fail))
     assert min(r["first_limit_us"] for r in rows("stuck"))<5.1
     bound=rows("interlock")
@@ -158,4 +175,4 @@ if __name__=="__main__":
     except (ArithmeticError,AssertionError,KeyError,ValueError,OSError) as e:
         print("Evidence check failed.",repr(e),file=sys.stderr)
         sys.exit(1)
-    sys.exit(2 if "--check-order" in sys.argv else 0)
+    sys.exit(2 if args.check_order else 0)
