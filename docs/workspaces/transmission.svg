@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="222" viewBox="0 0 512 222">
+<title>transmission · Impedance · 50 Ω</title>
+<defs>
+  <radialGradient id="light" cx="26%" cy="45%" r="72%">
+    <stop stop-color="#192e44"/><stop offset="1" stop-color="#0d1727"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="5" cy="7" r=".95" fill="#8dafcf" opacity=".24"/>
+  </pattern>
+</defs>
+<rect width="512" height="222" rx="13" fill="url(#light)"/>
+<rect x="10" y="10" width="248" height="202" fill="url(#dots)"/>
+<g transform="translate(133 111)"><g transform="scale(5.78125) translate(0 0)">
+<g id="plane-B_Cu" fill="none" stroke="#507fb3" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="0.3" d="M-15.6 5.305498 L-15.6 -5.305498"/>
+<path stroke-width="0.3" d="M15.6 5.305498 L15.6 -5.305498"/>
+</g>
+<g id="plane-F_Cu" fill="none" stroke="#47719a" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="-16" cy="0" r="1.705498" fill="#47719a" stroke="none"/>
+<circle cx="16" cy="0" r="1.705498" fill="#47719a" stroke="none"/>
+<circle cx="-16" cy="5.305498" r="3.2" fill="#47719a" stroke="none"/>
+<circle cx="16" cy="5.305498" r="3.2" fill="#47719a" stroke="none"/>
+<circle cx="-16" cy="-5.305498" r="3.2" fill="#47719a" stroke="none"/>
+<circle cx="16" cy="-5.305498" r="3.2" fill="#47719a" stroke="none"/>
+<path stroke-width="3.410995" d="M-16 0 L16 0"/>
+<path stroke-width="6.4" d="M-16 5.305498 L16 5.305498"/>
+<path stroke-width="6.4" d="M-16 -5.305498 L16 -5.305498"/>
+</g>
+<g id="plane-vias" fill="#D8D2C4">
+<circle cx="-15.6" cy="5.305498" r="0.3"/>
+<circle cx="-15.6" cy="-5.305498" r="0.3"/>
+<circle cx="15.6" cy="5.305498" r="0.3"/>
+<circle cx="15.6" cy="-5.305498" r="0.3"/>
+</g>
+</g><g transform="scale(5.78125) translate(0 0)">
+<g id="signal-F_Cu" fill="none" stroke="#c3a4ff" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="-16" cy="0" r="1.705498" fill="#c3a4ff" stroke="none"/>
+<circle cx="16" cy="0" r="1.705498" fill="#c3a4ff" stroke="none"/>
+<path stroke-width="3.410995" d="M-16 0 L16 0"/>
+</g>
+</g></g>
+<g font-family="Arial, Helvetica, sans-serif">
+  <path d="M282 64h32" stroke="#c3a4ff" stroke-width="4" stroke-linecap="round"/>
+  <text x="280" y="101" fill="#c0d1e4" font-size="21">Impedance</text>
+  <text x="279" y="148" fill="#f0f6ff" font-size="34" font-weight="bold">50 Ω</text>
+</g>
+</svg>

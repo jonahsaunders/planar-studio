@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="222" viewBox="0 0 512 222">
+<title>antenna · Resonance · 2.450 GHz</title>
+<defs>
+  <radialGradient id="light" cx="26%" cy="45%" r="72%">
+    <stop stop-color="#192e44"/><stop offset="1" stop-color="#0d1727"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="5" cy="7" r=".95" fill="#8dafcf" opacity=".24"/>
+  </pattern>
+</defs>
+<rect width="512" height="222" rx="13" fill="url(#light)"/>
+<rect x="10" y="10" width="248" height="202" fill="url(#dots)"/>
+<g transform="translate(133 111)"><g transform="scale(1.503521882391166) translate(0 -5.740844147814272)">
+<g id="F_Cu" fill="none" stroke="#c3a4ff" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#c3a4ff" stroke="none" d="M-55.326411 22.304635H-18.09215V51.113926H-55.326411Z M18.09215 22.304635H55.326411V51.113926H18.09215Z M-55.326411 -51.113926H-18.09215V-22.304635H-55.326411Z M18.09215 -51.113926H55.326411V-22.304635H18.09215Z"/>
+<path stroke-width="2.963377" d="M-36.709281 61.113926 L-36.709281 49.632237"/>
+<path stroke-width="2.963377" d="M36.709281 61.113926 L36.709281 49.632237"/>
+<path stroke-width="2.963377" d="M-36.709281 -12.304635 L-36.709281 -23.786324"/>
+<path stroke-width="2.963377" d="M36.709281 -12.304635 L36.709281 -23.786324"/>
+</g>
+</g></g>
+<g font-family="Arial, Helvetica, sans-serif">
+  <path d="M282 64h32" stroke="#c3a4ff" stroke-width="4" stroke-linecap="round"/>
+  <text x="280" y="101" fill="#c0d1e4" font-size="21">Resonance</text>
+  <text x="279" y="148" fill="#f0f6ff" font-size="34" font-weight="bold">2.450 GHz</text>
+</g>
+</svg>

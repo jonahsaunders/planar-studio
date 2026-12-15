@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="222" viewBox="0 0 512 222">
+<title>heater · Resistance · 1.1317 Ω</title>
+<defs>
+  <radialGradient id="light" cx="26%" cy="45%" r="72%">
+    <stop stop-color="#192e44"/><stop offset="1" stop-color="#0d1727"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="5" cy="7" r=".95" fill="#8dafcf" opacity=".24"/>
+  </pattern>
+</defs>
+<rect width="512" height="222" rx="13" fill="url(#light)"/>
+<rect x="10" y="10" width="248" height="202" fill="url(#dots)"/>
+<g transform="translate(133 111)"><g transform="scale(6.8624420401854715) translate(0 0)">
+<g id="F_Cu" fill="none" stroke="#ffb378" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="-16" cy="8.05" r="0.175" fill="#ffb378" stroke="none"/>
+<circle cx="-16" cy="-8.05" r="0.175" fill="#ffb378" stroke="none"/>
+<path stroke-width="0.35" d="M-16 8.05 L16 8.05 L16 7.35 L-16 7.35 L-16 6.65 L16 6.65 L16 5.95 L-16 5.95 L-16 5.25 L16 5.25 L16 4.55 L-16 4.55 L-16 3.85 L16 3.85 L16 3.15 L-16 3.15 L-16 2.45 L16 2.45 L16 1.75 L-16 1.75 L-16 1.05 L16 1.05 L16 0.35 L-16 0.35 L-16 -0.35 L16 -0.35 L16 -1.05 L-16 -1.05 L-16 -1.75 L16 -1.75 L16 -2.45 L-16 -2.45 L-16 -3.15 L16 -3.15 L16 -3.85 L-16 -3.85 L-16 -4.55 L16 -4.55 L16 -5.25 L-16 -5.25 L-16 -5.95 L16 -5.95 L16 -6.65 L-16 -6.65 L-16 -7.35 L16 -7.35 L16 -8.05 L-16 -8.05"/>
+</g>
+</g></g>
+<g font-family="Arial, Helvetica, sans-serif">
+  <path d="M282 64h32" stroke="#ffb378" stroke-width="4" stroke-linecap="round"/>
+  <text x="280" y="101" fill="#c0d1e4" font-size="21">Resistance</text>
+  <text x="279" y="148" fill="#f0f6ff" font-size="34" font-weight="bold">1.1317 Ω</text>
+</g>
+</svg>
