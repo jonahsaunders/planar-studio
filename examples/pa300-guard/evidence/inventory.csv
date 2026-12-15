@@ -1,0 +1,85 @@
+ref,value,candidate_mpn,footprint,x_mm,y_mm,rotation_deg,status
+C1,22p,C0805C220J5GACTU,Capacitor_SMD:C_0805_2012Metric,54,25,-90,review only
+C2,22p,C0805C220J5GACTU,Capacitor_SMD:C_0805_2012Metric,54,66,-90,review only
+C3,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,57,27,0,review only
+C4,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,57,68,0,review only
+C5,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,61,14,0,review only
+C6,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,61,55,0,review only
+C7,1u,GRM21BR71C105KA01L,Capacitor_SMD:C_0805_2012Metric,65,18,-90,review only
+C8,1u,GRM21BR71C105KA01L,Capacitor_SMD:C_0805_2012Metric,65,59,-90,review only
+C9,1u,GRM21BR71C105KA01L,Capacitor_SMD:C_0805_2012Metric,67,37,0,review only
+C10,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,77.5,35,-90,review only
+C11,22p,C0805C220J5GACTU,Capacitor_SMD:C_0805_2012Metric,77.5,68,90,review only
+C12,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,75,58,0,review only
+C13,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,82,41,-90,review only
+C14,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,106,41,-90,review only
+C15,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,120,38,0,review only
+C16,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,140,38,0,review only
+C17,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,152,24,0,review only
+C18,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,152,57,0,review only
+C19,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,124,26,90,review only
+C20,100n,C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,138,59,0,review only
+C21,1u,GRM21BR71C105KA01L,Capacitor_SMD:C_0805_2012Metric,114,19,0,review only
+J1,HV_A,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,7,23,0,land only
+J2,HV_B,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,7,64,0,land only
+J3,S_RET,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,55,44,0,land only
+J4,S_5V,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,63,37,0,land only
+J5,S_RET,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,63,44,0,land only
+J6,PILOT_SEND,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,67,77,0,land only
+J7,PILOT_IN,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,74,77,0,land only
+J8,PERMIT,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,170,28,0,land only
+J9,P_RET,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,170,34,0,land only
+J10,SOURCE_OK,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,170,61,0,land only
+J11,P_RET,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,170,67,0,land only
+J12,P_5V,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,109,13,0,land only
+J13,P_RET,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,116,13,0,land only
+J14,STOP_OK,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,124,77,0,land only
+J15,EXT_OK,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,132,77,0,land only
+J16,ARM_IN,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,140,77,0,land only
+J17,P_RET,Harness land,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,148,77,0,land only
+R1,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,13,23,0,review only
+R2,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,20,23,0,review only
+R3,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,27,23,0,review only
+R4,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,34,23,0,review only
+R5,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,41,23,0,review only
+R6,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,48,23,0,review only
+R7,2k,TNPW08052K00BEEA,Resistor_SMD:R_0805_2012Metric,51.6,25,-90,review only
+R8,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,13,64,0,review only
+R9,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,20,64,0,review only
+R10,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,27,64,0,review only
+R11,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,34,64,0,review only
+R12,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,41,64,0,review only
+R13,43k,TNPW120643K0BEEA,Resistor_SMD:R_1206_3216Metric,48,64,0,review only
+R14,2k,TNPW08052K00BEEA,Resistor_SMD:R_0805_2012Metric,51.6,66,-90,review only
+R15,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,65,24,90,review only
+R16,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,65,65,90,review only
+R17,330,RC1206FR-07330RL,Resistor_SMD:R_1206_3216Metric,56,37,0,review only
+R18,100,CRCW0805100RFKEAHP,Resistor_SMD:R_0805_2012Metric,68,72,0,review only
+R19,680,RC0805FR-07680RL,Resistor_SMD:R_0805_2012Metric,74,71,0,review only
+R20,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,109,43,0,review only
+R21,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,109,46,0,review only
+R22,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,109,49,0,review only
+R23,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,109,52,0,review only
+R24,4R7,RC0805FR-074R7L,Resistor_SMD:R_0805_2012Metric,156,28,0,review only
+R25,4R7,RC0805FR-074R7L,Resistor_SMD:R_0805_2012Metric,156,61,0,review only
+R26,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,161,29,90,review only
+R27,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,161,62,90,review only
+R28,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,124,71,0,review only
+R29,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,132,71,0,review only
+R30,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,140,71,0,review only
+R31,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,129,50,0,review only
+R32,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,78,48,0,review only
+R33,10k,RC0805FR-0710KL,Resistor_SMD:R_0805_2012Metric,78,53,0,review only
+U1,TLV3201AIDBVR,TLV3201AIDBVR,Package_TO_SOT_SMD:SOT-23-5,59,23.95,180,review only
+U2,TLV3201AIDBVR,TLV3201AIDBVR,Package_TO_SOT_SMD:SOT-23-5,59,64.95,180,review only
+U3,REF3125AIDBZR,REF3125AIDBZR,Package_TO_SOT_SMD:SOT-23,61,17,0,review only
+U4,REF3125AIDBZR,REF3125AIDBZR,Package_TO_SOT_SMD:SOT-23,61,58,0,review only
+U5,TPS3809I50DBVR,TPS3809I50DBVR,Package_TO_SOT_SMD:SOT-23,74,35,0,review only
+U6,SN74LVC1G17DBVR,SN74LVC1G17DBVR,Package_TO_SOT_SMD:SOT-23-5,74,62,0,review only
+U7,ISO7840FDWWR,ISO7840FDWWR,Guard:ISO7840_DWW16,94,45,0,review only
+U8,SN74HC21DR,SN74HC21DR,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,117,45,0,review only
+U9,SN74AHC74DR,SN74AHC74DR,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,137,45,0,review only
+U10,SN74LVC1G08DBVR,SN74LVC1G08DBVR,Package_TO_SOT_SMD:SOT-23-5,151,28,0,review only
+U11,SN74LVC1G08DBVR,SN74LVC1G08DBVR,Package_TO_SOT_SMD:SOT-23-5,151,61,0,review only
+U12,TPS3809I50DBVR,TPS3809I50DBVR,Package_TO_SOT_SMD:SOT-23,120,26,0,review only
+U13,SN74LVC1G17DBVR,SN74LVC1G17DBVR,Package_TO_SOT_SMD:SOT-23-5,137,63,0,review only
