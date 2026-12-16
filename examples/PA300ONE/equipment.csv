@@ -1,0 +1,19 @@
+Item,Location,Function,Proposed candidate or boundary,Open evidence
+AC1,Equipment,120 VAC 60 Hz protected inlet,Enclosed grounded distribution,Fault ratings and protective earth plus enclosure and line protection
+DC1,Equipment,Regulated DC source,TDK-Lambda GENH150-5,Isolation and limits including overvoltage and startup transients
+P1,Equipment,Main DC disconnect and precharge,Independent monitored interruption before J1 and J2,DC break energy and weld detection
+P2,Equipment,Individually protected auxiliary feeds,J9 through J12 upstream of main disconnect,Branch fuses and loss of power sequencing and return path
+PS1,Card,Primary logic,TRACO TEN 20-11011WIRH,5.1 V tolerance and 5 V logic compatibility at all corners
+PS2,Card,Gate drive,TRACO TEN 20-11013WIRH,15 V tolerance and load transients at drivers
+PS3,Card,Pilot supply,TRACO TEN 20-11012WIRH,12 V coil current and transient return
+D1_EXT,Equipment,Controller power,USB-C 5 V source with valid advertisement at J3,Inrush and host isolation and single fault behavior
+S1_EXT,Equipment,Isolated sense power,5 V at J104 and J105,Working voltage and repetitive transient withstand
+H1_EXT,Equipment,Isolated reactor status power,5 V at J122,Fault isolation and supervision of cable and return
+LOOP,Remote contacts,Temperature flow and module healthy,Three separate 1 kOhm 1 percent series end resistors one at each remote contact,Wetting current and diagnostics and line resistance
+SENS,Equipment,DC output measurement,Isolated current and voltage transducers to J8 and independent overcurrent trip,Scale and bandwidth and transient response and isolation
+SAFE,Equipment,Independent shutdown and manual reset,Monitored stop and cover contacts plus independent current limiting,Diagnostics and single fault testing and power removal
+K_EXT,Equipment,Pilot relay,J121 pilot only,Release delay and feedback and interruption outside PCB
+BANK,Equipment,Output isolation and energy removal,Independent interruption and discharge,Terminal energy under component failure
+COOL,Equipment,Cooling,Insulated heat sinks and temperature and flow protection,Live tabs and loss of cooling and thermal duty
+MAG,Card and mechanical,T1 and L1,Custom planar transformer assembly and custom two-terminal choke,Core geometry and losses and insulation drawings and restraint
+HEAD,External equipment,Reactor and ignition,Provisional interface only,Chamber spec and ignition containment and handoff and load data
