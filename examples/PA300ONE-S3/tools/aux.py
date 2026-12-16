@@ -121,6 +121,7 @@ def make_sheet(root,src):
     s=(src/'PA300ONE_S2.kicad_sch').read_text(encoding='utf8').replace('PA300ONE_S2','PA300ONE_S3')
     s=s.replace('(rev "S2")','(rev "S3")').replace('converter     S2','converter     S3').replace('S2    /    120','S3    /    120')
     s=s.replace('Pin 3 defaults on.  Pin 6 is open for nominal trim.','See sections 20 to 22 for three independent flybacks.').replace('PS3 supplies','Channel 3 supplies')
+    s=s.replace('Guard + monitor     S2','Guard + monitor     S3').replace('(text "S2   ', '(text "S3   ')
     s=s.replace('1010 895','1010 1260')
     s,n=re.subn(r'(?m)^(?:\(wire[^\n]*\n\(label[^\n]*\n){2}\(no_connect[^\n]*\n(?:\(wire[^\n]*\n\(label[^\n]*\n){2}\(no_connect[^\n]*\n\(symbol\(lib_id "Full:Converter"[^\n]*\n[^\n]*\n[^\n]*\n','',s)
     assert n==3,n

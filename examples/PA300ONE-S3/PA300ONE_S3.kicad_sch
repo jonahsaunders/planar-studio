@@ -38881,7 +38881,7 @@
 		)
 		(uuid "89fe06f7-d33c-5474-bbf5-a74a13246632")
 	)
-(text "PA300ONE_S3    /    Guard + monitor     S2"
+(text "PA300ONE_S3    /    Guard + monitor     S3"
 		(exclude_from_sim no)
 		(at 599.44 19.05 0)
 		(effects
@@ -54529,7 +54529,7 @@
 (wire(pts(xy 830.58 401.32000)(xy 839.47 401.32000))(stroke(width 0.2)(type default))(uuid "d60b54e4-7fbe-5543-bc29-aeddd71db71a"))
 (label "H_LED"(at 839.47 401.32000 0)(effects(font(size 1.15 1.15))(justify left bottom))(uuid "b98578b3-aca8-51d6-9af4-9618847bf59d"))
 (text "J122   1-2  isolated 5 V      3-4  temperature      5-6  flow      7-8  module healthy.   One 1k series resistor at EACH dry contact.  See 14."(exclude_from_sim no)(at 605.2 416.00000 0)(effects(font(size 1.28 1.28))(justify left))(uuid "7501b993-ef24-51ce-82ba-2820f305092c"))
-(text "S2    /    ENGINEERING HOLD      No power interruption, electrode or mains circuit.   J121 commands a pilot coil only."(exclude_from_sim no)(at 603.2 431.00000 0)(effects(font(size 1.65 1.65))(justify left))(uuid "efc1b49c-41c6-5244-a134-a7aca9cbc0a5"))
+(text "S3    /    ENGINEERING HOLD      No power interruption, electrode or mains circuit.   J121 commands a pilot coil only."(exclude_from_sim no)(at 603.2 431.00000 0)(effects(font(size 1.65 1.65))(justify left))(uuid "efc1b49c-41c6-5244-a134-a7aca9cbc0a5"))
 (text "U114 monitors the H supply here.   Cable faults, contact integrity and actual chamber conditions require separate detection."(exclude_from_sim no)(at 603.2 439.00000 0)(effects(font(size 1.42 1.42))(justify left))(uuid "47a7a8b7-28e3-5fb4-acc5-ea75ea95b0c6"))
 (rectangle(start 15.00000 473.00000)(end 579.00000 550.00000)(stroke(width 0.3)(type default)(color 30 103 124 1))(fill(type none))(uuid "58483c9c-9ebf-59a3-a280-10617ada83ff"))
 (text "12     /     Auxiliary power     |     Protected DC branches upstream of the bridge disconnect     |     No AC on card"(exclude_from_sim no)(at 19.00000 478.00000 0)(effects(font(size 2 2))(justify left))(uuid "a915ed2f-f41b-5d51-ada2-6ae5584b2fee"))
@@ -54744,7 +54744,7 @@
 (text "18    /    Off-board boundary    |    T2 uses a custom insulated secondary with flying leads"(exclude_from_sim no)(at 19.00000 844.00000 0)(effects(font(size 2 2))(justify left))(uuid "1f993c03-a68c-555c-b0d8-0de15460839e"))
 (text "Only the four-turn primary is printed. No kilovolt node lands on this card. Secondary polarity and containment require fixture validation."(exclude_from_sim no)(at 21.00000 853.00000 0)(effects(font(size 1.68 1.68))(justify left))(uuid "4099f278-3ac1-5b4c-9c77-53d29f085443"))
 (text "The series injection model puts the secondary between the DC bank and a hypothetical load. It includes no approved reactor or cabling."(exclude_from_sim no)(at 21.00000 862.00000 0)(effects(font(size 1.68 1.68))(justify left))(uuid "1781f9c6-c9ef-5600-8362-dbf80bf9d385"))
-(text "S2   /   No build, no drive and no connection to mains. T2 core, winding, insulation and independent trip equipment remain on hold."(exclude_from_sim no)(at 21.00000 871.00000 0)(effects(font(size 1.68 1.68))(justify left))(uuid "bf901f28-6af4-534b-a050-35b10695869b"))
+(text "S3   /   No build, no drive and no connection to mains. T2 core, winding, insulation and independent trip equipment remain on hold."(exclude_from_sim no)(at 21.00000 871.00000 0)(effects(font(size 1.68 1.68))(justify left))(uuid "bf901f28-6af4-534b-a050-35b10695869b"))
 (wire(pts(xy 220.98000 386.08000)(xy 220.98000 391.16000))(stroke(width 0.2)(type default))(uuid "4f64feee-c847-50bf-834d-9f480bab6864"))
 (label "SHOT_REQ"(at 220.98000 391.16000 0)(effects(font(size 1.15 1.15))(justify left bottom))(uuid "42cf1e8d-ed95-56fb-be56-cfb499a8fcd8"))
 (wire(pts(xy 923.29000 787.40000)(xy 918.21000 787.40000))(stroke(width 0.2)(type default))(uuid "bbd8ed43-61c8-52db-b45c-7490617899c4"))
