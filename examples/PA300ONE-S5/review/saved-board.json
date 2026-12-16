@@ -1,6 +1,6 @@
 {
   "decision": "HOLD",
-  "source": "Saved KiCad board and schematic, S4 pin ledger and S5 service additions. CAM comparison pending.",
+  "source": "CAD and netlist audit. See the independent CAM results in cam.json and review/winding-cam.json.",
   "board_blob": "00bd194faf09676d1965b5d28a91006ce69ef168",
   "schematic_blob": "d448298401706561e7c3dfe1d042fdebd6fa7486",
   "footprints": 381,

@@ -6,6 +6,14 @@
 
 S5 takes the [S4](../PA300ONE-S4) routing and three integrated planar flybacks forward. It keeps the 390 × 370 mm profile, four 2 oz copper layers, 2.0 mm laminate, 63 zones, six selectively plated edge spans, three global fiducials and 182 fence vias. Earlier revisions remain separate.
 
+## Populated assembly
+
+[Manufacturing audit](ASSEMBLY.md) · [Rotatable 3D model in ZIP](review/assembly/PA300ONE-S5.zip) · [Full top](review/assembly/S5-top.jpg) · [Opposite angle](review/assembly/S5-reverse.jpg) · [Underside](review/assembly/S5-bottom.jpg)
+
+[![S5 populated board, engineering hold](review/assembly/S5-assembled.jpg)](review/assembly/S5-assembled.jpg)
+
+All 311 fitted component sites and six custom magnetic models are shown. Seven DNP positions remain empty. Five JST headers require review for the 2.0 mm board. The assembly model contains simplified bodies and is unsuitable for enclosure tooling.
+
 ## Reading the board
 
 [Front legend](review/legend-front.svg) · [Rear legend](review/legend-back.svg) · [Searchable component locator](review/locator.svg) · [Probe coordinates](review/service-pads.csv)

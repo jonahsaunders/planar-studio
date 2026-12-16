@@ -26,9 +26,9 @@ The [NASA requirements matrix](../PA300ONE-S3/REQUIREMENTS.md) and [S4 qualifica
 
 ## Scope of this checkpoint
 
-The Windows KiCad CLI warned that it could not write its preferences registry key. The recorded ERC and DRC results were clean. The workstation disconnected during the export and upload session. The published PCB and schematic match their local Git blob IDs, as do the recovered DRC, ERC, pour and priority routing reports. The review BOM, CPL and pin tables were reconstructed from S4 plus the S5 changes and checked independently against the published layout. The saved-board checker compared pad nets, pin keys, values, footprints, MPNs, DNP membership, placement coordinates and angles. Test copies with a TP14 return change, D401 cathode change, D402 position error, R211 substitution and D9 code error were all rejected.
+The Windows KiCad CLI could not write its preferences registry key. Commands returned successfully and the reports were inspected. The complete [all-track DRC](review/assembly/full-drc.rpt) and prior ERC are clean. The board and schematic Git blob IDs match the S5 design of record. The KiCad-generated BOM, CPL and population tables have been recovered. The saved-board checker compared pad nets, pin keys, values, footprints, MPNs, DNP membership, placement coordinates and angles. Test copies with a TP14 return change, D401 cathode change, D402 position error, R211 substitution and D9 code error were all rejected.
 
-The full CAM comparison, final stencil, finished-hole tolerances, assembly DFM and physical performance are unverified. No Gerbers or order archive are published. The [legend views](review/legend-front.svg) and [locator](review/locator.svg) are review illustrations. The archived board is sufficient to regenerate native plots. No manufacturing data was sent to the vendor.
+The recovered KiCad export passed the [drill, paste and profile checks](cam.json), [auxiliary winding comparison](review/winding-cam.json) and [regression](review/regression.json), including all 15 injected faults. The manufacture decision remains HOLD. These comparisons do not certify every Gerber feature or the final stencil. See the [mechanical and manufacturing review](ASSEMBLY.md) for the 2.0 mm header conflict, QFN constraints, selective edge finish and audit limits. No manufacturing data was sent to the vendor. The binary CAM archive is retained locally only.
 
 ## Reproduction
 
@@ -41,7 +41,7 @@ node tools/verify.mjs
 node tools/budget.mjs
 ```
 
-The complete review procedure below includes the pending CAM and regression gates. Use KiCad 10.0.6 with kicad-cli on PATH, the matching pcbnew interpreter under the name python-kicad, and Python with NumPy, SciPy, Matplotlib, PyMuPDF and the ngspice library as in [S4](../PA300ONE-S4/VERIFY.md). Point KICAD10_FOOTPRINT_DIR at the KiCad 10 footprint library when rebuilding. Run from this folder. Omit the first line to validate the saved design in a working copy.
+The complete review procedure below includes the CAM and regression checks. Use KiCad 10.0.6 with kicad-cli on PATH, the matching pcbnew interpreter under the name python-kicad, and Python with NumPy, SciPy, Matplotlib, PyMuPDF and the ngspice library as in [S4](../PA300ONE-S4/VERIFY.md). Point KICAD10_FOOTPRINT_DIR at the KiCad 10 footprint library when rebuilding. Run from this folder. Omit the first line to validate the saved design in a working copy.
 
 ```sh
 python-kicad tools/build.py

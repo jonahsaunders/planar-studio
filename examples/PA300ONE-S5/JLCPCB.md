@@ -41,6 +41,10 @@ Independent rounding can shift subtotals by a cent. The [80-line model](review/c
 
 The 79 feeder estimate uses 66 unique coded SMT types plus 13 uncoded SMT groups. D401–D404 reuse the D9/D102 part. The new series resistors reuse C17513 and C17414. C323/C343/C363 now carry [Samsung CL21B104KBCNNNC](https://media.digikey.com/pdf/Data%20Sheets/Samsung%20PDFs/CL21B104KBCNNN_Spec.pdf) like C9/C10/C37. Verify effective capacitance under DC bias and temperature. The 15 capacitor positions across the lot use the already budgeted code C1711. The nine S4 exact-MPN sourcing leads are now indexed in the catalog, with no assumed price savings from reclassifying them.
 
+## Follow-up on assembly
+
+Read the [S5 manufacturing audit](ASSEMBLY.md) before using these numbers. The JST thickness conflict, QFN process exception and split assembly plan may change both labor and material pricing. The estimates above still assume all 311 conventional parts are fitted. The [surface-mount-only proposal](review/assembly/SMT-BOM-HOLD.csv) has 265 placements, with 46 through-hole components and six custom magnetic assemblies handled separately. There is no quote for this division of labor.
+
 ## JLCPCB review checklist
 
 | Item | Saved design and required disposition |
