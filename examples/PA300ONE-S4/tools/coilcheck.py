@@ -68,6 +68,16 @@ def winding(r,targets):
             u,v,w=s
             ledger.append((r,'S','In2.Cu',*u,*v,2*w))
         seen=len(metal)
+    # Only permit the intentional connection at each winding terminal. This
+    # also catches same-net copper reaching across several turns on its way out.
+    for t in b.GetTracks():
+        if isinstance(t,k.PCB_VIA):continue
+        s=seg(t);sb=box(s)
+        if not near(sb,(origin[0]-45,origin[1]-17,origin[0]+45,origin[1]+17)):continue
+        for role,ll,v in metal:
+            if ll!=t.GetLayer() or not near(sb,box(v),.24):continue
+            if any(p in holes and pads[holes[p]].GetNetname()==t.GetNetname() for p in set(v[:2])&set(s[:2])):continue
+            need(delta(s,v)>=.24-1e-6,(r,'lead touching turn',t.GetNetname(),s,v))
     for n,p in pads.items():
         a=xy(p.GetPosition())
         for l in layers:metal.append(({1:'P',2:'P',3:'A',4:'A',5:'S',6:'S',7:'P',8:'A',9:'S'}[n],l,(a,a,mm(p.GetSize().x)/2)))
