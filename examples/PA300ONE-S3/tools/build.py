@@ -112,7 +112,9 @@ for d in list(b.GetDrawings()):
 line(k.Edge_Cuts,.1,(0,6),(6,0),(W-6,0),(W,6),(W,H-6),(W-6,H),(6,H),(0,H-6),(0,6))
 for z in [v for v in b.Zones()]:
     x,y=xy(z.GetBoundingBox().GetOrigin())
-    if x>=250:z.Move(pt(-145,-6))
+    if x>=250:
+        z.Move(pt(-145,-6))
+        if z.GetNetname()=='/H_RET':z.SetAssignedPriority(20)
     elif x>42:b.Delete(z)
 def sector(n,l,x,y,u,v,isvia):
     if n.startswith(('CASE','AUX')):return
@@ -196,8 +198,12 @@ for layer in (I,J):
           (151,224),(219,224),(219,236),(377,236),(377,271),(213,271),(213,329),
           (110,329),(110,267),(100,259),(100,216),(47.5,216)],priority=10,clear=.25)
     rect('PRI_GND',layer,149,149,167,225,priority=11,clear=.25)
+# DGND directly opposite the inner request trunk. Preserve the VLOGIC distribution.
+zone('DGND',J,[(27.1,40),(33,40),(33,132),(27.1,132),(27.1,60),(29.65,60),(29.65,56.6),(27.1,56.6)],priority=21,clear=.2)
+rect('H_RET',I,110,155,142,227,priority=21,clear=.28)
+rect('PRI_GND',I,170,151,221,165,priority=12)
 # R206 and C204 remain on the front. Keep the inner planes out of the T2 window.
-route('P_DIFF',F,.32,(58.5,137.5),(65,144),(87,144),(95,152),(95,217),(115,237),(147.05,237))
+route('P_DIFF',F,.32,(58.5,137.5),(65,144),(87,144),(95,152),(95,230),(102,237),(147.05,237))
 route('FIRE_LINE',F,.34,(179.9125,237.95),(182,237.95),(182,250),(184,252),(184,262.95),(169.85,277.1),(169.05,277.1))
 # Guard sense to request logic. Preserve the local latch fanouts and leave J4 accessible.
 via('EXT_EN',146,143)
@@ -236,7 +242,7 @@ for row in list(csv.reader((src/'fences.csv').read_text().splitlines()))[1:]:
     x,y=float(x),410-float(y)
     if ident in ('P6','P7','P8','P9'):continue
     if x>250:x,y=trans(x,y,'G')
-    fences.append([ident,n,x,round(H-y,4),sz,dr])
+    fences.append([ident,n,round(x,4),round(H-y,4),sz,dr])
 for ident,x,y0,count in [('P6',92,155,28),('P7',98,155,28),('P8',208,277,20),('P9',211,277,20)]:
     for i in range(count):
         y=y0+i*2
@@ -275,7 +281,7 @@ for x in (272,328):line(k.F_SilkS,.2,(x,246),(x,332))
 for y in (24,135):line(k.F_SilkS,.25,(148,y),(278,y))
 for x in (144,281):line(k.F_SilkS,.25,(x,29),(x,128))
 for x in (12,87):line(k.F_SilkS,.25,(x,161),(x,206))
-for x,y in [(70,145),(93,125),(146,145),(150.75,175),(157,214),(151,243),(161,250),(187,263),(242,261),(298,261),(354,261)]:
+for x,y in [(70,145),(93,125),(146,145),(150.75,175),(157,214),(157,244),(161,250),(159,248.8),(80,35.75),(66,88.5),(187,263),(242,261),(298,261),(354,261)]:
     via("PRI_GND",x,y)
 # AUXILIARIES
 from aux import install

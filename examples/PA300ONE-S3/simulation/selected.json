@@ -1,0 +1,24 @@
+{
+  "nominal": {
+    "peak_V": 8280.944717,
+    "low_V": -1573.440963,
+    "primary_A": 107.21502,
+    "switch_A": 107.262288,
+    "vds_V": 116.470747,
+    "bank_max_V": 120.041146,
+    "bank_min_V": 119.799375,
+    "swing_T": 0.138498,
+    "hot_us_above_6k": 0.758,
+    "sec_A": 1.378559,
+    "peak_us": 2.042909
+  },
+  "open_cases": 972,
+  "below_6kV": 5,
+  "above_10kV": 0,
+  "min_peak_V": 5932.161964,
+  "max_peak_V": 9807.309287,
+  "threshold_cases": 225,
+  "threshold_crossings": 165,
+  "worst_package_A": 189.10526,
+  "worst_pulse_T": 0.167108
+}

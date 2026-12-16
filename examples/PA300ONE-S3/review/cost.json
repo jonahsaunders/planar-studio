@@ -1,0 +1,10 @@
+{
+  "currency": "USD",
+  "quote": false,
+  "aux_board_materials": 50.91,
+  "aux_installed": 80.622,
+  "target": 75,
+  "delta_each": 155.572,
+  "break_even_nre_5": 777.86,
+  "installed_system_total": null
+}

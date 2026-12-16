@@ -32,8 +32,8 @@ for i,(cx,out,volts,turns,rlo) in enumerate(channels,1):
         r=a+str(300+i*20+j)
         parts.append((i,r,val,pat,cx+x,y,nets,usd,mpn))
     part('T',1,f'300u 60:{turns}:12','T20',0,275,[raw,d,g,ref,ret,ac],8.5,'CUSTOM-EE25-HOLD')
-    part('U',1,'UCC28704','DBV6',10,316,[None,vdd,drv,cs,g,vs],1.55,'UCC28704DBVR')
-    part('Q',1,'600V NMOS','TO220_form',-3,303,[gate,d,sh],1.4,'STP4N60M2')
+    part('U',1,'UCC28704','DBV6',10,316,[None,vdd,drv,cs,g,vs],1.55,'UCC28704DBVR-1')
+    part('Q',1,'600V NMOS','TO220_form',-3,303,[gate,d,sh],1.4,'STP6N60M2')
     part('D',1,'UF 600V','SMA',-8,293,[cl,d],.22,'ES1J')
     part('D',2,'TVS 110V','SMC',-17,293,[cl,raw],.66,'SMCJ110A')
     part('D',3,'UF 600V','SMA',10,293,[vdd,ref],.22,'ES1J')
@@ -82,8 +82,12 @@ def model(p):
         box(27,23,2,1,dark);box(24,21,12,8,'0.86 0.54 0.11');box(26,22,4,16,dark);box(10,22.2,18,9,'0.19 0.2 0.22')
     elif p in ('C8','C10'):
         ht=20 if p=='C10' else 13
+        import math
         for z,d,col in [(ht/2,ht,'0.07 0.18 0.24'),(ht,.2,'0.63 0.65 0.67')]:
-            s+=f'Transform {{ translation 0 0 {z/2.54} rotation 1 0 0 1.5707963 children [ Shape {{ appearance Appearance {{material Material {{diffuseColor {col}}}}} geometry Cylinder {{radius {(w-.6)/5.08} height {d/2.54}}} }} ] }}\n'
+            v=[f'{(w-.6)*math.cos(j*math.pi/16)/5.08:.5f} {(w-.6)*math.sin(j*math.pi/16)/5.08:.5f} {k*d/5.08:.5f}' for k in [-1,1] for j in range(32)]
+            faces=[f'{j} {(j+1)%32} {32+(j+1)%32} {32+j} -1' for j in range(32)]
+            faces+=[' '.join(map(str,indices))+' -1' for indices in [range(31,-1,-1),range(32,64)]]
+            shape('IndexedFaceSet { solid FALSE coord Coordinate { point [ '+', '.join(v)+' ] } coordIndex [ '+', '.join(faces)+' ] }',z,col)
     elif p=='TO220_form':
         box(10.3,1,19,10,'0.58 0.59 0.63');box(10.4,4.5,10,8,dark)
     else:
@@ -128,7 +132,7 @@ def make_sheet(root,src):
         top=900+(i-1)*112
         s+=label(20,top,f'{19+i}    /    AUX{i}     +     J{i+8} and J12       |       {out}    {volts} V    /    20 W allocation       |       PRIMARY-SIDE REGULATION     /     HOLD',2.3)
         s+=label(20,top+7,'Transformer pin 1, 3 and 5 are dotted.    P : S : A ratio.    J12 and PRI_GND must remain separate.    Verify startup, isolation, clamp energy, output ripple and thermal limits.')
-        s+=label(20,top+15,'INPUT AND SWITCHING                                                  BIAS AND OUTPUT RECTIFICATION                                      CAPACITORS                                                               STARTUP, GATE AND CURRENT SENSE                                    VOLTAGE FEEDBACK',1.45)
+        s+=label(20,top+15,'Upper row    /    Transformer, controller, switch, clamps, rectifiers and local bypass.             Lower row    /    Reservoirs, startup, gate network, shunt and VS divider.',1.45)
         for j,(_,r,val,pat,_,_,nets,_,mpn) in enumerate(p for p in parts if p[0]==i):
             x=round(76.2+(j%10)*95.25,3);y=round(round((top+39+(j//10)*37)/1.27)*1.27,3)
             a=r[0];u=uid(r);h=10.16 if a in 'UTQ' else 5.08
@@ -175,7 +179,8 @@ def install(root,b,fs,net,route,via,rect,note,pt):
         ac=f'ISO{i}_AC'
         fs['J'+str(8+i)].SetPosition(pt(cx-19.5,325))
         fs['C'+str(50+i)].SetPosition(pt(cx-17,253))
-        r(out,F,2.2,(-15.525,253),(-11.1,253),(-11.1,255),(-11.1,249),(-4,249),(0,253))
+        rect(out,F,cx-16.7,245,cx+14,257.5,priority=15,clear=.48)
+        r(out,F,2.2,(-15.525,253),(-11.1,253),(-11.1,249),(-4,249),(0,253))
         r(out,F,2.2,(0,253),(0,246),(12.5,246),(12.5,253))
         r(ac,F,2.5,(-4.9,255),(-4.9,263.9),(-6,265))
         r(ret,F,.9,(-18.475,253),(-20,253));v(ret,-20,253)

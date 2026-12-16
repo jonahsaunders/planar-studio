@@ -801,7 +801,7 @@
     ]
   },
   "U321": {
-    "mpn": "UCC28704DBVR",
+    "mpn": "UCC28704DBVR-1",
     "value": "UCC28704",
     "footprint": "Aux:DBV6",
     "nets": [
@@ -814,7 +814,7 @@
     ]
   },
   "Q321": {
-    "mpn": "STP4N60M2",
+    "mpn": "STP6N60M2",
     "value": "600V NMOS",
     "footprint": "Aux:TO220_form",
     "nets": [
@@ -981,7 +981,7 @@
     ]
   },
   "U341": {
-    "mpn": "UCC28704DBVR",
+    "mpn": "UCC28704DBVR-1",
     "value": "UCC28704",
     "footprint": "Aux:DBV6",
     "nets": [
@@ -994,7 +994,7 @@
     ]
   },
   "Q341": {
-    "mpn": "STP4N60M2",
+    "mpn": "STP6N60M2",
     "value": "600V NMOS",
     "footprint": "Aux:TO220_form",
     "nets": [
@@ -1161,7 +1161,7 @@
     ]
   },
   "U361": {
-    "mpn": "UCC28704DBVR",
+    "mpn": "UCC28704DBVR-1",
     "value": "UCC28704",
     "footprint": "Aux:DBV6",
     "nets": [
@@ -1174,7 +1174,7 @@
     ]
   },
   "Q361": {
-    "mpn": "STP4N60M2",
+    "mpn": "STP6N60M2",
     "value": "600V NMOS",
     "footprint": "Aux:TO220_form",
     "nets": [
