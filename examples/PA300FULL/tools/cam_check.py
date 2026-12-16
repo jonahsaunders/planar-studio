@@ -1,4 +1,4 @@
-"""Review KiCad 10 A0 X2 flashes and Excellon hits against CAD, using the common lower-left datum."""
+"""Review KiCad 10 PA300FULL X2 flashes and Excellon hits against CAD, using the common lower-left datum."""
 import csv,json,re,zipfile
 from collections import Counter,defaultdict
 from pathlib import Path

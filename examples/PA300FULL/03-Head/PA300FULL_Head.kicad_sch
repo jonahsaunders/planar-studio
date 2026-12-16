@@ -1,5 +1,5 @@
 (kicad_sch(version 20260306)(generator "eeschema")(uuid "7d8fbcf0-78da-58c4-a9fb-245b8475a4d7")(paper "A4")
-        (title_block(title "PA300FULL  /  Remote head interface")(date "2026-12-16")(rev "A0")(company "HOLD  /  No fabrication or power"))
+        (title_block(title "PA300FULL  /  Remote head interface")(date "2026-12-16")(rev "A1")(company "HOLD  /  No fabrication or power"))
         (lib_symbols
 (symbol "Full:J2" (pin_names(offset 0.75)(hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
     (property "Reference" "J" (at 0.00000 7.62000 0)(effects(font(size 1.18 1.18))))(property "Value" "J2" (at 0.00000 -7.62000 0)(effects(font(size 1.18 1.18))))(property "Footprint" "" (at 0.00000 0.00000 0)(hide yes)(effects(font(size 1.18 1.18))))
@@ -31,7 +31,7 @@
 
         )
         (text "PA300FULL      /      03     Remote head interface"(exclude_from_sim no)(at 15.00000 16.00000 0)(effects(font(size 3 3))(justify left))(uuid "e357c80b-3034-516b-ba8d-ad2b7c0cd219"))
-(text "A0    /    ENGINEERING HOLD"(exclude_from_sim no)(at 222.00000 16.00000 0)(effects(font(size 1.9 1.9))(justify left))(uuid "1760485d-ddec-5fbb-bfc9-be5e761c750f"))
+(text "A1    /    ENGINEERING HOLD"(exclude_from_sim no)(at 222.00000 16.00000 0)(effects(font(size 1.9 1.9))(justify left))(uuid "1760485d-ddec-5fbb-bfc9-be5e761c750f"))
 (text "Status and pilot only.   No electrode, ignition, sustaining or mains connection.   All external contacts remain unqualified."(exclude_from_sim no)(at 15.00000 23.00000 0)(effects(font(size 1.5 1.5))(justify left))(uuid "885000a1-9b92-5484-a7f0-d89e8d66f07b"))
 (rectangle(start 15.00000 29.00000)(end 83.00000 109.00000)(stroke(width 0.3)(type default)(color 30 103 124 1))(fill(type none))(uuid "daaa37cb-5caf-5ec4-bd78-c14d08f95217"))
 (text "01     Local inputs"(exclude_from_sim no)(at 19.00000 34.00000 0)(effects(font(size 2 2))(justify left))(uuid "9395642f-f79f-53d1-8b10-d5b815bf71c8"))

@@ -1,12 +1,14 @@
-# PA300FULL · A0
+# PA300FULL · A1
 
 **Three KiCad 10 projects for one proposed 120 V AC laboratory system**  
-16 December 2026 · [Power and interfaces](SYSTEM.md) · [Assembly review](ASSEMBLY.md) · [Parts still to source](sourcing-gaps.csv)
+16 December 2026 · [Board views](#board-views) · [Scale drawing](PA300FULL-A1.pdf) · [Power and interfaces](SYSTEM.md) · [Assembly review](ASSEMBLY.md) · [Parts still to source](sourcing-gaps.csv)
 
 > [!CAUTION]
 > **Engineering hold. Do not order, assemble, program or energize.** The main board takes protected DC only. Never connect it to the outlet. The two shutdown requests cannot disconnect the charged output. The head is a provisional status interface. No ignition circuit or qualified electrode path exists. Leave main J7 and R31–R34 unpopulated.
 
-![PA300FULL main converter, feedback header at upper left, planar winding in the centre and output bank on the right](01-Main/review/top.jpg)
+[![PA300FULL A1 common-scale overview of all three boards](PA300FULL-A1.jpg)](PA300FULL-A1.pdf)
+
+A1 carries the main board’s black mask, gold finish and white instrument markings across the set. Each assembly has an orbital emblem, a board number, a revision and an underside identifier. The visual treatment carries no spaceflight qualification. [A0 is preserved here](https://github.com/jonahsaunders/planar-studio/tree/ac92f98cc8ce87a38da88aecde469860dc09c1e0/examples/PA300FULL).
 
 | Assembly | Open in KiCad | Schematic | CAD changes | Board size |
 |---|---|---|---|---|
@@ -14,9 +16,29 @@
 | **G** · Main enclosure | [PA300FULL_Guard.kicad_pro](02-Guard/PA300FULL_Guard.kicad_pro) | [Guard PDF](02-Guard/review/schematic.pdf) | G1 with external health chain, stop and arm, isolated head return and a pilot relay driver | 226 × 90 mm · 4 layers |
 | **H** · Remote head | [PA300FULL_Head.kicad_pro](03-Head/PA300FULL_Head.kicad_pro) | [Head PDF](03-Head/review/schematic.pdf) | Local supply supervision, thermal, flow and module contacts, optical status and separate cable pilot | 100 × 80 mm · 2 layers |
 
-| Guard · two live domains | Remote head · status only |
-|---|---|
-| ![Guard layout including new right-hand connector section](02-Guard/review/top.jpg) | ![Head status board and independent pilot](03-Head/review/top.jpg) |
+## Board views
+
+Open any view for the full-resolution KiCad render. The models illustrate placement. The guard’s U7 and J21 use simplified local models.
+
+### 01 · Main converter
+
+[Top](01-Main/review/top.jpg) · [Perspective](01-Main/review/angle.jpg) · [Underside](01-Main/review/back.jpg)
+
+[![Main converter showing the retained gold edge pattern, four-layer planar transformer and new identification panel](01-Main/review/angle.jpg)](01-Main/review/top.jpg)
+
+### 02 · Guard
+
+[Top](02-Guard/review/top.jpg) · [Perspective](02-Guard/review/angle.jpg) · [Underside](02-Guard/review/back.jpg)
+
+[![Guard showing both sense channels, isolated signal boundary and primary connectors](02-Guard/review/angle.jpg)](02-Guard/review/top.jpg)
+
+### 03 · Head interface
+
+[Top](03-Head/review/top.jpg) · [Perspective](03-Head/review/angle.jpg) · [Underside](03-Head/review/back.jpg)
+
+[![Head interface showing the local health contacts, isolated return and separate cable pilot](03-Head/review/angle.jpg)](03-Head/review/top.jpg)
+
+## System layout
 
 The main converter and guard share a proposed enclosure. H belongs at the chamber, in a partition isolated from the electrode compartment. The diagrams show **functions**, not a wiring plan. Dashed connections require external engineering.
 
@@ -36,6 +58,8 @@ flowchart TD
 ```
 
 ## What the evidence covers
+
+- A1 changes printed markings, appearance settings, local visualization models and review material. A comparison to A0 found identical copper, mask aperture, paste, board outline and drill data across 31 files after ignoring export dates and revision metadata. The per-board pin lists, BOMs, population tables and placement lists are byte-identical.
 
 - The [inheritance check](inheritance.json) accounts for 140 original main and 88 original guard footprints, including unchanged positions and pad geometry. All 1,493 original track and via records remain. Two previously unused main ADC pads gained connections. Existing projects stay in [pa300-dfm4](../pa300-dfm4/) and [pa300-guard](../pa300-guard/).
 - All three KiCad checks reported zero ERC or DRC violations, zero unconnected pads and zero schematic mismatches under their project settings. [CAM checks](cam.json) compared 559 paste flashes and 517 drilled holes against the layouts.

@@ -7,7 +7,7 @@
 	(title_block
 		(title "PA300FULL  /  Guard")
 		(date "2026-12-16")
-		(rev "A0")
+		(rev "A1")
 		(company "HOLD   /   No fabrication or power")
 	)
 	(lib_symbols
@@ -4518,7 +4518,7 @@
 		)
 		(uuid "89fe06f7-d33c-5474-bbf5-a74a13246632")
 	)
-	(text "PA300FULL    /    Guard     A0"
+	(text "PA300FULL    /    Guard     A1"
 		(exclude_from_sim no)
 		(at 15.24 19.05 0)
 		(effects
@@ -20081,7 +20081,7 @@
 (text "J18   1-2  current OK      3-4  cooling OK      5-6  protection healthy"(exclude_from_sim no)(at 21.00000 338.00000 0)(effects(font(size 1.26 1.26))(justify left))(uuid "274b6201-ad8c-5d67-9f3d-3204e2bbc74d"))
 (text "J14-J16 monitor only.   Never drive these lands."(exclude_from_sim no)(at 154.00000 338.00000 0)(effects(font(size 1.26 1.26))(justify left))(uuid "b8e6282c-6da8-5790-b156-3472384e6ca3"))
 (text "D1 slows coil release.   No fast interruption credit."(exclude_from_sim no)(at 284.00000 338.00000 0)(effects(font(size 1.26 1.26))(justify left))(uuid "5c0b6826-6c76-5f2e-a9c7-78184e275e9d"))
-(text "PA300FULL   /   A0     |     J19 expects an isolated transistor output.   J20 requires an external safety relay and a separate arm contact."(exclude_from_sim no)(at 20.00000 355.00000 0)(effects(font(size 1.52 1.52))(justify left))(uuid "9fba7eaf-ecdb-5547-8993-1a4a05ad4f51"))
+(text "PA300FULL   /   A1     |     J19 expects an isolated transistor output.   J20 requires an external safety relay and a separate arm contact."(exclude_from_sim no)(at 20.00000 355.00000 0)(effects(font(size 1.52 1.52))(justify left))(uuid "9fba7eaf-ecdb-5547-8993-1a4a05ad4f51"))
 (text "J21 drives a pilot coil only.  A rated disconnect, feedback and load energy control remain external."(exclude_from_sim no)(at 20.00000 365.00000 0)(effects(font(size 1.42 1.42))(justify left))(uuid "b7df1c6b-b448-5239-a51e-92c4ae8573ba"))
 (sheet_instances
 		(path "/"

@@ -7,7 +7,7 @@
 	(title_block
 		(title "PA300FULL  /  Power conversion and control")
 		(date "2026-12-16")
-		(rev "A0")
+		(rev "A1")
 		(company "HOLD   /   No fabrication or power")
 	)
 	(lib_symbols
@@ -7646,7 +7646,7 @@
 		)
 		(uuid "05980bac-465f-5db9-978e-6618d7fa9eb8")
 	)
-	(text "PA300FULL    /    Main converter     A0"
+	(text "PA300FULL    /    Main converter     A1"
 		(exclude_from_sim no)
 		(at 15.24 19.05 0)
 		(effects

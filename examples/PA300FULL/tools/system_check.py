@@ -1,4 +1,4 @@
-"""A0 static integration and fault screen. Never interfaces with live hardware."""
+"""PA300FULL static integration and fault screen. Never interfaces with live hardware."""
 from pathlib import Path
 import csv, math, itertools, json
 ROOT=Path(__file__).resolve().parents[1]

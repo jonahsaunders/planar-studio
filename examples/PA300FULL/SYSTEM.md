@@ -1,6 +1,6 @@
 # PA300FULL · System review
 
-**A0 is a design study under engineering hold.** Neither the mains assembly nor the plasma load has been built or qualified. Keep the five DNP positions open. There is no authorized operating point. [Board index](README.md) · [Interface data](interfaces.csv) · [Off-board equipment](equipment.csv)
+**A1 is a design study under engineering hold.** Neither the mains assembly nor the plasma load has been built or qualified. Keep the five DNP positions open. There is no authorized operating point. [Board index](README.md) · [Interface data](interfaces.csv) · [Off-board equipment](equipment.csv)
 
 ## One outlet, separate power domains
 
