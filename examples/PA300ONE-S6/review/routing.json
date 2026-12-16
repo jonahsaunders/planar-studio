@@ -1,0 +1,15 @@
+{
+  "S5": {
+    "pcb_sha256": "fe6cb3af9d367702d569c5ca2604db18f68f765a874732de76133ecd255e2fdc",
+    "neither_mm": 16.57,
+    "unclassified_mm": 0,
+    "via_count": 668
+  },
+  "S6": {
+    "pcb_sha256": "405b53fcaa6549477c48fd521707cb760fa102c2b2b1750fec98959f288a67de",
+    "neither_mm": 7.8925,
+    "unclassified_mm": 0,
+    "via_count": 698
+  },
+  "objective_met": true
+}

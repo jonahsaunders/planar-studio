@@ -48,6 +48,19 @@ def artwork(name,w,h,layer_count):
             if line.endswith('D03*'):
                 x,y=map(int,line[1:-4].split('Y'));gerber[ref,x,y]+=1
         require('D03*' not in get('B_Paste.gbr'),'bottom stencil')
+        if name=='.':
+            # Check plotted copper at the six signal holes independently of pad-stack settings.
+            flashes={layer:Counter(re.findall(r'X(-?\d+)Y(-?\d+)D03\*',get(layer+'_Cu.gbr'))) for layer in ('F','In1','In2','B')}
+            rings=[]
+            for ref in ('J4','J108','J110','J114','J115','J116'):
+                pin='3' if ref=='J4' else '1'
+                pad=board.FindFootprintByReference(ref).FindPadByNumber(pin)
+                x,y=pad.GetPosition()
+                xy=(str(x),str(h*1000000-y))
+                counts=[f[xy] for f in flashes.values()]
+                require(counts==[1,0,0,1],(ref,pin,counts))
+                rings.append([ref+'.'+pin,x/1e6,h-y/1e6,*counts])
+            table(out/'signal-annuli.csv','Pin|X mm|Y mm|F|In1|In2|B',rings)
         holes={t:parse_drills(get(t+'.drl')) for t in ['PTH','NPTH']}
     expected=Counter();cad={'PTH':Counter(),'NPTH':Counter()};fill=[]
     for f in board.GetFootprints():

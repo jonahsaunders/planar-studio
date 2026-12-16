@@ -14,6 +14,12 @@ if __name__=='__main__' and '--sample' in sys.argv:
                 p=k.VECTOR2I(round((x+(ix+.5)/8)*1e6),round((y+(iy+.5)/8)*1e6))
                 data.append(sum((1<<i)*any(s.Contains(p) for s in polys) for i,polys in enumerate(sets)))
         (out/(rev+'.fill')).write_bytes(data)
+        data=bytearray()
+        for iy in range(-340,340):
+            for ix in range(-220,220):
+                p=k.VECTOR2I(round((69+(ix+.5)/8)*1e6),round((72+(iy+.5)/8)*1e6))
+                data.append(sum((1<<i)*any(s.Contains(p) for s in polys) for i,polys in enumerate(sets)))
+        (out/(rev+'-permit.fill')).write_bytes(data)
     sys.exit()
 import numpy as np,matplotlib
 matplotlib.use('Agg')
@@ -56,7 +62,32 @@ for i,n in enumerate(['SOURCE_OK','EXT_EN','PERMIT']):
         fig.text(.944,p,f'{length:.2f}',ha='right',size=10)
 totals=json.loads((out/'routing.json').read_text())
 fig.text(.686,.246,'%.2f → %.2f mm'%(totals['S5']['neither_mm'],totals['S6']['neither_mm']),size=19,weight='bold',color=mint)
-fig.text(.686,.207,'Target below 10 mm remains open.',size=10,color='#ffcd71')
+met=totals['objective_met']
+fig.text(.686,.207,'Below the 10 mm review target.' if met else '10 mm review target still open.',size=10,color=mint if met else '#ffcd71')
 fig.legend([Line2D([0],[0],color=c,lw=3) for c in ['#e8f7fb','#ffcd71',coral,'#37686d','#275054']],['SOURCE_OK','EXT_EN','No reference fill','Two planes','One plane'],loc='lower left',bbox_to_anchor=(.044,.077),frameon=False,ncol=5,fontsize=10)
 fig.text(.05,.042,'PA300ONE S6    /    Centerline samples every 0.1 mm or less. Copper coverage alone cannot establish return impedance.',color=muted)
 fig.savefig(out/'returns.png',dpi=156)
+
+pl.close(fig)
+fig=pl.figure(figsize=(11,9),facecolor=bg)
+fig.text(.058,.932,'PERMIT stays on the front copper in S6',fontsize=21,weight='bold')
+fig.text(.058,.885,'The longer route removes four vias and keeps the entire trace over the nearest ground plane.',size=12,color=muted)
+for j,(rev,_,_) in enumerate(windows):
+    ax=fig.add_axes([.078+.463*j,.17,.384,.613],facecolor=bg)
+    img=np.frombuffer((out/(rev+'-permit.fill')).read_bytes(),np.uint8).reshape(680,440)
+    ax.imshow(img,extent=(41.5,96.5,114.5,29.5),origin='upper',cmap=ListedColormap(['#111b28','#275054','#275054','#37686d']),vmin=0,vmax=3,interpolation='nearest')
+    for layer,color in [('B.Cu','#ffcd71'),('F.Cu','#e8f7fb')]:
+        for code in [0,1,2]:
+            seg=[[(float(r['X1']),float(r['Y1'])),(float(r['X2']),float(r['Y2']))] for r in segments if r['Board']==rev and r['Net']=='PERMIT' and int(r['Code'])==code and r['Layer']==layer]
+            ax.add_collection(LineCollection(seg,color=coral if code==2 else color,lw=3.4 if code==2 else 2,capstyle='round'))
+    via=[(float(r['X']),float(r['Y'])) for r in read('transitions.csv') if r['Board']==rev and r['Net']=='PERMIT']
+    if via:ax.scatter(*zip(*via),s=65,fc='none',ec=coral,zorder=5)
+    route=next(r for r in read('route-nets.csv') if r['Nets']=='PERMIT')
+    ax.set_title(f"{rev}    /    {float(route[rev+' mm']):.2f} mm    /    {len(via)} vias",loc='left',color=fg,fontsize=13,pad=11)
+    ax.set(xlim=(41.5,96.5),ylim=(114.5,29.5))
+    ax.tick_params(length=0,pad=5)
+    for spine in ax.spines.values():spine.set_visible(False)
+    ax.grid(color=fg,alpha=.08)
+fig.legend([Line2D([0],[0],color=c,lw=3) for c in ['#e8f7fb','#ffcd71',coral,'#37686d','#275054']],['Front','Back','Gap or via','Two ground planes','One ground plane'],loc='lower left',bbox_to_anchor=(.07,.077),frameon=False,ncol=5,fontsize=10)
+fig.text(.078,.04,'PA300ONE S6    /    Top view in millimetres. The shading shows filled PRI_GND on the two inner layers.',color=muted)
+fig.savefig(out/'permit.png',dpi=156)

@@ -1,0 +1,128 @@
+{
+  "R41": {
+    "old": "PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "new": "SMD6:R_4020_10251Metric",
+    "mpn": "HVC4020V3303FET",
+    "manufacturer": "Ohmite"
+  },
+  "R42": {
+    "old": "PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "new": "SMD6:R_4020_10251Metric",
+    "mpn": "HVC4020V3303FET",
+    "manufacturer": "Ohmite"
+  },
+  "R43": {
+    "old": "PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "new": "SMD6:R_4020_10251Metric",
+    "mpn": "HVC4020V3303FET",
+    "manufacturer": "Ohmite"
+  },
+  "R44": {
+    "old": "PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "new": "SMD6:R_4020_10251Metric",
+    "mpn": "HVC4020V3303FET",
+    "manufacturer": "Ohmite"
+  },
+  "R45": {
+    "old": "PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "new": "SMD6:R_4020_10251Metric",
+    "mpn": "HVC4020V3303FET",
+    "manufacturer": "Ohmite"
+  },
+  "R46": {
+    "old": "PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "new": "SMD6:R_4020_10251Metric",
+    "mpn": "HVC4020V3303FET",
+    "manufacturer": "Ohmite"
+  },
+  "R203": {
+    "old": "PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "new": "SMD6:R_4020_10251Metric",
+    "mpn": "HVC4020V3303FET",
+    "manufacturer": "Ohmite"
+  },
+  "R204": {
+    "old": "PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "new": "SMD6:R_4020_10251Metric",
+    "mpn": "HVC4020V3303FET",
+    "manufacturer": "Ohmite"
+  },
+  "C321": {
+    "old": "Aux:C10",
+    "new": "SMD6:CP_Elec_10x10",
+    "mpn": "UUX2D100MNL1GS",
+    "manufacturer": "Nichicon"
+  },
+  "C322": {
+    "old": "Aux:C8",
+    "new": "SMD6:CP_Elec_5x5.8",
+    "mpn": "EEE-FK1V220R",
+    "manufacturer": "Panasonic"
+  },
+  "C324": {
+    "old": "Aux:C10",
+    "new": "SMD6:CP_Elec_10x12.5",
+    "mpn": "EEH-ZU1E471P",
+    "manufacturer": "Panasonic"
+  },
+  "C325": {
+    "old": "Aux:C10",
+    "new": "SMD6:CP_Elec_10x12.5",
+    "mpn": "EEH-ZU1E471P",
+    "manufacturer": "Panasonic"
+  },
+  "C341": {
+    "old": "Aux:C10",
+    "new": "SMD6:CP_Elec_10x10",
+    "mpn": "UUX2D100MNL1GS",
+    "manufacturer": "Nichicon"
+  },
+  "C342": {
+    "old": "Aux:C8",
+    "new": "SMD6:CP_Elec_5x5.8",
+    "mpn": "EEE-FK1V220R",
+    "manufacturer": "Panasonic"
+  },
+  "C344": {
+    "old": "Aux:C10",
+    "new": "SMD6:CP_Elec_10x12.5",
+    "mpn": "EEH-ZU1E471P",
+    "manufacturer": "Panasonic"
+  },
+  "C345": {
+    "old": "Aux:C10",
+    "new": "SMD6:CP_Elec_10x12.5",
+    "mpn": "EEH-ZU1E471P",
+    "manufacturer": "Panasonic"
+  },
+  "C361": {
+    "old": "Aux:C10",
+    "new": "SMD6:CP_Elec_10x10",
+    "mpn": "UUX2D100MNL1GS",
+    "manufacturer": "Nichicon"
+  },
+  "C362": {
+    "old": "Aux:C8",
+    "new": "SMD6:CP_Elec_5x5.8",
+    "mpn": "EEE-FK1V220R",
+    "manufacturer": "Panasonic"
+  },
+  "C364": {
+    "old": "Aux:C10",
+    "new": "SMD6:CP_Elec_10x12.5",
+    "mpn": "EEH-ZU1E471P",
+    "manufacturer": "Panasonic"
+  },
+  "C365": {
+    "old": "Aux:C10",
+    "new": "SMD6:CP_Elec_10x12.5",
+    "mpn": "EEH-ZU1E471P",
+    "manufacturer": "Panasonic"
+  },
+  "J120": {
+    "old": "Guard:PH4_Heavy",
+    "new": "SMD6:JST_PH_B4B-PH-SM4-TB_1x04-1MP_P2.00mm_Vertical",
+    "mpn": "B4B-PH-SM4-TB(LF)(SN)",
+    "manufacturer": "JST"
+  }
+}
