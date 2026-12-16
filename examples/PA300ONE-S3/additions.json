@@ -1,0 +1,1330 @@
+{
+  "J8": {
+    "mpn": "B3B-XH-A(LF)(SN)",
+    "value": "FEEDBACK",
+    "nets": [
+      "FB_I",
+      "DGND",
+      "FB_V"
+    ],
+    "footprint": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+  },
+  "R53": {
+    "mpn": "RC0603FR-071KL",
+    "value": "1k",
+    "nets": [
+      "FB_I",
+      "ADC_I"
+    ],
+    "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R55": {
+    "mpn": "RC0603FR-07100KL",
+    "value": "100k",
+    "nets": [
+      "ADC_I",
+      "DGND"
+    ],
+    "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "C38": {
+    "mpn": "GRM1885C1H102JA01D",
+    "value": "1n",
+    "nets": [
+      "ADC_I",
+      "DGND"
+    ],
+    "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "R54": {
+    "mpn": "RC0603FR-071KL",
+    "value": "1k",
+    "nets": [
+      "FB_V",
+      "ADC_V"
+    ],
+    "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R56": {
+    "mpn": "RC0603FR-07100KL",
+    "value": "100k",
+    "nets": [
+      "ADC_V",
+      "DGND"
+    ],
+    "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "C39": {
+    "mpn": "GRM1885C1H102JA01D",
+    "value": "1n",
+    "nets": [
+      "ADC_V",
+      "DGND"
+    ],
+    "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "J118": {
+    "mpn": "B6B-XH-A(LF)(SN)",
+    "value": "FAULT CHAIN",
+    "nets": [
+      "VHOT",
+      "I_OK",
+      "I_OK",
+      "COOL_OK",
+      "COOL_OK",
+      "MON_OK"
+    ],
+    "footprint": "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
+  },
+  "J120": {
+    "mpn": "B4B-PH-K-S(LF)(SN)",
+    "value": "STOP + ARM",
+    "nets": [
+      "VHOT",
+      "STOP_OK",
+      "VHOT",
+      "ARM_IN"
+    ],
+    "footprint": "Guard:PH4_Heavy"
+  },
+  "J121": {
+    "mpn": "B3P-VH(LF)(SN)",
+    "value": "COIL",
+    "nets": [
+      "COIL_N",
+      "P_12V",
+      "PRI_GND"
+    ],
+    "footprint": "Connector_JST:JST_VH_B3P-VH_1x03_P3.96mm_Vertical"
+  },
+  "R134": {
+    "mpn": "RC0805FR-071KL",
+    "value": "1k",
+    "nets": [
+      "SOURCE_OK",
+      "K_GATE"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R135": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "K_GATE",
+      "PRI_GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "Q101": {
+    "mpn": "AO3400A",
+    "value": "AO3400A",
+    "nets": [
+      "K_GATE",
+      "PRI_GND",
+      "COIL_N"
+    ],
+    "footprint": "Package_TO_SOT_SMD:SOT-23"
+  },
+  "D101": {
+    "mpn": "SS14-E3/5AT",
+    "value": "SS14",
+    "nets": [
+      "P_12V",
+      "COIL_N"
+    ],
+    "footprint": "Diode_SMD:D_SMA"
+  },
+  "J122": {
+    "mpn": "B8B-XH-A(LF)(SN)",
+    "value": "REACTOR I/O",
+    "nets": [
+      "H_5V",
+      "H_RET",
+      "H_SEND",
+      "H_TEMP",
+      "H_TEMP",
+      "H_FLOW",
+      "H_FLOW",
+      "H_SENSE"
+    ],
+    "footprint": "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical"
+  },
+  "U114": {
+    "mpn": "TPS3809I50DBVR",
+    "value": "TPS3809I50",
+    "nets": [
+      "H_RET",
+      "H_VALID",
+      "H_5V"
+    ],
+    "footprint": "Package_TO_SOT_SMD:SOT-23"
+  },
+  "C122": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "H_5V",
+      "H_RET"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "U115": {
+    "mpn": "VO617A-3X016",
+    "value": "VO617A-3X016",
+    "nets": [
+      "H_A",
+      "H_K",
+      "EXT_OK",
+      "MON_OK"
+    ],
+    "footprint": "Package_DIP:DIP-4_W10.16mm"
+  },
+  "R136": {
+    "mpn": "RC0805FR-07560RL",
+    "value": "560",
+    "nets": [
+      "H_5V",
+      "H_A"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R137": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "H_VALID",
+      "H_RET"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "Q102": {
+    "mpn": "AO3400A",
+    "value": "AO3400A",
+    "nets": [
+      "H_VALID",
+      "H_QA",
+      "H_K"
+    ],
+    "footprint": "Package_TO_SOT_SMD:SOT-23"
+  },
+  "R138": {
+    "mpn": "RC0805FR-071KL",
+    "value": "1k",
+    "nets": [
+      "H_5V",
+      "H_LED"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "D102": {
+    "mpn": "APT1608LSECK/J3-PRV",
+    "value": "READY",
+    "nets": [
+      "H_K",
+      "H_LED"
+    ],
+    "footprint": "LED_SMD:LED_0603_1608Metric"
+  },
+  "J9": {
+    "mpn": "",
+    "value": "AUX 1",
+    "footprint": "Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm",
+    "nets": [
+      "AUX1"
+    ]
+  },
+  "C51": {
+    "mpn": "CL31B105KBHNNNE",
+    "value": "1u 50V",
+    "nets": [
+      "VHOT",
+      "PRI_GND"
+    ],
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "J10": {
+    "mpn": "",
+    "value": "AUX 2",
+    "footprint": "Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm",
+    "nets": [
+      "AUX2"
+    ]
+  },
+  "C52": {
+    "mpn": "CL31B105KBHNNNE",
+    "value": "1u 50V",
+    "nets": [
+      "BIAS",
+      "PRI_GND"
+    ],
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "J11": {
+    "mpn": "",
+    "value": "AUX 3",
+    "footprint": "Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm",
+    "nets": [
+      "AUX3"
+    ]
+  },
+  "C53": {
+    "mpn": "CL31B105KBHNNNE",
+    "value": "1u 50V",
+    "nets": [
+      "P_12V",
+      "PRI_GND"
+    ],
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "J12": {
+    "mpn": "",
+    "value": "AUX RET",
+    "footprint": "Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm",
+    "nets": [
+      "AUX_RET"
+    ]
+  },
+  "R139": {
+    "mpn": "RC0805FR-071KL",
+    "value": "1k",
+    "nets": [
+      "H_5V",
+      "H_SEND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R140": {
+    "mpn": "TNPW08052K00BEEA",
+    "value": "2k",
+    "nets": [
+      "H_SENSE",
+      "H_MID"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R141": {
+    "mpn": "TNPW08052K00BEEA",
+    "value": "2k",
+    "nets": [
+      "H_MID",
+      "H_RET"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R142": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "H_5V",
+      "H_HIGH"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R143": {
+    "mpn": "TNPW08052K00BEEA",
+    "value": "2k",
+    "nets": [
+      "H_HIGH",
+      "H_LOW"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R144": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "H_LOW",
+      "H_RET"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "U116": {
+    "mpn": "TLV3201AIDBVR",
+    "value": "TLV3201",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "nets": [
+      "H_BELOW",
+      "H_RET",
+      "H_HIGH",
+      "H_SENSE",
+      "H_5V"
+    ]
+  },
+  "C123": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "H_5V",
+      "H_RET"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "Q103": {
+    "mpn": "AO3400A",
+    "value": "AO3400A",
+    "nets": [
+      "H_BELOW",
+      "H_QB",
+      "H_QA"
+    ],
+    "footprint": "Package_TO_SOT_SMD:SOT-23"
+  },
+  "R145": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "H_BELOW",
+      "H_RET"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "U117": {
+    "mpn": "TLV3201AIDBVR",
+    "value": "TLV3201",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "nets": [
+      "H_ABOVE",
+      "H_RET",
+      "H_SENSE",
+      "H_LOW",
+      "H_5V"
+    ]
+  },
+  "C124": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "H_5V",
+      "H_RET"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "Q104": {
+    "mpn": "AO3400A",
+    "value": "AO3400A",
+    "nets": [
+      "H_ABOVE",
+      "H_RET",
+      "H_QB"
+    ],
+    "footprint": "Package_TO_SOT_SMD:SOT-23"
+  },
+  "R146": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "H_ABOVE",
+      "H_RET"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "T2": {
+    "value": "4T PCB / HV OFF BOARD",
+    "mpn": "",
+    "footprint": "Shot:T2_Planar",
+    "nets": [
+      "PRI_GND",
+      "KICK"
+    ]
+  },
+  "U201": {
+    "value": "ISO6740F",
+    "mpn": "ISO6740FDWR",
+    "footprint": "PA:SOIC-16W_7.5x10.3mm_P1.27mm",
+    "nets": [
+      "VLOGIC",
+      "DGND",
+      "SHOT_REQ",
+      "DGND",
+      "DGND",
+      "DGND",
+      "unconnected-(U201-NC-Pad7)",
+      "DGND",
+      "PRI_GND",
+      "VHOT",
+      "unconnected-(U201-OUTD-Pad11)",
+      "unconnected-(U201-OUTC-Pad12)",
+      "unconnected-(U201-OUTB-Pad13)",
+      "P_REQ",
+      "PRI_GND",
+      "VHOT"
+    ]
+  },
+  "R205": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "SHOT_REQ",
+      "DGND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "C202": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "VLOGIC",
+      "DGND"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C203": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "VHOT",
+      "PRI_GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "R206": {
+    "mpn": "RC0805FR-071KL",
+    "value": "1k",
+    "nets": [
+      "P_REQ",
+      "P_DIFF"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "C204": {
+    "mpn": "C0805C102J5GACTU",
+    "value": "1n",
+    "nets": [
+      "P_DIFF",
+      "EDGE_IN"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "R207": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "EDGE_IN",
+      "PRI_GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "D203": {
+    "value": "BAT54WS",
+    "mpn": "BAT54WS-7-F",
+    "footprint": "Diode_SMD:D_SOD-323",
+    "nets": [
+      "EDGE_IN",
+      "PRI_GND"
+    ]
+  },
+  "U202": {
+    "value": "LVC1G17",
+    "mpn": "SN74LVC1G17DBVR",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "nets": [
+      "unconnected-(U202-NC-Pad1)",
+      "EDGE_IN",
+      "PRI_GND",
+      "EDGE_OK",
+      "VHOT"
+    ]
+  },
+  "C205": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "VHOT",
+      "PRI_GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "U203": {
+    "value": "LVC1G08",
+    "mpn": "SN74LVC1G08DBVR",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "nets": [
+      "EXT_EN",
+      "SOURCE_OK",
+      "PRI_GND",
+      "HW_OK",
+      "VHOT"
+    ]
+  },
+  "C206": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "VHOT",
+      "PRI_GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "U204": {
+    "value": "LVC1G08",
+    "mpn": "SN74LVC1G08DBVR",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "nets": [
+      "EDGE_OK",
+      "HW_OK",
+      "PRI_GND",
+      "FIRE_CMD",
+      "VHOT"
+    ]
+  },
+  "C207": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "VHOT",
+      "PRI_GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "R208": {
+    "mpn": "RC0805FR-07100RL",
+    "value": "100",
+    "nets": [
+      "FIRE_CMD",
+      "FIRE_LINE"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R209": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "FIRE_LINE",
+      "PRI_GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "U205": {
+    "value": "UCC27517",
+    "mpn": "UCC27517DBVR",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "nets": [
+      "P_12V",
+      "PRI_GND",
+      "FIRE_LINE",
+      "PRI_GND",
+      "DRV_OUT"
+    ]
+  },
+  "C208": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "P_12V",
+      "PRI_GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C209": {
+    "mpn": "CL31B105KBHNNNE",
+    "value": "1u",
+    "nets": [
+      "P_12V",
+      "PRI_GND"
+    ],
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "R210": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "Q_GATE",
+      "PRI_GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R211": {
+    "value": "4R7 DNP",
+    "mpn": "25121WJ047JT4E",
+    "footprint": "Shot:R2512_Open",
+    "nets": [
+      "DRV_OUT",
+      "Q_GATE"
+    ]
+  },
+  "Q201": {
+    "value": "IPW65R019C7",
+    "mpn": "IPW65R019C7",
+    "footprint": "PA:PA_TO247_3L",
+    "nets": [
+      "Q_GATE",
+      "P_CAP",
+      "PRI_GND"
+    ]
+  },
+  "D201": {
+    "value": "C6D10170H",
+    "mpn": "C6D10170H",
+    "footprint": "PA:PA_TO247_2L",
+    "nets": [
+      "PRI_GND",
+      "KICK"
+    ]
+  },
+  "D202": {
+    "value": "SMDJ150A",
+    "mpn": "SMDJ150A",
+    "footprint": "Diode_SMD:D_SMC",
+    "nets": [
+      "P_CAP",
+      "PRI_GND"
+    ]
+  },
+  "R212": {
+    "value": "2R2 HP",
+    "mpn": "CRCW25122R20FKEGHP",
+    "footprint": "PA:R_2512_6332Metric",
+    "nets": [
+      "P_CAP",
+      "SNUB"
+    ]
+  },
+  "C210": {
+    "value": "10n 630V",
+    "mpn": "C4532C0G2J103K160KA",
+    "footprint": "Capacitor_SMD:C_1812_4532Metric",
+    "nets": [
+      "SNUB",
+      "PRI_GND"
+    ]
+  },
+  "C201": {
+    "value": "3u3 400V",
+    "mpn": "B32654A4335J000",
+    "footprint": "Capacitor_THT:C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4",
+    "nets": [
+      "P_CAP",
+      "KICK"
+    ]
+  },
+  "J201": {
+    "value": "SHOT_BUS",
+    "mpn": "",
+    "footprint": "Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm",
+    "nets": [
+      "SHOT_BUS"
+    ]
+  },
+  "J202": {
+    "value": "PRI_GND",
+    "mpn": "",
+    "footprint": "Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm",
+    "nets": [
+      "PRI_GND"
+    ]
+  },
+  "R201": {
+    "value": "10k 1W DNP",
+    "mpn": "RC2512FK-0710KL",
+    "footprint": "Shot:R2512_Open",
+    "nets": [
+      "SHOT_BUS",
+      "CHG_MID"
+    ]
+  },
+  "R202": {
+    "value": "10k 1W",
+    "mpn": "RC2512FK-0710KL",
+    "footprint": "PA:R_2512_6332Metric",
+    "nets": [
+      "CHG_MID",
+      "P_CAP"
+    ]
+  },
+  "R203": {
+    "value": "330k",
+    "mpn": "MRS25000C3303FCT00",
+    "footprint": "PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "nets": [
+      "P_CAP",
+      "BLEED_MID"
+    ]
+  },
+  "R204": {
+    "value": "330k",
+    "mpn": "MRS25000C3303FCT00",
+    "footprint": "PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "nets": [
+      "BLEED_MID",
+      "PRI_GND"
+    ]
+  },
+  "D204": {
+    "value": "BAS70-04",
+    "mpn": "BAS70-04,215",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "nets": [
+      "SEC_GND",
+      "S_5V",
+      "SENSE_A"
+    ]
+  },
+  "C211": {
+    "mpn": "GRM1885C1H221JA01D",
+    "value": "220p",
+    "nets": [
+      "SENSE_A",
+      "SEC_GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "D205": {
+    "value": "BAS70-04",
+    "mpn": "BAS70-04,215",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "nets": [
+      "SEC_GND",
+      "S_5V",
+      "SENSE_B"
+    ]
+  },
+  "C212": {
+    "mpn": "GRM1885C1H221JA01D",
+    "value": "220p",
+    "nets": [
+      "SENSE_B",
+      "SEC_GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "T321": {
+    "mpn": "CUSTOM-EE25-HOLD",
+    "value": "300u 60:4:12",
+    "footprint": "Aux:T20",
+    "nets": [
+      "AUX1",
+      "FX1_DRAIN",
+      "AUX_RET",
+      "FX1_REF",
+      "PRI_GND",
+      "ISO1_AC"
+    ]
+  },
+  "U321": {
+    "mpn": "UCC28704DBVR",
+    "value": "UCC28704",
+    "footprint": "Aux:DBV6",
+    "nets": [
+      "unconnected-(U321-NTC-Pad1)",
+      "FX1_VDD",
+      "FX1_DRV",
+      "FX1_CS",
+      "AUX_RET",
+      "FX1_VS"
+    ]
+  },
+  "Q321": {
+    "mpn": "STP4N60M2",
+    "value": "600V NMOS",
+    "footprint": "Aux:TO220_form",
+    "nets": [
+      "FX1_GATE",
+      "FX1_DRAIN",
+      "FX1_SH"
+    ]
+  },
+  "D321": {
+    "mpn": "ES1J",
+    "value": "UF 600V",
+    "footprint": "Aux:SMA",
+    "nets": [
+      "FX1_CLAMP",
+      "FX1_DRAIN"
+    ]
+  },
+  "D322": {
+    "mpn": "SMCJ110A",
+    "value": "TVS 110V",
+    "footprint": "Aux:SMC",
+    "nets": [
+      "FX1_CLAMP",
+      "AUX1"
+    ]
+  },
+  "D323": {
+    "mpn": "ES1J",
+    "value": "UF 600V",
+    "footprint": "Aux:SMA",
+    "nets": [
+      "FX1_VDD",
+      "FX1_REF"
+    ]
+  },
+  "D324": {
+    "mpn": "SK1010C",
+    "value": "10A 100V",
+    "footprint": "Aux:SMC",
+    "nets": [
+      "VHOT",
+      "ISO1_AC"
+    ]
+  },
+  "C321": {
+    "mpn": "HOLD-spec",
+    "value": "10u 200V",
+    "footprint": "Aux:C10",
+    "nets": [
+      "AUX1",
+      "AUX_RET"
+    ]
+  },
+  "C322": {
+    "mpn": "HOLD-spec",
+    "value": "22u 35V",
+    "footprint": "Aux:C8",
+    "nets": [
+      "FX1_VDD",
+      "AUX_RET"
+    ]
+  },
+  "C323": {
+    "mpn": "HOLD-spec",
+    "value": "100n 50V",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX1_VDD",
+      "AUX_RET"
+    ]
+  },
+  "C324": {
+    "mpn": "HOLD-spec",
+    "value": "470u 25V",
+    "footprint": "Aux:C10",
+    "nets": [
+      "VHOT",
+      "PRI_GND"
+    ]
+  },
+  "C325": {
+    "mpn": "HOLD-spec",
+    "value": "470u 25V",
+    "footprint": "Aux:C10",
+    "nets": [
+      "VHOT",
+      "PRI_GND"
+    ]
+  },
+  "R321": {
+    "mpn": "HOLD-spec",
+    "value": "330k",
+    "footprint": "Aux:R2512",
+    "nets": [
+      "AUX1",
+      "FX1_VDD"
+    ]
+  },
+  "R322": {
+    "mpn": "HOLD-spec",
+    "value": "10R",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX1_GATE",
+      "FX1_DRV"
+    ]
+  },
+  "R323": {
+    "mpn": "HOLD-spec",
+    "value": "47k",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX1_GATE",
+      "FX1_SH"
+    ]
+  },
+  "R324": {
+    "mpn": "HOLD-spec",
+    "value": "0R43 1W",
+    "footprint": "Aux:R2512",
+    "nets": [
+      "FX1_SH",
+      "AUX_RET"
+    ]
+  },
+  "R325": {
+    "mpn": "HOLD-spec",
+    "value": "150R",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX1_SH",
+      "FX1_CS"
+    ]
+  },
+  "R326": {
+    "mpn": "HOLD-spec",
+    "value": "68k",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX1_REF",
+      "FX1_VS"
+    ]
+  },
+  "R327": {
+    "mpn": "HOLD-spec",
+    "value": "21k5",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX1_VS",
+      "AUX_RET"
+    ]
+  },
+  "T341": {
+    "mpn": "CUSTOM-EE25-HOLD",
+    "value": "300u 60:11:12",
+    "footprint": "Aux:T20",
+    "nets": [
+      "AUX2",
+      "FX2_DRAIN",
+      "AUX_RET",
+      "FX2_REF",
+      "PRI_GND",
+      "ISO2_AC"
+    ]
+  },
+  "U341": {
+    "mpn": "UCC28704DBVR",
+    "value": "UCC28704",
+    "footprint": "Aux:DBV6",
+    "nets": [
+      "unconnected-(U341-NTC-Pad1)",
+      "FX2_VDD",
+      "FX2_DRV",
+      "FX2_CS",
+      "AUX_RET",
+      "FX2_VS"
+    ]
+  },
+  "Q341": {
+    "mpn": "STP4N60M2",
+    "value": "600V NMOS",
+    "footprint": "Aux:TO220_form",
+    "nets": [
+      "FX2_GATE",
+      "FX2_DRAIN",
+      "FX2_SH"
+    ]
+  },
+  "D341": {
+    "mpn": "ES1J",
+    "value": "UF 600V",
+    "footprint": "Aux:SMA",
+    "nets": [
+      "FX2_CLAMP",
+      "FX2_DRAIN"
+    ]
+  },
+  "D342": {
+    "mpn": "SMCJ110A",
+    "value": "TVS 110V",
+    "footprint": "Aux:SMC",
+    "nets": [
+      "FX2_CLAMP",
+      "AUX2"
+    ]
+  },
+  "D343": {
+    "mpn": "ES1J",
+    "value": "UF 600V",
+    "footprint": "Aux:SMA",
+    "nets": [
+      "FX2_VDD",
+      "FX2_REF"
+    ]
+  },
+  "D344": {
+    "mpn": "SK1010C",
+    "value": "10A 100V",
+    "footprint": "Aux:SMC",
+    "nets": [
+      "BIAS",
+      "ISO2_AC"
+    ]
+  },
+  "C341": {
+    "mpn": "HOLD-spec",
+    "value": "10u 200V",
+    "footprint": "Aux:C10",
+    "nets": [
+      "AUX2",
+      "AUX_RET"
+    ]
+  },
+  "C342": {
+    "mpn": "HOLD-spec",
+    "value": "22u 35V",
+    "footprint": "Aux:C8",
+    "nets": [
+      "FX2_VDD",
+      "AUX_RET"
+    ]
+  },
+  "C343": {
+    "mpn": "HOLD-spec",
+    "value": "100n 50V",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX2_VDD",
+      "AUX_RET"
+    ]
+  },
+  "C344": {
+    "mpn": "HOLD-spec",
+    "value": "470u 25V",
+    "footprint": "Aux:C10",
+    "nets": [
+      "BIAS",
+      "PRI_GND"
+    ]
+  },
+  "C345": {
+    "mpn": "HOLD-spec",
+    "value": "470u 25V",
+    "footprint": "Aux:C10",
+    "nets": [
+      "BIAS",
+      "PRI_GND"
+    ]
+  },
+  "R341": {
+    "mpn": "HOLD-spec",
+    "value": "330k",
+    "footprint": "Aux:R2512",
+    "nets": [
+      "AUX2",
+      "FX2_VDD"
+    ]
+  },
+  "R342": {
+    "mpn": "HOLD-spec",
+    "value": "10R",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX2_GATE",
+      "FX2_DRV"
+    ]
+  },
+  "R343": {
+    "mpn": "HOLD-spec",
+    "value": "47k",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX2_GATE",
+      "FX2_SH"
+    ]
+  },
+  "R344": {
+    "mpn": "HOLD-spec",
+    "value": "0R43 1W",
+    "footprint": "Aux:R2512",
+    "nets": [
+      "FX2_SH",
+      "AUX_RET"
+    ]
+  },
+  "R345": {
+    "mpn": "HOLD-spec",
+    "value": "150R",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX2_SH",
+      "FX2_CS"
+    ]
+  },
+  "R346": {
+    "mpn": "HOLD-spec",
+    "value": "68k",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX2_REF",
+      "FX2_VS"
+    ]
+  },
+  "R347": {
+    "mpn": "HOLD-spec",
+    "value": "21k5",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX2_VS",
+      "AUX_RET"
+    ]
+  },
+  "T361": {
+    "mpn": "CUSTOM-EE25-HOLD",
+    "value": "300u 60:9:12",
+    "footprint": "Aux:T20",
+    "nets": [
+      "AUX3",
+      "FX3_DRAIN",
+      "AUX_RET",
+      "FX3_REF",
+      "PRI_GND",
+      "ISO3_AC"
+    ]
+  },
+  "U361": {
+    "mpn": "UCC28704DBVR",
+    "value": "UCC28704",
+    "footprint": "Aux:DBV6",
+    "nets": [
+      "unconnected-(U361-NTC-Pad1)",
+      "FX3_VDD",
+      "FX3_DRV",
+      "FX3_CS",
+      "AUX_RET",
+      "FX3_VS"
+    ]
+  },
+  "Q361": {
+    "mpn": "STP4N60M2",
+    "value": "600V NMOS",
+    "footprint": "Aux:TO220_form",
+    "nets": [
+      "FX3_GATE",
+      "FX3_DRAIN",
+      "FX3_SH"
+    ]
+  },
+  "D361": {
+    "mpn": "ES1J",
+    "value": "UF 600V",
+    "footprint": "Aux:SMA",
+    "nets": [
+      "FX3_CLAMP",
+      "FX3_DRAIN"
+    ]
+  },
+  "D362": {
+    "mpn": "SMCJ110A",
+    "value": "TVS 110V",
+    "footprint": "Aux:SMC",
+    "nets": [
+      "FX3_CLAMP",
+      "AUX3"
+    ]
+  },
+  "D363": {
+    "mpn": "ES1J",
+    "value": "UF 600V",
+    "footprint": "Aux:SMA",
+    "nets": [
+      "FX3_VDD",
+      "FX3_REF"
+    ]
+  },
+  "D364": {
+    "mpn": "SK1010C",
+    "value": "10A 100V",
+    "footprint": "Aux:SMC",
+    "nets": [
+      "P_12V",
+      "ISO3_AC"
+    ]
+  },
+  "C361": {
+    "mpn": "HOLD-spec",
+    "value": "10u 200V",
+    "footprint": "Aux:C10",
+    "nets": [
+      "AUX3",
+      "AUX_RET"
+    ]
+  },
+  "C362": {
+    "mpn": "HOLD-spec",
+    "value": "22u 35V",
+    "footprint": "Aux:C8",
+    "nets": [
+      "FX3_VDD",
+      "AUX_RET"
+    ]
+  },
+  "C363": {
+    "mpn": "HOLD-spec",
+    "value": "100n 50V",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX3_VDD",
+      "AUX_RET"
+    ]
+  },
+  "C364": {
+    "mpn": "HOLD-spec",
+    "value": "470u 25V",
+    "footprint": "Aux:C10",
+    "nets": [
+      "P_12V",
+      "PRI_GND"
+    ]
+  },
+  "C365": {
+    "mpn": "HOLD-spec",
+    "value": "470u 25V",
+    "footprint": "Aux:C10",
+    "nets": [
+      "P_12V",
+      "PRI_GND"
+    ]
+  },
+  "R361": {
+    "mpn": "HOLD-spec",
+    "value": "330k",
+    "footprint": "Aux:R2512",
+    "nets": [
+      "AUX3",
+      "FX3_VDD"
+    ]
+  },
+  "R362": {
+    "mpn": "HOLD-spec",
+    "value": "10R",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX3_GATE",
+      "FX3_DRV"
+    ]
+  },
+  "R363": {
+    "mpn": "HOLD-spec",
+    "value": "47k",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX3_GATE",
+      "FX3_SH"
+    ]
+  },
+  "R364": {
+    "mpn": "HOLD-spec",
+    "value": "0R43 1W",
+    "footprint": "Aux:R2512",
+    "nets": [
+      "FX3_SH",
+      "AUX_RET"
+    ]
+  },
+  "R365": {
+    "mpn": "HOLD-spec",
+    "value": "150R",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX3_SH",
+      "FX3_CS"
+    ]
+  },
+  "R366": {
+    "mpn": "HOLD-spec",
+    "value": "68k",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX3_REF",
+      "FX3_VS"
+    ]
+  },
+  "R367": {
+    "mpn": "HOLD-spec",
+    "value": "21k9",
+    "footprint": "Aux:RC0805",
+    "nets": [
+      "FX3_VS",
+      "AUX_RET"
+    ]
+  }
+}

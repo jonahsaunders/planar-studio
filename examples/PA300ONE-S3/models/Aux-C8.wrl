@@ -1,0 +1,3 @@
+#VRML V2.0 utf8
+Transform { translation 0 0 2.559055118110236 rotation 1 0 0 1.5707963 children [ Shape { appearance Appearance {material Material {diffuseColor 0.07 0.18 0.24}} geometry Cylinder {radius 1.5551181102362206 height 5.118110236220472} } ] }
+Transform { translation 0 0 5.118110236220472 rotation 1 0 0 1.5707963 children [ Shape { appearance Appearance {material Material {diffuseColor 0.63 0.65 0.67}} geometry Cylinder {radius 1.5551181102362206 height 0.07874015748031496} } ] }
