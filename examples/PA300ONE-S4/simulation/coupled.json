@@ -1,0 +1,47 @@
+{
+  "230W_delay_0": {
+    "attempts": 48,
+    "no_transfer": 4,
+    "above_ceiling": 0,
+    "settled": 44,
+    "max_cycle_W": 254.6024
+  },
+  "230W_delay_2": {
+    "attempts": 48,
+    "no_transfer": 4,
+    "above_ceiling": 0,
+    "settled": 44,
+    "max_cycle_W": 258.8604
+  },
+  "230W_delay_8": {
+    "attempts": 48,
+    "no_transfer": 4,
+    "above_ceiling": 22,
+    "settled": 0,
+    "max_cycle_W": 348.6786
+  },
+  "300W_delay_0": {
+    "attempts": 48,
+    "no_transfer": 4,
+    "above_ceiling": 33,
+    "settled": 0,
+    "max_cycle_W": 314.7181
+  },
+  "300W_delay_2": {
+    "attempts": 48,
+    "no_transfer": 4,
+    "above_ceiling": 33,
+    "settled": 0,
+    "max_cycle_W": 320.346
+  },
+  "300W_delay_8": {
+    "attempts": 48,
+    "no_transfer": 4,
+    "above_ceiling": 22,
+    "settled": 0,
+    "max_cycle_W": 459.6671
+  },
+  "forced_stop_rows": 288,
+  "forced_stop_reached": 88,
+  "residual_peak_W": 240.2735
+}

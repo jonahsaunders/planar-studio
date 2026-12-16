@@ -1,0 +1,32 @@
+{
+  "S3": {
+    "sha256": "0c27409188ce332449acb6d0b44bbbcfde7647ef965aaf39b9e16a96c25d5322",
+    "pours": 39,
+    "segments": {
+      "track": 1685,
+      "winding": 38
+    },
+    "intersecting_segments": {
+      "F.Cu track": 348,
+      "B.Cu track": 34,
+      "In2.Cu track": 9,
+      "In1.Cu track": 32
+    },
+    "within_local_clearance_pairs": {
+      "F.Cu track": 549,
+      "B.Cu track": 36,
+      "In2.Cu track": 9,
+      "In1.Cu track": 38
+    }
+  },
+  "S4": {
+    "sha256": "1fd699ab8d53a6cd261c21f5efac62dbd37607d886ca5df5257a954a93fea10c",
+    "pours": 63,
+    "segments": {
+      "track": 1735,
+      "winding": 668
+    },
+    "intersecting_segments": {},
+    "within_local_clearance_pairs": {}
+  }
+}

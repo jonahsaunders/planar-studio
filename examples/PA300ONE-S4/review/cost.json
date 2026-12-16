@@ -1,0 +1,15 @@
+{
+  "currency": "USD",
+  "quote": false,
+  "aux_board_materials": 50.91,
+  "aux_installed": 80.622,
+  "assumed_core_kit": 8.5,
+  "bare_interpolated": 134.026,
+  "target": 75,
+  "delta_each_S2": 150.364,
+  "delta_each_S3": -5.208,
+  "break_even_nre_5_vs_S2": 751.82,
+  "max_kit_meet_75": 6.6806,
+  "max_kit_match_S3": 6.8146,
+  "installed_system_total": null
+}

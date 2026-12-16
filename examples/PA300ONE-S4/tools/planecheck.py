@@ -45,7 +45,7 @@ def review(rev,rows):
     p=ROOT.parent/('PA300ONE-'+rev)/('PA300ONE_'+rev+'.kicad_pcb')
     b=k.LoadBoard(str(p))
     zs=list(zones(b))
-    count=collections.Counter();bad=collections.Counter()
+    count=collections.Counter();bad=collections.Counter();tight=collections.Counter()
     others=[]
     for t in b.GetTracks():
         if isinstance(t,k.PCB_VIA):continue
@@ -61,13 +61,14 @@ def review(rev,rows):
         count[kind]+=1
         hit=False
         for z,zb,e in zs:
-            if not z.IsOnLayer(l) or z.GetNetname()==n or not near(bb,zb,.25):continue
+            if not z.IsOnLayer(l) or z.GetNetname()==n or not near(bb,zb,mm(z.GetLocalClearance())):continue
             v=dist(s,z,e)
+            if v<mm(z.GetLocalClearance())-1.e-6:tight[layer+' '+kind]+=1
             if v<-1.e-6:
                 rows.append([rev,layer,kind,n,*s[0],*s[1],2*s[2],z.GetNetname()])
                 hit=True
         if hit:bad[layer+' '+kind]+=1
-    return dict(sha256=hashlib.sha256(p.read_bytes()).hexdigest(),pours=len(zs),segments=count,intersecting_segments=bad)
+    return dict(sha256=hashlib.sha256(p.read_bytes()).hexdigest(),pours=len(zs),segments=count,intersecting_segments=bad,within_local_clearance_pairs=tight)
 if __name__=='__main__':
     rows=[]
     d={r:review(r,rows) for r in ('S3','S4')}

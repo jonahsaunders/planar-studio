@@ -20,7 +20,7 @@ def parameters(key):
     _,_,_,p,s,a,_=cells[key]
     return {'P':(p//2,30.7,16.85,6.6,.62,.34,37.4),
             'A':(a//2,40.65,24.75,14.05,.84,.45,43.35),
-            'S':(s,35.4,17.8,7.8,2.55,2.,40.8)}
+            'S':(s,35.4,17.8,8.55 if s==1 else 8.35,2.55,2.3 if s==1 else 2.,40.8)}
 def paths(key):
     # Each layer is built from the inner plated transition towards a terminal.
     # End segments in the mouth of the spiral allow opposite exits on the two faces.
@@ -72,6 +72,8 @@ def paths(key):
         # Its stored list starts at negative local Y, so reverse the pad mapping.
         pads[-1]=(5,*pads[-1][1:])
         pads.append((6,*result[-1][3][0],2.8,1.25))
+        # Two congruent one-turn paths with the same endpoints. Do not put them in series.
+        result.append(('S','In2.Cu',result[-1][2],result[-1][3][:]))
     return result,pads
 def make(root,key):
     pat=pattern(key)

@@ -1,0 +1,80 @@
+Reference,Value,MPN,Pattern,Process,Open evidence
+C4,1u 250V,B32652A3105J000,PA:C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,THT,Candidate part and process need written confirmation
+C8,1u 250V,B32652A3105J000,PA:C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,THT,Candidate part and process need written confirmation
+C35,2u2 630V,B32774P6225J000,PA:C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4,THT,Candidate part and process need written confirmation
+C36,2u2 630V,B32774P6225J000,PA:C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4,THT,Candidate part and process need written confirmation
+C201,3u3 400V,B32654A4335J000,Capacitor_THT:C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4,THT,Candidate part and process need written confirmation
+C210,10n 630V,C4532C0G2J103K160KA,Capacitor_SMD:C_1812_4532Metric,SMT,Candidate part and process need written confirmation
+C321,10u 200V,HOLD-spec,Aux:C10,THT,Candidate part and process need written confirmation
+C322,22u 35V,HOLD-spec,Aux:C8,THT,Candidate part and process need written confirmation
+C323,100n 50V,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+C324,470u 25V,HOLD-spec,Aux:C10,THT,Candidate part and process need written confirmation
+C325,470u 25V,HOLD-spec,Aux:C10,THT,Candidate part and process need written confirmation
+C341,10u 200V,HOLD-spec,Aux:C10,THT,Candidate part and process need written confirmation
+C342,22u 35V,HOLD-spec,Aux:C8,THT,Candidate part and process need written confirmation
+C343,100n 50V,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+C344,470u 25V,HOLD-spec,Aux:C10,THT,Candidate part and process need written confirmation
+C345,470u 25V,HOLD-spec,Aux:C10,THT,Candidate part and process need written confirmation
+C361,10u 200V,HOLD-spec,Aux:C10,THT,Candidate part and process need written confirmation
+C362,22u 35V,HOLD-spec,Aux:C8,THT,Candidate part and process need written confirmation
+C363,100n 50V,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+C364,470u 25V,HOLD-spec,Aux:C10,THT,Candidate part and process need written confirmation
+C365,470u 25V,HOLD-spec,Aux:C10,THT,Candidate part and process need written confirmation
+D202,SMDJ150A,SMDJ150A,Diode_SMD:D_SMC,SMT,Candidate part and process need written confirmation
+D204,BAS70-04,"BAS70-04,215",Package_TO_SOT_SMD:SOT-23,SMT,Candidate part and process need written confirmation
+D205,BAS70-04,"BAS70-04,215",Package_TO_SOT_SMD:SOT-23,SMT,Candidate part and process need written confirmation
+D321,UF 600V,ES1J,Aux:SMA,SMT,Candidate part and process need written confirmation
+D322,TVS 110V,SMCJ110A,Aux:SMC,SMT,Candidate part and process need written confirmation
+D323,UF 600V,ES1J,Aux:SMA,SMT,Candidate part and process need written confirmation
+D324,10A 100V,SK1010C,Aux:SMC,SMT,Candidate part and process need written confirmation
+D341,UF 600V,ES1J,Aux:SMA,SMT,Candidate part and process need written confirmation
+D342,TVS 110V,SMCJ110A,Aux:SMC,SMT,Candidate part and process need written confirmation
+D343,UF 600V,ES1J,Aux:SMA,SMT,Candidate part and process need written confirmation
+D344,10A 100V,SK1010C,Aux:SMC,SMT,Candidate part and process need written confirmation
+D361,UF 600V,ES1J,Aux:SMA,SMT,Candidate part and process need written confirmation
+D362,TVS 110V,SMCJ110A,Aux:SMC,SMT,Candidate part and process need written confirmation
+D363,UF 600V,ES1J,Aux:SMA,SMT,Candidate part and process need written confirmation
+D364,10A 100V,SK1010C,Aux:SMC,SMT,Candidate part and process need written confirmation
+L1,2m2_4A,,PA:PA_L,Custom magnetic,Candidate part and process need written confirmation
+Q321,600V NMOS,STP6N60M2,Aux:TO220_form,THT,Candidate part and process need written confirmation
+Q341,600V NMOS,STP6N60M2,Aux:TO220_form,THT,Candidate part and process need written confirmation
+Q361,600V NMOS,STP6N60M2,Aux:TO220_form,THT,Candidate part and process need written confirmation
+R41,330k,MRS25000C3303FCT00,PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,Candidate part and process need written confirmation
+R42,330k,MRS25000C3303FCT00,PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,Candidate part and process need written confirmation
+R43,330k,MRS25000C3303FCT00,PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,Candidate part and process need written confirmation
+R44,330k,MRS25000C3303FCT00,PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,Candidate part and process need written confirmation
+R45,330k,MRS25000C3303FCT00,PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,Candidate part and process need written confirmation
+R46,330k,MRS25000C3303FCT00,PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,Candidate part and process need written confirmation
+R203,330k,MRS25000C3303FCT00,PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,Candidate part and process need written confirmation
+R204,330k,MRS25000C3303FCT00,PA:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,Candidate part and process need written confirmation
+R212,2R2 HP,CRCW25122R20FKEGHP,PA:R_2512_6332Metric,SMT,Candidate part and process need written confirmation
+R321,330k,HOLD-spec,Aux:R2512,SMT,Candidate part and process need written confirmation
+R322,10R,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R323,47k,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R324,0R43 1W,HOLD-spec,Aux:R2512,SMT,Candidate part and process need written confirmation
+R325,150R,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R326,68k,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R327,15k,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R341,330k,HOLD-spec,Aux:R2512,SMT,Candidate part and process need written confirmation
+R342,10R,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R343,47k,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R344,0R43 1W,HOLD-spec,Aux:R2512,SMT,Candidate part and process need written confirmation
+R345,150R,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R346,68k,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R347,16k5,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R361,330k,HOLD-spec,Aux:R2512,SMT,Candidate part and process need written confirmation
+R362,10R,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R363,47k,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R364,0R43 1W,HOLD-spec,Aux:R2512,SMT,Candidate part and process need written confirmation
+R365,150R,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R366,68k,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+R367,21k9,HOLD-spec,Aux:RC0805,SMT,Candidate part and process need written confirmation
+T1,4T_14T_EELP102,,PA:PA_T,Custom magnetic,Candidate part and process need written confirmation
+T2,4T PCB / HV OFF BOARD,,Shot:T2_Planar,Custom magnetic,Candidate part and process need written confirmation
+T321,300u 16:1:4,,Aux:PL43_16_1_4,Custom magnetic,Candidate part and process need written confirmation
+T341,300u 16:3:4,,Aux:PL43_16_3_4,Custom magnetic,Candidate part and process need written confirmation
+T361,300u 18:3:4,,Aux:PL43_18_3_4,Custom magnetic,Candidate part and process need written confirmation
+U115,VO617A-3X016,VO617A-3X016,Package_DIP:DIP-4_W10.16mm,THT,Candidate part and process need written confirmation
+U321,UCC28704,UCC28704DBVR-1,Aux:DBV6,SMT,Candidate part and process need written confirmation
+U341,UCC28704,UCC28704DBVR-1,Aux:DBV6,SMT,Candidate part and process need written confirmation
+U361,UCC28704,UCC28704DBVR-1,Aux:DBV6,SMT,Candidate part and process need written confirmation

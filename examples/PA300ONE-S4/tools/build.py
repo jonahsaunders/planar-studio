@@ -204,15 +204,20 @@ for t in list(b.GetTracks()):
     if n=='SHOT_REQ' and t.GetLayer()==I and xy(t.GetStart())[1]<45.42:b.Delete(t);continue
     if n in ('SHOT_REQ','H_QB','H_SENSE') and t.GetLayer() in (I,J):t.SetLayer(B)
 route('SHOT_REQ',B,.18,(28.55,41.8),(29.8,41.8),(30.5,42.5),(30.5,44.79),(29.87,45.42))
+# Short dedicated C16 feed. Keep the regulator's switching copper intact.
+for z in list(b.Zones()):
+    if z.GetNetname()=='/VLOGIC' and xy(z.GetBoundingBox().GetOrigin())==(19.15,42.3):b.Delete(z)
+route('VLOGIC',F,.18,(19.16,42.515),(19.275,42.515),(19.39,42.4),(21.3,42.4))
 # Compact VBUS landing clear of the C11 and USB returns.
 rect("VBUS",F,3.85,28.6,7.22,31.5,priority=2,clear=.18)
 from digital import digital
 digital(b,route,via,rect,xy)
 # Dedicated ground and power regions, with a separate arm reaching the pulse stage.
 rect('PRI_GND',I,47.5,25,118,139,priority=15)
-rect('PRI_GND',I,47.5,134,207,151,priority=16)
+rect('PRI_GND',I,47.5,134,207,144.75,priority=16)
+rect('PRI_GND',I,80,143,207,151,priority=23)
 rect('PRI_GND',I,80,140,103,239,priority=17)
-rect('PRI_GND',I,54,191,96,213,priority=18)
+rect('PRI_GND',I,54,192.5,96,213,priority=18)
 rect('PRI_GND',I,150,146,167,227,priority=11)
 rect('PRI_GND',I,170,151,221,165,priority=12)
 rect('PRI_GND',I,100,232,217,263,priority=12)
@@ -224,7 +229,7 @@ rect('PRI_GND',I,380,249,388,293,priority=19)
 rect('PRI_GND',J,81,25,118,144,priority=8)
 rect('PRI_GND',J,149,147,167,228,priority=12)
 rect('PRI_GND',J,105,232,218,263,priority=12)
-rect('PRI_GND',J,110,262,216,340,priority=11)
+zone('PRI_GND',J,[(110,262),(216,262),(216,266),(210,272),(210,288),(216,294),(216,340),(110,340)],priority=11)
 rect('PRI_GND',J,150,224,216,233,priority=11)
 rect('PRI_GND',J,219,236,386,255,priority=13)
 rect('PRI_GND',J,91,139,103,238,priority=9)
@@ -236,6 +241,10 @@ zone('BIAS',J,[(69,37),(81,37),(81,132),(89,140),(89,150),(83,150),(74,136),(74,
 rect('DGND',J,20,91,39.55,133,priority=12,clear=.2)
 rect('H_RET',I,110,155,142,227,priority=21,clear=.28)
 rect('H_5V',J,110,155,141,227,priority=22,clear=.28)
+# Support the two divided secondary sense inputs up to the resistor pads.
+for y in [170,211]:rect('SEC_GND',I,270,y-3,273.6,y+3,priority=26)
+rect('PRI_GND',J,74,25,84,36.8,priority=22)
+via('PRI_GND',80.5,35.1)
 # BIAS reaches both drivers from its own inner copper.
 
 route("VHOT",F,1.05,(70,141),(208,141),(218,151),(218,158))
@@ -246,17 +255,33 @@ via('BIAS',64.9,198,1.15,.55)
 route('BIAS',B,1.6,(64.9,198),(85.5,198),(88.5,201))
 route('P_DIFF',F,.32,(58.5,137.5),(62,141),(66,141),(69,144),(94,144),(96,146),(96,229),(104,237),(147.05,237))
 route('FIRE_LINE',F,.34,(179.9125,237.95),(182,237.95),(182,250),(184,252),(184,276.95),(169.85,291.1),(169.05,291.1))
-via('EXT_EN',146,143)
+for t in list(b.GetTracks()):
+    if isinstance(t,k.PCB_VIA) and t.GetNetname() in ('/EXT_EN','/SOURCE_OK','/PERMIT'):
+        t.SetWidth(k.FromMM(.85));t.SetDrill(k.FromMM(.4))
+    if t.GetNetname()=='/PERMIT' and xy(t.GetStart()) in [(83.7,50.6),(83.7,108.6),(83.7,46.6)]:b.Delete(t)
+for y in [50.6,108.6]:
+    via('PERMIT',83.7,y-1.15,.85,.4)
+    route('PERMIT',F,.31,(83.7,y-1.15),(83.7,y))
+route('PERMIT',B,.33,(83.7,46.6),(81.3,49.0),(81.3,49.45),(81.3,97.3),(83.7,99.7),(83.7,107.45))
+route('PERMIT',B,.33,(81.3,49.45),(83.7,49.45))
+rect('PRI_GND',J,71,43,73.9,140,priority=24)
+for y in (59,94.3,100,128):via('PRI_GND',73.05,y)
+rect('PRI_GND',J,92,139,154,147,priority=25)
+for t in list(b.GetTracks()):
+    if t.GetNetname()=='/EXT_OK' and t.GetLayer()==B and xy(t.GetStart())[0]<156:b.Delete(t)
+route('EXT_OK',B,.32,(156,155),(154,157),(154,161))
+via('EXT_OK',154,161)
+route('EXT_OK',F,.25,(154,161),(152,163),(152,204.5),(150.81,205.69),(150.81,208.35),(152,209.54))
 # Move the PERMIT via to the far side of the enable route.
 for t in list(b.GetTracks()):
     if t.GetNetname()=='/PERMIT' and ((66,90) in (xy(t.GetStart()),xy(t.GetEnd())) or xy(t.GetStart())==(74,90)):b.Delete(t)
 route('PERMIT',F,.33,(62,90),(70.85,90),(72.85,92))
-via('PERMIT',72.85,92)
-route('PERMIT',B,.33,(72.85,92),(76,92),(83.7,99.7))
-route('EXT_EN',B,.38,(70,36),(67.8,38.2),(67.8,49),(71.5,52.7),(71.5,140),(74.5,143),(146,143))
-route('EXT_EN',F,.38,(146,143),(152,149),(152,202))
-route('EXT_EN',B,.33,(156,206),(156,222),(154.5,223.5),(154.5,244.55),(156,246.05))
-route('SOURCE_OK',B,.34,(156,173),(155.4,173.6),(155.4,194),(159.5,198.1),(159.5,246.5),(159,247))
+via('PERMIT',72.85,92,.85,.4)
+route('PERMIT',B,.33,(72.85,92),(76,92),(81.3,97.3))
+route('EXT_EN',B,.38,(70,36),(67.8,38.2),(67.8,49),(71.65,52.85),(71.65,140),(74.65,143),(146,143),(151.9,148.9),(151.9,162),(154,164.1),(154,206),(156,206))
+
+route('EXT_EN',B,.33,(154,206),(154,223),(154.5,223.5),(154.5,244.55),(156,246.05))
+route('SOURCE_OK',B,.34,(156,173),(156,187),(155.4,187.6),(155.4,194),(159.5,198.1),(159.5,246.5),(159,247))
 route('VHOT',B,.6,(161.6,233.7),(161.6,231),(165.6,227),(184,227),(184,220))
 route('VHOT',B,1.05,(176.6,233.7),(176.6,227))
 route('VHOT',B,1.05,(213,221),(229,237),(229,248))
@@ -286,7 +311,7 @@ table('fences.csv','ID|Net|X mm|Y mm|Size mm|Drill mm',fences)
 # Canvas. Leave room for the lab to identify a disabled card even in a fixture.
 for x,y,s,size in [(53,18,'PA300ONE     /     S4',3.1),(211,17,'01    MAIN    /    PLANAR T1',2.2),
   (336,16,'02    RECTIFIER',2),(342,138,'03    DC BANK',1.7),(226,143,'04    GUARD    /    ISOLATED SENSE',1.8),
-  (55,231,'05    T2    /    EXTERNAL SECONDARY',1.75),(166,228,'06    REQUEST',1.55),
+  (67,230,'05    T2    /    EXTERNAL SECONDARY',1.5),(166,228,'06    REQUEST',1.55),
   (155,339,'07    PULSE CELL    /    INHIBITED',1.8),(286,239,'08    AUXILIARY    /    THREE PROTECTED BRANCHES',1.8)]:
     note(x,y,s,size)
 note(193,147,'PA300ONE    /    S4      +      ENGINEERING HOLD      +      DO NOT ENERGIZE',2.3,k.B_SilkS)
@@ -300,7 +325,7 @@ for t in list(b.GetTracks()):
     if t.GetNetname()=='/SOURCE_OK' and (156,177.9125) in [a,c]:
         b.Delete(t)
     elif t.GetNetname()=='/EXT_EN' and (156,206) in (a,c):b.Delete(t)
-route("EXT_EN",F,.32,(152,202),(154,204),(158,204),(156,206))
+route("EXT_EN",F,.32,(158,204),(156,206))
 route("SOURCE_OK",F,.32,(158,171),(158.0875,171.0875),(158.0875,180))
 for layer in (I,J):rect("PRI_GND",layer,85,208,106,247,priority=13)
 # Connector legend and top-level assembly regions.
