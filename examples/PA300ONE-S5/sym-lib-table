@@ -1,0 +1,10 @@
+(sym_lib_table (version 7)(lib (name "Connector_Generic")(type "KiCad")(uri "${KIPRJMOD}/Connector_Generic.kicad_sym")(options "")(descr ""))(lib (name "Device")(type "KiCad")(uri "${KIPRJMOD}/Device.kicad_sym")(options "")(descr ""))(lib (name "Isolator")(type "KiCad")(uri "${KIPRJMOD}/Isolator.kicad_sym")(options "")(descr ""))(lib (name "PA")(type "KiCad")(uri "${KIPRJMOD}/PA.kicad_sym")(options "")(descr ""))(lib (name "Transistor_FET")(type "KiCad")(uri "${KIPRJMOD}/Transistor_FET.kicad_sym")(options "")(descr ""))(lib (name "power")(type "KiCad")(uri "${KIPRJMOD}/power.kicad_sym")(options "")(descr ""))(lib (name "CTRL")(type "KiCad")(uri "${KIPRJMOD}/CTRL.kicad_sym")(options "")(descr "C1 controller"))
+(lib (name "Full")(type "KiCad")(uri "${KIPRJMOD}/Full.kicad_sym")(options "")(descr "PA300FULL interfaces"))
+
+(lib (name "Guard")(type "KiCad")(uri "${KIPRJMOD}/Guard.kicad_sym")(options "")(descr ""))
+(lib (name "Monitor")(type "KiCad")(uri "${KIPRJMOD}/Monitor.kicad_sym")(options "")(descr "Integrated guard interfaces"))
+
+(lib (name "Shot")(type "KiCad")(uri "${KIPRJMOD}/Shot.kicad_sym")(options "")(descr "Pulse study"))
+(lib (name "Aux")(type "KiCad")(uri "${KIPRJMOD}/Aux.kicad_sym")(options "")(descr "S4 flyback review"))
+(lib (name "Service")(type "KiCad")(uri "${KIPRJMOD}/Service.kicad_sym")(options "")(descr "S5 local indicators"))
+)
