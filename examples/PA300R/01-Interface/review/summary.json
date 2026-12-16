@@ -1,0 +1,14 @@
+{
+  "footprints": 43,
+  "placements": 36,
+  "groups": 16,
+  "unmatched": [],
+  "process": {
+    "SMT": 32,
+    "Tooling / chassis / test": 7,
+    "THT": 4
+  },
+  "schematic_pins": 92,
+  "F_paste_flashes": 77,
+  "B_paste_flashes": 0
+}

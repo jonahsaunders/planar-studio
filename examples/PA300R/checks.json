@@ -1,0 +1,44 @@
+{
+  "CAM": {
+    "profile_loops": 1,
+    "paste_flashes": 77,
+    "PTH": 54,
+    "NPTH": 4
+  },
+  "release": "HOLD",
+  "operating_load": "no hardware, resistive calculations only",
+  "pins": 92,
+  "distinct_connector_swaps_rejected": 95,
+  "candidate_placements": 36,
+  "catalog_numbers": 16,
+  "limit_model": {
+    "V": {
+      "nominal_card_V": 4.320507,
+      "card_span_V": [
+        4.238745,
+        4.403866
+      ],
+      "corner_count": 512,
+      "equivalent_limit": 259.2304174750335,
+      "screen_upper": 267.2319842140882
+    },
+    "I": {
+      "nominal_card_V": 2.022067,
+      "card_span_V": [
+        1.962395,
+        2.083281
+      ],
+      "corner_count": 512,
+      "equivalent_limit": 1.0110336120146384,
+      "screen_upper": 1.06664071223503
+    }
+  },
+  "nominal_product_W": 262.091,
+  "assumed_corner_product_W": 285.041,
+  "voltage_request_stuck_full_scale_W": 303.31,
+  "monitor_DC_load_nominal_ohm": 200000.0,
+  "monitor_pole_Hz": 3181.51,
+  "monitor_fraction": 0.4997501,
+  "spark_stage_present": false,
+  "live_interface_qualified": false
+}

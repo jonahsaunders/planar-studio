@@ -1,0 +1,44 @@
+Reference,Process,Value,MPN,Candidate code,Footprint,X mm,Y mm,Angle deg,Position basis,Status
+C1,SMT,1u,GRM21BR71C105KA01L,C77079,Capacitor_SMD:C_0805_2012Metric,15.0,59.0,270.0,footprint origin,HOLD
+C2,SMT,100n,C0805C104K5RACTU,C3018562,Capacitor_SMD:C_0805_2012Metric,18.5,59.0,270.0,footprint origin,HOLD
+C3,SMT,1u,GRM21BR71C105KA01L,C77079,Capacitor_SMD:C_0805_2012Metric,18.5,54.0,270.0,footprint origin,HOLD
+C4,SMT,100n,C0805C104K5RACTU,C3018562,Capacitor_SMD:C_0805_2012Metric,46.0,48.0,0.0,footprint origin,HOLD
+C5,SMT,100n,C0805C104K5RACTU,C3018562,Capacitor_SMD:C_0805_2012Metric,59.0,29.0,0.0,footprint origin,HOLD
+C6,SMT,1n,GRM1885C1H102JA01D,C77026,Capacitor_SMD:C_0603_1608Metric,66.0,18.0,270.0,footprint origin,HOLD
+C7,SMT,1n,GRM1885C1H102JA01D,C77026,Capacitor_SMD:C_0603_1608Metric,66.0,26.0,270.0,footprint origin,HOLD
+D1,SMT,POWER,APT1608LSECK/J3-PRV,C5357909,LED_SMD:LED_0603_1608Metric,33.0,59.0,180.0,footprint origin,HOLD
+FID1,Tooling / chassis / test,1 mm,,,Fiducial:Fiducial_1mm_Mask3mm,13.0,67.0,0.0,excluded,HOLD
+FID2,Tooling / chassis / test,1 mm,,,Fiducial:Fiducial_1mm_Mask3mm,87.0,67.0,0.0,excluded,HOLD
+FID3,Tooling / chassis / test,1 mm,,,Fiducial:Fiducial_1mm_Mask3mm,13.0,5.0,0.0,excluded,HOLD
+H1,Tooling / chassis / test,M3,,,MountingHole:MountingHole_3.2mm_M3,6.0,66.0,0.0,excluded,HOLD
+H2,Tooling / chassis / test,M3,,,MountingHole:MountingHole_3.2mm_M3,94.0,66.0,0.0,excluded,HOLD
+H3,Tooling / chassis / test,M3,,,MountingHole:MountingHole_3.2mm_M3,6.0,6.0,0.0,excluded,HOLD
+H4,Tooling / chassis / test,M3,,,MountingHole:MountingHole_3.2mm_M3,94.0,6.0,0.0,excluded,HOLD
+J1,THT,5 V IN,B2B-XH-A(LF)(SN),C158012,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,9.0,57.75,270.0,lead centre estimate,HOLD
+J2,THT,REQUEST,B4B-XH-A(LF)(SN),C144395,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,9.0,40.25,270.0,lead centre estimate,HOLD
+J3,THT,SIM PORT,B6B-XH-A(LF)(SN),C144397,Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,91.0,43.75,270.0,lead centre estimate,HOLD
+J4,THT,CAPTURE,B3B-XH-A(LF)(SN),C144394,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,9.0,21.5,270.0,lead centre estimate,HOLD
+R1,SMT,1k,RC0805FR-071KL,C95781,Resistor_SMD:R_0805_2012Metric,20.0,42.0,0.0,footprint origin,HOLD
+R2,SMT,560,RC0805FR-07560RL,C114536,Resistor_SMD:R_0805_2012Metric,25.0,42.0,0.0,footprint origin,HOLD
+R3,SMT,10k,RC0805FR-0710KL,C84376,Resistor_SMD:R_0805_2012Metric,30.0,40.0,270.0,footprint origin,HOLD
+R4,SMT,10k,RC0805FR-0710KL,C84376,Resistor_SMD:R_0805_2012Metric,34.0,46.0,270.0,footprint origin,HOLD
+R5,SMT,10k,RC0805FR-0710KL,C84376,Resistor_SMD:R_0805_2012Metric,30.0,46.0,90.0,footprint origin,HOLD
+R6,SMT,100,RC0805FR-07100RL,C105577,Resistor_SMD:R_0805_2012Metric,61.0,52.0,0.0,footprint origin,HOLD
+R7,SMT,100k,RC0805FR-07100KL,C96346,Resistor_SMD:R_0805_2012Metric,67.0,50.0,270.0,footprint origin,HOLD
+R8,SMT,10k,RC0805FR-0710KL,C84376,Resistor_SMD:R_0805_2012Metric,20.0,32.0,0.0,footprint origin,HOLD
+R9,SMT,4k7,RC0603FR-074K7L,C99782,Resistor_SMD:R_0603_1608Metric,25.0,32.0,0.0,footprint origin,HOLD
+R10,SMT,10k,RC0805FR-0710KL,C84376,Resistor_SMD:R_0805_2012Metric,30.0,30.0,270.0,footprint origin,HOLD
+R11,SMT,10k,RC0805FR-0710KL,C84376,Resistor_SMD:R_0805_2012Metric,51.0,42.0,270.0,footprint origin,HOLD
+R12,SMT,10k,RC0805FR-0710KL,C84376,Resistor_SMD:R_0805_2012Metric,55.0,42.0,90.0,footprint origin,HOLD
+R13,SMT,100,RC0805FR-07100RL,C105577,Resistor_SMD:R_0805_2012Metric,61.0,45.0,0.0,footprint origin,HOLD
+R14,SMT,100k,RC0805FR-07100KL,C96346,Resistor_SMD:R_0805_2012Metric,67.0,43.0,270.0,footprint origin,HOLD
+R15,SMT,100k,RC0805FR-07100KL,C96346,Resistor_SMD:R_0805_2012Metric,75.0,20.0,180.0,footprint origin,HOLD
+R16,SMT,100k,RC0805FR-07100KL,C96346,Resistor_SMD:R_0805_2012Metric,70.0,18.0,270.0,footprint origin,HOLD
+R17,SMT,100,RC0805FR-07100RL,C105577,Resistor_SMD:R_0805_2012Metric,40.0,25.0,180.0,footprint origin,HOLD
+R18,SMT,100k,RC0805FR-07100KL,C96346,Resistor_SMD:R_0805_2012Metric,75.0,28.0,180.0,footprint origin,HOLD
+R19,SMT,100k,RC0805FR-07100KL,C96346,Resistor_SMD:R_0805_2012Metric,70.0,26.0,270.0,footprint origin,HOLD
+R20,SMT,100,RC0805FR-07100RL,C105577,Resistor_SMD:R_0805_2012Metric,40.0,17.0,180.0,footprint origin,HOLD
+R21,SMT,1k,RC0805FR-071KL,C95781,Resistor_SMD:R_0805_2012Metric,33.0,55.0,180.0,footprint origin,HOLD
+U1,SMT,REF3125,REF3125AIDBZR,C33297,Package_TO_SOT_SMD:SOT-23,22.0,57.0,0.0,footprint origin,HOLD
+U2,SMT,TLV9002,TLV9002IDR,C398360,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,42.0,42.0,0.0,footprint origin,HOLD
+U3,SMT,TLV9002,TLV9002IDR,C398360,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,55.0,23.0,0.0,footprint origin,HOLD

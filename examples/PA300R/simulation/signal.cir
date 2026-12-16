@@ -1,0 +1,53 @@
+PA300R low-voltage regression - generic linear op amp, no instrument or load
+* 100k open loop gain, one 10 Hz pole, ideal output. No rail or fault model.
+.subckt bufferplus plus minus output
+Eopen inner 0 plus minus 100000
+Rdom inner pole 1k
+Cdom pole 0 15.9154943u
+Edrive output 0 pole 0 1
+.ends bufferplus
+Vref REF25 0 2.5
+V5s V5 0 5
+Vreq VREQ 0 pulse(0 2.5 100u 10u 10u 1m 3m)
+Vireq IREQ 0 pulse(0 2.5 200u 10u 10u 1m 3m)
+RsourceV VPROG 0 1meg
+RsourceI IPROG 0 1meg
+Vsimv smv 0 pulse(0 4 300u 1u 1u 1m 3m)
+Rvm smv VMON 100
+Vsimi smi 0 pulse(0 3 400u 1u 1u 1m 3m)
+Rim smi IMON 100
+RcaptureV VADC 0 1meg
+RcaptureI IADC 0 1meg
+C1 V5 0 1u
+C2 V5 0 100n
+C3 REF25 0 1u
+C4 V5 0 100n
+C5 V5 0 100n
+C6 VS 0 1n
+C7 IS 0 1n
+R1 VREQ VMID 1k
+R2 VMID VC 560
+R3 VC 0 10k
+R4 VD VFB 10k
+R5 VFB 0 10k
+R6 VD VPROG 100
+R7 VPROG 0 100k
+R8 IREQ IMID 10k
+R9 IMID IC 4.7k
+R10 IC 0 10k
+R11 ID IFB 10k
+R12 IFB 0 10k
+R13 ID IPROG 100
+R14 IPROG 0 100k
+R15 VMON VS 100k
+R16 VS 0 100k
+R17 VR VADC 100
+R18 IMON IS 100k
+R19 IS 0 100k
+R20 IR IADC 100
+XU2A VC VFB VD bufferplus
+XU2B IC IFB ID bufferplus
+XU3A VS VR VR bufferplus
+XU3B IS IR IR bufferplus
+.tran 0.2u 2m
+.end

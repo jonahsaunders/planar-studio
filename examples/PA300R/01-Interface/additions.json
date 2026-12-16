@@ -1,0 +1,388 @@
+{
+  "H1": {
+    "mpn": "",
+    "value": "M3",
+    "nets": [],
+    "footprint": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H2": {
+    "mpn": "",
+    "value": "M3",
+    "nets": [],
+    "footprint": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H3": {
+    "mpn": "",
+    "value": "M3",
+    "nets": [],
+    "footprint": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H4": {
+    "mpn": "",
+    "value": "M3",
+    "nets": [],
+    "footprint": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "FID1": {
+    "mpn": "",
+    "value": "1 mm",
+    "nets": [],
+    "footprint": "Fiducial:Fiducial_1mm_Mask3mm"
+  },
+  "FID2": {
+    "mpn": "",
+    "value": "1 mm",
+    "nets": [],
+    "footprint": "Fiducial:Fiducial_1mm_Mask3mm"
+  },
+  "FID3": {
+    "mpn": "",
+    "value": "1 mm",
+    "nets": [],
+    "footprint": "Fiducial:Fiducial_1mm_Mask3mm"
+  },
+  "J1": {
+    "mpn": "B2B-XH-A(LF)(SN)",
+    "value": "5 V IN",
+    "nets": [
+      "V5",
+      "GND"
+    ],
+    "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+  },
+  "J2": {
+    "mpn": "B4B-XH-A(LF)(SN)",
+    "value": "REQUEST",
+    "nets": [
+      "REF25",
+      "VREQ",
+      "IREQ",
+      "GND"
+    ],
+    "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
+  },
+  "U1": {
+    "mpn": "REF3125AIDBZR",
+    "value": "REF3125",
+    "nets": [
+      "V5",
+      "REF25",
+      "GND"
+    ],
+    "footprint": "Package_TO_SOT_SMD:SOT-23"
+  },
+  "D1": {
+    "mpn": "APT1608LSECK/J3-PRV",
+    "value": "POWER",
+    "nets": [
+      "GND",
+      "LED"
+    ],
+    "footprint": "LED_SMD:LED_0603_1608Metric"
+  },
+  "C1": {
+    "mpn": "GRM21BR71C105KA01L",
+    "value": "1u",
+    "nets": [
+      "V5",
+      "GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C2": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "V5",
+      "GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C3": {
+    "mpn": "GRM21BR71C105KA01L",
+    "value": "1u",
+    "nets": [
+      "REF25",
+      "GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "R21": {
+    "mpn": "RC0805FR-071KL",
+    "value": "1k",
+    "nets": [
+      "V5",
+      "LED"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "U2": {
+    "mpn": "TLV9002IDR",
+    "value": "TLV9002",
+    "nets": [
+      "VD",
+      "VFB",
+      "VC",
+      "GND",
+      "IC",
+      "IFB",
+      "ID",
+      "V5"
+    ],
+    "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+  },
+  "U3": {
+    "mpn": "TLV9002IDR",
+    "value": "TLV9002",
+    "nets": [
+      "VR",
+      "VR",
+      "VS",
+      "GND",
+      "IS",
+      "IR",
+      "IR",
+      "V5"
+    ],
+    "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+  },
+  "C4": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "V5",
+      "GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C5": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "V5",
+      "GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "R1": {
+    "mpn": "RC0805FR-071KL",
+    "value": "1k",
+    "nets": [
+      "VREQ",
+      "VMID"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R2": {
+    "mpn": "RC0805FR-07560RL",
+    "value": "560",
+    "nets": [
+      "VMID",
+      "VC"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R3": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "VC",
+      "GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R4": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "VD",
+      "VFB"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R5": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "VFB",
+      "GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R6": {
+    "mpn": "RC0805FR-07100RL",
+    "value": "100",
+    "nets": [
+      "VD",
+      "VPROG"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R7": {
+    "mpn": "RC0805FR-07100KL",
+    "value": "100k",
+    "nets": [
+      "VPROG",
+      "GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R15": {
+    "mpn": "RC0805FR-07100KL",
+    "value": "100k",
+    "nets": [
+      "VMON",
+      "VS"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R16": {
+    "mpn": "RC0805FR-07100KL",
+    "value": "100k",
+    "nets": [
+      "VS",
+      "GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "C6": {
+    "mpn": "GRM1885C1H102JA01D",
+    "value": "1n",
+    "nets": [
+      "VS",
+      "GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "R17": {
+    "mpn": "RC0805FR-07100RL",
+    "value": "100",
+    "nets": [
+      "VR",
+      "VADC"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R8": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "IREQ",
+      "IMID"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R9": {
+    "mpn": "RC0603FR-074K7L",
+    "value": "4k7",
+    "nets": [
+      "IMID",
+      "IC"
+    ],
+    "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R10": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "IC",
+      "GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R11": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "ID",
+      "IFB"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R12": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "IFB",
+      "GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R13": {
+    "mpn": "RC0805FR-07100RL",
+    "value": "100",
+    "nets": [
+      "ID",
+      "IPROG"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R14": {
+    "mpn": "RC0805FR-07100KL",
+    "value": "100k",
+    "nets": [
+      "IPROG",
+      "GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R18": {
+    "mpn": "RC0805FR-07100KL",
+    "value": "100k",
+    "nets": [
+      "IMON",
+      "IS"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R19": {
+    "mpn": "RC0805FR-07100KL",
+    "value": "100k",
+    "nets": [
+      "IS",
+      "GND"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "C7": {
+    "mpn": "GRM1885C1H102JA01D",
+    "value": "1n",
+    "nets": [
+      "IS",
+      "GND"
+    ],
+    "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "R20": {
+    "mpn": "RC0805FR-07100RL",
+    "value": "100",
+    "nets": [
+      "IR",
+      "IADC"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "J3": {
+    "mpn": "B6B-XH-A(LF)(SN)",
+    "value": "SIM PORT",
+    "nets": [
+      "VPROG",
+      "IPROG",
+      "GND",
+      "GND",
+      "VMON",
+      "IMON"
+    ],
+    "footprint": "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
+  },
+  "J4": {
+    "mpn": "B3B-XH-A(LF)(SN)",
+    "value": "CAPTURE",
+    "nets": [
+      "VADC",
+      "GND",
+      "IADC"
+    ],
+    "footprint": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+  }
+}

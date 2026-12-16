@@ -1,0 +1,7 @@
+Case,R ohm,V needed for 300 W,A needed for 300 W,Source nameplate only covers point,Ideal R0 V,Ideal R0 A,Ideal R0 W,Limiting mode
+Legacy synthetic,34,100.995,2.9704,False,34.375,1.011,34.754,CC
+KSC Figure 6,68,142.829,2.1004,True,68.75,1.011,69.509,CC
+Maximum nominal product,256.401,277.345,1.0817,True,259.23,1.011,262.091,crossover
+KSC Figure 6,270,284.605,1.0541,True,259.23,0.9601,248.89,CV
+Legacy synthetic,300,300.0,1.0,True,259.23,0.8641,224.001,CV
+Legacy synthetic,375,335.41,0.8944,False,259.23,0.6913,179.201,CV
