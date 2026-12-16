@@ -1,0 +1,32 @@
+{
+  "cutoff_cases": 240,
+  "over_650V": 0,
+  "over_520V": 0,
+  "worst": {
+    "ton_us": 0.7,
+    "c_pF": 300,
+    "peak_V": 5232.899278,
+    "low_V": -1644.954912,
+    "primary_A": 115.631745,
+    "switch_A": 115.727097,
+    "vds_V": 407.188177,
+    "bank_max_V": 230.130708,
+    "bank_min_V": 229.649566,
+    "swing_T": 0.072102,
+    "hot_us_above_6k": 0.0,
+    "sec_A": 2.093057,
+    "peak_us": 2.203964
+  },
+  "worst_vds_3_1_half_quarter_ns": [
+    407.188177,
+    407.595393,
+    407.606044,
+    407.681497
+  ],
+  "robustness_cases": 400,
+  "below_6kV": 148,
+  "above_10kV": 0,
+  "minimum_V": 4581.064157,
+  "maximum_V": 9462.622942,
+  "max_switch_A": 151.029615
+}

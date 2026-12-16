@@ -1,0 +1,43 @@
+{
+  "decision": "HOLD",
+  "injected_faults_rejected": 15,
+  "catalog_gaps": [
+    "C201",
+    "C210",
+    "C35",
+    "C36",
+    "C4",
+    "C8",
+    "D202",
+    "D204",
+    "D205",
+    "PS1",
+    "PS2",
+    "PS3",
+    "R203",
+    "R204",
+    "R212",
+    "R41",
+    "R42",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "U115"
+  ],
+  "residuals": {
+    "pulse_below_6kV": 5,
+    "missed_thresholds": 60,
+    "sense_rail_excursions": 12,
+    "wide_sweep_below_6kV": 148,
+    "high_bank_cases_over_300W": 112
+  },
+  "sha256": {
+    "PA300ONE_S2.kicad_pcb": "657e9846546b07ffdcc5b17545bddcc76294f19b915265596aaf1187d14532c4",
+    "PA300ONE_S2.kicad_sch": "49f1a84b5b4ae36a74f7f4da7764ed1f85220e458f3ee319c434ad9fa4d457b2",
+    "CAM-HOLD.zip": "1bf034cc5b6d4fa820da4bd3ba103f9659f3203dff755e34709cdf4ff951aa2a",
+    "BOM-HOLD.csv": "d3f7970b4ae1d700dabb8e4df5e22fefc9b815ca9ab9dea1bbe656ad158d9515",
+    "CPL-HOLD.csv": "db9585eb4de0433e84166abdb4c73a1b614d98080f74ec54589399be0ad5ad99",
+    "selected.cir": "190b121ac5adfeab9d6ca384dfdac574d1bceb02565592a47d5fdea80d61c9e3"
+  }
+}

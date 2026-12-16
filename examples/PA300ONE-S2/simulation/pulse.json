@@ -1,0 +1,17 @@
+{
+  "engine": "stdout ** ngspice-46 shared library",
+  "corners": 324,
+  "diagnostic_cases": 29,
+  "errors": [],
+  "min_peak_V": 6062.161749,
+  "max_peak_V": 9897.43818,
+  "below_6kV": 0,
+  "above_10kV": 0,
+  "inside_6_10kV": 324,
+  "max_switch_A": 158.316669,
+  "max_reverse_V": -3342.794545,
+  "max_flux_excursion_T": 0.167108,
+  "nominal_peak_V": 8390.959299,
+  "nominal_6kV_us": 0.778,
+  "fine_peak_V": 8390.953592
+}

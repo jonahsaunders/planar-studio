@@ -1,0 +1,11 @@
+Group,Nets,S1 mm,S2 mm,Change mm,S1 vias,S2 vias
+Request to C204,P_REQ P_DIFF,365.007,307.028,-57.979,4,0
+Receiver to driver,FIRE_CMD FIRE_LINE,102.864,73.732,-29.132,0,0
+Pulse gate including pull-down,DRV_OUT Q_GATE,17.025,11.825,-5.2,0,0
+Local qualifications,EDGE_OK HW_OK,44.852,29.137,-15.715,0,0
+Enable and source status,EXT_EN SOURCE_OK,921.438,780.134,-141.304,3,3
+Bridge high gates,HO_A GH_A HO_B GH_B,58.548,50.011,-8.537,0,0
+Bridge low gates,LO_A GL_A LO_B GL_B,58.337,55.174,-3.163,0,0
+Bridge bus,LINK_P,140.198,132.845,-7.353,0,0
+Pulse feed,KICK,44.205,28.75,-15.455,0,0
+Pulse capacitor including bleed and suppressor,P_CAP,91.562,90.437,-1.126,0,0

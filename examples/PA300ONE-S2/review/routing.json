@@ -1,0 +1,67 @@
+{
+  "S1": {
+    "profile_mm": [
+      484.0,
+      410.0
+    ],
+    "thickness_mm": 2.0,
+    "copper_layers": 4,
+    "tracks": 1541,
+    "vias": 634,
+    "duplicate_segments": 3,
+    "non_octilinear_segments": 53,
+    "tht_min_nominal_ring_mm": 0.26,
+    "min_track_mm": 0.16,
+    "smd_pads_below_025_mm": 60,
+    "board_sha256": "c877420072462a82e22d689909ccdadcf35ba3e899e5336183bcf1c0242b6a06"
+  },
+  "S2": {
+    "profile_mm": [
+      484.0,
+      410.0
+    ],
+    "thickness_mm": 2.0,
+    "copper_layers": 4,
+    "tracks": 1528,
+    "vias": 639,
+    "duplicate_segments": 0,
+    "non_octilinear_segments": 0,
+    "tht_min_nominal_ring_mm": 0.26,
+    "min_track_mm": 0.16,
+    "smd_pads_below_025_mm": 60,
+    "board_sha256": "657e9846546b07ffdcc5b17545bddcc76294f19b915265596aaf1187d14532c4"
+  },
+  "moved_references": [
+    "C201",
+    "C202",
+    "C203",
+    "C204",
+    "C205",
+    "C206",
+    "C207",
+    "C208",
+    "C209",
+    "D201",
+    "D202",
+    "D203",
+    "R1",
+    "R2",
+    "R205",
+    "R206",
+    "R207",
+    "R208",
+    "R209",
+    "R210",
+    "R211",
+    "R5",
+    "R6",
+    "U202",
+    "U203",
+    "U204",
+    "U205"
+  ],
+  "unmatched_groups": 12,
+  "unmatched_placements": 22,
+  "decision": "HOLD",
+  "length_basis": "Track sum excluding vias, pad lengths, pours and winding graphics. Branches count once per stored segment."
+}

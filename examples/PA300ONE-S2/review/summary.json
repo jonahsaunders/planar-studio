@@ -1,0 +1,40 @@
+{
+  "footprints": 309,
+  "placements": 252,
+  "groups": 98,
+  "unmatched": [
+    "C4",
+    "C8",
+    "C35",
+    "C36",
+    "C201",
+    "C210",
+    "D202",
+    "D204",
+    "D205",
+    "PS1",
+    "PS2",
+    "PS3",
+    "R41",
+    "R42",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R203",
+    "R204",
+    "R212",
+    "U115"
+  ],
+  "process": {
+    "SMT": 218,
+    "THT": 34,
+    "Tooling / chassis / test": 19,
+    "Interface land": 28,
+    "DNP": 7,
+    "Custom magnetic": 3
+  },
+  "schematic_pins": 847,
+  "F_paste_flashes": 685,
+  "B_paste_flashes": 0
+}

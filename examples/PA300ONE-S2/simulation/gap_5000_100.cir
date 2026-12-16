@@ -1,0 +1,42 @@
+PA300ONE S2 / series pulse injection / design review only
+.options reltol=0.0002 abstol=1n gmin=1e-12 method=gear maxord=2
+Vcharge rail 0 120
+R201 rail tap 10k
+R202 tap d 10k
+R203 d half 330k
+R204 half 0 330k
+C201 d ct 3.3u ic=116.47058823529412
+Lesr ct cl 45n
+Resr cl p 0.15
+D201 p 0 fast
+.model fast D(Is=10n Rs=.055 N=1.45 Cjo=160p Tt=18n)
+Rw pr p 0.10
+Lpri 0 pr 3.2u ic=0
+Lsec hot inner 7683.200000000001u ic=0
+K2 Lpri Lsec 0.94
+Rs inner bank 0.6
+Cbank bank 0 4.4u ic=230
+Rbleed bank 0 495k
+D8 0 bank TV
+.model TV D(BV=391 IBV=5m Rs=3.3 Cjo=1n)
+Cstray hot 0 100p ic=230
+Cwind hot p 8p ic=230
+Rair hot 0 100Meg
+Vtrigger gate 0 PULSE(0 12 1u 90n 90n 9u 100u)
+Lpackage d die 5n
+Bq die src I=V(die,src)*(.00000001+0.5*(1+tanh((v(gate)-6)/.52))/.040)
+Lsource src pad 5n
+Ltrace pad 0 23n
+Coss die src 1.8n ic=116.47058823529412
+R212 d rc1 2.2
+Lsn rc1 rc2 12n
+C210 rc2 pad 10n ic=116.47058823529412
+Dbody src die fast
+D202 0 d protection
+.model protection D(BV=172 IBV=1m Rs=1.8 Cjo=500p)
+Sgap hot contact hot 0 swarc
+Rgap contact 0 100
+.model swarc SW(Ron=1 Roff=1e11 Vt=2490.0 Vh=2510.0)
+.ic v(die)=116.47058823529412 v(d)=116.47058823529412 v(ct)=0 v(pr)=0 v(bank)=230 v(hot)=230 v(inner)=230
+.tran 2n 21u 0 2n uic
+.end
