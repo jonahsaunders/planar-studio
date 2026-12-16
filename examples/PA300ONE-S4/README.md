@@ -3,7 +3,7 @@
 **Engineering hold · 16 December 2026**  
 Do not order, fabricate, energize, connect mains or attach a chamber. No board, core set or load has been tested. All seven inhibits remain open. This independent research prototype has no flight or NASA qualification.
 
-[Project](PA300ONE_S4.kicad_pro) · [Schematic](PA300ONE_S4.kicad_sch) · [PCB](PA300ONE_S4.kicad_pcb) · [Schematic PDF](review/schematic.pdf) · [Checks and reproduction](VERIFY.md) · [Engineering record](DESIGN.md)
+[Project](PA300ONE_S4.kicad_pro) · [Schematic](PA300ONE_S4.kicad_sch) · [PCB](PA300ONE_S4.kicad_pcb) · [Schematic PDF](review/schematic.pdf) · [Checks and reproduction](VERIFY.md) · [Engineering record](DESIGN.md) · [Cost breakdown](COST.md)
 
 S4 puts all three flyback windings on the main board. Each site needs a gapped ferrite assembly and insulated retention hardware. The converter inputs still enter independently through J9, J10 and J11 and share J12. No TRACO modules remain. [S2](../PA300ONE-S2) and [S3](../PA300ONE-S3) remain separate design baselines.
 
