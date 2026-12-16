@@ -1,0 +1,19 @@
+Reference,Process,Value,MPN,Candidate code,Footprint,X mm,Y mm,Angle deg,Position basis,Status
+C1,SMT,100n,C0805C104K5RACTU,C3018562,Capacitor_SMD:C_0805_2012Metric,24.8,50.0,270.0,footprint origin,HOLD
+D1,SMT,READY,APT1608LSECK/J3-PRV,C5357909,LED_SMD:LED_0603_1608Metric,46.0,44.0,90.0,footprint origin,HOLD
+FID1,Tooling / chassis / test,1 mm,,,Fiducial:Fiducial_1mm_Mask3mm,12.0,75.0,0.0,excluded,HOLD
+FID2,Tooling / chassis / test,1 mm,,,Fiducial:Fiducial_1mm_Mask3mm,88.0,75.0,0.0,excluded,HOLD
+FID3,Tooling / chassis / test,1 mm,,,Fiducial:Fiducial_1mm_Mask3mm,12.0,5.0,0.0,excluded,HOLD
+H1,Tooling / chassis / test,M3,,,MountingHole:MountingHole_3.2mm_M3,6.0,74.0,0.0,excluded,HOLD
+H2,Tooling / chassis / test,M3,,,MountingHole:MountingHole_3.2mm_M3,94.0,74.0,0.0,excluded,HOLD
+H3,Tooling / chassis / test,M3,,,MountingHole:MountingHole_3.2mm_M3,94.0,6.0,0.0,excluded,HOLD
+H4,Tooling / chassis / test,M3,,,MountingHole:MountingHole_3.2mm_M3,6.0,6.0,0.0,excluded,HOLD
+J1,THT,TO GUARD,B2B-XH-A(LF)(SN),C158012,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,79.25,56.0,0.0,lead centre estimate,HOLD
+J2,THT,HEAD I/O,B8B-XH-A(LF)(SN),C157972,Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,25.75,65.0,0.0,lead centre estimate,HOLD
+J3,THT,PILOT,B4B-XH-A(LF)(SN),C144395,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,79.75,20.0,0.0,lead centre estimate,HOLD
+Q1,SMT,AO3400A,AO3400A,C20917,Package_TO_SOT_SMD:SOT-23,40.0,44.0,0.0,footprint origin,HOLD
+R1,SMT,560,RC0805FR-07560RL,C114536,Resistor_SMD:R_0805_2012Metric,44.0,56.0,0.0,footprint origin,HOLD
+R2,SMT,10k,RC0805FR-0710KL,C84376,Resistor_SMD:R_0805_2012Metric,34.0,42.0,270.0,footprint origin,HOLD
+R3,SMT,1k,RC0805FR-071KL,C95781,Resistor_SMD:R_0805_2012Metric,46.0,50.0,270.0,footprint origin,HOLD
+U1,SMT,TPS3809I50,TPS3809I50DBVR,C202195,Package_TO_SOT_SMD:SOT-23,21.0,50.0,0.0,footprint origin,HOLD
+U2,THT,VO617A-3X016,VO617A-3X016,,Package_DIP:DIP-4_W10.16mm,59.08,54.73,0.0,lead centre estimate,HOLD

@@ -1,0 +1,20 @@
+{
+  "01-Main": {
+    "profile_loops": 4,
+    "paste_flashes": 340,
+    "PTH": 353,
+    "NPTH": 2
+  },
+  "02-Guard": {
+    "profile_loops": 1,
+    "paste_flashes": 203,
+    "PTH": 132,
+    "NPTH": 6
+  },
+  "03-Head": {
+    "profile_loops": 1,
+    "paste_flashes": 16,
+    "PTH": 20,
+    "NPTH": 4
+  }
+}

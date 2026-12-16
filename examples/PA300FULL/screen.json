@@ -1,0 +1,24 @@
+{
+  "status": "ENGINEERING HOLD",
+  "placements": {
+    "M": 116,
+    "G": 75,
+    "H": 11
+  },
+  "unmatched_placements": 13,
+  "pins": 688,
+  "connector_pins_checked": 72,
+  "rejected_pin_swaps": 7,
+  "settled_states": 131072,
+  "held_arm_sequences": 13,
+  "undetected_controls": [
+    "bypassed pilot",
+    "head ready transistor short",
+    "welded power path"
+  ],
+  "assumed_34_to_375_ohm_first_cycle_W": 1024.629,
+  "bank_at_340V_J": 0.25432,
+  "dc_current_at_115V_80pct_eff_A": 3.261,
+  "adc_gain": 0.990099,
+  "adc_nominal_pole_Hz": 160746
+}

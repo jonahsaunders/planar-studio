@@ -1,0 +1,29 @@
+[
+  {
+    "source": "pa300-dfm4/hardware/PA300.kicad_pcb",
+    "preserved_footprints": 140,
+    "preserved_track_and_via_count": 1128,
+    "added_tracks_and_vias": 33,
+    "net_changes": [
+      [
+        "U4",
+        "40",
+        "unconnected-(U4-GPIO26_ADC0-Pad40)",
+        "/ADC_V"
+      ],
+      [
+        "U4",
+        "43",
+        "unconnected-(U4-GPIO29_ADC3-Pad43)",
+        "/ADC_I"
+      ]
+    ]
+  },
+  {
+    "source": "pa300-guard/hardware/PA300_Guard.kicad_pcb",
+    "preserved_footprints": 88,
+    "preserved_track_and_via_count": 365,
+    "added_tracks_and_vias": 58,
+    "net_changes": []
+  }
+]

@@ -1,0 +1,7 @@
+(version 1)
+(rule "P to local head status"
+(condition "A.NetName == '/P_*' && B.NetName == '/H_*'")
+(constraint clearance (min 8mm)))
+(rule "Pilot to local and primary"
+(condition "A.NetName == '/S_*' && (B.NetName == '/H_*' || B.NetName == '/P_*')")
+(constraint clearance (min 12mm)))

@@ -1,0 +1,66 @@
+{
+  "J8": {
+    "mpn": "B3B-XH-A(LF)(SN)",
+    "value": "FEEDBACK",
+    "nets": [
+      "FB_I",
+      "DGND",
+      "FB_V"
+    ],
+    "footprint": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+  },
+  "R53": {
+    "mpn": "RC0603FR-071KL",
+    "value": "1k",
+    "nets": [
+      "FB_I",
+      "ADC_I"
+    ],
+    "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R55": {
+    "mpn": "RC0603FR-07100KL",
+    "value": "100k",
+    "nets": [
+      "ADC_I",
+      "DGND"
+    ],
+    "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "C38": {
+    "mpn": "GRM1885C1H102JA01D",
+    "value": "1n",
+    "nets": [
+      "ADC_I",
+      "DGND"
+    ],
+    "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "R54": {
+    "mpn": "RC0603FR-071KL",
+    "value": "1k",
+    "nets": [
+      "FB_V",
+      "ADC_V"
+    ],
+    "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R56": {
+    "mpn": "RC0603FR-07100KL",
+    "value": "100k",
+    "nets": [
+      "ADC_V",
+      "DGND"
+    ],
+    "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "C39": {
+    "mpn": "GRM1885C1H102JA01D",
+    "value": "1n",
+    "nets": [
+      "ADC_V",
+      "DGND"
+    ],
+    "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  }
+}

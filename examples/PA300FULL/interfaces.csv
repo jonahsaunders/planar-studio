@@ -1,0 +1,39 @@
+Port,Domain,Signal,CAD endpoints,External object or condition
+L1,P,BUS_POS,M.J1.1=LINK_P,PS1 via independent precharge and rated disconnect
+L2,P,BUS_RET,M.J2.1=PRI_GND,PS1 return at protected source
+USB,D,VBUS,M.J3.A4=VBUS M.J3.A9=VBUS M.J3.B4=VBUS M.J3.B9=VBUS,Separate compliant 5 V USB-C source
+USB,D,USB_GND,M.J3.A1=DGND M.J3.A12=DGND M.J3.B1=DGND M.J3.B12=DGND M.J3.SH=DGND,Controller ground only
+USB,D,CC1,M.J3.A5=CC1,Device termination
+USB,D,CC2,M.J3.B5=CC2,Device termination
+USB,D,DP,M.J3.A6=USB_DP M.J3.B6=USB_DP,USB data
+USB,D,DM,M.J3.A7=USB_DM M.J3.B7=USB_DM,USB data
+A1,P,P5,M.J4.1=VHOT G.J12.1=P_5V,Supervised primary 5 V
+A2,P,P0,M.J4.2=PRI_GND G.J9.1=P_RET G.J13.1=P_RET G.J21.3=P_RET,Separate Kelvin return and driver power returns
+A3,P,ENABLE_REQUEST,M.J4.3=EXT_EN G.J8.1=PERMIT,Terminates at U8 input on M
+A4,P,P15,M.J4.4=BIAS,Regulated 15 V within 3 percent at drivers per B3 and DFM4C legend
+A5,P,P12,G.J21.2=P_12V,Separate protected 12 V pilot coil feed and clamp reference
+V1,S,BANK_POS,M.J5.1=OUT_P G.J1.1=HV_A G.J2.1=HV_B,Two independent pickup conductors plus pending load interrupter
+V2,S,BANK_RET,M.J6.1=RECT_N G.J3.1=S_RET G.J5.1=S_RET,Shared sense return failure is unresolved
+V3,S,S5,G.J4.1=S_5V,Independent isolated sense rail
+D1,D,ISENSE,M.J8.1=FB_I,External isolated current transducer output
+D2,D,COMMON,M.J8.2=DGND,Transducer low side only
+D3,D,VSENSE,M.J8.3=FB_V,External isolated voltage transducer output
+P1,S,PILOT_SEND,G.J6.1=PILOT_SEND H.J3.1=S_SEND H.J3.2=S_SEND,Pilot contact first terminal
+P2,S,PILOT_RETURN,G.J7.1=PILOT_IN H.J3.4=S_RETURN H.J3.3=S_RETURN,Pilot contact second terminal
+G1,P,HEALTH_FEED,G.J18.1=P_5V,Current trip monitor dry contact feed
+G2,P,CURRENT_OK,G.J18.2=I_OK G.J18.3=I_OK,Current monitor return and cooling switch feed
+G3,P,COOLING_OK,G.J18.4=COOL_OK G.J18.5=COOL_OK,Cooling return and external protection feed
+G4,P,FAULT_MONITOR,G.J18.6=MON_OK G.J19.1=MON_OK H.J1.1=P_COL,External protection healthy to isolated collector
+G5,P,HEAD_RETURN,G.J19.2=EXT_OK H.J1.2=P_EMIT G.J15.1=EXT_OK,Emitter to guard input with J15 as observation land
+G6,P,STOP_FEED,G.J20.1=P_5V,External monitored stop and enclosure relay
+G7,P,STOP_RETURN,G.J20.2=STOP_OK G.J14.1=STOP_OK,J14 observation only
+G8,P,ARM_FEED,G.J20.3=P_5V,External momentary arm switch
+G9,P,ARM_RETURN,G.J20.4=ARM_IN G.J16.1=ARM_IN,J16 observation only
+G10,P,COIL_DRIVE,G.J21.1=COIL_N,Low side pilot coil command only
+G11,P,SOURCE_MON,G.J10.1=SOURCE_OK,Pilot command observation only
+G12,P,MON_RETURN,G.J11.1=P_RET G.J17.1=P_RET,Primary monitor returns only
+H1,H,H5,H.J2.1=H_5V H.J2.3=H_5V,Independent isolated remote supply and thermal switch feed
+H2,H,H0,H.J2.2=H_RET,Local return only
+H3,H,TEMP_OK,H.J2.4=H_TEMP H.J2.5=H_TEMP,Thermal switch return and flow switch feed
+H4,H,FLOW_OK,H.J2.6=H_FLOW H.J2.7=H_FLOW,Flow switch return and head module contact feed
+H5,H,HEAD_HEALTH,H.J2.8=H_READY,Head module contact return

@@ -1,0 +1,94 @@
+{
+  "J18": {
+    "mpn": "B6B-XH-A(LF)(SN)",
+    "value": "FAULT CHAIN",
+    "nets": [
+      "P_5V",
+      "I_OK",
+      "I_OK",
+      "COOL_OK",
+      "COOL_OK",
+      "MON_OK"
+    ],
+    "footprint": "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
+  },
+  "J19": {
+    "mpn": "B2B-XH-A(LF)(SN)",
+    "value": "HEAD READY",
+    "nets": [
+      "MON_OK",
+      "EXT_OK"
+    ],
+    "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+  },
+  "J20": {
+    "mpn": "B4B-PH-K-S(LF)(SN)",
+    "value": "STOP + ARM",
+    "nets": [
+      "P_5V",
+      "STOP_OK",
+      "P_5V",
+      "ARM_IN"
+    ],
+    "footprint": "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical"
+  },
+  "J21": {
+    "mpn": "B3P-VH(LF)(SN)",
+    "value": "COIL",
+    "nets": [
+      "COIL_N",
+      "P_12V",
+      "P_RET"
+    ],
+    "footprint": "Connector_JST:JST_VH_B3P-VH_1x03_P3.96mm_Vertical"
+  },
+  "R34": {
+    "mpn": "RC0805FR-071KL",
+    "value": "1k",
+    "nets": [
+      "SOURCE_OK",
+      "K_GATE"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R35": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "K_GATE",
+      "P_RET"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "Q1": {
+    "mpn": "AO3400A",
+    "value": "AO3400A",
+    "nets": [
+      "K_GATE",
+      "P_RET",
+      "COIL_N"
+    ],
+    "footprint": "Package_TO_SOT_SMD:SOT-23"
+  },
+  "D1": {
+    "mpn": "SS14-E3/5AT",
+    "value": "SS14",
+    "nets": [
+      "P_12V",
+      "COIL_N"
+    ],
+    "footprint": "Diode_SMD:D_SMA"
+  },
+  "H5": {
+    "mpn": "",
+    "value": "M3",
+    "nets": [],
+    "footprint": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H6": {
+    "mpn": "",
+    "value": "M3",
+    "nets": [],
+    "footprint": "MountingHole:MountingHole_3.2mm_M3"
+  }
+}

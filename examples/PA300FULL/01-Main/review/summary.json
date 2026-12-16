@@ -1,0 +1,30 @@
+{
+  "footprints": 147,
+  "placements": 116,
+  "groups": 48,
+  "unmatched": [
+    "C4",
+    "C8",
+    "C35",
+    "C36",
+    "D1",
+    "D2",
+    "R41",
+    "R42",
+    "R43",
+    "R44",
+    "R45",
+    "R46"
+  ],
+  "process": {
+    "SMT": 95,
+    "THT": 21,
+    "Tooling / chassis / test": 19,
+    "Interface land": 5,
+    "DNP": 5,
+    "Custom magnetic": 2
+  },
+  "schematic_pins": 419,
+  "F_paste_flashes": 340,
+  "B_paste_flashes": 0
+}

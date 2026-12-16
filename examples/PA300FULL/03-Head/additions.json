@@ -1,0 +1,155 @@
+{
+  "H1": {
+    "mpn": "",
+    "value": "M3",
+    "nets": [],
+    "footprint": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H2": {
+    "mpn": "",
+    "value": "M3",
+    "nets": [],
+    "footprint": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H3": {
+    "mpn": "",
+    "value": "M3",
+    "nets": [],
+    "footprint": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H4": {
+    "mpn": "",
+    "value": "M3",
+    "nets": [],
+    "footprint": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "FID1": {
+    "mpn": "",
+    "value": "1 mm",
+    "nets": [],
+    "footprint": "Fiducial:Fiducial_1mm_Mask3mm"
+  },
+  "FID2": {
+    "mpn": "",
+    "value": "1 mm",
+    "nets": [],
+    "footprint": "Fiducial:Fiducial_1mm_Mask3mm"
+  },
+  "FID3": {
+    "mpn": "",
+    "value": "1 mm",
+    "nets": [],
+    "footprint": "Fiducial:Fiducial_1mm_Mask3mm"
+  },
+  "J1": {
+    "mpn": "B2B-XH-A(LF)(SN)",
+    "value": "TO GUARD",
+    "nets": [
+      "P_COL",
+      "P_EMIT"
+    ],
+    "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+  },
+  "J2": {
+    "mpn": "B8B-XH-A(LF)(SN)",
+    "value": "HEAD I/O",
+    "nets": [
+      "H_5V",
+      "H_RET",
+      "H_5V",
+      "H_TEMP",
+      "H_TEMP",
+      "H_FLOW",
+      "H_FLOW",
+      "H_READY"
+    ],
+    "footprint": "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical"
+  },
+  "J3": {
+    "mpn": "B4B-XH-A(LF)(SN)",
+    "value": "PILOT",
+    "nets": [
+      "S_SEND",
+      "S_SEND",
+      "S_RETURN",
+      "S_RETURN"
+    ],
+    "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
+  },
+  "U1": {
+    "mpn": "TPS3809I50DBVR",
+    "value": "TPS3809I50",
+    "nets": [
+      "H_RET",
+      "H_VALID",
+      "H_5V"
+    ],
+    "footprint": "Package_TO_SOT_SMD:SOT-23"
+  },
+  "C1": {
+    "mpn": "C0805C104K5RACTU",
+    "value": "100n",
+    "nets": [
+      "H_5V",
+      "H_RET"
+    ],
+    "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "U2": {
+    "mpn": "VO617A-3X016",
+    "value": "VO617A-3X016",
+    "nets": [
+      "H_A",
+      "H_K",
+      "P_EMIT",
+      "P_COL"
+    ],
+    "footprint": "Package_DIP:DIP-4_W10.16mm"
+  },
+  "R1": {
+    "mpn": "RC0805FR-07560RL",
+    "value": "560",
+    "nets": [
+      "H_READY",
+      "H_A"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R2": {
+    "mpn": "RC0805FR-0710KL",
+    "value": "10k",
+    "nets": [
+      "H_VALID",
+      "H_RET"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "Q1": {
+    "mpn": "AO3400A",
+    "value": "AO3400A",
+    "nets": [
+      "H_VALID",
+      "H_RET",
+      "H_K"
+    ],
+    "footprint": "Package_TO_SOT_SMD:SOT-23"
+  },
+  "R3": {
+    "mpn": "RC0805FR-071KL",
+    "value": "1k",
+    "nets": [
+      "H_READY",
+      "H_LED"
+    ],
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "D1": {
+    "mpn": "APT1608LSECK/J3-PRV",
+    "value": "READY",
+    "nets": [
+      "H_K",
+      "H_LED"
+    ],
+    "footprint": "LED_SMD:LED_0603_1608Metric"
+  }
+}
