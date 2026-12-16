@@ -1,7 +1,7 @@
 {
   "model_root": "${KIPRJMOD}/3dmodels",
-  "covered_footprints": 29,
-  "electronic_components": 24,
+  "covered_footprints": 33,
+  "electronic_components": 28,
   "planar_core_assemblies": 1,
   "provisional_mounting_assemblies": 4,
   "footprints": [
@@ -78,6 +78,18 @@
       "provisional_hardware": false
     },
     {
+      "reference": "D5",
+      "footprint": "LED_0603_1608Metric",
+      "model": "stock/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+      "provisional_hardware": false
+    },
+    {
+      "reference": "D6",
+      "footprint": "LED_0603_1608Metric",
+      "model": "stock/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+      "provisional_hardware": false
+    },
+    {
       "reference": "F1",
       "footprint": "Fuse_Bourns_SF1206F",
       "model": "vendor/Bourns/SF-1206F_KiCad.step",
@@ -126,6 +138,12 @@
       "provisional_hardware": false
     },
     {
+      "reference": "R10",
+      "footprint": "R_0603_1608Metric",
+      "model": "stock/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "provisional_hardware": false
+    },
+    {
       "reference": "R2",
       "footprint": "R_0603_1608Metric",
       "model": "stock/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
@@ -165,6 +183,12 @@
       "reference": "R8",
       "footprint": "R_Bourns_CRM2512",
       "model": "stock/Resistor_SMD.3dshapes/R_2512_6332Metric.step",
+      "provisional_hardware": false
+    },
+    {
+      "reference": "R9",
+      "footprint": "R_0603_1608Metric",
+      "model": "stock/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
       "provisional_hardware": false
     },
     {
@@ -227,6 +251,10 @@
     },
     "stock/Fuse.3dshapes/Fuse_1206_3216Metric.step": {
       "sha256": "5e6dcbe286696143d35a8ea37d91eef4b54ff3d1bd7c2c2b4dedda83d3f8e203",
+      "type": "KiCad generic package"
+    },
+    "stock/LED_SMD.3dshapes/LED_0603_1608Metric.step": {
+      "sha256": "98343205ec260ec165026ba2d44329a23096779ac36c553ea84aa7b370242e6d",
       "type": "KiCad generic package"
     },
     "stock/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm.step": {

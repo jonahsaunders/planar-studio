@@ -1,6 +1,6 @@
 {
-  "footprints": 29,
-  "unique_STEP_assets": 16,
+  "footprints": 33,
+  "unique_STEP_assets": 17,
   "missing_or_hidden_models": [],
   "board_thickness_mm": 1.609,
   "coordinate_convention": "KiCad board X right / Y down; model world uses X right / Y up, top PCB surface Z=0; footprint angles are degrees CCW.",
@@ -138,6 +138,28 @@
       "side": "top"
     },
     {
+      "reference": "D5",
+      "model": "kicad/3dmodels/stock/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+      "sha256": "98343205ec260ec165026ba2d44329a23096779ac36c553ea84aa7b370242e6d",
+      "position_mm": [
+        90.85,
+        49.55
+      ],
+      "rotation_deg": 0.0,
+      "side": "top"
+    },
+    {
+      "reference": "D6",
+      "model": "kicad/3dmodels/stock/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+      "sha256": "98343205ec260ec165026ba2d44329a23096779ac36c553ea84aa7b370242e6d",
+      "position_mm": [
+        109.0,
+        120.05
+      ],
+      "rotation_deg": 0.0,
+      "side": "top"
+    },
+    {
       "reference": "F1",
       "model": "kicad/3dmodels/vendor/Bourns/SF-1206F_KiCad.step",
       "sha256": "e75e58159acdf40eeb3de85db3c897e11f45dbc8af9e004e89798c281c09a495",
@@ -226,6 +248,17 @@
       "side": "top"
     },
     {
+      "reference": "R10",
+      "model": "kicad/3dmodels/stock/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+      "position_mm": [
+        108.9625,
+        117.35
+      ],
+      "rotation_deg": 0.0,
+      "side": "top"
+    },
+    {
       "reference": "R2",
       "model": "kicad/3dmodels/stock/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
       "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
@@ -298,6 +331,17 @@
       "position_mm": [
         98.0,
         52.0
+      ],
+      "rotation_deg": 0.0,
+      "side": "top"
+    },
+    {
+      "reference": "R9",
+      "model": "kicad/3dmodels/stock/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+      "position_mm": [
+        90.8125,
+        51.95
       ],
       "rotation_deg": 0.0,
       "side": "top"

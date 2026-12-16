@@ -1,3 +1,5 @@
+> Historical A9 request. Use the [A11 review package](START-HERE.md) for current part counts, placement and construction.
+
 # Feasibility-request template — not sent
 
 Reference only. The following is a reusable draft; it has not been sent by this workflow and does not itself authorize purchase or fabrication.

@@ -10,7 +10,9 @@ import math,json,csv
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
 m=json.loads((R/'evidence/winding-model.json').read_text())
-rpre=json.loads((R/'parts.json').read_text())['R7']['resistance_ohm']
+parts=json.loads((R/'parts.json').read_text())
+rpre=parts['R7']['resistance_ohm']
+d6=(5-parts['D6']['vf_estimate_V'])/parts['R10']['resistance_ohm']
 L=m['magnetizingInductance_H'];n=2;rp=m['analysis']['R1'];rs=m['analysis']['R2'];ron=.2;fmax=380000
 def integrate(values,dt):return dt*(sum(values)-(values[0]+values[-1])/2)
 def cycle(vin,peak):
@@ -23,7 +25,7 @@ def cycle(vin,peak):
     return ton,toff,on,off,qo/T
 rows=[];waves=[]
 for vin in [18,24,36]:
-    target=1+5/rpre;lo=.001;hi=3.6
+    target=1+5/rpre+d6;lo=.001;hi=3.6
     for _ in range(60):
         mid=(lo+hi)/2
         if cycle(vin,mid)[4]>target:hi=mid
@@ -31,12 +33,13 @@ for vin in [18,24,36]:
     peak=(lo+hi)/2;ton,toff,on,off,current=cycle(vin,peak);T=max(ton+toff,1/380000)
     prms=math.sqrt(integrate([i*i for i in on],ton/1000)/T)
     srms=math.sqrt(integrate([(n*i)**2 for i in off],toff/1000)/T)
-    iin=integrate(on,ton/1000)/T
+    d5=(vin-.6-parts['D5']['vf_estimate_V'])/parts['R9']['resistance_ohm']
+    iin=integrate(on,ton/1000)/T+d5
     copper=prms**2*rp+srms**2*rs;fet=prms**2*ron;diodes=.6*iin+.4*current
-    residual=vin*iin-5*current-copper-fet-diodes
+    residual=vin*iin-5*current-copper-fet-diodes-(vin-.6)*d5
     assert abs(residual)<1e-5,('energy mismatch',residual)
     assert abs(current-target)<1e-7
-    rows.append(dict(Vin_V=vin,Iout_A=1,Ipreload_A=5/rpre,Ipk_A=peak,frequency_Hz=1/T,duty=ton/T,idle_s=T-ton-toff,
+    rows.append(dict(Vin_V=vin,Iout_A=1,Ipreload_A=5/rpre,I_D5_A=d5,I_D6_A=d6,Ipk_A=peak,frequency_Hz=1/T,duty=ton/T,idle_s=T-ton-toff,
         primary_RMS_A=prms,secondary_RMS_A=srms,input_average_A=iin,copper_DC_W=copper,
         FET_conduction_W=fet,diode_loss_W=diodes,energy_balance_residual_W=residual))
     for phase,seq,duration,offset in [('on',on,ton,0),('off',off,toff,ton)]:
@@ -61,7 +64,7 @@ for L_uH in [mag['Lm_acceptance_uH'][0],m['magnetizingInductance_H']*1e6,mag['Lm
     rp=m['analysis']['R1']*scale;rs=m['analysis']['R2']*scale
     for fmax in [350000,380000,420000]:
       for vin in [18,24,36]:
-        target=1+5/rpre;lo=.001;hi=3.6
+        target=1+5/rpre+d6;lo=.001;hi=3.6
         for _ in range(50):
           peak=(lo+hi)/2
           if cycle(vin,peak)[4]>target:hi=peak

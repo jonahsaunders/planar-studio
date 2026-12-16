@@ -2,14 +2,14 @@
 <export version="E">
   <design>
     <source>kicad/PS-FLYBACK-5W.kicad_sch</source>
-    <date>2026-10-19T22:16:42</date>
+    <date>2026-12-16T10:02:47</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>18-36 V to isolated 5 V / 1 A planar flyback</title>
         <company>Planar Studio example</company>
-        <rev>A10-development</rev>
-        <date>2026-10-19</date>
+        <rev>A11</rev>
+        <date>2026-12-16</date>
         <source>kicad/PS-FLYBACK-5W.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
@@ -372,6 +372,64 @@
         </unit>
       </units>
     </comp>
+    <comp ref="D5">
+      <value>Yellow</value>
+      <footprint>Flyback:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/EverlightElec-19_217_Y5C_AP1Q26T/C2986063</datasheet>
+      <fields>
+        <field name="MPN">19-217/Y5C-AP1Q2/6T</field>
+        <field name="Manufacturer">Everlight</field>
+        <field name="LCSC">C2986063</field>
+        <field name="Footprint">Flyback:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/EverlightElec-19_217_Y5C_AP1Q26T/C2986063</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Flyback" part="LED" description=""/>
+      <property name="MPN" value="19-217/Y5C-AP1Q2/6T"/>
+      <property name="Manufacturer" value="Everlight"/>
+      <property name="LCSC" value="C2986063"/>
+      <property name="Sheetname" value="PS-FLYBACK-5W"/>
+      <property name="Sheetfile" value="PS-FLYBACK-5W.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aa2da678-0f8e-5d11-9215-a5e4bf0a347c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D6">
+      <value>Green</value>
+      <footprint>Flyback:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/5717324-BL_HGK36G_AVTRB/C5123500</datasheet>
+      <fields>
+        <field name="MPN">BL-HGK36G-AV-TRB</field>
+        <field name="Manufacturer">Bright LED Electronics</field>
+        <field name="LCSC">C5123500</field>
+        <field name="Footprint">Flyback:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/5717324-BL_HGK36G_AVTRB/C5123500</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Flyback" part="LED" description=""/>
+      <property name="MPN" value="BL-HGK36G-AV-TRB"/>
+      <property name="Manufacturer" value="Bright LED Electronics"/>
+      <property name="LCSC" value="C5123500"/>
+      <property name="Sheetname" value="PS-FLYBACK-5W"/>
+      <property name="Sheetfile" value="PS-FLYBACK-5W.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e90cd39c-7264-5ff5-b872-cc88911abd31</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="F1">
       <value>1 A / 63 V DC fast</value>
       <footprint>Flyback:Fuse_Bourns_SF1206F</footprint>
@@ -564,21 +622,21 @@
       </units>
     </comp>
     <comp ref="R1">
-      <value>649k 1%</value>
+      <value>620k 1%</value>
       <footprint>Flyback:R_0603_1608Metric</footprint>
-      <datasheet>https://jlcpcb.com/partdetail/26564-0603WAF6493T5E/C25821</datasheet>
+      <datasheet>https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_Uniroyal-Elec-0603WAF6203T5E_C23219.html</datasheet>
       <fields>
-        <field name="MPN">0603WAF6493T5E</field>
+        <field name="MPN">0603WAF6203T5E</field>
         <field name="Manufacturer">UNI-ROYAL</field>
-        <field name="LCSC">C25821</field>
+        <field name="LCSC">C23219</field>
         <field name="Footprint">Flyback:R_0603_1608Metric</field>
-        <field name="Datasheet">https://jlcpcb.com/partdetail/26564-0603WAF6493T5E/C25821</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_Uniroyal-Elec-0603WAF6203T5E_C23219.html</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Flyback" part="R" description=""/>
-      <property name="MPN" value="0603WAF6493T5E"/>
+      <property name="MPN" value="0603WAF6203T5E"/>
       <property name="Manufacturer" value="UNI-ROYAL"/>
-      <property name="LCSC" value="C25821"/>
+      <property name="LCSC" value="C23219"/>
       <property name="Sheetname" value="PS-FLYBACK-5W"/>
       <property name="Sheetfile" value="PS-FLYBACK-5W.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -795,6 +853,64 @@
         </unit>
       </units>
     </comp>
+    <comp ref="R9">
+      <value>33k 1%</value>
+      <footprint>Flyback:R_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4216</datasheet>
+      <fields>
+        <field name="MPN">0603WAF3302T5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C4216</field>
+        <field name="Footprint">Flyback:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4216</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Flyback" part="R" description=""/>
+      <property name="MPN" value="0603WAF3302T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C4216"/>
+      <property name="Sheetname" value="PS-FLYBACK-5W"/>
+      <property name="Sheetfile" value="PS-FLYBACK-5W.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1c643706-77d1-5998-b125-4e2186233807</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>2k2 1%</value>
+      <footprint>Flyback:R_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/4597-0603WAF2201T5E/C4190</datasheet>
+      <fields>
+        <field name="MPN">0603WAF2201T5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C4190</field>
+        <field name="Footprint">Flyback:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/4597-0603WAF2201T5E/C4190</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Flyback" part="R" description=""/>
+      <property name="MPN" value="0603WAF2201T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C4190"/>
+      <property name="Sheetname" value="PS-FLYBACK-5W"/>
+      <property name="Sheetfile" value="PS-FLYBACK-5W.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1f9a92d-a4dd-59a1-9eeb-3a63e7243f41</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="T1">
       <value>PLANAR 4:2 / Lm 13.12uH</value>
       <footprint>Flyback:Planar_EELP22_4T_2T</footprint>
@@ -943,6 +1059,19 @@
         <pin num="2" name="-" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Flyback" part="LED">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Flyback" part="LT8302">
       <fields>
         <field name="Reference">U</field>
@@ -1027,6 +1156,7 @@
       <node ref="C8" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J2" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="R10" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R7" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
     <net code="2" name="/CLAMP" class="Default">
@@ -1037,6 +1167,7 @@
       <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C8" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="D6" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J2" pin="2" pinfunction="-_2" pintype="passive"/>
       <node ref="R7" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="T1" pin="3" pinfunction="S_DOT_3" pintype="passive"/>
@@ -1045,51 +1176,60 @@
       <node ref="C5" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="2" pinfunction="INTVCC_2" pintype="power_out"/>
     </net>
-    <net code="5" name="/PGND" class="Default">
+    <net code="5" name="/LED_IN" class="Default">
+      <node ref="D5" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R9" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="6" name="/LED_OUT" class="Default">
+      <node ref="D6" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R10" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="7" name="/PGND" class="Default">
       <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C5" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C7" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="D5" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="-_2" pintype="passive"/>
       <node ref="R2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R4" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="4" pinfunction="GND_4" pintype="power_in"/>
       <node ref="U1" pin="9" pinfunction="EP_GND_9" pintype="power_in"/>
     </net>
-    <net code="6" name="/RFB" class="Default">
+    <net code="8" name="/RFB" class="Default">
       <node ref="R3" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="6" pinfunction="RFB_6" pintype="input"/>
     </net>
-    <net code="7" name="/RREF" class="Default">
+    <net code="9" name="/RREF" class="Default">
       <node ref="R4" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R5" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="7" pinfunction="RREF_7" pintype="output"/>
     </net>
-    <net code="8" name="/SEC_A" class="Default">
+    <net code="10" name="/SEC_A" class="Default">
       <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="T1" pin="4" pinfunction="S_END_4" pintype="passive"/>
     </net>
-    <net code="9" name="/SNUB" class="Default">
+    <net code="11" name="/SNUB" class="Default">
       <node ref="C6" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R6" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="10" name="/SW" class="Default">
+    <net code="12" name="/SW" class="Default">
       <node ref="C6" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="T1" pin="2" pinfunction="P_END_2" pintype="passive"/>
       <node ref="U1" pin="5" pinfunction="SW_5" pintype="open_collector"/>
     </net>
-    <net code="11" name="/TC" class="Default">
+    <net code="13" name="/TC" class="Default">
       <node ref="R5" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="8" pinfunction="TC_8" pintype="output"/>
     </net>
-    <net code="12" name="/UVLO" class="Default">
+    <net code="14" name="/UVLO" class="Default">
       <node ref="R1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="1" pinfunction="EN/UVLO_1" pintype="input"/>
     </net>
-    <net code="13" name="/VIN" class="Default">
+    <net code="15" name="/VIN" class="Default">
       <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
@@ -1097,22 +1237,23 @@
       <node ref="R1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R6" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R8" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R9" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="T1" pin="1" pinfunction="P_DOT_1" pintype="passive"/>
       <node ref="U1" pin="3" pinfunction="VIN_3" pintype="power_in"/>
     </net>
-    <net code="14" name="/VIN_DAMP" class="Default">
+    <net code="16" name="/VIN_DAMP" class="Default">
       <node ref="C7" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R8" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="15" name="/VIN_FUSED" class="Default">
+    <net code="17" name="/VIN_FUSED" class="Default">
       <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="F1" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="16" name="/VIN_RAW" class="Default">
+    <net code="18" name="/VIN_RAW" class="Default">
       <node ref="F1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="+_1" pintype="passive"/>
     </net>
-    <net code="17" name="unconnected-(T1-P_MID-Pad5)" class="Default">
+    <net code="19" name="unconnected-(T1-P_MID-Pad5)" class="Default">
       <node ref="T1" pin="5" pinfunction="P_MID_5" pintype="passive+no_connect"/>
     </net>
   </nets>

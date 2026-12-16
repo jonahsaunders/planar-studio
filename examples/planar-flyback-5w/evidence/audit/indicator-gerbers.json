@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "scope": "All F.Cu segments plus R1, D5, D6, R9, R10 centers and dimensions on top copper, mask and paste. Copper pin and net attributes verified. Vector plots omit drill and profile overlays.",
+  "layers": [
+    {
+      "file": "PS-FLYBACK-5W-F_Cu.gtl",
+      "sha256": "327084c2277a4f9b9a4bc1f50ee79680c40194a6529530c6c016432c81ad671e",
+      "flashes_verified": 10,
+      "top_segments_verified": 66
+    },
+    {
+      "file": "PS-FLYBACK-5W-In1_Cu.g1",
+      "sha256": "82b1355ae7876c87d7ed809fd15b830e6ec7a0c4714a0ff193d4d86ad041ccc0",
+      "flashes_verified": 0,
+      "top_segments_verified": 0
+    },
+    {
+      "file": "PS-FLYBACK-5W-In2_Cu.g2",
+      "sha256": "519e01394aa4c1c8ce143770eafbccfafe7c164f1157f643dcd58a1bd3706364",
+      "flashes_verified": 0,
+      "top_segments_verified": 0
+    },
+    {
+      "file": "PS-FLYBACK-5W-In3_Cu.g3",
+      "sha256": "5d3699e18298548935a55066ccbdf4d8ad4546f2dbc6dcc21531d11a859fef4f",
+      "flashes_verified": 0,
+      "top_segments_verified": 0
+    },
+    {
+      "file": "PS-FLYBACK-5W-In4_Cu.g4",
+      "sha256": "6bcdaf43c5ebadff4f25c50ba82741e2c6f0b27eca3e989a93e920640eab48d3",
+      "flashes_verified": 0,
+      "top_segments_verified": 0
+    },
+    {
+      "file": "PS-FLYBACK-5W-B_Cu.gbl",
+      "sha256": "9219455c4f254efb9e46761b4ed04c2114471be3424fbd8d592ebf3067544c40",
+      "flashes_verified": 0,
+      "top_segments_verified": 0
+    },
+    {
+      "file": "PS-FLYBACK-5W-F_Mask.gts",
+      "sha256": "224a74b2b292a32f2e6164d6fabbbfff0c11be7684e5c1f329da403444ef497f",
+      "flashes_verified": 10,
+      "top_segments_verified": 0
+    },
+    {
+      "file": "PS-FLYBACK-5W-F_Paste.gtp",
+      "sha256": "c4ef52f7ce98ec5a806beaeef7234c3e9b158f88de3449d839bf6133c1d4cd3e",
+      "flashes_verified": 10,
+      "top_segments_verified": 0
+    }
+  ]
+}

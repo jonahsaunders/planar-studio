@@ -10,30 +10,30 @@
   "worksheet_full_load_cases": [
     {
       "input_V": 18.0,
-      "worksheet_frequency_Hz": 289351.08608003403,
+      "worksheet_frequency_Hz": 289069.8289491646,
       "plateau_swing_V": 27.8,
-      "nominal_C_plateau_W": 0.10510238388206396,
-      "maximum_C_plateau_W": 0.11035750307616718,
+      "nominal_C_plateau_W": 0.10500022150438403,
+      "maximum_C_plateau_W": 0.11025023257960324,
       "target_peak_swing_V": 35.5,
-      "maximum_C_target_swing_W": 0.17995709752567113
+      "maximum_C_target_swing_W": 0.17978217432902668
     },
     {
       "input_V": 24.0,
-      "worksheet_frequency_Hz": 358293.6715390062,
+      "worksheet_frequency_Hz": 357945.40033867664,
       "plateau_swing_V": 33.8,
-      "nominal_C_plateau_W": 0.19238464039312042,
-      "maximum_C_plateau_W": 0.20200387241277648,
+      "nominal_C_plateau_W": 0.19219763728657133,
+      "maximum_C_plateau_W": 0.20180751915089992,
       "target_peak_swing_V": 41.5,
-      "maximum_C_target_swing_W": 0.3045246746112744
+      "maximum_C_target_swing_W": 0.3042286683393766
     },
     {
       "input_V": 36.0,
-      "worksheet_frequency_Hz": 451878.83310726145,
+      "worksheet_frequency_Hz": 451439.5945828025,
       "plateau_swing_V": 45.8,
-      "nominal_C_plateau_W": 0.4455031842751845,
-      "maximum_C_plateau_W": 0.4677783434889437,
+      "nominal_C_plateau_W": 0.4450701430549148,
+      "maximum_C_plateau_W": 0.4673236502076606,
       "target_peak_swing_V": 53.5,
-      "maximum_C_target_swing_W": 0.6382880587952315
+      "maximum_C_target_swing_W": 0.6376676254299483
     }
   ],
   "frequency_sensitivity_cases": [
@@ -81,8 +81,8 @@
       "worksheet_target_swing_exceeds_eighty_percent": false
     }
   ],
-  "worksheet_target_swing_W": 0.6382880587952315,
-  "maximum_local_ambient_at_rating_C": 127.87275750120266,
+  "worksheet_target_swing_W": 0.6376676254299483,
+  "maximum_local_ambient_at_rating_C": 127.8991259192272,
   "eighty_percent_margin_at_or_below_70C": true,
   "ideal_edge": {
     "transition_V": 53.5,
@@ -102,12 +102,12 @@
     "https://www.diodes.com/datasheet/download/SMAJ5.0A.pdf"
   ],
   "source_SHA256": {
-    "parts.json": "be0f59a7d40339318f0cf5f275487e24df64afeee5fc8a456b6ff3b1b1afbb90",
-    "circuit.json": "a97189bd721ff2796c9aa27c0b79ed963b475a4c2b74d3c3392dc4de2bfc7dc5",
-    "evidence/schematic-netlist.xml": "767a2d0b9178d116ed19cd6bb387d59abbc858eceb4d9a05f67f433b48a3c881",
-    "evidence/electrical-sizing.json": "ff0144f5bda7c6c9b65453603c0f4ddc957811662cec70254fd6a972134ff5ef",
-    "evidence/operating-points.csv": "544d3183b2b72d27e6d16238e36696244110b4981e56d7f782d6c5272c935c5f",
-    "evidence/winding-model.json": "396c052d7906a29d0e07a8da72408b0e9db5541ac99519a2c903f6aa3ed3fa88",
+    "parts.json": "40f21c7e76ac1ea1c6a9f7b7417578b22560f93844a71e96d9314e252d77ff62",
+    "circuit.json": "e71969ac6bc59186b4adb312d0eb559746e34bb6021ab0fd54743fcae0bbac0b",
+    "evidence/schematic-netlist.xml": "da8f19c2512076a5c30854eae6067bd9baa52d7130697f4abad35a42d93e1715",
+    "evidence/electrical-sizing.json": "f544d896b3d571d150227c70603c5eb8eb5a448eae77929e289291b2ce75c931",
+    "evidence/operating-points.csv": "d5afdeaed5853b7b788e7263b1edb8ee9d342e6156906b27af12fec16b8e070b",
+    "evidence/winding-model.json": "ffc791d4084bd75a8fbe4b9b0a3ef070d7807e0a5df54dd36ef64f01a699e112",
     "scripts/audit-snubber.py": "ea8e35fa17a0e6841e844b774909959e804d86a2aa3c90eab2664bdfd018595d"
   }
 }

@@ -93,7 +93,7 @@ for kind,text in [('PTH',drill),('NPTH',npth)]:
     assert not actual
 write('mounting-holes.csv',[{'Reference':h['ref'],'X_mm':h['x_mm']-ox,'Y_mm':oy-h['y_mm'],'Drill_mm':3.2,'Plated':'No','Fill':'No'} for h in mechanical['holes']])
 out={'BOM_electronic_references':len(bom),'CPL_references':len(cpl),'BOM_CPL_match':True,'SMD_components':sum(bool(f.GetAttributes() & pcb.FP_SMD) for f in b.GetFootprints() if f.GetReference() in expected),'THT_connectors':2,'core_sets_per_board':1,'filled_capped_holes':len(vias),'open_connector_holes':4,'copper_Gerbers':6,'coordinate_origin':'Bottom-left board datum; X right/Y up','connector_CPL_origin':'Exact catalog pin-row midpoint; openings outward; see PLACEMENT-REVIEW.md','release_status':'Supplier review only; no manufacturing approval'}
-out.update({'nonplated_M3_mounting_holes':4,'mounting_holes_match_drill_coordinates':True,'mounting_holes_excluded_from_BOM_CPL':True,'CPL_converter':'KiStack convert_position.py, upstream commit 8494dbd; reviewed exact-part frame corrections applied first'})
+out.update({'nonplated_M3_mounting_holes':4,'mounting_holes_match_drill_coordinates':True,'mounting_holes_excluded_from_BOM_CPL':True,'CPL_converter':'BackplaneWorks KiStack 91834a1, convert_position.py. Existing corrections retained, new LED frames provisional.'})
 out['placement_review']='sources/placement-library.json; evidence/audit/placement-checks.json; fresh JLCPCB preview still required'
 out['native_to_exported_drill_matches']={kind:len(points) for kind,points in expected_drills.items()}
 out['drill_coordinate_and_diameter_tolerance_mm']=.000501

@@ -1,0 +1,42 @@
+{
+  "A10": {
+    "R1_ohm": 649000,
+    "turn_on_at_U1_V": 15.725653473344103,
+    "turn_off_at_U1_V": 13.942368336025847,
+    "turn_on_input_initial_corner_V": 17.55415328181655,
+    "turn_on_input_plus_100K_screen_V": 17.844989497307797
+  },
+  "A11": {
+    "R1_ohm": 620000,
+    "turn_on_at_U1_V": 15.07783844911147,
+    "turn_off_at_U1_V": 13.373612277867528,
+    "turn_on_input_initial_corner_V": 16.87092609356897,
+    "turn_on_input_plus_100K_screen_V": 17.148766545964303
+  },
+  "UVLO_scope": "LT8302 I grade. 1.250 V falling plus typical 14 mV hysteresis, 2.7 uA, 1 V drop. TCR sensitivity is illustrative. No guaranteed rising threshold.",
+  "LED_scope": "Input voltages at protected VIN. Subtract the series drops for a connector prediction. Vf values are illustrative, not low-current brightness guarantees. Upper bounds assume zero Vf, 1 percent resistance tolerance and 100 K drift.",
+  "D5": {
+    "resistor": "R9",
+    "Vf_assumed_V": 2.0,
+    "illustrative_current_mA": {
+      "18": 0.4848,
+      "24": 0.6667,
+      "36": 1.0303
+    },
+    "shorted_LED_current_upper_mA": 1.1130589642986337,
+    "resistor_upper_mW": 40.070122714750816,
+    "resistor_rating_at_70C_mW": 100.0
+  },
+  "D6": {
+    "resistor": "R10",
+    "Vf_assumed_V": 2.8,
+    "illustrative_current_mA": {
+      "4.75": 0.8864,
+      "5": 1.0,
+      "5.25": 1.1136
+    },
+    "shorted_LED_current_upper_mA": 2.4348164844032616,
+    "resistor_upper_mW": 12.782786543117123,
+    "resistor_rating_at_70C_mW": 100.0
+  }
+}

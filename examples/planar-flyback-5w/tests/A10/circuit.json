@@ -1,0 +1,526 @@
+{
+  "project": "PS-FLYBACK-5W",
+  "root_uuid": "bb81aa0a-873e-523c-8fb4-735fe49123af",
+  "parts": [
+    {
+      "ref": "J1",
+      "value": "18-36 V DC",
+      "kind": "JIN",
+      "nets": {
+        "1": "VIN_RAW",
+        "2": "PGND"
+      },
+      "footprint": "Flyback:Terminal_KF301_2P_5.00",
+      "source_footprint": "Flyback:Terminal_KF301_2P_5.00",
+      "mpn": "KF301-5.0-2P",
+      "lcsc": "C474881",
+      "mfr": "Cixi Kefa",
+      "source": "https://www.cxkefa.com/kf301-50",
+      "purpose": "5.00 mm pitch; manual/wave soldering before core installation",
+      "uuid": "75d795fa-e501-5278-9560-ecfa5d62195c",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "F1",
+      "value": "1 A / 63 V DC fast",
+      "kind": "FUSE",
+      "nets": {
+        "1": "VIN_RAW",
+        "2": "VIN_FUSED"
+      },
+      "footprint": "Flyback:Fuse_Bourns_SF1206F",
+      "source_footprint": "Flyback:Fuse_Bourns_SF1206F",
+      "mpn": "SF-1206F100-2",
+      "lcsc": "C3164649",
+      "mfr": "Bourns",
+      "source": "https://www.bourns.com/docs/product-datasheets/sf-1206f.pdf",
+      "purpose": "Input fuse; JLCPCB stocked snapshot 2026-09-29; qualify inrush, 50 A interrupt limit and assembly thermal profile",
+      "uuid": "bb0780a7-d1d4-508c-93a5-7309ac78b8f3",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "D1",
+      "value": "DFLS1100-7",
+      "kind": "D",
+      "nets": {
+        "1": "VIN",
+        "2": "VIN_FUSED"
+      },
+      "footprint": "Flyback:D_PowerDI-123",
+      "source_footprint": "Diode_SMD:D_PowerDI-123",
+      "mpn": "DFLS1100-7",
+      "lcsc": "C107674",
+      "mfr": "Diodes Incorporated",
+      "source": "https://www.diodes.com/datasheet/download/DFLS1100.pdf",
+      "purpose": "Traceable 1 A / 100 V reverse-input protection; shared exact MPN with D3. Apply 20% capacitive-load derating and verify temperature/inrush.",
+      "uuid": "07c9d955-7e4d-5bc2-b579-33f83d00a7b4",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "C1",
+      "value": "10u 50V X7R",
+      "kind": "C",
+      "nets": {
+        "1": "VIN",
+        "2": "PGND"
+      },
+      "footprint": "Flyback:C_1210_3225Metric",
+      "source_footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "mpn": "CL32B106KBJNNNE",
+      "lcsc": "C138687",
+      "mfr": "Samsung Electro-Mechanics",
+      "source": "https://product.samsungsem.com/mlcc/CL32B106KBJNNN.do",
+      "purpose": "Input reservoir; sizing assumes 4 uF total effective capacitance at 36 V from typical bias curve with margin; verify on prototype",
+      "uuid": "dbf35f00-b299-5c6c-a125-4177cdab07ab",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "C2",
+      "value": "10u 50V X7R",
+      "kind": "C",
+      "nets": {
+        "1": "VIN",
+        "2": "PGND"
+      },
+      "footprint": "Flyback:C_1210_3225Metric",
+      "source_footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "mpn": "CL32B106KBJNNNE",
+      "lcsc": "C138687",
+      "mfr": "Samsung Electro-Mechanics",
+      "source": "https://product.samsungsem.com/mlcc/CL32B106KBJNNN.do",
+      "purpose": "Input reservoir; sizing assumes 4 uF total effective capacitance at 36 V from typical bias curve with margin; verify on prototype",
+      "uuid": "25d24e89-c39e-5ffb-8b80-26249b5bce0c",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "T1",
+      "value": "PLANAR 4:2 / Lm 13.12uH",
+      "kind": "T",
+      "nets": {
+        "1": "VIN",
+        "2": "SW",
+        "3": "GND_ISO",
+        "4": "SEC_A",
+        "5": "unconnected-(T1-P_MID-Pad5)"
+      },
+      "footprint": "Flyback:Planar_EELP22_4T_2T",
+      "source_footprint": "Flyback:Planar_EELP22_4T_2T",
+      "mpn": "PS-MAG-002 A2",
+      "lcsc": "",
+      "mfr": "PCB winding + TDK factory-gapped core pair",
+      "source": "https://www.tdk-electronics.tdk.com/inf/80/db/fer/elp_22_6_16.pdf",
+      "purpose": "2 x B66285G0050X187 factory-gapped halves + 2 x B66286A2000X000 clips; total gap 0.10 mm; measured assembled Lm acceptance 11.0-14.6 uH. No machining or bonding.",
+      "uuid": "b7eb1bbf-a860-5fb5-b6bb-9b4653298a1e",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "D2",
+      "value": "PDS835L-13",
+      "kind": "D",
+      "nets": {
+        "1": "+5V_ISO",
+        "2": "SEC_A"
+      },
+      "footprint": "Flyback:D_PowerDI-5",
+      "source_footprint": "Diode_SMD:D_PowerDI-5",
+      "mpn": "PDS835L-13",
+      "lcsc": "C444972",
+      "mfr": "Diodes Incorporated",
+      "source": "https://www.diodes.com/datasheet/download/PDS835L.pdf",
+      "purpose": "",
+      "uuid": "f4249b5c-721b-5ba8-b5d3-12c0410c0923",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "C3",
+      "value": "180u 16V",
+      "kind": "CP",
+      "nets": {
+        "1": "+5V_ISO",
+        "2": "GND_ISO"
+      },
+      "footprint": "Flyback:CP_Panasonic_C6",
+      "source_footprint": "Flyback:CP_Panasonic_C6",
+      "mpn": "16SVPF180M",
+      "lcsc": "C136277",
+      "mfr": "Panasonic",
+      "source": "https://industrial.panasonic.com/ww/products/pt/os-con/models/16SVPF180M",
+      "purpose": "22 mOhm ESR, 3.3 A ripple at 100 kHz; C6 case 6.3 x 5.9 mm",
+      "uuid": "ef407ca9-da0d-540c-9372-080112a9f508",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "C4",
+      "value": "22u 16V X7R",
+      "kind": "C",
+      "nets": {
+        "1": "+5V_ISO",
+        "2": "GND_ISO"
+      },
+      "footprint": "Flyback:C_1210_3225Metric",
+      "source_footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "mpn": "CL32B226KOJNNNE",
+      "lcsc": "C55530",
+      "mfr": "Samsung Electro-Mechanics",
+      "source": "https://product.samsungsem.com/mlcc/CL32B226KOJNNN.do",
+      "purpose": "Current-production 1210 output bypass. Not credited in conservative bulk-ripple sizing; verify effective C and ripple temperature.",
+      "uuid": "0982d176-3b1f-5a20-9822-0de39fb7698f",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "J2",
+      "value": "5 V / 1 A isolated",
+      "kind": "J",
+      "nets": {
+        "1": "+5V_ISO",
+        "2": "GND_ISO"
+      },
+      "footprint": "Flyback:Terminal_KF301_2P_5.00",
+      "source_footprint": "Flyback:Terminal_KF301_2P_5.00",
+      "mpn": "KF301-5.0-2P",
+      "lcsc": "C474881",
+      "mfr": "Cixi Kefa",
+      "source": "https://www.cxkefa.com/kf301-50",
+      "purpose": "5.00 mm pitch; manual/wave soldering before core installation",
+      "uuid": "499f9370-01db-57d3-8ace-6b7e02b9e410",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "U1",
+      "value": "LT8302IS8E#PBF",
+      "kind": "LT8302",
+      "nets": {
+        "1": "UVLO",
+        "2": "INTVCC",
+        "3": "VIN",
+        "4": "PGND",
+        "5": "SW",
+        "6": "RFB",
+        "7": "RREF",
+        "8": "TC",
+        "9": "PGND"
+      },
+      "footprint": "Flyback:SOIC8_EP_LT_S8E",
+      "source_footprint": "Flyback:SOIC8_EP_LT_S8E",
+      "mpn": "LT8302IS8E#PBF",
+      "lcsc": "C673679",
+      "mfr": "Analog Devices",
+      "source": "https://www.analog.com/en/products/lt8302.html",
+      "purpose": "Industrial grade, same S8E package and pinout as LT8302E; guaranteed -40 to 125 C junction specification. Exact stocked normal LT8302, not LT8302-3.",
+      "uuid": "2173e669-e2b8-5e97-a7cd-2c16f0d7a0a9",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "C5",
+      "value": "4.7u / 16 V X5R",
+      "kind": "C",
+      "nets": {
+        "1": "INTVCC",
+        "2": "PGND"
+      },
+      "footprint": "Flyback:C_0603_1608Metric",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "mpn": "GRM188R61C475KE11D",
+      "lcsc": "C77045",
+      "mfr": "Murata",
+      "source": "https://www.murata.com/products/productdetail?partno=GRM188R61C475KE11%23",
+      "purpose": "0603 bypass at about 3.1 V. Manufacturer typical DC-bias plot retains over 60% at 4 V; even 10% tolerance and 15% temperature allowance leave over 2 uF. Require >=1 uF effective on hardware; aging and actual bias/temperature behavior are not guaranteed by typical curves.",
+      "uuid": "4aad4761-e749-5a59-b80e-92e8864b8283",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "R1",
+      "value": "649k 1%",
+      "kind": "R",
+      "nets": {
+        "1": "VIN",
+        "2": "UVLO"
+      },
+      "footprint": "Flyback:R_0603_1608Metric",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "mpn": "0603WAF6493T5E",
+      "lcsc": "C25821",
+      "mfr": "UNI-ROYAL",
+      "source": "https://jlcpcb.com/partdetail/26564-0603WAF6493T5E/C25821",
+      "purpose": "A7 same-value replacement for C245991 after the order reported 14 available versus 20 required. Retains 649k 1%, 100 ppm/C, 0.1 W, 75 V and the centered 0603 footprint; UVLO divider and startup calculations are unchanged. Verify cold start and fresh factory placement preview.",
+      "uuid": "df3c6290-28c6-5a9c-bb8c-b1dbfdf4363f",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "R2",
+      "value": "61.9k 1%",
+      "kind": "R",
+      "nets": {
+        "1": "UVLO",
+        "2": "PGND"
+      },
+      "footprint": "Flyback:R_0603_1608Metric",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "mpn": "RC0603FR-0761K9L",
+      "lcsc": "C137696",
+      "mfr": "Yageo",
+      "source": "https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0761K9L",
+      "purpose": "",
+      "uuid": "ed556aac-d5c3-5cad-9c14-0b3b27e5fcb0",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "R3",
+      "value": "113k 0.1%",
+      "kind": "R",
+      "nets": {
+        "1": "SW",
+        "2": "RFB"
+      },
+      "footprint": "Flyback:R_0603_1608Metric",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "mpn": "RT0603BRD07113KL",
+      "lcsc": "C705718",
+      "mfr": "Yageo",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+      "purpose": "Coordinated stocked 113k/10.7k/127k selection; 0.1%, 25 ppm/C. Nominal 4.980 V; >=20% preliminary resistive margin at 17.5 V differential peak. Temperature-compensation ratio changes by -0.95%; output and temperature trim remain required.",
+      "uuid": "92ed126b-fd69-5052-bafb-91be8d346cf9",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "R4",
+      "value": "10.7k 0.1%",
+      "kind": "R",
+      "nets": {
+        "1": "RREF",
+        "2": "PGND"
+      },
+      "footprint": "Flyback:R_0603_1608Metric",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "mpn": "RT0603BRD0710K7L",
+      "lcsc": "C861078",
+      "mfr": "Yageo",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+      "purpose": "Coordinated stocked 113k/10.7k/127k selection; 0.1%, 25 ppm/C. Nominal 4.980 V; >=20% preliminary resistive margin at 17.5 V differential peak. Temperature-compensation ratio changes by -0.95%; output and temperature trim remain required.",
+      "uuid": "640db86d-489a-5b09-a234-797726924510",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "R5",
+      "value": "127k 0.1%",
+      "kind": "R",
+      "nets": {
+        "1": "TC",
+        "2": "RREF"
+      },
+      "footprint": "Flyback:R_0603_1608Metric",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "mpn": "RT0603BRD07127KL",
+      "lcsc": "C705722",
+      "mfr": "Yageo",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+      "purpose": "Coordinated stocked 113k/10.7k/127k selection; 0.1%, 25 ppm/C. Nominal 4.980 V; >=20% preliminary resistive margin at 17.5 V differential peak. Temperature-compensation ratio changes by -0.95%; output and temperature trim remain required.",
+      "uuid": "a02e3a3b-088a-5b1f-9a79-5722b1095f3e",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "R6",
+      "value": "39R 2 W",
+      "kind": "R",
+      "nets": {
+        "1": "VIN",
+        "2": "SNUB"
+      },
+      "footprint": "Flyback:R_EverOhms_CRH2512",
+      "source_footprint": "Flyback:R_EverOhms_CRH2512",
+      "mpn": "CRH2512F39R0E04Z",
+      "lcsc": "C175263",
+      "mfr": "Ever Ohms Tech",
+      "source": "https://jlcpcb.com/partdetail/Ever_OhmsTech-CRH2512F39R0E04Z/C175263",
+      "purpose": "39 ohm high-power thick-film snubber resistor, 2 W at 70 C with linear derating to zero at 155 C. Repetitive nanosecond pulse capability is not specified in the CRH datasheet; verify waveforms, mean loss and temperature on the first article.",
+      "uuid": "e30db11a-e47e-5486-baed-0eff5471e107",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "C6",
+      "value": "470p / 100 V C0G",
+      "kind": "C",
+      "nets": {
+        "1": "SNUB",
+        "2": "SW"
+      },
+      "footprint": "Flyback:C_0805_2012Metric",
+      "source_footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "CC0805JRNPO0BN471",
+      "lcsc": "C513677",
+      "mfr": "Yageo",
+      "source": "https://www.yageogroup.com/download/specsheet/CC0805JRNPO0BN471",
+      "purpose": "Stocked 0805, 470 pF +/-5%, C0G, 100 V; above the 60 V absolute-to-ground prototype SW envelope. Retains the original damping capacitance; tune ringing on hardware.",
+      "uuid": "97afcc15-eb1f-599f-b32a-86a68a5f88c0",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "D3",
+      "value": "DFLS1100-7",
+      "kind": "D",
+      "nets": {
+        "1": "CLAMP",
+        "2": "SW"
+      },
+      "footprint": "Flyback:D_PowerDI-123",
+      "source_footprint": "Diode_SMD:D_PowerDI-123",
+      "mpn": "DFLS1100-7",
+      "lcsc": "C107674",
+      "mfr": "Diodes Incorporated",
+      "source": "https://www.diodes.com/datasheet/download/DFLS1100.pdf",
+      "purpose": "",
+      "uuid": "b535e49e-094e-5889-bf30-3491fac0a36d",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "D4",
+      "value": "SMAJ12A-13-F",
+      "kind": "TVS",
+      "nets": {
+        "1": "CLAMP",
+        "2": "VIN"
+      },
+      "footprint": "Flyback:D_SMA",
+      "source_footprint": "Diode_SMD:D_SMA",
+      "mpn": "SMAJ12A-13-F",
+      "lcsc": "C134947",
+      "mfr": "Diodes Incorporated",
+      "source": "https://www.diodes.com/datasheet/download/SMAJ5.0A.pdf",
+      "purpose": "Retain SMAJ12A for initial prototype tuning. Its 19.9 V clamp rating at 20.1 A does not establish converter pulse voltage. Require measured SW-VIN peak <=17.5 V including overshoot/uncertainty, verify RFB pin voltage/current and temperature; SMAJ11A is only a bench candidate.",
+      "uuid": "a7645207-3c9d-5610-9c6c-4ab4646d5fd3",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "R7",
+      "value": "180R 0.25 W",
+      "kind": "R",
+      "nets": {
+        "1": "+5V_ISO",
+        "2": "GND_ISO"
+      },
+      "footprint": "Flyback:R_1206_3216Metric",
+      "source_footprint": "Resistor_SMD:R_1206_3216Metric",
+      "mpn": "RC1206FR-07180RL",
+      "lcsc": "C137380",
+      "mfr": "Yageo",
+      "source": "https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-07180RL",
+      "purpose": "27.78 mA nominal preload; >=20% minimum-load margin including 1% tolerance, 100 ppm/C over 100 C and a 1% aging reserve. Verify no-load regulation and local temperature.",
+      "uuid": "01726ee0-1cfa-5098-a317-73af0ab3b333",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "R8",
+      "value": "2.2R 2 W",
+      "kind": "R",
+      "nets": {
+        "1": "VIN",
+        "2": "VIN_DAMP"
+      },
+      "footprint": "Flyback:R_Bourns_CRM2512",
+      "source_footprint": "Flyback:R_Bourns_CRM2512",
+      "mpn": "CRM2512-JW-2R2ELF",
+      "lcsc": "C840598",
+      "mfr": "Bourns",
+      "source": "https://www.bourns.com/docs/product-datasheets/crm.pdf",
+      "purpose": "Pulse-rated CRM2512 with manufacturer-recommended lands. 2 W at 70 C requires 300 mm2 combined pad/trace area; do not assume full rating on this board. Shunt damping branch only. Controlled input ramp first; board temperature and hard-step pulse qualification remain open.",
+      "uuid": "c394c20f-67a3-5ff4-a9aa-d39bc45ea3d4",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "C7",
+      "value": "47u / 63 V",
+      "kind": "CP",
+      "nets": {
+        "1": "VIN_DAMP",
+        "2": "PGND"
+      },
+      "footprint": "Flyback:CP_Elec_8x10.5",
+      "source_footprint": "Capacitor_SMD:CP_Elec_8x10.5",
+      "mpn": "EEHZC1J470P",
+      "lcsc": "C454353",
+      "mfr": "Panasonic",
+      "source": "https://industrial.panasonic.com/ww/products/pt/hybrid-aluminum/models/EEHZC1J470P",
+      "purpose": "Input damping reservoir through R8; 1.1 A ripple at 100 kHz, 40 mOhm maximum ESR, 8 x 10.2 mm. Not a surge clamp.",
+      "uuid": "5990d7f6-e0bb-50ac-a0c6-639ea72ecdcf",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "C8",
+      "value": "180u 16V",
+      "kind": "CP",
+      "nets": {
+        "1": "+5V_ISO",
+        "2": "GND_ISO"
+      },
+      "footprint": "Flyback:CP_Panasonic_C6",
+      "source_footprint": "Flyback:CP_Panasonic_C6",
+      "mpn": "16SVPF180M",
+      "lcsc": "C136277",
+      "mfr": "Panasonic",
+      "source": "https://industrial.panasonic.com/ww/products/pt/os-con/models/16SVPF180M",
+      "purpose": "Second output reservoir beside C3: combined 360 uF nominal / 288 uF at -20%, 11 mOhm parallel ESR bound at 100 kHz. Startup and ripple sharing require bench validation.",
+      "uuid": "90d612c2-825a-5183-acfb-7078d55d0af0",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "H1",
+      "value": "M3 / 3.2 mm NPTH",
+      "kind": "Mount",
+      "nets": {},
+      "footprint": "amemb-MountingHole:MountingHole_3.2mm_M3_ExposedSubstrate_Edge",
+      "source_footprint": "amemb-MountingHole:MountingHole_3.2mm_M3_ExposedSubstrate_Edge",
+      "mpn": "",
+      "lcsc": "",
+      "mfr": "",
+      "source": "",
+      "purpose": "Mechanical mounting hole; not an assembly component",
+      "uuid": "51261c4e-141a-500d-a706-92c7d80c9ff1",
+      "exclude_from_bom": true
+    },
+    {
+      "ref": "H2",
+      "value": "M3 / 3.2 mm NPTH",
+      "kind": "Mount",
+      "nets": {},
+      "footprint": "amemb-MountingHole:MountingHole_3.2mm_M3_ExposedSubstrate_Edge",
+      "source_footprint": "amemb-MountingHole:MountingHole_3.2mm_M3_ExposedSubstrate_Edge",
+      "mpn": "",
+      "lcsc": "",
+      "mfr": "",
+      "source": "",
+      "purpose": "Mechanical mounting hole; not an assembly component",
+      "uuid": "c60ff40d-3471-5ae4-899a-0779569d0724",
+      "exclude_from_bom": true
+    },
+    {
+      "ref": "H3",
+      "value": "M3 / 3.2 mm NPTH",
+      "kind": "Mount",
+      "nets": {},
+      "footprint": "amemb-MountingHole:MountingHole_3.2mm_M3_ExposedSubstrate_Edge",
+      "source_footprint": "amemb-MountingHole:MountingHole_3.2mm_M3_ExposedSubstrate_Edge",
+      "mpn": "",
+      "lcsc": "",
+      "mfr": "",
+      "source": "",
+      "purpose": "Mechanical mounting hole; not an assembly component",
+      "uuid": "c84ee875-4b0a-5a0a-8232-73f04c6acae5",
+      "exclude_from_bom": true
+    },
+    {
+      "ref": "H4",
+      "value": "M3 / 3.2 mm NPTH",
+      "kind": "Mount",
+      "nets": {},
+      "footprint": "amemb-MountingHole:MountingHole_3.2mm_M3_ExposedSubstrate_Edge",
+      "source_footprint": "amemb-MountingHole:MountingHole_3.2mm_M3_ExposedSubstrate_Edge",
+      "mpn": "",
+      "lcsc": "",
+      "mfr": "",
+      "source": "",
+      "purpose": "Mechanical mounting hole; not an assembly component",
+      "uuid": "67c2b891-2219-5862-acb7-39a8f621630c",
+      "exclude_from_bom": true
+    }
+  ]
+}

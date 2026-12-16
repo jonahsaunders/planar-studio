@@ -1,3 +1,5 @@
+> Historical reference from the A10 source tree. All evidence links in this note refer to that tree. See [A11 review](README.md) for the current build.
+
 > Historical A1 audit. Electronic part rationale remains useful; A2 core, layout, calculations and release evidence are in README.md and VALIDATION.md. Do not use old core preparation or dimensions.
 
 # Feedback-current margin revision — September 30, 2026
@@ -32,8 +34,8 @@ Retain **SMAJ12A and 39 Ω / 470 pF** for initial measurements. SMAJ12A's 19.9 V
 
 SMAJ11A remains a bench candidate only. Its 18.2 V rating gives about 170.52 µA in the historical screen. Its 12.2 V minimum breakdown plus D3 drop must avoid excessive conduction during ordinary transfer: the upper reflected-voltage estimate is already 11.7 V before winding drops. Measure repetitive energy and temperature before substitution.
 
-A5 fits Ever Ohms CRH2512F39R0E04Z (C175263), 39 Ω ±1%, 2 W at 70 °C in 2512. C6 remains 470 pF ±5%, 100 V C0G. Current plateau estimates are 0.446 W at 470 pF, 0.645 W at 680 pF and 0.948 W at 1 nF; all fit an 80% nominal-power allowance but neither larger capacitor is an approved fitted value. With +5% C and a full 53.5 V transition, the fitted value screens at 0.638 W. At 85 °C local ambient the rating is 1.647 W. The datasheet provides no repetitive-pulse curve; qualification requires measured waveforms and temperature. [Current snubber review](SNUBBER-REVIEW.md).
+A5 fits Ever Ohms CRH2512F39R0E04Z (C175263), 39 Ω ±1%, 2 W at 70 °C in 2512. C6 remains 470 pF ±5%, 100 V C0G. Current plateau estimates are 0.446 W at 470 pF, 0.645 W at 680 pF and 0.948 W at 1 nF; all fit an 80% nominal-power allowance but neither larger capacitor is an approved fitted value. With +5% C and a full 53.5 V transition, the fitted value screens at 0.638 W. At 85 °C local ambient the rating is 1.647 W. The datasheet provides no repetitive-pulse curve; qualification requires measured waveforms and temperature. [Current snubber review](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/SNUBBER-REVIEW.md).
 
 ## Release gate
 
-Follow the [prototype test plan](manufacturing/PROTOTYPE-TEST-PLAN.md): record SW−VIN, RFB voltage/current, ringing, regulation and clamp/snubber temperatures at startup, full load, light-load bursts, overload and short-circuit recovery across input and temperature. Recompute the resistor budget after any trim. Resistor substitution and clean CAD checks do not close this gate.
+Follow the [prototype test plan](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/manufacturing/PROTOTYPE-TEST-PLAN.md): record SW−VIN, RFB voltage/current, ringing, regulation and clamp/snubber temperatures at startup, full load, light-load bursts, overload and short-circuit recovery across input and temperature. Recompute the resistor budget after any trim. Resistor substitution and clean CAD checks do not close this gate.

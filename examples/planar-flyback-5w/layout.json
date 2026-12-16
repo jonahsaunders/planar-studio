@@ -1,5 +1,5 @@
 {
-  "revision": "A5-development",
+  "revision": "A11",
   "baseline_commit": "d802dfb665ab7df4fcd8f37760fdfa498653a258",
   "board_bounds_mm": [
     78,
@@ -62,5 +62,6 @@
       ]
     ],
     "scope": "Local VIN/SNUB/CLAMP routing and three nearby ground stitches only; retain all other component placements, board outline, stack and winding."
-  }
+  },
+  "indicator_placement": "D5 and R9 by the protected input. D6 and R10 by J2. See scripts/generate-board.py for placement before compaction and evidence/pad-positions.json for final pads."
 }

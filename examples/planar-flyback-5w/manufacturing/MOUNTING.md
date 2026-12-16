@@ -1,8 +1,8 @@
-# A9 mounting specification — geometry retained from A3
+# A11 mounting specification — geometry retained from A3
 
-The board is **44 × 94 mm**, with four 3.2 mm NPTH M3 holes on a **35 × 85 mm** pattern. This changes A2's 41 × 95 mm mounting pattern. Existing mounting plates/enclosures require an update.
+The board is **44 × 94 mm**, with four 3.2 mm NPTH M3 holes on a **35 × 85 mm** pattern. This changes A2's 41 × 95 mm mounting pattern. The A10 mounting pattern is unchanged.
 
-American Embedded's `MountingHole_3.2mm_M3_ExposedSubstrate_Edge` footprint is unchanged, pinned to commit `7be291853536e19f0d0d548c2ed3ca6811bdc540`. Left openings face outward at 180 degrees; right openings at 0 degrees. Each hole center is 4.5 mm from adjacent board edges, leaving 2.9 mm nominal substrate from drill to edge.
+American Embedded's `MountingHole_3.2mm_M3_ExposedSubstrate_Edge` footprint is derived from commit `7be291853536e19f0d0d548c2ed3ca6811bdc540`. Left openings face outward at 180 degrees; right openings at 0 degrees. Each hole center is 4.5 mm from adjacent board edges, leaving 2.9 mm nominal substrate from drill to edge.
 
 | Reference | X from left edge (mm) | Y from bottom edge (mm) | Drill |
 | --- | --- | --- | --- |

@@ -88,18 +88,27 @@
     "voltage_rating_V": 100
   },
   "R1": {
-    "mpn": "0603WAF6493T5E",
     "mfr": "UNI-ROYAL",
-    "source": "https://jlcpcb.com/partdetail/26564-0603WAF6493T5E/C25821",
-    "value": "649k 1%",
-    "lcsc": "C25821",
-    "purpose": "A7 same-value replacement for C245991 after the order reported 14 available versus 20 required. Retains 649k 1%, 100 ppm/C, 0.1 W, 75 V and the centered 0603 footprint; UVLO divider and startup calculations are unchanged. Verify cold start and fresh factory placement preview."
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "tolerance_fraction": 0.01,
+    "tcr_ppm_per_C": 100,
+    "power_rating_W_at_70C": 0.1,
+    "working_voltage_V": 75,
+    "mpn": "0603WAF6203T5E",
+    "value": "620k 1%",
+    "lcsc": "C23219",
+    "resistance_ohm": 620000,
+    "source": "https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_Uniroyal-Elec-0603WAF6203T5E_C23219.html",
+    "purpose": "Upper EN/UVLO leg. Adds low-line startup margin. Check falling threshold and brownout recovery."
   },
   "R2": {
     "mpn": "RC0603FR-0761K9L",
     "mfr": "Yageo",
     "source": "https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0761K9L",
-    "lcsc": "C137696"
+    "lcsc": "C137696",
+    "resistance_ohm": 61900,
+    "tolerance_fraction": 0.01,
+    "tcr_ppm_per_C": 100
   },
   "R3": {
     "mpn": "RT0603BRD07113KL",
@@ -232,5 +241,57 @@
     "tolerance_fraction": 0.05,
     "tcr_ppm_per_C": 200,
     "power_rating_W_at_70C": 2
+  },
+  "R9": {
+    "mfr": "UNI-ROYAL",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "tolerance_fraction": 0.01,
+    "tcr_ppm_per_C": 100,
+    "power_rating_W_at_70C": 0.1,
+    "working_voltage_V": 75,
+    "mpn": "0603WAF3302T5E",
+    "value": "33k 1%",
+    "lcsc": "C4216",
+    "resistance_ohm": 33000,
+    "source": "https://jlcpcb.com/partdetail/C4216",
+    "purpose": "Limits D5 current from the protected input rail."
+  },
+  "R10": {
+    "mfr": "UNI-ROYAL",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "tolerance_fraction": 0.01,
+    "tcr_ppm_per_C": 100,
+    "power_rating_W_at_70C": 0.1,
+    "working_voltage_V": 75,
+    "mpn": "0603WAF2201T5E",
+    "value": "2k2 1%",
+    "lcsc": "C4190",
+    "resistance_ohm": 2200,
+    "source": "https://jlcpcb.com/partdetail/4597-0603WAF2201T5E/C4190",
+    "purpose": "Limits D6 current separately from the permanent R7 preload."
+  },
+  "D5": {
+    "footprint": "LED_SMD:LED_0603_1608Metric",
+    "cathode_pad": 1,
+    "anode_pad": 2,
+    "mfr": "Everlight",
+    "mpn": "19-217/Y5C-AP1Q2/6T",
+    "value": "Yellow",
+    "lcsc": "C2986063",
+    "source": "https://jlcpcb.com/partdetail/EverlightElec-19_217_Y5C_AP1Q26T/C2986063",
+    "purpose": "Protected VIN present after F1 and D1. May light below UVLO.",
+    "vf_estimate_V": 2.0
+  },
+  "D6": {
+    "footprint": "LED_SMD:LED_0603_1608Metric",
+    "cathode_pad": 1,
+    "anode_pad": 2,
+    "mfr": "Bright LED Electronics",
+    "mpn": "BL-HGK36G-AV-TRB",
+    "value": "Green",
+    "lcsc": "C5123500",
+    "source": "https://jlcpcb.com/partdetail/5717324-BL_HGK36G_AVTRB/C5123500",
+    "purpose": "Isolated output present. No power-good threshold.",
+    "vf_estimate_V": 2.8
   }
 }

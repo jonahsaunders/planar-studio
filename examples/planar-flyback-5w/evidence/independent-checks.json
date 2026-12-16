@@ -1,6 +1,6 @@
 {
-  "schematic_board_logical_pins_matched": 60,
-  "physical_numbered_pads_checked": 61,
+  "schematic_board_logical_pins_matched": 68,
+  "physical_numbered_pads_checked": 69,
   "winding_polygon_count": 4,
   "polygon_terminal_contacts": {
     "F.Cu": [
@@ -28,6 +28,7 @@
   "scope": "Final-board copper polygon containment and pin net agreement. Does not prove inductance, dielectric withstand, gap fringing or manufactured quality.",
   "schematic_continuous_wire_groups": {
     "VIN": [
+      "R9.1",
       "D1.1",
       "T1.1",
       "R6.1",
@@ -46,6 +47,7 @@
       "D3.2"
     ],
     "PGND": [
+      "D5.1",
       "J1.2",
       "C1.2",
       "C2.2",
@@ -57,6 +59,7 @@
       "C7.2"
     ],
     "+5V_ISO": [
+      "R10.1",
       "D2.1",
       "C3.1",
       "C4.1",
@@ -64,7 +67,16 @@
       "R7.1",
       "J2.1"
     ],
+    "LED_IN": [
+      "R9.2",
+      "D5.2"
+    ],
+    "LED_OUT": [
+      "R10.2",
+      "D6.2"
+    ],
     "GND_ISO": [
+      "D6.1",
       "T1.3",
       "C3.2",
       "C4.2",
@@ -76,7 +88,7 @@
   "schematic_junctions": {
     "four_way_connections": 0,
     "maximum_connection_arms": 3,
-    "three_way_connections": 31,
+    "three_way_connections": 34,
     "includes_symbol_pin_stubs": true
   }
 }

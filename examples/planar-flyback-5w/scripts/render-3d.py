@@ -16,7 +16,7 @@ for name,options in views.items():
     subprocess.run([a.kicad_cli,'pcb','render','--output',str(out/f'board-3d-{name}.png'),
         '--width','1800','--height','650' if name=='side' else '1800','--background','opaque','--quality','high',
         *options,str(cad)],cwd=R,check=True)
-assembly=R/'3d';assembly.mkdir(exist_ok=True)
+assembly=R/'mech';assembly.mkdir(exist_ok=True)
 for kind in ['step','glb']:
     subprocess.run([a.kicad_cli,'pcb','export',kind,'--force','--drill-origin',
         '--output',str(assembly/f'PS-FLYBACK-5W.{kind}'),str(cad)],cwd=R,check=True)

@@ -1,8 +1,8 @@
-# PS-FLYBACK-5W A10 — fabrication and assembly review
+# PS-FLYBACK-5W A11 — fabrication and assembly review
 
 **Engineering prototype / quotation package. Not a production release.**
 
-Budgeting quantity: five boards with all electronic components sourced and assembled by JLCPCB. Factory-gapped ferrite cores may be procured separately from DigiKey. Core installation, retention and magnetic acceptance require a separate qualified process; they are outside the electronic PCBA sourcing requirement.
+Budgeting quantity: five boards with all electronic components sourced and assembled by JLCPCB. The purchased core pair is supplied separately. Core installation, retention and magnetic acceptance require a separate qualified process; they are outside the electronic PCBA sourcing requirement.
 
 ## Board fabrication
 
@@ -24,7 +24,7 @@ Budgeting quantity: five boards with all electronic components sourced and assem
 
 All electronic parts are on the front. Core halves occupy both faces. Complete reflow, connector soldering, cleaning and inspection before core installation. Avoid extra thermal processing after clipping the core. Respect each part's solder profile; Panasonic SVPF requires its applicable profile (peak 250 °C maximum), not an unrestricted 260 °C profile.
 
-A10 allows 0.20 mm inward error on every internal-slot wall, including R0.50 corners, and does not depend on a precision-routing upgrade. The smallest actual slot width is 5.4 mm, above JLCPCB's 1.0 mm nonplated-slot minimum. Confirm the delivered internal-slot dimensions and stack at DFM review. See [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities/) and [core fit evidence](../evidence/audit/core-fit-checks.json).
+A10 allows 0.20 mm inward error on every internal-slot wall, including R0.50 corners, and does not depend on a precision-routing upgrade. The smallest actual slot width is 5.4 mm, above JLCPCB's 1.0 mm nonplated-slot minimum. Confirm the delivered internal-slot dimensions and stack at DFM review. See [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities/) and [core fit evidence](../tests/A10/evidence/audit/core-fit-checks.json).
 
 ## Default 1 oz construction — no specified stack
 
@@ -44,24 +44,24 @@ The winding model uses 30 µm for all winding layers to conservatively screen DC
 ## Files and coordinate convention
 
 - Gerbers and drills share the bottom-left board datum: original KiCad coordinate (78, 132) mm. Export X is right, Y is up; the board envelope is X=0…44 and Y=0…94 mm.
-- `BOM-JLCPCB.csv` and `CPL-JLCPCB.csv` contain the same 24 electronic references, including two through-hole connectors for the quoted manual process. T1 is integral board copper and a separately quoted mechanical operation, not an SMT placement.
-- `CORE-BOM.csv` describes separate factory-gapped halves and clips. Factory-gapped cores may be procured from DigiKey; these items are outside the board-electronics sourcing requirement and need a separately agreed process.
+- `BOM-JLCPCB.csv` and `CPL-JLCPCB.csv` contain the same 28 electronic references, including two through-hole connectors for the quoted manual process. T1 is integral board copper and a separately quoted mechanical operation, not an SMT placement.
+- `CORE-BOM.csv` describes separate factory-gapped halves and clips. Use the purchased core halves; these items are outside the board-electronics sourcing requirement and need a separately agreed process.
 - `via-fill.csv` lists 66 filled/capped interlayer holes (61 vias and five T1 holes); four connector holes remain open. Total plated drill count is 70, plus four NPTH mounting holes. It distinguishes vias and planar interlayer holes from connector holes. Fill/cap all listed vias and T1 interlayer holes. **Do not fill J1/J2 connector holes or H1–H4 mounting holes.** T1 pads 1–5 are electrical test/interlayer locations, not component leads.
 - PGND and ISO GND each have one 1.2 mm probe land, exposed on the top mask only, filled/capped and without paste. Preserve those openings. J1/J2 ground pins use 0.30 mm thermal gaps and 0.50 mm spokes; validate solderability.
-- CPL positions and angles include reviewed exact-part catalog-frame corrections. Use CPL-JLCPCB.csv, not the raw KiCad export. Compare the fresh assembly preview with PLACEMENT-REVIEW.md and placement-review.svg; verify pin 1, polarity and outward connector openings before approval.
+- CPL positions retain earlier corrections. Check the provisional LED frames and resistor centers before use. Use CPL-JLCPCB.csv, not the raw KiCad export. Compare the fresh assembly preview with PLACEMENT-REVIEW.md and assembly-top.svg; verify pin 1, polarity and outward connector openings before approval.
 - J1 pin 1 is positive at the left when viewed from the top. J2 pin 1 is positive at the right. Wire-entry sides face their nearest board end.
-- All exported manufacturing data is A10 review data. A release requires agreement on stack, component sourcing, core installation, retention and tests.
+- All exported manufacturing data is A11 review data. A release requires agreement on stack, component sourcing, core installation, retention and tests.
 
 ## Required vendor response
 
-1. Confirm sourcing and assembly of all 24 electronic placements per `BOM-JLCPCB.csv`; cores may be sourced separately from DigiKey.
+1. Confirm sourcing and assembly of all 28 electronic placements per `BOM-JLCPCB.csv`; exclude the purchased ferrite halves from sourcing.
 2. Confirm a compatible reflow profile for F1, R8 and C3/C8, propose a compliant Standard assembly panel, and identify any sourcing exceptions in `JLCPCB-SOURCING.md`. Core clipping, installation and magnetic acceptance require a separate agreement before the complete converter can be tested.
 3. Record actual standard-stack dimensions, and confirm slot tolerance, via filling, connector soldering and component substitutions (if any).
 4. Return an assembly preview, sourcing exceptions, NRE/tooling charges, lead time and quotation. Do not substitute ungapped core halves, an ordinary catalog transformer, the LT8302-3, or a bidirectional TVS.
 
-T1 is intentional coil artwork: preserve all turns and gaps exactly; do not merge nearby same-net copper or modify winding geometry without design review. T1 interlayer lands are 0.70/0.30 mm (0.20 mm nominal ring). Four paired secondary via lands are 1.00/0.45 mm on 0.90 mm pitch. The supplied Gerbers have been compared with the checked native board.
+T1 is intentional coil artwork: preserve all turns and gaps exactly; do not merge nearby same-net copper or modify winding geometry without design review. T1 interlayer lands are 0.70/0.30 mm (0.20 mm nominal ring). Four paired secondary via lands are 1.00/0.45 mm on 0.90 mm pitch. The A11 winding regions, top track segments and five changed component land sets were checked against the native board.
 
-Obtain factory acceptance for the corrected A10 files.
+Obtain factory acceptance for the A11 files.
 
 ## JLCPCB-managed panelization
 
@@ -69,4 +69,4 @@ Supply `GERBERS-REVIEW-ONLY.zip`, `BOM-JLCPCB.csv`, `CPL-JLCPCB.csv` and `via-fi
 
 The earlier customer-designed panel is withdrawn and excluded from the current review package. Do not use its Gerbers or placement files from older downloads. Review JLCPCB's proposed panel, component orientation preview and finished-board quantity before authorizing fabrication. See [panelization requirements](PANEL.md).
 
-A10 retains OSP and R1 with C25821 at the same value/package. Re-upload the matching Gerber ZIP and BOM; confirm OSP in the quote. See [procurement revision](../PROCUREMENT-REVISION.md).
+A11 retains OSP. Use 620 kΩ C23219 for R1. Fit D5, D6, R9 and R10 per the A11 BOM. Never mix A10 assembly files with A11 Gerbers.

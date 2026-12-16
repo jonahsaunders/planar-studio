@@ -1,5 +1,5 @@
 {
-  "worst_full_load_primary_peak_A": 2.0749616719115624,
+  "worst_full_load_primary_peak_A": 2.076980553538287,
   "minimum_controller_peak_limit_A": 3.6,
   "maximum_controller_peak_limit_A": 5.4,
   "core_peak_flux_at_5p4A_and_Lmax_T": 0.2530166880616175,
@@ -9,7 +9,7 @@
   "output_parallel_ESR_bound_ohm_at_100kHz": 0.011,
   "input_damping_reservoir_F": 4.7e-05,
   "input_damping_resistor_ohm": 2.2,
-  "uvlo_rising_corner_V_at_connector": 17.55415328181655,
+  "uvlo_rising_corner_V_at_connector": 16.87092609356897,
   "RFB_current_at_rating_based_clamp_A": 0.00018558381390239797,
   "RFB_rating_based_screen_scope": "Historical comparison only: 19.9 V catalog TVS clamp + 1 V diode + 50 mV sense offset, initial tolerance only. The 50 mV spec applies at 75-125 uA and is not a transient guarantee.",
   "RFB_rating_based_screen_separation_fraction": 0.07208093048801023,
@@ -34,8 +34,8 @@
   "temperature_compensation_ohm": 127000,
   "feedback_to_temperature_compensation_ratio": 0.889763779527559,
   "nominal_output_at_sample_diode_drop_0p3V": 4.980373831775701,
-  "uvlo_rising_nominal_V_after_input_diode": 15.725653473344103,
-  "uvlo_falling_nominal_V_after_input_diode": 13.942368336025847,
+  "uvlo_rising_nominal_V_after_input_diode": 15.07783844911147,
+  "uvlo_falling_nominal_V_after_input_diode": 13.373612277867528,
   "Lm_low_acceptance_H": 1.1e-05,
   "Lm_high_acceptance_H": 1.4599999999999999e-05,
   "Lm_min_on_time_requirement_H": 8.22857142857143e-06,
@@ -52,29 +52,29 @@
   "overcurrent_restart_typical_7p2A_flux_T": 0.3373555840821566,
   "core_flux_screen_basis": "Below 90% of TDK core table 0.300 T at 100 C, H=250 A/m. This is a screening bound, not a nonlinear saturation or overload guarantee. Typical 7.2 A restart excursions need bench verification.",
   "scope": "Boundary-mode stress sizing only. 75% efficiency is assumed, not measured. Does not prove loop stability, burst ripple, EMC, isolation rating or final output trim.",
-  "full_load_ripple_sizing_max_V": 0.051363965889334395,
-  "full_load_snubber_CV2f_upper_W": 0.4455031842751845,
+  "full_load_ripple_sizing_max_V": 0.05141950740481145,
+  "full_load_snubber_CV2f_upper_W": 0.4450701430549148,
   "snubber_capacitance_loss_sweep": [
     {
       "capacitance_pF": 470,
-      "estimated_W": 0.4455031842751845,
+      "estimated_W": 0.4450701430549148,
       "exceeds_fitted_rating": false,
       "exceeds_80pct_fitted_rating": false
     },
     {
       "capacitance_pF": 680,
-      "estimated_W": 0.6445577985257988,
+      "estimated_W": 0.6439312708028555,
       "exceeds_fitted_rating": false,
       "exceeds_80pct_fitted_rating": false
     },
     {
       "capacitance_pF": 1000,
-      "estimated_W": 0.947879115479116,
+      "estimated_W": 0.9469577511806698,
       "exceeds_fitted_rating": false,
       "exceeds_80pct_fitted_rating": false
     }
   ],
-  "full_load_output_cap_rms_upper_A": 1.8736199842774057,
+  "full_load_output_cap_rms_upper_A": 1.8754429658837295,
   "open_issues": [
     "TVS rating-based clamp is 56.9 V before dynamic overshoot; verify peak below 60 V and tune on hardware.",
     "Core loss and AC/fringing winding loss are unknown; 75% efficiency is not a pass result.",
@@ -103,8 +103,50 @@
     "derated_power_fraction": 0.7665163006454713,
     "scope": "4.75-5.25 V, Lm maximum acceptance, specified 1.04 A / 12.7 kHz limits. TCR and aging are multiplicative reserves. Aging reserve is not lifetime qualification; measure no-load regulation and local temperature."
   },
+  "indicator_and_UVLO_screens": {
+    "A10": {
+      "R1_ohm": 649000,
+      "turn_on_at_U1_V": 15.725653473344103,
+      "turn_off_at_U1_V": 13.942368336025847,
+      "turn_on_input_initial_corner_V": 17.55415328181655,
+      "turn_on_input_plus_100K_screen_V": 17.844989497307797
+    },
+    "A11": {
+      "R1_ohm": 620000,
+      "turn_on_at_U1_V": 15.07783844911147,
+      "turn_off_at_U1_V": 13.373612277867528,
+      "turn_on_input_initial_corner_V": 16.87092609356897,
+      "turn_on_input_plus_100K_screen_V": 17.148766545964303
+    },
+    "UVLO_scope": "LT8302 I grade. 1.250 V falling plus typical 14 mV hysteresis, 2.7 uA, 1 V drop. TCR sensitivity is illustrative. No guaranteed rising threshold.",
+    "LED_scope": "Input voltages at protected VIN. Subtract the series drops for a connector prediction. Vf values are illustrative, not low-current brightness guarantees. Upper bounds assume zero Vf, 1 percent resistance tolerance and 100 K drift.",
+    "D5": {
+      "resistor": "R9",
+      "Vf_assumed_V": 2.0,
+      "illustrative_current_mA": {
+        "18": 0.4848,
+        "24": 0.6667,
+        "36": 1.0303
+      },
+      "shorted_LED_current_upper_mA": 1.1130589642986337,
+      "resistor_upper_mW": 40.070122714750816,
+      "resistor_rating_at_70C_mW": 100.0
+    },
+    "D6": {
+      "resistor": "R10",
+      "Vf_assumed_V": 2.8,
+      "illustrative_current_mA": {
+        "4.75": 0.8864,
+        "5": 1.0,
+        "5.25": 1.1136
+      },
+      "shorted_LED_current_upper_mA": 2.4348164844032616,
+      "resistor_upper_mW": 12.782786543117123,
+      "resistor_rating_at_70C_mW": 100.0
+    }
+  },
   "snubber_resistor_rating_W_at_70C": 2.0,
-  "snubber_loss_with_capacitance_tolerance_W": 0.4677783434889437,
-  "snubber_loss_full_target_swing_CV2f_W": 0.6382880587952315,
+  "snubber_loss_with_capacitance_tolerance_W": 0.4673236502076606,
+  "snubber_loss_full_target_swing_CV2f_W": 0.6376676254299485,
   "snubber_full_swing_scope": "Screening bound using full VIN+17.5 V excursion each cycle and worksheet Lmin frequency; not a measured repetitive-power result. Average-power margin passes; repetitive pulses and hardware temperature still require qualification."
 }

@@ -1,0 +1,6 @@
+{
+  "project": "kicad/PS-FLYBACK-5W.kicad_pro",
+  "pcb": "kicad/PS-FLYBACK-5W.kicad_pcb",
+  "schematic": "kicad/PS-FLYBACK-5W.kicad_sch",
+  "mech": "mech/PS-FLYBACK-5W.step"
+}

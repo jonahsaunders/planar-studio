@@ -24,7 +24,7 @@ class WindingIntegrity(unittest.TestCase):
         self.assertEqual(check.inspect(self.board,self.art,.26)['status'],'PASS')
 
     def test_old_0p191mm_gap_fails_all_four_layers(self):
-        def old(name):return subprocess.check_output(['git','show',f'{BASE}:examples/planar-flyback-5w/{name}'],cwd=ROOT)
+        def old(name):return (ROOT/'tests/A8'/name).read_bytes()
         with tempfile.TemporaryDirectory() as temp:
             file=Path(temp)/'A8.kicad_pcb';file.write_bytes(old('kicad/PS-FLYBACK-5W.kicad_pcb'))
             result=check.inspect(pcb.LoadBoard(str(file)),json.loads(old('planar-studio/T1-artwork.json')))
@@ -34,7 +34,7 @@ class WindingIntegrity(unittest.TestCase):
 
     def test_a9_gap_fails_new_0p26mm_requirement(self):
         commit='3b78238ea610fda599e0ad74c3479fc5de1ed315'
-        def old(name):return subprocess.check_output(['git','show',f'{commit}:examples/planar-flyback-5w/{name}'],cwd=ROOT)
+        def old(name):return (ROOT/'tests/A9'/name).read_bytes()
         with tempfile.TemporaryDirectory() as temp:
             file=Path(temp)/'A9.kicad_pcb';file.write_bytes(old('kicad/PS-FLYBACK-5W.kicad_pcb'))
             result=check.inspect(pcb.LoadBoard(str(file)),json.loads(old('planar-studio/T1-artwork.json')),.26)

@@ -118,12 +118,14 @@ for x,y,txt in [(6.1,-13.1,'1 VIN'),(-3,-14.3,'2 SW'),(-3,14.9,'3 GND'),(4.5,10.
 # conductor. Overlapping independent strokes are ambiguous to connectivity.
 
 board=pcb.BOARD(); board.SetCopperLayerCount(6)
-title=pcb.TITLE_BLOCK();title.SetTitle('18-36 V to isolated 5 V / 1 A planar flyback');title.SetRevision('A10-development');title.SetDate('2026-10-19');title.SetCompany('Planar Studio example');board.SetTitleBlock(title)
+title=pcb.TITLE_BLOCK();title.SetTitle('18-36 V to isolated 5 V / 1 A planar flyback');title.SetRevision('A11');title.SetDate('2026-12-16');title.SetCompany('Planar Studio example');board.SetTitleBlock(title)
 board.GetDesignSettings().SetBoardThickness(mm(stack_thickness))
 nets={}
 for name in sorted({n for p in data['parts'] for n in p['nets'].values()}):
     n=pcb.NETINFO_ITEM(board,name if name.startswith('unconnected-') else '/'+name); board.Add(n); nets[name]=n
 placement={
+    'D5':(90.85,44.55,0),'R9':(90.8125,46.95,0),
+    'R10':(108.9625,122.35,0),'D6':(109,125.05,0),
     'T1':(100,85,0),'U1':(91.5,59,0),
     'J1':(97.5,40,0),'F1':(90.5,40,180),'D1':(88,46,90),
     'C1':(85.5,60.635,180),'C2':(104,59,90),
@@ -158,7 +160,7 @@ for p in data['parts']:
             item.SetWidth(max(item.GetWidth(),mm(.15)))
     f.Reference().SetTextSize(pt(1,1));f.Reference().SetTextThickness(mm(.15));f.Reference().SetTextAngle(pcb.EDA_ANGLE(0,pcb.DEGREES_T))
     if p['ref']=='T1':f.Reference().SetVisible(False)
-    refs={'J1':(108.5,38.5),'F1':(90.5,37.8),'D1':(84.5,46),'U1':(91.5,54.8),
+    refs={'D5':(93.35,44.55),'R9':(93.02,46.95),'D6':(111.85,125.05),'R10':(112.2,122.35),'J1':(108.5,38.5),'F1':(90.5,37.8),'D1':(84.5,46),'U1':(91.5,54.8),
           'C1':(84.0,62.8),'C2':(104,55.8),'C5':(84.6,57.3),
           'R1':(90.5,49.5),'R2':(93.5,49.5),'R3':(96.65,61.1),
           'R4':(98.0,56.45),'R5':(96.2,54.5),'D3':(100,55.7),
@@ -199,10 +201,12 @@ def txt(s,x,y,size=1,layer=pcb.F_SilkS):
     if layer==pcb.B_SilkS:t.SetMirrored(True)
 txt('IN +    -',100,35,.85)
 txt('18-36V DC',110,42,.8)
-txt('5V 1A',113,127,.8);txt('OUT -    +',100,135,.85)
+txt('5V 1A',110.9,129.7,.8);txt('OUT -    +',100,135,.85)
+txt('VIN',90.85,42.85,1)
+txt('5V',109,126.95,1)
 txt('PCB PLANAR 4:2',100,74,1.1);txt('2 x 0.05 mm GAPPED ELP22',100,75.5,.8)
 txt('FUNCTIONAL ISOLATION',100,101.5,.8,pcb.B_SilkS)
-txt('A10 ENGINEERING PROTOTYPE',100,134,1,pcb.B_SilkS)
+txt('A11 ENGINEERING PROTOTYPE',100,134,1,pcb.B_SilkS)
 txt('T1: 0.30 mm nominal spacing / >=0.26 mm verified CAD turn gap',158,80,1,pcb.Dwgs_User)
 txt('Net-tie DRC cannot prove winding topology or turn spacing.',158,82,1,pcb.Dwgs_User)
 txt('Run winding checks; see COMMON-ISSUES.md for known failure modes.',158,84,1,pcb.Dwgs_User)
@@ -240,6 +244,13 @@ path('UVLO',[pos('R1',2),(89.5,52.825),(89.5,56.4935),pos('U1',1)],width=.25)
 via('VIN',pos('R1',1),.6,.3)
 path('VIN',[pos('R1',1),(89.8,51)],pcb.In3_Cu,.3)
 path('INTVCC',[pos('C5',1),(87.44,58.365),pos('U1',2)],width=.4)
+
+# Protected input indicator. The tap is on the quiet D1-to-R8 feed.
+path('VIN',[(89.9875,48.5),pos('R9',1)],width=.3)
+path('LED_IN',[pos('R9',2),pos('D5',2)],width=.3)
+# Low-current output tap beside J2. The cathodes join their own top pours.
+path('+5V_ISO',[(103.8,122.35),pos('R10',1)],width=.3)
+path('LED_OUT',[pos('R10',2),pos('D6',2)],width=.3)
 
 # Secondary rectifier faces the winding; capacitors and connector follow below.
 sec=pos('T1',4)

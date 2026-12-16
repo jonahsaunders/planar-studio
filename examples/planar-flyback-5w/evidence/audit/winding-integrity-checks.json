@@ -106,30 +106,30 @@
   "gerber_regions": {
     "F.Cu": {
       "file": "PS-FLYBACK-5W-F_Cu.gtl",
-      "sha256": "7829ed7c15d9ea04eda3679617ca02634a42f44331cd1971e9f6ac8ab455600a",
+      "sha256": "327084c2277a4f9b9a4bc1f50ee79680c40194a6529530c6c016432c81ad671e",
       "native_polygon_match": true
     },
     "B.Cu": {
       "file": "PS-FLYBACK-5W-B_Cu.gbl",
-      "sha256": "f29aa85aa1577e8bb7edc909b00aff7505276a2b2d29fc579a66e0a78a97db54",
+      "sha256": "9219455c4f254efb9e46761b4ed04c2114471be3424fbd8d592ebf3067544c40",
       "native_polygon_match": true
     },
     "In1.Cu": {
       "file": "PS-FLYBACK-5W-In1_Cu.g1",
-      "sha256": "c83a89364c761d2d79336180d19538fca9481071d2fdff2b96ea53340f7e5a2e",
+      "sha256": "82b1355ae7876c87d7ed809fd15b830e6ec7a0c4714a0ff193d4d86ad041ccc0",
       "native_polygon_match": true
     },
     "In4.Cu": {
       "file": "PS-FLYBACK-5W-In4_Cu.g4",
-      "sha256": "5101e70ba6817369e6213aeff69eb55d805c3a45c3196d594fd5763ea4939ddd",
+      "sha256": "6bcdaf43c5ebadff4f25c50ba82741e2c6f0b27eca3e989a93e920640eab48d3",
       "native_polygon_match": true
     }
   },
-  "revision": "A10-development",
+  "revision": "A11",
   "minimum_copper_gap_mm": 0.26,
   "envelope_tolerance_mm": 0.0015,
   "adjacent_path_exclusion_mm": 2.0,
-  "board_sha256": "261ad0ae9024329a689f0f05fa39ec00d0af680552095e9dc1e23d39ae968b53",
-  "artwork_sha256": "347f52d656242036b50c890b802729ef1f4513f175c25d1196e5b42f44303894",
+  "board_sha256": "02a3fdecaace89f145603b29316d5dd5e1176ce893973e190837938ad680b451",
+  "artwork_sha256": "205dfcf4ade8d60662d4195c21bfebb15269eb5fab9afaa63348eb2578f1d1a9",
   "scope": "Self-spacing of nonlocal path segments and actual copper envelope for the four simple winding polygons. Segments less than 2 mm apart along the path are adjacent conductor. Complements external-copper clearance and topology audit; not a universal winding verifier or hardware qualification."
 }

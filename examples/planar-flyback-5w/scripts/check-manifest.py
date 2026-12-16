@@ -1,4 +1,4 @@
-"""Check publication integrity; --write normalizes UTF-8 text to LF and refreshes hashes."""
+"""Check publication integrity; --write refreshes hashes without rewriting the exported files."""
 import argparse
 import hashlib
 import json
@@ -17,14 +17,6 @@ files = sorted(f for f in R.rglob('*') if f.is_file() and f != manifest
 hashes = {}
 for file in files:
     data = file.read_bytes()
-    if args.write and file.suffix not in {'.png', '.zip', '.glb', '.stp'}:
-        data = data.decode('utf8').replace('\r\n', '\n').encode('utf8')
-        if file.suffix == '.svg':
-            # KiCad emits trailing spaces in SVG markup; preserve line breaks.
-            data = b'\n'.join(line.rstrip(b' \t') for line in data.split(b'\n'))
-        if file.suffix == '.kicad_dru':
-            data = data.rstrip()+b'\n'
-        file.write_bytes(data)
     hashes[file.relative_to(R).as_posix()] = hashlib.sha256(data).hexdigest()
 if args.write:
     manifest.write_text(json.dumps(hashes, indent=2) + '\n', encoding='utf8', newline='\n')

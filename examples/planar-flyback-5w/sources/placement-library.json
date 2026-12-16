@@ -1,6 +1,6 @@
 {
   "observed_date": "2026-09-30",
-  "source": "Factual pad coordinates extracted from JLCEDA / EasyEDA public component library for the exact LCSC codes. Raw responses are not redistributed. R6 C175263 was updated 2026-10-09 from the manufacturer recommended land pattern, not catalog geometry. R1 C25821 was updated 2026-10-16 from the UNI-ROYAL manufacturer land reference; exact catalog API returned 403.",
+  "source": "Historical JLCEDA frames inherited from A10 where marked catalog. A11 R1, R9 and R10 use the UNI-ROYAL 0603 land reference. D5 and D6 use the KiCad LED footprint as provisional frames. R6 and R7 retain the previous manufacturer and same-series references.",
   "coordinates": "Local XY in mm, X right / Y down, viewed from top. Output CPL is X right / Y up, CCW degrees.",
   "limitation": "Catalog geometry check, not a JLCPCB order-preview approval. Review the fresh assembly preview and factory placement before fabrication.",
   "parts": {
@@ -771,18 +771,15 @@
       "manufacturer_source": "https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-07180RL",
       "observed_date": "2026-10-16"
     },
-    "C25821": {
-      "mpn": "0603WAF6493T5E",
-      "footprint": "Flyback:R_0603_1608Metric",
+    "C23219": {
+      "mpn": "0603WAF6203T5E",
       "references": [
         "R1"
       ],
-      "source_url": "https://jlcpcb.com/partdetail/26564-0603WAF6493T5E/C25821",
-      "source_sha256": "11cd644d5d8a34a6d12775afb80bf58d8fc11f0c3b700dbd0f7a59942ceaa5ef",
+      "footprint": "Flyback:R_0603_1608Metric",
+      "source_url": "https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_Uniroyal-Elec-0603WAF6203T5E_C23219.html",
       "geometry_source": "manufacturer_recommended_lands",
-      "observed_date": "2026-10-16",
-      "source_document": "UNI-ROYAL Thick Film Chip Resistors V3, 2019-02-12, p.5: inner gap A=0.90, land length B=0.65, width C=0.80 mm. Centers +/- (A+B)/2 = 0.775 mm. Printed D=2.10 differs from A+2B=2.20; the alternative centers +/-0.725 also lie inside the retained pads. This is a land-center fit reference, not an exact factory catalog frame.",
-      "catalog_package": "0603; manufacturer land reference, catalog geometry unavailable",
+      "catalog_package": "0603, provisional assembly frame",
       "catalog_pads": [
         {
           "number": "1",
@@ -808,7 +805,157 @@
         0
       ],
       "rotation_offset_deg": 0,
-      "reason": "Centered symmetric nonpolar 0603 resistor; retained board pads cover both manufacturer reference centers. Confirm C25821 body center and lands in the fresh assembly preview."
+      "source_document": "UNI-ROYAL Thick Film Chip Resistors V3, 2019-02-12, p.5: inner gap A=0.90, land length B=0.65, width C=0.80 mm. Centers +/- (A+B)/2 = 0.775 mm. Printed D=2.10 differs from A+2B=2.20; the alternative centers +/-0.725 also lie inside the retained pads. This is a land-center fit reference, not an exact factory catalog frame.",
+      "reason": "Same centered 0603 UNI-ROYAL family. Verify exact preview."
+    },
+    "C4216": {
+      "mpn": "0603WAF3302T5E",
+      "references": [
+        "R9"
+      ],
+      "footprint": "Flyback:R_0603_1608Metric",
+      "source_url": "https://jlcpcb.com/partdetail/C4216",
+      "geometry_source": "manufacturer_recommended_lands",
+      "catalog_package": "0603, provisional assembly frame",
+      "catalog_pads": [
+        {
+          "number": "1",
+          "xy_mm": [
+            -0.775,
+            0
+          ]
+        },
+        {
+          "number": "2",
+          "xy_mm": [
+            0.775,
+            0
+          ]
+        }
+      ],
+      "catalog_to_pcb_pad": {
+        "1": "1",
+        "2": "2"
+      },
+      "origin_in_footprint_mm": [
+        0,
+        0
+      ],
+      "rotation_offset_deg": 0,
+      "source_document": "UNI-ROYAL Thick Film Chip Resistors V3, 2019-02-12, p.5: inner gap A=0.90, land length B=0.65, width C=0.80 mm. Centers +/- (A+B)/2 = 0.775 mm. Printed D=2.10 differs from A+2B=2.20; the alternative centers +/-0.725 also lie inside the retained pads. This is a land-center fit reference, not an exact factory catalog frame.",
+      "reason": "Same centered 0603 UNI-ROYAL family. Verify exact preview."
+    },
+    "C4190": {
+      "mpn": "0603WAF2201T5E",
+      "references": [
+        "R10"
+      ],
+      "footprint": "Flyback:R_0603_1608Metric",
+      "source_url": "https://jlcpcb.com/partdetail/4597-0603WAF2201T5E/C4190",
+      "geometry_source": "manufacturer_recommended_lands",
+      "catalog_package": "0603, provisional assembly frame",
+      "catalog_pads": [
+        {
+          "number": "1",
+          "xy_mm": [
+            -0.775,
+            0
+          ]
+        },
+        {
+          "number": "2",
+          "xy_mm": [
+            0.775,
+            0
+          ]
+        }
+      ],
+      "catalog_to_pcb_pad": {
+        "1": "1",
+        "2": "2"
+      },
+      "origin_in_footprint_mm": [
+        0,
+        0
+      ],
+      "rotation_offset_deg": 0,
+      "source_document": "UNI-ROYAL Thick Film Chip Resistors V3, 2019-02-12, p.5: inner gap A=0.90, land length B=0.65, width C=0.80 mm. Centers +/- (A+B)/2 = 0.775 mm. Printed D=2.10 differs from A+2B=2.20; the alternative centers +/-0.725 also lie inside the retained pads. This is a land-center fit reference, not an exact factory catalog frame.",
+      "reason": "Same centered 0603 UNI-ROYAL family. Verify exact preview."
+    },
+    "C2986063": {
+      "mpn": "19-217/Y5C-AP1Q2/6T",
+      "references": [
+        "D5"
+      ],
+      "footprint": "Flyback:LED_0603_1608Metric",
+      "source_url": "https://jlcpcb.com/partdetail/EverlightElec-19_217_Y5C_AP1Q26T/C2986063",
+      "geometry_source": "nominal_KiCad_LED_frame",
+      "catalog_package": "0603, provisional assembly frame",
+      "catalog_pads": [
+        {
+          "number": "1",
+          "xy_mm": [
+            -0.7875,
+            0
+          ]
+        },
+        {
+          "number": "2",
+          "xy_mm": [
+            0.7875,
+            0
+          ]
+        }
+      ],
+      "catalog_to_pcb_pad": {
+        "1": "1",
+        "2": "2"
+      },
+      "origin_in_footprint_mm": [
+        0,
+        0
+      ],
+      "rotation_offset_deg": 0,
+      "source_document": "KiCad LED_0603_1608Metric. Confirm catalog rotation, cathode and lands before assembly.",
+      "reason": "Frame to verify in supplier preview. Pin 1 is cathode."
+    },
+    "C5123500": {
+      "mpn": "BL-HGK36G-AV-TRB",
+      "references": [
+        "D6"
+      ],
+      "footprint": "Flyback:LED_0603_1608Metric",
+      "source_url": "https://jlcpcb.com/partdetail/5717324-BL_HGK36G_AVTRB/C5123500",
+      "geometry_source": "nominal_KiCad_LED_frame",
+      "catalog_package": "0603, provisional assembly frame",
+      "catalog_pads": [
+        {
+          "number": "1",
+          "xy_mm": [
+            -0.7875,
+            0
+          ]
+        },
+        {
+          "number": "2",
+          "xy_mm": [
+            0.7875,
+            0
+          ]
+        }
+      ],
+      "catalog_to_pcb_pad": {
+        "1": "1",
+        "2": "2"
+      },
+      "origin_in_footprint_mm": [
+        0,
+        0
+      ],
+      "rotation_offset_deg": 0,
+      "source_document": "KiCad LED_0603_1608Metric. Confirm catalog rotation, cathode and lands before assembly.",
+      "reason": "Frame to verify in supplier preview. Pin 1 is cathode."
     }
-  }
+  },
+  "A11_update": "2026-12-16"
 }

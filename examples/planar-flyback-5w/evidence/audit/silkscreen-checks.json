@@ -1,6 +1,6 @@
 {
-  "text_count": 42,
-  "graphic_stroke_count": 73,
+  "text_count": 48,
+  "graphic_stroke_count": 83,
   "minimum_text_height_mm": 1.0,
   "minimum_text_stroke_mm": 0.15,
   "minimum_graphic_stroke_mm": 0.15,
@@ -11,6 +11,12 @@
   "texts": [
     {
       "text": "PGND",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "VIN",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
@@ -34,19 +40,25 @@
       "stroke_mm": 0.15
     },
     {
+      "text": "5V",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
       "text": "18-36V DC",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
     },
     {
-      "text": "ISO GND",
+      "text": "5V 1A",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
     },
     {
-      "text": "5V 1A",
+      "text": "ISO GND",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
@@ -64,19 +76,25 @@
       "stroke_mm": 0.15
     },
     {
-      "text": "A10 ENGINEERING PROTOTYPE",
+      "text": "A11 ENGINEERING PROTOTYPE",
       "layer": "B.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
     },
     {
-      "text": "C4",
+      "text": "F1",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
     },
     {
-      "text": "J1",
+      "text": "R1",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "H4",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
@@ -88,43 +106,37 @@
       "stroke_mm": 0.15
     },
     {
-      "text": "H2",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
-      "text": "C7",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
       "text": "C5",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
     },
     {
-      "text": "R3",
+      "text": "U1",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
     },
     {
-      "text": "D4",
+      "text": "C8",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
     },
     {
-      "text": "H1",
+      "text": "R8",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
     },
     {
-      "text": "D2",
+      "text": "J2",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "C7",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
@@ -154,19 +166,13 @@
       "stroke_mm": 0.15
     },
     {
-      "text": "F1",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
-      "text": "R1",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
       "text": "D3",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "D6",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
@@ -178,7 +184,73 @@
       "stroke_mm": 0.15
     },
     {
-      "text": "H4",
+      "text": "H1",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "R3",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "H2",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "R4",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "C1",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "J1",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "D4",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "R10",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "D5",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "R7",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "D2",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "R9",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
@@ -196,55 +268,7 @@
       "stroke_mm": 0.15
     },
     {
-      "text": "R2",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
-      "text": "R8",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
-      "text": "C8",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
       "text": "R6",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
-      "text": "J2",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
-      "text": "R7",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
-      "text": "C3",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
-      "text": "C1",
-      "layer": "F.Silkscreen",
-      "height_mm": 1.0,
-      "stroke_mm": 0.15
-    },
-    {
-      "text": "U1",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
@@ -256,7 +280,19 @@
       "stroke_mm": 0.15
     },
     {
-      "text": "R4",
+      "text": "C4",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "R2",
+      "layer": "F.Silkscreen",
+      "height_mm": 1.0,
+      "stroke_mm": 0.15
+    },
+    {
+      "text": "C3",
       "layer": "F.Silkscreen",
       "height_mm": 1.0,
       "stroke_mm": 0.15
@@ -265,9 +301,9 @@
   "source": "https://jlcpcb.com/capabilities/pcb-capabilities/",
   "scope": "CAD legend/clearance verification, not factory process or hardware qualification.",
   "source_SHA256": {
-    "kicad/PS-FLYBACK-5W.kicad_pcb": "261ad0ae9024329a689f0f05fa39ec00d0af680552095e9dc1e23d39ae968b53",
-    "kicad/PS-FLYBACK-5W.kicad_pro": "355f61cd8cd5a2bf4d85c68b75edcf34c81455292b5b35628c9b21cb411ab920",
-    "evidence/board-drc.json": "8664cc52fec5e51cbd2e438a00def53044298daaf5a5a8c7bf3856b25c47562a",
+    "kicad/PS-FLYBACK-5W.kicad_pcb": "02a3fdecaace89f145603b29316d5dd5e1176ce893973e190837938ad680b451",
+    "kicad/PS-FLYBACK-5W.kicad_pro": "e18124d4cbe30380d99053c23bf04c35a5b66822d71fdbb9c7c1332bc6d617c0",
+    "evidence/board-drc.json": "a56d8fed2fcc4d071d36a046fab5aab2bf8b2f6c3c892ba4aff4bff86843584d",
     "scripts/verify-silkscreen.py": "ccc16cf7260baa8dc80af9fd0681fc2eb13d682b2c79f2d0a72ccf4e77573cfb"
   }
 }

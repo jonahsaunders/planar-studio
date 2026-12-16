@@ -20,7 +20,7 @@ class ClearanceRules(unittest.TestCase):
         base='3b78238ea610fda599e0ad74c3479fc5de1ed315'
         with tempfile.TemporaryDirectory(dir=R/'.kicad-config') as temp:
             t=Path(temp);f=t/'PS-FLYBACK-5W.kicad_pcb'
-            f.write_bytes(subprocess.check_output(['git','show',f'{base}:examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_pcb'],cwd=R))
+            f.write_bytes((R/'tests/A9/kicad/PS-FLYBACK-5W.kicad_pcb').read_bytes())
             f.with_suffix('.kicad_pro').write_text(json.dumps(self.project))
             (t/'fp-lib-table').write_text((R/'kicad/fp-lib-table').read_text().replace('${KIPRJMOD}',(R/'kicad').as_posix()))
             report=t/'drc.json'

@@ -69,7 +69,7 @@
       "analytic_overlap_neck_mm": 0.43588989435405556
     }
   ],
-  "board_sha256": "261ad0ae9024329a689f0f05fa39ec00d0af680552095e9dc1e23d39ae968b53",
-  "project_sha256": "355f61cd8cd5a2bf4d85c68b75edcf34c81455292b5b35628c9b21cb411ab920",
+  "board_sha256": "02a3fdecaace89f145603b29316d5dd5e1176ce893973e190837938ad680b451",
+  "project_sha256": "e18124d4cbe30380d99053c23bf04c35a5b66822d71fdbb9c7c1332bc6d617c0",
   "scope": "Enforces nonzero project constraints, T1 annular margin and explicit paired-via overlap; native DRC checks all other copper connections."
 }

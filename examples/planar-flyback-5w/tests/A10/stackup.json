@@ -1,0 +1,44 @@
+{
+  "manufacturer": "JLCPCB",
+  "code": "No requirement",
+  "nominal_order_thickness_mm": 1.6,
+  "published_copper_plus_dielectric_mm": 1.609,
+  "source": "https://jlcpcb.com/impedance",
+  "observed_date": "2026-10-08",
+  "selection": "6 layers, nominal 1.6 mm, 1 oz outer, 1 oz inner; Specify Stackup: No",
+  "copper_mm": [
+    0.035,
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.035
+  ],
+  "dielectric_mm": [
+    0.203,
+    0.25,
+    0.513,
+    0.25,
+    0.203
+  ],
+  "materials": [
+    "7628 x1",
+    "0.25 mm 1/1 oz core",
+    "7628 x1 + 3313 x1 + 7628 x1",
+    "0.25 mm 1/1 oz core",
+    "7628 x1"
+  ],
+  "winding_centers_relative_top_center_mm": [
+    0,
+    0.2355,
+    1.3385,
+    1.574
+  ],
+  "winding_model_copper_mm": 0.03,
+  "model_scope": "Published No requirement 6-layer 1.6 mm / 1 oz outer / 1 oz inner cross-section, observed 2026-10-08. This is a modeling reference, not a fixed factory stack requirement. Uniform 30 um winding copper conservatively screens 35 um outer / 30 um inner DC resistance. Uniform effective Er=4.4 uses the adjacent 7628 prepreg; capacitance/leakage exclude fringing and finite-core effects. Sum is 1.609 mm excluding mask; order nominal 1.6 mm. Record the delivered standard construction and re-screen material/spacing differences; no specified-stack or controlled-impedance upgrade is requested.",
+  "factory_accepted": false,
+  "specify_stackup": false,
+  "impedance_control": false,
+  "published_reference_equivalent": "JLC061611-7628 (reference only; do not select a named stack)",
+  "winding_model_dielectric_er": 4.4
+}

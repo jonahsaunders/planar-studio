@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "baseline": "552deade704d1364dca35fcd46548e169af528c3",
+  "original_footprint_poses_and_pads_preserved": 29,
+  "components_added": [
+    "D5",
+    "D6",
+    "R10",
+    "R9"
+  ],
+  "updated_existing_value": "R1 649k to 620k",
+  "preserved_original_tracks": 77,
+  "added_tracks_F_Cu": [
+    [
+      "/VIN",
+      0,
+      300000,
+      [
+        [
+          89987500,
+          51950000
+        ],
+        [
+          89987500,
+          53500000
+        ]
+      ]
+    ],
+    [
+      "/+5V_ISO",
+      0,
+      300000,
+      [
+        [
+          103800000,
+          117350000
+        ],
+        [
+          108137500,
+          117350000
+        ]
+      ]
+    ],
+    [
+      "/LED_OUT",
+      0,
+      300000,
+      [
+        [
+          109787500,
+          117350000
+        ],
+        [
+          109787500,
+          120050000
+        ]
+      ]
+    ],
+    [
+      "/LED_IN",
+      0,
+      300000,
+      [
+        [
+          91637500,
+          49550000
+        ],
+        [
+          91637500,
+          51950000
+        ]
+      ]
+    ]
+  ],
+  "track_coordinate_units": "nm",
+  "unchanged_vias": 61,
+  "all_board_and_slot_edges_preserved": 32,
+  "identical_T1_winding_polygons": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In4.Cu"
+  ],
+  "core_STEP_sha256": "df136a616c2d82c2801150b4267a2a3fa8836a993a5dfd5d19791f404ea6305b",
+  "T1_and_core_unchanged": true,
+  "assembly_references": 28,
+  "native_nets_checked": 68,
+  "new_indicator_pins": {
+    "D5": {
+      "1": "PGND",
+      "2": "LED_IN"
+    },
+    "R9": {
+      "1": "VIN",
+      "2": "LED_IN"
+    },
+    "D6": {
+      "1": "GND_ISO",
+      "2": "LED_OUT"
+    },
+    "R10": {
+      "1": "+5V_ISO",
+      "2": "LED_OUT"
+    }
+  },
+  "sha256": {
+    "tests/A10/kicad/PS-FLYBACK-5W.kicad_pcb": "261ad0ae9024329a689f0f05fa39ec00d0af680552095e9dc1e23d39ae968b53",
+    "kicad/PS-FLYBACK-5W.kicad_pcb": "02a3fdecaace89f145603b29316d5dd5e1176ce893973e190837938ad680b451",
+    "kicad/PS-FLYBACK-5W.kicad_sch": "053ca810e3ea14715461b926750aee750eacc13b69355b4bc0680505f1f13ece",
+    "manufacturing/BOM-JLCPCB.csv": "dffe1d054e5c546745016cfe156ac413b0b1275338e8ef68d83f8acabc1cd143"
+  }
+}

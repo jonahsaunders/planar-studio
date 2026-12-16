@@ -1,8 +1,8 @@
 {
-  "BOM_electronic_references": 24,
-  "CPL_references": 24,
+  "BOM_electronic_references": 28,
+  "CPL_references": 28,
   "BOM_CPL_match": true,
-  "SMD_components": 22,
+  "SMD_components": 26,
   "THT_connectors": 2,
   "core_sets_per_board": 1,
   "filled_capped_holes": 66,
@@ -14,7 +14,7 @@
   "nonplated_M3_mounting_holes": 4,
   "mounting_holes_match_drill_coordinates": true,
   "mounting_holes_excluded_from_BOM_CPL": true,
-  "CPL_converter": "KiStack convert_position.py, upstream commit 8494dbd; reviewed exact-part frame corrections applied first",
+  "CPL_converter": "BackplaneWorks KiStack 91834a1, convert_position.py. Existing corrections retained, new LED frames provisional.",
   "placement_review": "sources/placement-library.json; evidence/audit/placement-checks.json; fresh JLCPCB preview still required",
   "native_to_exported_drill_matches": {
     "PTH": 70,
@@ -22,8 +22,8 @@
   },
   "drill_coordinate_and_diameter_tolerance_mm": 0.000501,
   "source_SHA256": {
-    "kicad/PS-FLYBACK-5W.kicad_pcb": "261ad0ae9024329a689f0f05fa39ec00d0af680552095e9dc1e23d39ae968b53",
-    "manufacturing/gerbers/PS-FLYBACK-5W-PTH.drl": "00e19d116ca60051ac174d4be58cbb05c82abe1b641b668ee77bf57a63421c5b",
-    "manufacturing/gerbers/PS-FLYBACK-5W-NPTH.drl": "9d6d514b9a038e490a3db289178f620b0193e7c9bfb41a85303a4508cc340839"
+    "kicad/PS-FLYBACK-5W.kicad_pcb": "02a3fdecaace89f145603b29316d5dd5e1176ce893973e190837938ad680b451",
+    "manufacturing/gerbers/PS-FLYBACK-5W-PTH.drl": "cb14abd2ecf92be4c3e3b99bb58921b5acc49daffd3240101f28ce3676609036",
+    "manufacturing/gerbers/PS-FLYBACK-5W-NPTH.drl": "be044e0555a4634954b1ffa08cd3a51dc4efbfe831f6fd51d610b72d34e88b10"
   }
 }

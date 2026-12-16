@@ -1,0 +1,308 @@
+{
+  "board_sha256": "261ad0ae9024329a689f0f05fa39ec00d0af680552095e9dc1e23d39ae968b53",
+  "net_ties": [
+    {
+      "ref": "T1"
+    }
+  ],
+  "zone_outline_normalizations": [
+    [
+      "zone0",
+      "F.Cu",
+      "Ring Self-intersection[86 123.881943]",
+      6.821210263296962e-13
+    ],
+    [
+      "zone1",
+      "F.Cu",
+      "Ring Self-intersection[99.0995 50.125327]",
+      1.1368683772161603e-13
+    ],
+    [
+      "zone2",
+      "B.Cu",
+      "Ring Self-intersection[101 44.881943]",
+      3.410605131648481e-13
+    ],
+    [
+      "zone3",
+      "B.Cu",
+      "Ring Self-intersection[98.366336 122.775327]",
+      1.1368683772161603e-13
+    ]
+  ],
+  "copper_graphics": 4,
+  "physical_connected_pad_net_groups": [
+    [
+      "/+5V_ISO"
+    ],
+    [
+      "/GND_ISO",
+      "/SEC_A"
+    ],
+    [
+      "/VIN_RAW"
+    ],
+    [
+      "/PGND"
+    ],
+    [
+      "/SW",
+      "/VIN",
+      "unconnected-(T1-P_MID-Pad5)"
+    ],
+    [
+      "/VIN_FUSED"
+    ],
+    [
+      "/VIN_DAMP"
+    ],
+    [
+      "/INTVCC"
+    ],
+    [
+      "/RFB"
+    ],
+    [
+      "/CLAMP"
+    ],
+    [
+      "/UVLO"
+    ],
+    [
+      "/SNUB"
+    ],
+    [
+      "/TC"
+    ],
+    [
+      "/RREF"
+    ]
+  ],
+  "unexpected_net_merges": [],
+  "missing_pad_contacts": [],
+  "split_nets": {},
+  "layers": {
+    "F.Cu": {
+      "segments": 278,
+      "length_mm": 147.35934299522768,
+      "winding_components": 1,
+      "winding_holes": 0,
+      "nonlocal_turn_gap_min_mm": 0.2887171244144754,
+      "closest_segments": [
+        132,
+        258
+      ],
+      "closest_centerline_points": [
+        [
+          105.25077939298288,
+          73.34886016598475
+        ],
+        [
+          105.2625,
+          74.23750000000001
+        ]
+      ],
+      "turn_gap_below_0_198_mm": [],
+      "centerline_stroke_boundary_deviation_mm": 0.0009269135689683323,
+      "saved_polygon_local_gap_mm": 0.28871783039705745,
+      "saved_polygon_gap_endpoints": [
+        [
+          105.25446845480877,
+          73.64883827721538
+        ],
+        [
+          105.258276,
+          73.937531
+        ]
+      ]
+    },
+    "B.Cu": {
+      "segments": 278,
+      "length_mm": 147.35927455847002,
+      "winding_components": 1,
+      "winding_holes": 0,
+      "nonlocal_turn_gap_min_mm": 0.2887171244144755,
+      "closest_segments": [
+        18,
+        145
+      ],
+      "closest_centerline_points": [
+        [
+          94.7375,
+          74.23750000000001
+        ],
+        [
+          94.74922060701712,
+          73.34886016598475
+        ]
+      ],
+      "turn_gap_below_0_198_mm": [],
+      "centerline_stroke_boundary_deviation_mm": 0.0009270804874710652,
+      "saved_polygon_local_gap_mm": 0.28871780908336087,
+      "saved_polygon_gap_endpoints": [
+        [
+          94.7455325520512,
+          73.64883829862141
+        ],
+        [
+          94.741725,
+          73.937531
+        ]
+      ]
+    },
+    "In1.Cu": {
+      "segments": 276,
+      "length_mm": 146.00553099780873,
+      "winding_components": 1,
+      "winding_holes": 0,
+      "nonlocal_turn_gap_min_mm": 0.2887171244144754,
+      "closest_segments": [
+        123,
+        249
+      ],
+      "closest_centerline_points": [
+        [
+          94.74922060701712,
+          96.65113983401525
+        ],
+        [
+          94.7375,
+          95.76249999999999
+        ]
+      ],
+      "turn_gap_below_0_198_mm": [],
+      "centerline_stroke_boundary_deviation_mm": 0.0009264676319875707,
+      "saved_polygon_local_gap_mm": 0.28871780908336087,
+      "saved_polygon_gap_endpoints": [
+        [
+          94.7455325520512,
+          96.35116170137859
+        ],
+        [
+          94.741725,
+          96.062469
+        ]
+      ]
+    },
+    "In4.Cu": {
+      "segments": 276,
+      "length_mm": 146.00553099780873,
+      "winding_components": 1,
+      "winding_holes": 0,
+      "nonlocal_turn_gap_min_mm": 0.2887171244144754,
+      "closest_segments": [
+        123,
+        249
+      ],
+      "closest_centerline_points": [
+        [
+          94.74922060701712,
+          96.65113983401525
+        ],
+        [
+          94.7375,
+          95.76249999999999
+        ]
+      ],
+      "turn_gap_below_0_198_mm": [],
+      "centerline_stroke_boundary_deviation_mm": 0.0009264676319875707,
+      "saved_polygon_local_gap_mm": 0.28871780908336087,
+      "saved_polygon_gap_endpoints": [
+        [
+          94.7455325520512,
+          96.35116170137859
+        ],
+        [
+          94.741725,
+          96.062469
+        ]
+      ]
+    }
+  },
+  "cut_tests": {
+    "F.Cu": {
+      "tested": 262,
+      "terminal_zone_skipped": 4,
+      "invalid_corner_cuts": [
+        17,
+        19,
+        130,
+        162,
+        163,
+        194,
+        195,
+        226,
+        227,
+        258,
+        259,
+        274
+      ],
+      "bypasses": []
+    },
+    "B.Cu": {
+      "tested": 262,
+      "terminal_zone_skipped": 4,
+      "invalid_corner_cuts": [
+        3,
+        18,
+        19,
+        50,
+        51,
+        82,
+        83,
+        114,
+        115,
+        147,
+        258,
+        260
+      ],
+      "bypasses": []
+    },
+    "In1.Cu": {
+      "tested": 254,
+      "terminal_zone_skipped": 7,
+      "invalid_corner_cuts": [
+        8,
+        10,
+        121,
+        153,
+        154,
+        185,
+        186,
+        217,
+        218,
+        249,
+        250,
+        265,
+        267,
+        268,
+        269
+      ],
+      "bypasses": []
+    },
+    "In4.Cu": {
+      "tested": 254,
+      "terminal_zone_skipped": 7,
+      "invalid_corner_cuts": [
+        8,
+        10,
+        121,
+        153,
+        154,
+        185,
+        186,
+        217,
+        218,
+        249,
+        250,
+        265,
+        267,
+        268,
+        269
+      ],
+      "bypasses": []
+    }
+  },
+  "scope": "Physical copper connectivity with all six layers and plated barrels; nonlocal winding segment spacing; one virtual cut per eligible centerline segment. Other secondary winding removed for each parallel-branch cut test. Does not model component conduction, dielectric manufacture, thermal or magnetic performance."
+}

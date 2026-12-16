@@ -1,11 +1,9 @@
 {
   "status": "PASS",
-  "cases": 14,
   "suites": {
-    "test-clearance-rules.py": 4,
-    "test-winding-integrity.py": 5,
-    "test-winding-clearance.py": 5
+    "test-clearance-rules": 4,
+    "test-winding-clearance": 5,
+    "test-winding-integrity": 5
   },
-  "board_sha256": "261ad0ae9024329a689f0f05fa39ec00d0af680552095e9dc1e23d39ae968b53",
-  "scope": "All three unittest subprocesses above completed successfully; old geometries and disabled constraints are rejected."
+  "board_sha256": "02a3fdecaace89f145603b29316d5dd5e1176ce893973e190837938ad680b451"
 }

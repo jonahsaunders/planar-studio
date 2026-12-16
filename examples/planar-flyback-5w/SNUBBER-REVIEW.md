@@ -1,47 +1,11 @@
-# A6 snubber screen — 2026-10-16; A5 hardware retained
+# A11 clamp and snubber review
 
-**Retain 39 Ω / 470 pF / SMAJ12A for controlled first-article tuning. This is not a thermal, pulse or clamp qualification.** A5 upgraded R6 from 0.75 W / 1206 to 2 W / 2512, with a new manufacturer land pattern and local routing. C6 and the clamp parts are retained.
+**Keep the present 39 Ω / 2 W R6, 470 pF C6 and SMAJ12A D4 for first-article measurement.** No measured leakage or clamp waveform is available to support a new RC or TVS choice. D3 and D4 form the clamp. R6 and C6 form a separate series branch from VIN to SW.
 
-The native schematic netlist confirms VIN–R6–C6–SW across the primary, with a separate D3/D4 diode/TVS clamp. ADI's LT8302 Rev. G, page 16, gives 39 Ω / 470 pF as a starting point and requires tuning from measured ringing; it is not a guaranteed optimum for this planar transformer.
+At 36 V input the project limits the differential peak to 17.5 V including overshoot and measurement uncertainty. With the 0.5 V RFB pin allowance and a minimum hot R3 of 112.605 kΩ, the resistive estimate is 159.85 µA. That is very close to the 160 µA design budget derived from 80% of the LT8302's 200 µA absolute maximum. A TVS catalog clamp figure alone cannot validate this peak or exclude capacitive injection.
 
-## Independently checked energy and frequency
+The two-edge estimate C × ΔV² × f uses 493.5 pF (+5%), 53.5 V total swing and the uncapped Lmin worksheet frequency of 451.44 kHz. It gives 0.638 W. At 380 kHz and 420 kHz the figures are 0.537 and 0.593 W. These scenarios do not bound ringing, a fault or a hot-plug transient. Average power cannot establish repetitive-pulse capability.
 
-For two fully settled transitions per cycle, resistor loss is approximately `P = C × (ΔV)² × f`. Each edge dissipates `½ C × (ΔV)²`; applying that half-factor to the whole cycle would undercount loss. VIN is effectively constant over a switching cycle: SW–VIN goes from about −VIN during switch-on to positive reflected voltage during switch-off. Using only the 17.5 V positive peak would also undercount loss.
+Measure SW relative to VIN, SW relative to PGND, the RFB pin excursion and voltage across R6 under the [prototype test plan](manufacturing/PROTOTYPE-TEST-PLAN.md). Check local ambient separately from part temperature. Measure leakage and ringing before reconsidering clamp choice. Verify input surge control because the input damping branch is not a series surge limiter.
 
-With the A6 180 Ω preload, the full-load worksheet is reproduced independently by `scripts/audit-snubber.py`, including an exact periodic series-RC calculation for the ideal two-level waveform. At the high-input corner, its uncapped Lmin frequency is **451.88 kHz**. That is a conservative worksheet scenario, not a predicted or guaranteed LT8302 frequency.
-
-| Screen | Estimated R6 loss |
-| --- | ---: |
-| Worksheet plateau, 470 pF nominal | 0.446 W |
-| Worksheet plateau, capacitance +5% | 0.468 W |
-| 53.5 V full transition, capacitance +5%, 380 kHz typical | 0.537 W |
-| Same transition, 420 kHz sensitivity assumption | 0.593 W |
-| Same transition, worksheet 451.88 kHz | 0.638 W |
-
-The 53.5 V transition is 36 V plus the 17.5 V differential peak target. Treating that peak as the whole off-state plateau deliberately overestimates an isolated overshoot, but does not bound arbitrary repeated ringing, input surges or faults. The 350/420 kHz cases are sensitivity assumptions, not guaranteed clock limits. These calculations do not measure real dissipation.
-
-## Power derating and repetitive pulses
-
-Ever Ohms CRH S-10-12-16-13 (2023-08-16), pages 2 and 6, specifies **CRH2512F39R0E04Z as 2 W at 70 °C**, with linear ambient derating to zero at 155 °C. The conservative 0.638 W screen is **31.9%** of its nominal rating. At 85 °C local ambient the rating is **1.647 W**, leaving **1.318 W** with an 80%-of-rating allowance; at 100 °C the rating is **1.294 W**. These are datasheet ambient-derating calculations, not allowable measured body temperatures or verified PCB thermal performance.
-
-At 493.5 pF and R6's initial minimum resistance of 38.61 Ω, an ideal 53.5 V edge gives roughly **1.39 A initial current, 74.1 W initial power, 0.706 µJ per edge, and a 19.1 ns RC time constant**. Its equal-energy rectangular duration is about 9.53 ns. The CRH datasheet specifies a short-time overload test but **no repetitive-pulse curve**. Its 2.5× rated continuous working voltage / 2 s overload test does not establish repetitive nanosecond endurance. Do not treat the average wattage rating as a repetitive-pulse guarantee. Actual edge rate, parasitics, ringing, resistor temperature and pulse behavior must be assessed.
-
-The TVS's 19.9 V specification at 20.1 A does not establish the actual converter clamp voltage. Demonstrate SW–VIN ≤17.5 V including uncertainty, SW <60 V target, and the independent RFB voltage/current limits. Measure clamp repetitive energy and temperatures as well.
-
-## Acceptance before release
-
-Use suitably low-capacitance, deskewed differential probing across R6 and compute average loss from `mean(v_R6(t)² / R6)` over representative active and burst periods. Verify that probe loading has not materially changed the ringing. Record local ambient and body temperature separately and apply the manufacturer's derated rating with an agreed margin. Obtain applicable repetitive-pulse evidence or select/qualify a more suitable resistor if necessary. Do not infer temperature from this electrical calculation.
-
-Measure across input/load/temperature, startup, no-load bursts, overload and short-circuit recovery. Tune ringing to the controller's requirements (ADI calls for leakage-spike ringing shorter than 250 ns). Any increase to C6, change to D4 or failure to meet thermal/pulse limits requires renewed sizing and potentially a resistor/layout redesign. The existing 680 pF and 1 nF alternatives are not approved.
-
-[Machine-readable calculation and source hashes](evidence/audit/snubber-checks.json) · [Prototype test plan](manufacturing/PROTOTYPE-TEST-PLAN.md)
-
-Sources checked October 9, 2026: [ADI LT8302 Rev. G, pp. 2, 16–17](https://www.analog.com/media/en/technical-documentation/data-sheets/lt8302-8302-3.pdf), [Ever Ohms CRH datasheet linked by JLCPCB, pp. 2, 5–7](https://jlcpcb.com/partdetail/Ever_OhmsTech-CRH2512F39R0E04Z/C175263), [Diodes SMAJ](https://www.diodes.com/datasheet/download/SMAJ5.0A.pdf).
-
-## Retained A5 snubber package and layout
-
-R6 uses `Flyback:R_EverOhms_CRH2512`: body 6.30 × 3.20 mm nominal, two 1.60 × 3.40 mm lands with 4.90 mm inner gap and 8.10 mm outer span (6.50 mm pitch). Datasheet page 6 supplies these dimensions. The existing generic 2512 STEP model is illustrative. The electrical value remains 39 Ω; D4 moves 4.5 mm right and three local ground stitches move. The independently checked local-change region is X=98.5–117 mm, Y=62–72.5 mm. All other component pads, the winding, board outline and stack are retained.
-
-A6 changes the separate output preload and secondary via connection; R6/D4/snubber routing is unchanged from A5. The local-change statement above describes the historical A4-to-A5 transition. See PRELOAD-REVISION.md for current containment evidence.
-
-A7 retains all A6 electrical values and routing; its snubber screen is rerun unchanged. Current containment is in [PROCUREMENT-REVISION.md](PROCUREMENT-REVISION.md).
+[Analog Devices LT8302](https://www.analog.com/media/en/technical-documentation/data-sheets/lt8302-8302-3.pdf) · [A11 calculation](evidence/audit/snubber-checks.json) · [Feedback checks](evidence/audit/feedback-checks.json) · [Prior reasoning and part sources](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/SNUBBER-REVIEW.md)

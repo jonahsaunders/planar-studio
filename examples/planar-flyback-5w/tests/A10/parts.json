@@ -1,0 +1,236 @@
+{
+  "J1": {
+    "mpn": "KF301-5.0-2P",
+    "mfr": "Cixi Kefa",
+    "lcsc": "C474881",
+    "footprint": "Flyback:Terminal_KF301_2P_5.00",
+    "source": "https://www.cxkefa.com/kf301-50",
+    "purpose": "5.00 mm pitch; manual/wave soldering before core installation"
+  },
+  "J2": {
+    "mpn": "KF301-5.0-2P",
+    "mfr": "Cixi Kefa",
+    "lcsc": "C474881",
+    "footprint": "Flyback:Terminal_KF301_2P_5.00",
+    "source": "https://www.cxkefa.com/kf301-50",
+    "purpose": "5.00 mm pitch; manual/wave soldering before core installation"
+  },
+  "F1": {
+    "value": "1 A / 63 V DC fast",
+    "mpn": "SF-1206F100-2",
+    "mfr": "Bourns",
+    "lcsc": "C3164649",
+    "source": "https://www.bourns.com/docs/product-datasheets/sf-1206f.pdf",
+    "purpose": "Input fuse; JLCPCB stocked snapshot 2026-09-29; qualify inrush, 50 A interrupt limit and assembly thermal profile",
+    "footprint": "Flyback:Fuse_Bourns_SF1206F"
+  },
+  "D1": {
+    "mpn": "DFLS1100-7",
+    "mfr": "Diodes Incorporated",
+    "lcsc": "C107674",
+    "source": "https://www.diodes.com/datasheet/download/DFLS1100.pdf",
+    "value": "DFLS1100-7",
+    "footprint": "Diode_SMD:D_PowerDI-123",
+    "purpose": "Traceable 1 A / 100 V reverse-input protection; shared exact MPN with D3. Apply 20% capacitive-load derating and verify temperature/inrush."
+  },
+  "C1": {
+    "value": "10u 50V X7R",
+    "mpn": "CL32B106KBJNNNE",
+    "mfr": "Samsung Electro-Mechanics",
+    "lcsc": "C138687",
+    "footprint": "Capacitor_SMD:C_1210_3225Metric",
+    "source": "https://product.samsungsem.com/mlcc/CL32B106KBJNNN.do",
+    "purpose": "Input reservoir; sizing assumes 4 uF total effective capacitance at 36 V from typical bias curve with margin; verify on prototype"
+  },
+  "C2": {
+    "value": "10u 50V X7R",
+    "mpn": "CL32B106KBJNNNE",
+    "mfr": "Samsung Electro-Mechanics",
+    "lcsc": "C138687",
+    "footprint": "Capacitor_SMD:C_1210_3225Metric",
+    "source": "https://product.samsungsem.com/mlcc/CL32B106KBJNNN.do",
+    "purpose": "Input reservoir; sizing assumes 4 uF total effective capacitance at 36 V from typical bias curve with margin; verify on prototype"
+  },
+  "C3": {
+    "value": "180u 16V",
+    "mpn": "16SVPF180M",
+    "mfr": "Panasonic",
+    "lcsc": "C136277",
+    "source": "https://industrial.panasonic.com/ww/products/pt/os-con/models/16SVPF180M",
+    "purpose": "22 mOhm ESR, 3.3 A ripple at 100 kHz; C6 case 6.3 x 5.9 mm",
+    "footprint": "Flyback:CP_Panasonic_C6"
+  },
+  "C4": {
+    "mpn": "CL32B226KOJNNNE",
+    "mfr": "Samsung Electro-Mechanics",
+    "lcsc": "C55530",
+    "source": "https://product.samsungsem.com/mlcc/CL32B226KOJNNN.do",
+    "value": "22u 16V X7R",
+    "purpose": "Current-production 1210 output bypass. Not credited in conservative bulk-ripple sizing; verify effective C and ripple temperature."
+  },
+  "C5": {
+    "value": "4.7u / 16 V X5R",
+    "mpn": "GRM188R61C475KE11D",
+    "mfr": "Murata",
+    "lcsc": "C77045",
+    "source": "https://www.murata.com/products/productdetail?partno=GRM188R61C475KE11%23",
+    "purpose": "0603 bypass at about 3.1 V. Manufacturer typical DC-bias plot retains over 60% at 4 V; even 10% tolerance and 15% temperature allowance leave over 2 uF. Require >=1 uF effective on hardware; aging and actual bias/temperature behavior are not guaranteed by typical curves."
+  },
+  "C6": {
+    "mpn": "CC0805JRNPO0BN471",
+    "mfr": "Yageo",
+    "lcsc": "C513677",
+    "source": "https://www.yageogroup.com/download/specsheet/CC0805JRNPO0BN471",
+    "value": "470p / 100 V C0G",
+    "purpose": "Stocked 0805, 470 pF +/-5%, C0G, 100 V; above the 60 V absolute-to-ground prototype SW envelope. Retains the original damping capacitance; tune ringing on hardware.",
+    "capacitance_F": 4.7e-10,
+    "tolerance_fraction": 0.05,
+    "voltage_rating_V": 100
+  },
+  "R1": {
+    "mpn": "0603WAF6493T5E",
+    "mfr": "UNI-ROYAL",
+    "source": "https://jlcpcb.com/partdetail/26564-0603WAF6493T5E/C25821",
+    "value": "649k 1%",
+    "lcsc": "C25821",
+    "purpose": "A7 same-value replacement for C245991 after the order reported 14 available versus 20 required. Retains 649k 1%, 100 ppm/C, 0.1 W, 75 V and the centered 0603 footprint; UVLO divider and startup calculations are unchanged. Verify cold start and fresh factory placement preview."
+  },
+  "R2": {
+    "mpn": "RC0603FR-0761K9L",
+    "mfr": "Yageo",
+    "source": "https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0761K9L",
+    "lcsc": "C137696"
+  },
+  "R3": {
+    "mpn": "RT0603BRD07113KL",
+    "mfr": "Yageo",
+    "source": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+    "purpose": "Coordinated stocked 113k/10.7k/127k selection; 0.1%, 25 ppm/C. Nominal 4.980 V; >=20% preliminary resistive margin at 17.5 V differential peak. Temperature-compensation ratio changes by -0.95%; output and temperature trim remain required.",
+    "lcsc": "C705718",
+    "value": "113k 0.1%",
+    "resistance_ohm": 113000,
+    "tolerance_fraction": 0.001,
+    "tcr_ppm_per_C": 25,
+    "power_rating_W_at_70C": 0.1,
+    "limiting_voltage_V": 75
+  },
+  "R4": {
+    "mpn": "RT0603BRD0710K7L",
+    "mfr": "Yageo",
+    "lcsc": "C861078",
+    "source": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+    "value": "10.7k 0.1%",
+    "resistance_ohm": 10700,
+    "tolerance_fraction": 0.001,
+    "tcr_ppm_per_C": 25,
+    "purpose": "Coordinated stocked 113k/10.7k/127k selection; 0.1%, 25 ppm/C. Nominal 4.980 V; >=20% preliminary resistive margin at 17.5 V differential peak. Temperature-compensation ratio changes by -0.95%; output and temperature trim remain required.",
+    "power_rating_W_at_70C": 0.1,
+    "limiting_voltage_V": 75
+  },
+  "R5": {
+    "mpn": "RT0603BRD07127KL",
+    "mfr": "Yageo",
+    "source": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+    "lcsc": "C705722",
+    "value": "127k 0.1%",
+    "resistance_ohm": 127000,
+    "tolerance_fraction": 0.001,
+    "tcr_ppm_per_C": 25,
+    "purpose": "Coordinated stocked 113k/10.7k/127k selection; 0.1%, 25 ppm/C. Nominal 4.980 V; >=20% preliminary resistive margin at 17.5 V differential peak. Temperature-compensation ratio changes by -0.95%; output and temperature trim remain required.",
+    "power_rating_W_at_70C": 0.1,
+    "limiting_voltage_V": 75
+  },
+  "R6": {
+    "value": "39R 2 W",
+    "mpn": "CRH2512F39R0E04Z",
+    "mfr": "Ever Ohms Tech",
+    "source": "https://jlcpcb.com/partdetail/Ever_OhmsTech-CRH2512F39R0E04Z/C175263",
+    "purpose": "39 ohm high-power thick-film snubber resistor, 2 W at 70 C with linear derating to zero at 155 C. Repetitive nanosecond pulse capability is not specified in the CRH datasheet; verify waveforms, mean loss and temperature on the first article.",
+    "lcsc": "C175263",
+    "resistance_ohm": 39,
+    "tolerance_fraction": 0.01,
+    "tcr_ppm_per_C": 100,
+    "power_rating_W_at_70C": 2.0,
+    "footprint": "Flyback:R_EverOhms_CRH2512"
+  },
+  "R7": {
+    "value": "180R 0.25 W",
+    "mpn": "RC1206FR-07180RL",
+    "mfr": "Yageo",
+    "lcsc": "C137380",
+    "source": "https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-07180RL",
+    "purpose": "27.78 mA nominal preload; >=20% minimum-load margin including 1% tolerance, 100 ppm/C over 100 C and a 1% aging reserve. Verify no-load regulation and local temperature.",
+    "resistance_ohm": 180,
+    "tolerance_fraction": 0.01,
+    "tcr_ppm_per_C": 100,
+    "power_rating_W_at_70C": 0.25,
+    "zero_power_ambient_C": 155
+  },
+  "D2": {
+    "mpn": "PDS835L-13",
+    "mfr": "Diodes Incorporated",
+    "lcsc": "C444972",
+    "source": "https://www.diodes.com/datasheet/download/PDS835L.pdf"
+  },
+  "D3": {
+    "mpn": "DFLS1100-7",
+    "mfr": "Diodes Incorporated",
+    "lcsc": "C107674",
+    "source": "https://www.diodes.com/datasheet/download/DFLS1100.pdf"
+  },
+  "D4": {
+    "value": "SMAJ12A-13-F",
+    "mpn": "SMAJ12A-13-F",
+    "mfr": "Diodes Incorporated",
+    "lcsc": "C134947",
+    "source": "https://www.diodes.com/datasheet/download/SMAJ5.0A.pdf",
+    "purpose": "Retain SMAJ12A for initial prototype tuning. Its 19.9 V clamp rating at 20.1 A does not establish converter pulse voltage. Require measured SW-VIN peak <=17.5 V including overshoot/uncertainty, verify RFB pin voltage/current and temperature; SMAJ11A is only a bench candidate."
+  },
+  "U1": {
+    "value": "LT8302IS8E#PBF",
+    "mpn": "LT8302IS8E#PBF",
+    "mfr": "Analog Devices",
+    "lcsc": "C673679",
+    "source": "https://www.analog.com/en/products/lt8302.html",
+    "purpose": "Industrial grade, same S8E package and pinout as LT8302E; guaranteed -40 to 125 C junction specification. Exact stocked normal LT8302, not LT8302-3."
+  },
+  "T1": {
+    "mpn": "PS-MAG-002 A2",
+    "mfr": "PCB winding + TDK factory-gapped core pair",
+    "source": "https://www.tdk-electronics.tdk.com/inf/80/db/fer/elp_22_6_16.pdf",
+    "purpose": "2 x B66285G0050X187 factory-gapped halves + 2 x B66286A2000X000 clips; total gap 0.10 mm; measured assembled Lm acceptance 11.0-14.6 uH. No machining or bonding.",
+    "value": "PLANAR 4:2 / Lm 13.12uH",
+    "footprint": "Flyback:Planar_EELP22_4T_2T"
+  },
+  "C7": {
+    "value": "47u / 63 V",
+    "mpn": "EEHZC1J470P",
+    "mfr": "Panasonic",
+    "lcsc": "C454353",
+    "footprint": "Capacitor_SMD:CP_Elec_8x10.5",
+    "source": "https://industrial.panasonic.com/ww/products/pt/hybrid-aluminum/models/EEHZC1J470P",
+    "purpose": "Input damping reservoir through R8; 1.1 A ripple at 100 kHz, 40 mOhm maximum ESR, 8 x 10.2 mm. Not a surge clamp."
+  },
+  "C8": {
+    "value": "180u 16V",
+    "mpn": "16SVPF180M",
+    "mfr": "Panasonic",
+    "lcsc": "C136277",
+    "source": "https://industrial.panasonic.com/ww/products/pt/os-con/models/16SVPF180M",
+    "purpose": "Second output reservoir beside C3: combined 360 uF nominal / 288 uF at -20%, 11 mOhm parallel ESR bound at 100 kHz. Startup and ripple sharing require bench validation.",
+    "footprint": "Flyback:CP_Panasonic_C6"
+  },
+  "R8": {
+    "value": "2.2R 2 W",
+    "mpn": "CRM2512-JW-2R2ELF",
+    "mfr": "Bourns",
+    "lcsc": "C840598",
+    "footprint": "Flyback:R_Bourns_CRM2512",
+    "source": "https://www.bourns.com/docs/product-datasheets/crm.pdf",
+    "purpose": "Pulse-rated CRM2512 with manufacturer-recommended lands. 2 W at 70 C requires 300 mm2 combined pad/trace area; do not assume full rating on this board. Shunt damping branch only. Controlled input ramp first; board temperature and hard-step pulse qualification remain open.",
+    "resistance_ohm": 2.2,
+    "tolerance_fraction": 0.05,
+    "tcr_ppm_per_C": 200,
+    "power_rating_W_at_70C": 2
+  }
+}

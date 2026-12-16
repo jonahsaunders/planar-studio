@@ -1,3 +1,5 @@
+> Historical reference from the A10 source tree. All evidence links in this note refer to that tree. See [A11 review](README.md) for the current build.
+
 # Planar Studio PCB issues and checks
 
 Use this reference when integrating generated windings into a routed PCB. The incidents below were found in the 5 W flyback example. A10 retains the A8/A9 winding-short repairs, adds turn-spacing and annular-ring margin, and fixes tangent via lands. These incidents demonstrate limits of earlier validation and ordinary net-tie DRC; they do not establish that every Planar Studio design has these defects or that the application verifies every possible geometry.
@@ -14,9 +16,9 @@ The generator's nominal dimensions, a clean DRC report and a continuity beep are
 | Annular-ring margin is checked against an overly permissive global rule | A9 T1 lands were 0.60/0.30 mm, giving 0.15 mm rings, while the global rule permitted 0.10 mm. No open was observed. | Passing a configured minimum does not establish preferred process margin; T1 holes serve as filled/capped interconnects and need explicit requirements. | A10 T1 lands are 0.70/0.30 mm, giving 0.20 mm rings. An independent T1 check rejects the old size. The ordinary via minimum is 0.15 mm. Recheck all layers before enlarging lands near windings. |
 | Clean DRC omits meaningful mask/connection limits | A9 had zero minimum connection width and zero mask-to-unrelated-copper clearance. | An enabled category with a zero limit provides little protection. | A10 requires 0.20 mm connection width, 0.09 mm mask clearance and 0.30 mm hole-to-copper clearance. Guard checks fail if these limits are reduced; all copper/mask Gerbers are compared with the saved board. |
 
-![Actual A9 and A10 copper at the tightest turn pair](evidence/audit/turn-spacing-before-after.png)
+![Actual A9 and A10 copper at the tightest turn pair](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/evidence/audit/turn-spacing-before-after.png)
 
-![Tangent A9 via lands and overlapping A10 lands](evidence/audit/via-land-before-after.svg)
+![Tangent A9 via lands and overlapping A10 lands](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/evidence/audit/via-land-before-after.svg)
 
 The A7 landing defect was a short; the A7/A8 turn gaps were positive but below the project's 0.20 mm rule. A9 passed that rule but did not achieve an actual gap above 0.25 mm. The tangent via contacts joined the same net and were not the sole DC path: removing all eight contacts did not change pad connectivity. Thin annular rings were a margin concern, not an observed open. Keep these distinct when reporting severity.
 
@@ -52,16 +54,16 @@ The 0.6 mm width, four primary turns, two secondary turns, series/parallel conne
 
 The estimated magnetizing inductance remains 13.12 µH. DC resistance becomes 0.32986/0.08138 Ω primary/secondary, about 1.75%/1.46% above A9. Leakage/capacitance estimates are regenerated. Physical magnetic, fault, thermal and EMI performance still require prototype measurements.
 
-- [Repair history](WINDING-CLEARANCE-REVISION.md)
-- [A10 clearance and via-land repair](CLEARANCE-A10-REVISION.md)
-- [Current validation and scope](VALIDATION.md)
-- [Spacing and Gerber checks](evidence/audit/winding-integrity-checks.json)
-- [External copper clearance](evidence/audit/winding-clearance-checks.json)
-- [Physical connectivity and virtual cuts](evidence/audit/copper-topology-checks.json)
-- [A9-to-A10 change containment](evidence/audit/a10-revision-checks.json)
-- [Rule and land checks](evidence/audit/clearance-rule-checks.json)
-- [Whole-board clearances](evidence/audit/board-clearance-checks.json)
-- [All copper and mask exports](evidence/audit/full-gerber-geometry-checks.json)
-- [Placement review](manufacturing/PLACEMENT-REVIEW.md)
+- [Repair history](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/WINDING-CLEARANCE-REVISION.md)
+- [A10 clearance and via-land repair](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/CLEARANCE-A10-REVISION.md)
+- [Current validation and scope](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/VALIDATION.md)
+- [Spacing and Gerber checks](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/evidence/audit/winding-integrity-checks.json)
+- [External copper clearance](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/evidence/audit/winding-clearance-checks.json)
+- [Physical connectivity and virtual cuts](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/evidence/audit/copper-topology-checks.json)
+- [A9-to-A10 change containment](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/evidence/audit/a10-revision-checks.json)
+- [Rule and land checks](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/evidence/audit/clearance-rule-checks.json)
+- [Whole-board clearances](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/evidence/audit/board-clearance-checks.json)
+- [All copper and mask exports](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/evidence/audit/full-gerber-geometry-checks.json)
+- [Placement review](https://github.com/jonahsaunders/planar-studio/blob/552deade704d1364dca35fcd46548e169af528c3/examples/planar-flyback-5w/manufacturing/PLACEMENT-REVIEW.md)
 
 The rebuild runs fourteen regression cases covering correct copper, old 0.191/0.240 mm gaps, added/missing winding copper, wide terminal lands, insufficient clearance, a via on the winding, tangent via lands, disabled connection-width limits and thin T1 rings. Preserve these failing examples. Record future issues with the affected revision, measured geometry, reason the existing check missed it, repair and a regression case that fails the original defect.

@@ -31,6 +31,8 @@ vertical=[('1','1',0,5.08,270,'passive'),('2','2',0,-5.08,90,'passive')]
 define('R','R',line([(0,2.54),(0,1.524),(1.016,1.143),(0,.762),(-1.016,.381),(0,0),(1.016,-.381),(0,-.762),(-1.016,-1.143),(0,-1.524),(0,-2.54)]),vertical)
 define('C','C',line([(-1.524,.508),(1.524,.508)])+line([(-1.524,-.508),(1.524,-.508)])+line([(0,2.54),(0,.508)])+line([(0,-2.54),(0,-.508)]),vertical)
 define('D','D',line([(-1.27,2.0),(-1.27,-2.0)])+line([(-1.27,0),(1.27,2),(1.27,-2),(-1.27,0)])+line([(-2.54,0),(-1.27,0)])+line([(1.27,0),(2.54,0)]),[('1','K',-5.08,0,0,'passive'),('2','A',5.08,0,180,'passive')])
+# Top terminal is the anode, pad 2. Emission arrows point away.
+define('LED','D',line([(-1.6,-1.27),(1.6,-1.27)])+line([(-1.6,1.27),(1.6,1.27),(0,-1.27),(-1.6,1.27)])+line([(0,2.54),(0,1.27)])+line([(0,-1.27),(0,-2.54)])+''.join(line([(-1.9,y),(-3.5,y-1.6),(-2.7,y-1.45)])+line([(-3.5,y-1.6),(-3.35,y-.8)]) for y in (1.3,-.1)),[('1','K',0,-5.08,90,'passive'),('2','A',0,5.08,270,'passive')])
 define('FUSE','F',rect((-.8,2.54),(.8,-2.54))+line([(0,2.54),(0,-2.54)]),vertical)
 define('CP','C',line([(-2.54,.8),(2.54,.8)])+rect((-2.54,-.6),(2.54,-1.0))+line([(0,2.54),(0,.8)])+line([(0,-2.54),(0,-1)])+line([(-3.3,1.4),(-3.3,2.6)])+line([(-3.9,2),(-2.7,2)]),vertical)
 define('TVS','D',line([(-2,2),(-1.27,2),(-1.27,-2),(-.5,-2)])+line([(-1.27,0),(1.27,2),(1.27,-2),(-1.27,0)])+line([(-2.54,0),(-1.27,0)])+line([(1.27,0),(2.54,0)]),pinmap['D'])
@@ -52,7 +54,7 @@ def add(ref,value,kind,x,y,nets,fp='',rot=0,mpn='',code='',purpose=''):
   source_fp=fp
   if fp and kind!='Mount':fp='Flyback:'+fp.split(':')[1]
   u=uid(ref); onboard=not ref.startswith('#'); bom=onboard and kind!='Mount'
-  if kind in ['R','C','CP','FUSE'] and rot in [0,180] or kind in ['D','TVS'] and rot in [90,270]:
+  if kind in ['R','C','CP','FUSE','LED'] and rot in [0,180] or kind in ['D','TVS'] and rot in [90,270]:
     justification='right' if rot in [90,180] else 'left'
     props=prop('Reference',ref,x+4.5,y-1.27,just=justification,angle=rot%180)+prop('Value',value,x+4.5,y+1.27,just=justification,angle=rot%180)
   elif kind=='LT8302':props=prop('Reference',ref,x,y-19.05)+prop('Value',value,x,y-16.51)
@@ -62,6 +64,8 @@ def add(ref,value,kind,x,y,nets,fp='',rot=0,mpn='',code='',purpose=''):
   else:props=prop('Reference',ref,x,y-6.35,angle=rot%180)+prop('Value',value,x,y+6.35,angle=rot%180)
   if ref in ['F1','D1','D2']:props=prop('Reference',ref,x,y-9.525,angle=rot%180)+prop('Value',value,x,y-6.35,angle=rot%180)
   if ref=='C5':props=prop('Reference',ref,x-3.81,y-1.27,just='right')+prop('Value',value,x-3.81,y+1.27,just='right')
+  if ref in ['C1','C2','C4','R9','R10','D5','D6']:props=prop('Reference',ref,x+2.54,y-1.27,just='left')+prop('Value',value,x+2.54,y+1.27,just='left')
+  if ref in ['C3','C8','C7','R8']:props=prop('Reference',ref,x+3.81,y-1.27,just='left')+prop('Value',value,x+3.81,y+1.27,just='left')
   if ref=='R7':props=prop('Reference',ref,x-3.81,y-1.27,just='right')+prop('Value',value,x-3.81,y+1.27,just='right')
   if ref in ['J1','J2']:props=prop('Reference',ref,x,y-6.35)+prop('Value',value,x,y,True)
   props+=prop('Footprint',fp,x,y,True)+prop('Datasheet',part.get('source',''),x,y,True)+prop('MPN',mpn,x,y,True)+prop('Manufacturer',part.get('mfr',''),x,y,True)+prop('LCSC',code,x,y,True)
@@ -77,34 +81,39 @@ def add(ref,value,kind,x,y,nets,fp='',rot=0,mpn='',code='',purpose=''):
     # Every external pin is explicitly wired below. Labels join functional blocks.
   if onboard:parts.append(dict(ref=ref,value=value,kind=kind,nets=nets,footprint=fp,source_footprint=source_fp,mpn=mpn,lcsc=code,mfr=part.get('mfr',''),source=part.get('source',''),purpose=purpose,uuid=u,exclude_from_bom=not bom))
 R='Resistor_SMD:R_0603_1608Metric'; C='Capacitor_SMD:C_1210_3225Metric'; D='Diode_SMD:D_SMA'
-add('J1','18-36 V DC','JIN',20.32,43.18,{'1':'VIN_RAW','2':'PGND'},'Flyback:Terminal_2P_5.08',mpn='KF301-5.08-2P',purpose='Input connector; exact vendor footprint pending')
+add('J1','18-36 V DC','JIN',20.32,43.18,{'1':'VIN_RAW','2':'PGND'},'Flyback:Terminal_KF301_2P_5.00',mpn='KF301-5.0-2P',purpose='Input connector; exact vendor footprint pending')
 add('F1','1 A / >=63 V','FUSE',43.18,41.91,{'1':'VIN_RAW','2':'VIN_FUSED'},'Fuse:Fuse_1206_3216Metric',rot=90,purpose='Input fault protection; sourcing pending')
 add('D1','DFLS1100-7','D',66.04,41.91,{'1':'VIN','2':'VIN_FUSED'},D,rot=180,mpn='DFLS1100-7',purpose='Input reverse-polarity protection')
-add('C1','10u / 100 V','C',40.64,64.77,{'1':'VIN','2':'PGND'},'Capacitor_SMD:C_1812_4532Metric',mpn='C4532X7R2A206M230KB',purpose='Input reservoir; DC-bias curve must be checked')
-add('C2','10u / 100 V','C',60.96,64.77,{'1':'VIN','2':'PGND'},'Capacitor_SMD:C_1812_4532Metric',mpn='C4532X7R2A206M230KB')
-add('T1','PLANAR 4:2 / Lm 12uH','T',177.8,46.99,{'1':'VIN','2':'SW','3':'GND_ISO','4':'SEC_A','5':'PRI_MID'},'Flyback:Planar_EELP32_4T_2T',mpn='PS-MAG-001 prepared assembly',purpose='Four winding layers on a six-layer PCB; pad 5 is the internal primary series via; prepared N87 core pair')
+add('C1','10u 50V X7R','C',34.29,64.77,{'1':'VIN','2':'PGND'},'Capacitor_SMD:C_1210_3225Metric',mpn='CL32B106KBJNNNE',purpose='Input reservoir; DC-bias curve must be checked')
+add('C2','10u 50V X7R','C',52.07,64.77,{'1':'VIN','2':'PGND'},'Capacitor_SMD:C_1210_3225Metric',mpn='CL32B106KBJNNNE')
+add('T1','PLANAR 4:2 / Lm 13.12uH','T',177.8,46.99,{'1':'VIN','2':'SW','3':'GND_ISO','4':'SEC_A','5':'PRI_MID'},'Flyback:Planar_EELP22_4T_2T',mpn='PS-MAG-002 A2',purpose='Four winding layers on a six-layer PCB; pad 5 is the internal primary series via; prepared N87 core pair')
 add('D2','PDS835L-13','D',200.66,41.91,{'1':'+5V_ISO','2':'SEC_A'},'Diode_SMD:D_PowerDI-5',rot=180,mpn='PDS835L-13',code='C444972')
-add('C3','180u / 16 V polymer','CP',208.28,46.99,{'1':'+5V_ISO','2':'GND_ISO'},'Flyback:CP_Panasonic_C6',mpn='16SVPF180M')
-add('C4','22u / 16 V','C',248.92,46.99,{'1':'+5V_ISO','2':'GND_ISO'},C,mpn='GRM32ER71C226KE18L')
-add('J2','5 V / 1 A isolated','J',279.4,43.18,{'1':'+5V_ISO','2':'GND_ISO'},'Flyback:Terminal_2P_5.08',mpn='KF301-5.08-2P')
+add('C3','180u / 16 V polymer','CP',204.47,46.99,{'1':'+5V_ISO','2':'GND_ISO'},'Flyback:CP_Panasonic_C6',mpn='16SVPF180M')
+add('C4','22u / 16 V','C',238.76,46.99,{'1':'+5V_ISO','2':'GND_ISO'},C,mpn='GRM32ER71C226KE18L')
+add('J2','5 V / 1 A isolated','J',279.4,43.18,{'1':'+5V_ISO','2':'GND_ISO'},'Flyback:Terminal_KF301_2P_5.00',mpn='KF301-5.0-2P')
 add('U1','LT8302IS8E#PBF','LT8302',88.9,116.84,{'1':'UVLO','2':'INTVCC','3':'VIN','4':'PGND','5':'SW','6':'RFB','7':'RREF','8':'TC','9':'PGND'},'Flyback:SOIC8_EP_LT_S8E',mpn='LT8302IS8E#PBF',code='C673679')
-add('C5','1u / 10 V','C',68.58,134.62,{'1':'INTVCC','2':'PGND'},'Capacitor_SMD:C_0603_1608Metric')
-add('R1','649k 1%','R',40.64,106.68,{'1':'VIN','2':'UVLO'},R)
+add('C5','4.7u / 16 V X5R','C',68.58,134.62,{'1':'INTVCC','2':'PGND'},'Capacitor_SMD:C_0603_1608Metric')
+add('R1','620k 1%','R',40.64,106.68,{'1':'VIN','2':'UVLO'},R)
 add('R2','61.9k 1%','R',40.64,129.54,{'1':'UVLO','2':'PGND'},R)
 add('R3','113k 0.1%','R',119.38,106.68,{'1':'SW','2':'RFB'},R)
 add('R4','10.7k 0.1%','R',144.78,137.16,{'1':'RREF','2':'PGND'},R)
 add('R5','127k 0.1%','R',119.38,132.08,{'1':'TC','2':'RREF'},R,rot=180,purpose='Initial temperature compensation; bench trim required')
-add('R6','39R 2 W','R',106.68,57.15,{'1':'VIN','2':'SNUB'},'Resistor_SMD:R_1206_3216Metric')
+add('R6','39R 2 W','R',106.68,57.15,{'1':'VIN','2':'SNUB'},'Flyback:R_EverOhms_CRH2512')
 add('C6','470p / 100 V C0G','C',106.68,77.47,{'1':'SNUB','2':'SW'},'Capacitor_SMD:C_0805_2012Metric')
 add('D3','DFLS1100-7','D',139.7,77.47,{'1':'CLAMP','2':'SW'},'Diode_SMD:D_PowerDI-123',rot=270,mpn='DFLS1100-7')
-add('D4','SMAJ15A','TVS',139.7,57.15,{'1':'CLAMP','2':'VIN'},D,rot=90,mpn='SMAJ15A',purpose='Avalanche clamp; waveform validation required')
-add('R7','499R 0.25 W','R',266.7,54.61,{'1':'+5V_ISO','2':'GND_ISO'},'Resistor_SMD:R_1206_3216Metric',purpose='10 mA minimum load at 5 V')
+add('D4','SMAJ12A-13-F','TVS',139.7,57.15,{'1':'CLAMP','2':'VIN'},D,rot=90,mpn='SMAJ12A-13-F',purpose='Avalanche clamp; waveform validation required')
+add('R7','180R 0.25 W','R',256.54,54.61,{'1':'+5V_ISO','2':'GND_ISO'},'Resistor_SMD:R_1206_3216Metric',purpose='Independent output preload')
 add('R8','2.2R 2 W','R',81.28,54.61,{'1':'VIN','2':'VIN_DAMP'},'Flyback:R_Bourns_CRM2512')
 add('C7','47u / 63 V','CP',81.28,69.85,{'1':'VIN_DAMP','2':'PGND'},'Capacitor_SMD:CP_Elec_8x10.5')
-add('C8','180u / 16 V polymer','CP',228.6,46.99,{'1':'+5V_ISO','2':'GND_ISO'},'Flyback:CP_Panasonic_C6')
+add('C8','180u / 16 V polymer','CP',222.25,46.99,{'1':'+5V_ISO','2':'GND_ISO'},'Flyback:CP_Panasonic_C6')
+
+add('R9','33k 1%','R',68.58,53.34,{'1':'VIN','2':'LED_IN'},R)
+add('D5','Yellow','LED',68.58,69.85,{'1':'PGND','2':'LED_IN'})
+add('R10','2k2 1%','R',262.89,48.26,{'1':'+5V_ISO','2':'LED_OUT'},R)
+add('D6','Green','LED',262.89,59.69,{'1':'GND_ISO','2':'LED_OUT'})
 
 add('#FLG01','PWR_FLAG','FLAG',83.82,39.37,{'1':'VIN'})
-add('#FLG02','PWR_FLAG','FLAG',55.88,73.66,{'1':'PGND'})
+add('#FLG02','PWR_FLAG','FLAG',48.26,73.66,{'1':'PGND'})
 for i,hole in enumerate(mechanical['holes']):
   add(hole['ref'],'M3 / 3.2 mm NPTH','Mount',124.46+12.7*i,182.88,{},mechanical['mounting_footprint'],purpose='Mechanical mounting hole; not an assembly component')
 
@@ -128,7 +137,7 @@ def drawing(points,colour='100 120 140 1',width=.254):
 def ground(net,x,y):
   # Local power symbols retain the board's /PGND and /GND_ISO net identities.
   add(f'#PWR{next(power_references):03d}',net,'Ground',x,y,{'1':net})
-  netlabel(net,x-(8.89 if net=='GND_ISO' else 3.81),y,'right')
+  netlabel(net,x-(1.27 if net=='GND_ISO' else 3.81),y,'right')
 def supply(net,x,y):
   add(f'#PWR{next(power_references):03d}',net,'Supply',x,y,{'1':net})
   netlabel(net,x+3.81,y)
@@ -143,15 +152,18 @@ wire([at('F1',2),at('D1',2)])
 netlabel('VIN_RAW',30.48,41.91);netlabel('VIN_FUSED',50.8,41.91)
 wire([at('D1',1),(78.74,41.91),(81.28,41.91),(83.82,41.91),(97.79,41.91),(106.68,41.91),(139.7,41.91),at('T1',1)])
 netlabel('VIN',86.36,41.91)
-wire([(78.74,41.91),(78.74,46.99),(60.96,46.99),(40.64,46.99),at('C1',1)])
-wire([(60.96,46.99),at('C2',1)]);junction(60.96,46.99)
+wire([(78.74,41.91),(78.74,46.99),(68.58,46.99),(52.07,46.99),(34.29,46.99),at('C1',1)])
+wire([(52.07,46.99),at('C2',1)]);junction(52.07,46.99)
 for x in [78.74,81.28,83.82,97.79,106.68,139.7]:junction(x,41.91)
 wire([(81.28,41.91),at('R8',1)])
 wire([at('R8',2),at('C7',1)]);netlabel('VIN_DAMP',81.28,62.23)
-wire([at('J1',2),(30.48,44.45),(30.48,76.2),(40.64,76.2),(55.88,76.2),(60.96,76.2),(81.28,76.2),at('C7',2)])
-for ref,x in [('C1',40.64),('C2',60.96)]:
+wire([at('J1',2),(30.48,44.45),(30.48,76.2),(34.29,76.2),(48.26,76.2),(52.07,76.2),(68.58,76.2),(81.28,76.2),at('C7',2)])
+for ref,x in [('C1',34.29),('C2',52.07)]:
   wire([at(ref,2),(x,76.2)]);junction(x,76.2)
-junction(55.88,76.2)
+junction(48.26,76.2)
+wire([(68.58,46.99),at('R9',1)]);junction(68.58,46.99)
+wire([at('R9',2),at('D5',2)]);netlabel('LED_IN',68.58,60.96)
+wire([at('D5',1),(68.58,76.2)]);junction(68.58,76.2)
 wire([(30.48,76.2),(30.48,152.4),(40.64,152.4)]);junction(30.48,76.2)
 wire([(97.79,41.91),(97.79,91.44),(40.64,91.44),(40.64,96.52)],'VIN')
 
@@ -169,12 +181,15 @@ netlabel('SW',149.86,99.06)
 
 # Rectification, reservoir and preload share a separate isolated return rail.
 wire([at('T1',4),at('D2',2)]);netlabel('SEC_A',189.23,41.91)
-wire([at('D2',1),(208.28,41.91),(228.6,41.91),(248.92,41.91),(266.7,41.91),at('J2',1)])
-wire([(266.7,41.91),at('R7',1)])
-wire([at('T1',3),(195.58,52.07),(195.58,66.04),(208.28,66.04),(228.6,66.04),(248.92,66.04),(254,66.04),(266.7,66.04),(274.32,66.04),at('J2',2)])
-for ref,x in [('C3',208.28),('C8',228.6),('C4',248.92),('R7',266.7)]:
+wire([at('D2',1),(204.47,41.91),(222.25,41.91),(238.76,41.91),(256.54,41.91),(262.89,41.91),at('J2',1)])
+wire([(256.54,41.91),at('R7',1)])
+wire([(262.89,41.91),at('R10',1)]);junction(262.89,41.91)
+wire([at('R10',2),at('D6',2)]);netlabel('LED_OUT',262.89,53.34)
+wire([at('D6',1),(262.89,66.04)]);junction(262.89,66.04)
+wire([at('T1',3),(195.58,52.07),(195.58,66.04),(204.47,66.04),(222.25,66.04),(238.76,66.04),(252.73,66.04),(256.54,66.04),(262.89,66.04),(274.32,66.04),at('J2',2)])
+for ref,x in [('C3',204.47),('C8',222.25),('C4',238.76),('R7',256.54)]:
   wire([at(ref,2),(x,66.04)]);junction(x,41.91);junction(x,66.04)
-netlabel('+5V_ISO',256.54,41.91);ground('GND_ISO',254,66.04);junction(254,66.04)
+netlabel('+5V_ISO',227.33,41.91);ground('GND_ISO',252.73,66.04);junction(252.73,66.04)
 
 # The controller and all its local passive networks have explicit wires.
 wire([at('R1',1),(40.64,96.52),(60.96,96.52),(60.96,106.68),at('U1',3)])
@@ -210,10 +225,11 @@ for i,note in enumerate([
   'T1 pin 5 is the internal primary series via.',
   '0.30 mm nominal spacing; >=0.26 mm CAD gap.',
   'T1 lands 0.70/0.30 mm; via pairs 1.00/0.45 mm.',
-  'Run winding checks; see COMMON-ISSUES.md.',
+  'D5 shows protected VIN. D6 shows output voltage.',
+  'Neither LED verifies regulation. Leave R7 fitted.',
 ]):text(note,184.15,110.49+i*3.5,1.0)
-text('PLANAR FLYBACK  /  5 W',12.7,13.97,2.54,True)
-text('18-36 V input  |  isolated 5 V / 1 A  |  A10 engineering prototype',12.7,19.05,1.27)
+text('PLANAR FLYBACK  /  5 W',14.0,15.24,2.25,True)
+text('18-36 V input  |  isolated 5 V / 1 A  |  A11 engineering prototype',14.0,19.8,1.27)
 box(12.7,22.86,284.48,163.83,'18-36 V INPUT / FLYBACK POWER STAGE')
 text('PROTOTYPE REVIEW  /  NOT RELEASED FOR MANUFACTURE',12.7,170.18,1.27,True)
 for i,note in enumerate([
@@ -225,7 +241,7 @@ text('MOUNTING',120.65,171.45,1.27,True)
 text('4 x M3 / 3.2 mm NPTH',120.65,190.5,1.0)
 text(f"{mechanical['pattern_mm'][0]:g} x {mechanical['pattern_mm'][1]:g} mm pattern",120.65,194.945,1.0)
 root=f'''(kicad_sch (version 20250114) (generator "eeschema") (uuid {uid(NAME)}) (paper "A4")
-(title_block (title "18-36 V to isolated 5 V / 1 A planar flyback") (date "2026-10-19") (rev "A10-development") (company "Planar Studio example"))
+(title_block (title "18-36 V to isolated 5 V / 1 A planar flyback") (date "2026-12-16") (rev "A11") (company "Planar Studio example"))
 (lib_symbols {''.join(definitions.values())}) {''.join(elements)} (embedded_fonts no))'''
 (CAD/f'{NAME}.kicad_sch').write_text(root,encoding='utf8')
 lib='(kicad_symbol_lib (version 20250114) (generator "kicad_symbol_editor") '+''.join(v.replace(f'"Flyback:{k}"',q(k),1) for k,v in definitions.items())+')'

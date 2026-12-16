@@ -230,7 +230,7 @@
     },
     {
       "ref": "R1",
-      "value": "649k 1%",
+      "value": "620k 1%",
       "kind": "R",
       "nets": {
         "1": "VIN",
@@ -238,11 +238,11 @@
       },
       "footprint": "Flyback:R_0603_1608Metric",
       "source_footprint": "Resistor_SMD:R_0603_1608Metric",
-      "mpn": "0603WAF6493T5E",
-      "lcsc": "C25821",
+      "mpn": "0603WAF6203T5E",
+      "lcsc": "C23219",
       "mfr": "UNI-ROYAL",
-      "source": "https://jlcpcb.com/partdetail/26564-0603WAF6493T5E/C25821",
-      "purpose": "A7 same-value replacement for C245991 after the order reported 14 available versus 20 required. Retains 649k 1%, 100 ppm/C, 0.1 W, 75 V and the centered 0603 footprint; UVLO divider and startup calculations are unchanged. Verify cold start and fresh factory placement preview.",
+      "source": "https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_Uniroyal-Elec-0603WAF6203T5E_C23219.html",
+      "purpose": "Upper EN/UVLO leg. Adds low-line startup margin. Check falling threshold and brownout recovery.",
       "uuid": "df3c6290-28c6-5a9c-bb8c-b1dbfdf4363f",
       "exclude_from_bom": false
     },
@@ -460,6 +460,78 @@
       "source": "https://industrial.panasonic.com/ww/products/pt/os-con/models/16SVPF180M",
       "purpose": "Second output reservoir beside C3: combined 360 uF nominal / 288 uF at -20%, 11 mOhm parallel ESR bound at 100 kHz. Startup and ripple sharing require bench validation.",
       "uuid": "90d612c2-825a-5183-acfb-7078d55d0af0",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "R9",
+      "value": "33k 1%",
+      "kind": "R",
+      "nets": {
+        "1": "VIN",
+        "2": "LED_IN"
+      },
+      "footprint": "Flyback:R_0603_1608Metric",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "mpn": "0603WAF3302T5E",
+      "lcsc": "C4216",
+      "mfr": "UNI-ROYAL",
+      "source": "https://jlcpcb.com/partdetail/C4216",
+      "purpose": "Limits D5 current from the protected input rail.",
+      "uuid": "1c643706-77d1-5998-b125-4e2186233807",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "D5",
+      "value": "Yellow",
+      "kind": "LED",
+      "nets": {
+        "1": "PGND",
+        "2": "LED_IN"
+      },
+      "footprint": "Flyback:LED_0603_1608Metric",
+      "source_footprint": "LED_SMD:LED_0603_1608Metric",
+      "mpn": "19-217/Y5C-AP1Q2/6T",
+      "lcsc": "C2986063",
+      "mfr": "Everlight",
+      "source": "https://jlcpcb.com/partdetail/EverlightElec-19_217_Y5C_AP1Q26T/C2986063",
+      "purpose": "Protected VIN present after F1 and D1. May light below UVLO.",
+      "uuid": "aa2da678-0f8e-5d11-9215-a5e4bf0a347c",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "R10",
+      "value": "2k2 1%",
+      "kind": "R",
+      "nets": {
+        "1": "+5V_ISO",
+        "2": "LED_OUT"
+      },
+      "footprint": "Flyback:R_0603_1608Metric",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "mpn": "0603WAF2201T5E",
+      "lcsc": "C4190",
+      "mfr": "UNI-ROYAL",
+      "source": "https://jlcpcb.com/partdetail/4597-0603WAF2201T5E/C4190",
+      "purpose": "Limits D6 current separately from the permanent R7 preload.",
+      "uuid": "f1f9a92d-a4dd-59a1-9eeb-3a63e7243f41",
+      "exclude_from_bom": false
+    },
+    {
+      "ref": "D6",
+      "value": "Green",
+      "kind": "LED",
+      "nets": {
+        "1": "GND_ISO",
+        "2": "LED_OUT"
+      },
+      "footprint": "Flyback:LED_0603_1608Metric",
+      "source_footprint": "LED_SMD:LED_0603_1608Metric",
+      "mpn": "BL-HGK36G-AV-TRB",
+      "lcsc": "C5123500",
+      "mfr": "Bright LED Electronics",
+      "source": "https://jlcpcb.com/partdetail/5717324-BL_HGK36G_AVTRB/C5123500",
+      "purpose": "Isolated output present. No power-good threshold.",
+      "uuid": "e90cd39c-7264-5ff5-b872-cc88911abd31",
       "exclude_from_bom": false
     },
     {

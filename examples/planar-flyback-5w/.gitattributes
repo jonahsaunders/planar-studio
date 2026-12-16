@@ -14,3 +14,11 @@ planar-studio/** linguist-generated=true
 
 # Preserve the downloaded manufacturer STEP source byte-for-byte.
 *.stp -text -whitespace
+
+# Preserve the exact KiCad and Windows export bytes referenced by the A11 audits.
+*.pdf binary
+circuit.json -text
+evidence/** -text
+manufacturing/** -text
+kicad/*.kicad_* -text
+kicad/Flyback.kicad_sym -text

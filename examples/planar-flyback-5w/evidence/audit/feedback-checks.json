@@ -10,13 +10,13 @@
   "exact_stocked_resistor_codes_match": true,
   "scope": "File consistency and preliminary calculations only; no hardware qualification.",
   "source_SHA256": {
-    "parts.json": "be0f59a7d40339318f0cf5f275487e24df64afeee5fc8a456b6ff3b1b1afbb90",
-    "requirements.json": "d16a483da78344770fdd22b6968e0e9f05811ec02ab68a5389639704c2ac1329",
-    "circuit.json": "a97189bd721ff2796c9aa27c0b79ed963b475a4c2b74d3c3392dc4de2bfc7dc5",
-    "kicad/PS-FLYBACK-5W.kicad_pcb": "261ad0ae9024329a689f0f05fa39ec00d0af680552095e9dc1e23d39ae968b53",
-    "kicad/PS-FLYBACK-5W.kicad_sch": "b5380894ef14d389a6ca1bf0860b061b79150d6f05f2c4d8b31460e1250eddf0",
-    "evidence/electrical-sizing.json": "ff0144f5bda7c6c9b65453603c0f4ddc957811662cec70254fd6a972134ff5ef",
-    "manufacturing/BOM-MASTER.csv": "55024fb7a91fb7bbcb99d836b84b480c80e9ec05f3a5d5dab2d82a84361dfecd",
+    "parts.json": "40f21c7e76ac1ea1c6a9f7b7417578b22560f93844a71e96d9314e252d77ff62",
+    "requirements.json": "252e8d054a3798be1e0dc4163ae4ac65b6206577823b50ed0632e491f3e4bf82",
+    "circuit.json": "e71969ac6bc59186b4adb312d0eb559746e34bb6021ab0fd54743fcae0bbac0b",
+    "kicad/PS-FLYBACK-5W.kicad_pcb": "02a3fdecaace89f145603b29316d5dd5e1176ce893973e190837938ad680b451",
+    "kicad/PS-FLYBACK-5W.kicad_sch": "053ca810e3ea14715461b926750aee750eacc13b69355b4bc0680505f1f13ece",
+    "evidence/electrical-sizing.json": "f544d896b3d571d150227c70603c5eb8eb5a448eae77929e289291b2ce75c931",
+    "manufacturing/BOM-MASTER.csv": "fd64b39b0e690741943083ed0499a92b0da0c3851397f2bd0be66fa6b0e76037",
     "sources/jlcpcb-stock.json": "e133e202757a57523574835c8835906d7b4f6823d78c96edcc9c7172a92d5813"
   }
 }

@@ -79,7 +79,7 @@ checks = validate(cpl)
 # A legacy export, reversed polarized component, misplaced connector, or stale
 # origin must fail. These mutations exercise the actual exported-file checker.
 mutations = []
-for ref, field, delta in [('U1', 'Rotation', 90), ('D1', 'Rotation', 180), ('D2', 'Rotation', 180),
+for ref, field, delta in [('D5', 'Rotation', 180), ('D6', 'Rotation', 180), ('U1', 'Rotation', 90), ('D1', 'Rotation', 180), ('D2', 'Rotation', 180),
                           ('D3', 'Rotation', 180), ('D4', 'Rotation', 180), ('C3', 'Rotation', 180),
                           ('C7', 'Rotation', 180), ('C8', 'Rotation', 180), ('J1', 'Rotation', 180),
                           ('J2', 'Rotation', 180), ('D1', 'Mid Y', -0.3375), ('D3', 'Mid Y', 0.3375),
@@ -93,8 +93,8 @@ for ref, field, delta in [('U1', 'Rotation', 90), ('D1', 'Rotation', 180), ('D2'
         mutations.append(f'{ref}: wrong {field} rejected')
     else:
         raise AssertionError(f'{ref}: invalid {field} accepted')
-out = {'status': 'PASS: 50 exact catalog pad centers, 4 R1/R6 manufacturer land centers, and 2 R7 same-series reference centers; live factory preview remains unverified',
-       'placements': len(checks), 'catalog_parts': len(library), 'catalog_pads_checked': sum(len(c['pads']) for c in checks if c['geometry_source']=='catalog'), 'manufacturer_land_centers_checked': sum(len(c['pads']) for c in checks if c['geometry_source']=='manufacturer_recommended_lands'),
+out = {'status': 'PASS: 50 exact catalog pad centers, 8 manufacturer land centers, 2 R7 same-series reference centers and 4 provisional LED land centers; live factory preview remains unverified',
+       'provisional_LED_centers':sum(len(c['pads']) for c in checks if c['geometry_source']=='nominal_KiCad_LED_frame'), 'placements': len(checks), 'catalog_parts': len(library), 'catalog_pads_checked': sum(len(c['pads']) for c in checks if c['geometry_source']=='catalog'), 'manufacturer_land_centers_checked': sum(len(c['pads']) for c in checks if c['geometry_source']=='manufacturer_recommended_lands'),
        'same_series_reference_centers_checked': sum(len(c['pads']) for c in checks if c['geometry_source']=='same_series_catalog_reference'),
        'regressions_rejected': mutations, 'checks': checks}
 out['coordinate_origin_board_mm'] = [ox, oy]
