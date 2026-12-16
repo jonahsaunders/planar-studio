@@ -1,0 +1,14 @@
+{
+  "printed_turns": 4,
+  "primary_centerline_mm": 836.51,
+  "estimated_20C_DC_milliohm": 76.3,
+  "T1_ideal_bipolar_peak_T": 0.1117,
+  "T2_assumed_secondary_turns": 196,
+  "required_AL_nH": 200.0,
+  "T2_assumed_secondary_mH": 7.6832,
+  "T2_DC_bias_T_at_3A": 0.2186,
+  "worst_unbiased_open_pulse_T": 0.167108,
+  "additive_bias_screen_T": 0.3857,
+  "required_secondary_window_mm2_at_3A_4A_per_mm2_35pct_fill": 420.0,
+  "status": "HOLD. AL, winding fit, leakage, insulation and DC bias require magnetic design and measurement."
+}

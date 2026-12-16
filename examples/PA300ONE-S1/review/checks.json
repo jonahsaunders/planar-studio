@@ -1,0 +1,58 @@
+{
+  "decision": "HOLD - no fabrication or energization",
+  "pins": {
+    "main": 419,
+    "monitor": 261,
+    "revised_monitor_pins": 5,
+    "aux": 28,
+    "window": 36,
+    "pulse_and_sense": 103,
+    "total": 847
+  },
+  "geometry": {
+    "via_rows": {
+      "D1": 9,
+      "D2": 13,
+      "P1": 15,
+      "P2": 10,
+      "P5": 7,
+      "P3": 7,
+      "P4": 9,
+      "S3": 7,
+      "S4": 9,
+      "P6": 28,
+      "P7": 28,
+      "P8": 20,
+      "P9": 20
+    },
+    "fence_vias": 182,
+    "plating_requests": 6,
+    "edge_gerber_strokes": 24
+  },
+  "contact_short_model": {
+    "pairs": 15,
+    "open_with_short_cases": 45,
+    "continuity_only_masking_pairs": 13,
+    "window_masking_pairs": 0,
+    "healthy_range": [
+      0.49193,
+      0.505
+    ],
+    "guaranteed_band": [
+      0.46173,
+      0.53827
+    ],
+    "highest_possible_threshold": 0.55263,
+    "minimum_one_bypass": 0.5625
+  },
+  "arithmetic": {
+    "ideal_ohms_at_trip_300W": 352.083,
+    "bank_J_340V": 0.25432,
+    "legacy_L_only_34_to_375_ohm_first_cycle_W": 1024.629,
+    "screening_bus_A_115V": 3.913
+  },
+  "logic_model": {
+    "settled_states": 131072,
+    "held_arm_sequences": 13
+  }
+}
