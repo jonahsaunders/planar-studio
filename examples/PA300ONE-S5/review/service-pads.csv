@@ -1,0 +1,11 @@
+Ref,Net,X top mm,Y top mm,Domain,Indicator
+TP9,VBUS,5.3,20.8,USB logic,none
+TP10,DGND,10.8,20.8,USB logic,none
+TP11,VLOGIC,21,103,USB logic,D401
+TP12,DGND,37,103,USB logic,D401
+TP13,VHOT,255,247,primary,D402
+TP14,PRI_GND,271,247,primary,D402
+TP15,BIAS,66,215,primary,D403
+TP16,PRI_GND,82,215,primary,D403
+TP17,P_12V,311,247,primary,D404
+TP18,PRI_GND,327,247,primary,D404

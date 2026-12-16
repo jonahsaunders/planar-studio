@@ -1,0 +1,295 @@
+Reference,Location,X top mm,Y top mm
+U1,front,91.0,51.0
+U2,front,91.0,109.0
+U3,front,43.0,80.0
+U4,assembly drawing,24.0,44.0
+U5,front,9.0,31.0
+U6,front,11.275,50.95
+U7,front,16.0,68.0
+U8,front,76.0,34.8
+U101,front,263.0,210.05
+U102,front,263.0,169.05
+U103,assembly drawing,261.0,217.0
+U104,assembly drawing,261.0,176.0
+U105,front,248.0,199.0
+U106,front,248.0,172.0
+U107,front,228.0,189.0
+U108,front,205.0,189.0
+U109,front,185.0,189.0
+U110,front,171.0,206.0
+U111,front,171.0,173.0
+U112,front,202.0,208.0
+U113,front,185.0,171.0
+U114,front,124.0,181.0
+U115,front,141.84,207.0
+U116,front,122.0,206.0
+U117,front,122.0,220.0
+U201,front,43.0,123.0
+U202,front,159.0,237.0
+U203,front,165.0,247.0
+U204,front,174.0,237.0
+U205,front,158.0,292.05
+U321,assembly drawing,277.0,337.0
+U341,assembly drawing,37.0,221.0
+U361,assembly drawing,344.0,337.0
+Q1,front,111.0,39.0
+Q2,front,111.0,63.0
+Q3,front,111.0,97.0
+Q4,front,111.0,121.0
+Q101,front,166.0,183.0
+Q102,front,133.0,194.0
+Q103,front,114.0,205.0
+Q104,front,114.0,219.0
+Q201,front,143.0,293.0
+Q321,front,264.0,324.0
+Q341,front,24.0,208.0
+Q361,front,331.0,324.0
+D1,front,92.0,40.0
+D2,front,92.0,98.0
+D3,front,361.0,51.0
+D4,front,361.0,82.0
+D5,front,309.0,51.0
+D6,front,309.0,82.0
+D7,front,335.0,112.0
+D8,front,371.0,197.0
+D9,front,26.6,28.55
+D10,assembly drawing,11.1,40.15
+D101,front,172.0,196.0
+D102,front,133.0,185.0
+D201,front,120.93,290.0
+D202,front,135.7,275.25
+D203,front,149.0,242.0
+D204,front,268.0,216.0
+D205,front,268.0,175.0
+D321,front,259.0,314.0
+D322,front,250.0,314.0
+D323,front,277.0,314.0
+D324,front,221.0,250.0
+D341,front,19.0,198.0
+D342,front,10.0,198.0
+D343,front,37.0,198.0
+D344,front,68.0,203.0
+D361,front,326.0,314.0
+D362,front,317.0,314.0
+D363,front,344.0,314.0
+D364,front,349.0,250.0
+C1,front,98.0,49.935
+C2,front,84.5,53.835
+C3,front,80.6,53.835
+C4,front,132.0,43.5
+C5,front,98.0,107.935
+C6,front,84.5,111.835
+C7,front,80.6,111.835
+C8,front,132.0,101.5
+C9,front,34.6,75.555
+C10,front,51.4,75.555
+C11,front,5.3,31.1
+C12,assembly drawing,7.2,47.815
+C13,front,33.0,45.4
+C14,front,33.0,42.42
+C15,assembly drawing,12.5,31.1
+C16,assembly drawing,19.16,42.0
+C17,assembly drawing,18.21,42.0
+C18,front,23.0,50.48
+C19,front,18.95,39.8
+C20,assembly drawing,30.88,43.2
+C21,assembly drawing,23.4,36.92
+C22,front,16.6,46.1
+C23,assembly drawing,20.6,50.485
+C24,assembly drawing,24.4,36.915
+C25,front,25.4,50.485
+C26,front,28.0,38.315
+C27,assembly drawing,21.0,37.515
+C28,assembly drawing,30.08,45.8
+C30,assembly drawing,11.9,63.0
+C31,assembly drawing,21.0,74.775
+C32,assembly drawing,21.0,78.775
+C33,assembly drawing,21.0,82.775
+C34,assembly drawing,21.0,86.775
+C35,front,344.75,199.5
+C36,front,359.0,199.5
+C37,front,76.0,31.75
+C38,assembly drawing,18.55,33.45
+C39,assembly drawing,20.4,33.45
+C51,front,212.0,248.0
+C52,front,59.0,201.0
+C53,front,340.0,248.0
+C101,front,268.0,209.0
+C102,front,268.0,168.0
+C103,front,265.0,207.0
+C104,front,265.0,166.0
+C105,front,261.0,220.0
+C106,front,261.0,179.0
+C107,front,257.0,216.0
+C108,front,257.0,175.0
+C109,front,255.0,197.0
+C110,front,244.5,199.0
+C111,front,244.5,166.0
+C112,front,247.0,176.0
+C113,front,240.0,193.0
+C114,front,216.0,193.0
+C115,front,202.0,196.0
+C116,front,182.0,196.0
+C117,front,170.0,210.0
+C118,front,170.0,177.0
+C119,front,198.0,208.0
+C120,front,184.0,175.0
+C121,front,208.0,215.0
+C122,front,128.0,181.0
+C123,front,122.0,202.0
+C124,front,122.0,216.0
+C201,front,137.55,310.7
+C202,front,34.5,118.4
+C203,front,51.5,118.4
+C204,front,148.0,237.0
+C205,front,159.0,233.7
+C206,front,165.0,243.7
+C207,front,174.0,233.7
+C208,front,159.0,295.4
+C209,front,159.0,298.7
+C210,front,132.1,284.5
+C211,front,270.75,214.0
+C212,front,270.75,173.0
+C321,front,250.0,326.0
+C322,front,275.0,322.0
+C323,front,273.85,334.1
+C324,front,231.5,248.0
+C325,front,244.0,248.0
+C341,front,10.0,210.0
+C342,front,35.0,206.0
+C343,front,33.85,218.1
+C344,assembly drawing,78.5,201.0
+C345,front,91.0,201.0
+C361,front,317.0,326.0
+C362,front,342.0,322.0
+C363,front,340.85,334.1
+C364,front,359.5,248.0
+C365,front,372.0,248.0
+Y1,front,36.4,44.0
+L2,assembly drawing,16.56,42.0
+R1,front,103.55,43.4875
+R2,front,103.55,58.5125
+R3,front,111.0,46.0
+R4,front,111.0,56.0
+R5,front,103.55,101.4875
+R6,front,103.55,116.5125
+R7,front,111.0,104.0
+R8,front,111.0,114.0
+R9,front,24.0,74.9125
+R10,front,24.0,78.9125
+R11,front,24.0,82.9125
+R12,front,24.0,86.9125
+R13,front,62.0,74.9125
+R14,front,62.0,78.9125
+R15,front,62.0,82.9125
+R16,front,62.0,86.9125
+R17,front,62.0,90.9125
+R18,front,83.0,40.0
+R19,front,83.0,98.0
+R21,assembly drawing,6.2,51.0
+R22,assembly drawing,30.9,44.4
+R24,front,33.1,28.6
+R25,assembly drawing,17.1,39.8
+R26,assembly drawing,5.3,55.1
+R27,front,16.6,45.1
+R28,assembly drawing,16.6,44.1
+R30,assembly drawing,6.7,55.1
+R35,assembly drawing,13.0,59.0
+R36,front,16.0,59.0
+R37,front,19.0,59.0
+R38,front,22.0,59.0
+R39,front,27.0,58.5
+R40,assembly drawing,26.6,32.1
+R41,front,307.9,199.5
+R42,front,307.9,213.25
+R43,front,318.06,216.84
+R44,front,325.6,199.5
+R45,front,325.6,213.25
+R46,front,335.76,216.84
+R47,front,81.2,50.4
+R48,front,81.2,108.4
+R49,assembly drawing,72.75,35.0875
+R50,front,73.6625,38.45
+R51,front,10.7,36.465
+R52,assembly drawing,9.55,43.7
+R53,assembly drawing,14.95,33.1
+R54,assembly drawing,24.0,33.45
+R55,assembly drawing,16.75,33.45
+R56,assembly drawing,22.2,33.45
+R101,front,294.0,196.0
+R102,front,297.0,202.0
+R103,front,297.0,209.0
+R104,front,288.0,211.0
+R105,front,281.0,211.0
+R106,front,274.0,211.0
+R107,assembly drawing,270.4,209.0
+R108,front,294.0,185.0
+R109,front,297.0,179.0
+R110,front,297.0,172.0
+R111,front,288.0,170.0
+R112,front,281.0,170.0
+R113,front,274.0,170.0
+R114,assembly drawing,270.4,168.0
+R115,front,257.0,210.0
+R116,front,257.0,169.0
+R117,front,266.0,197.0
+R118,front,254.0,162.0
+R119,front,248.0,163.0
+R120,front,213.0,191.0
+R121,assembly drawing,213.0,188.0
+R122,assembly drawing,213.0,185.0
+R123,front,213.0,182.0
+R124,front,166.0,206.0
+R125,front,166.0,173.0
+R126,front,161.0,205.0
+R127,front,161.0,172.0
+R128,front,198.0,163.0
+R129,front,190.0,163.0
+R130,front,182.0,163.0
+R131,front,193.0,184.0
+R132,front,244.0,186.0
+R133,front,244.0,181.0
+R134,front,159.0,180.0
+R135,assembly drawing,163.0,177.5
+R136,front,139.0,201.0
+R137,front,126.0,189.0
+R138,front,137.0,185.0
+R139,front,126.0,171.0
+R140,front,133.0,205.0
+R141,front,133.0,210.0
+R142,front,129.0,205.0
+R143,assembly drawing,129.0,210.0
+R144,front,129.0,215.0
+R145,front,117.0,203.0
+R146,front,117.0,217.0
+R202,front,169.0,334.0
+R203,front,143.0,334.0
+R204,front,124.0,334.0
+R205,front,33.0,122.0075
+R206,front,55.0,121.095
+R207,front,153.0,239.0
+R208,front,179.0,237.95
+R209,front,164.0,289.1375
+R210,front,148.0,288.2
+R212,front,138.7,285.0
+R321,front,252.0,338.0
+R322,front,271.0,338.0
+R323,front,261.0,332.0
+R324,assembly drawing,268.0,332.0
+R325,front,278.0,341.0
+R326,front,284.0,332.0
+R327,front,284.0,336.0
+R341,front,12.0,222.0
+R342,front,31.0,222.0
+R343,front,21.0,216.0
+R344,assembly drawing,28.0,216.0
+R345,front,38.0,225.0
+R346,front,44.0,216.0
+R347,front,44.0,220.0
+R361,front,319.0,338.0
+R362,front,338.0,338.0
+R363,front,328.0,332.0
+R364,assembly drawing,335.0,332.0
+R365,front,345.0,341.0
+R366,front,351.0,332.0
+R367,front,351.0,336.0
