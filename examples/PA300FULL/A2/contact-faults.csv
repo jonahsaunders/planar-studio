@@ -1,0 +1,16 @@
+J22 pin A,J22 pin B,Net A,Net B,Open contact masked by ideal short
+3,4,H_5V,H_TEMP,temperature
+3,5,H_5V,H_TEMP,temperature
+3,6,H_5V,H_FLOW,temperature + flow
+3,7,H_5V,H_FLOW,temperature + flow
+3,8,H_5V,H_READY,temperature + flow + module
+4,5,H_TEMP,H_TEMP,none
+4,6,H_TEMP,H_FLOW,flow
+4,7,H_TEMP,H_FLOW,flow
+4,8,H_TEMP,H_READY,flow + module
+5,6,H_TEMP,H_FLOW,flow
+5,7,H_TEMP,H_FLOW,flow
+5,8,H_TEMP,H_READY,flow + module
+6,7,H_FLOW,H_FLOW,none
+6,8,H_FLOW,H_READY,module
+7,8,H_FLOW,H_READY,module

@@ -1,0 +1,9 @@
+Board,Y mm,X start mm,X end mm,Length mm,Finish,Decision
+G,0,11,66,55,ENIG sidewall,HOLD
+G,0,86,118,32,ENIG sidewall,HOLD
+G,0,124,148,24,ENIG sidewall,HOLD
+G,0,164,183,19,ENIG sidewall,HOLD
+G,86,11,66,55,ENIG sidewall,HOLD
+G,86,86,118,32,ENIG sidewall,HOLD
+G,86,124,148,24,ENIG sidewall,HOLD
+G,86,164,183,19,ENIG sidewall,HOLD

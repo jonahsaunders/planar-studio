@@ -1,0 +1,55 @@
+{
+  "decision": "HOLD - not for build or power",
+  "preserved_or_remapped_G_pins": 261,
+  "schematic_pins": 680,
+  "connector_pins": 64,
+  "system_drawing_pins": 64,
+  "logic": {
+    "rejected_swaps": 10,
+    "settled_states": 131072,
+    "held_arm_sequences": 13,
+    "unobserved": [
+      "bypassed cable contact",
+      "U15 C-E short",
+      "welded power path",
+      "false module healthy"
+    ]
+  },
+  "contact_faults": {
+    "pairs_tested": 15,
+    "masking_pairs": 13
+  },
+  "edges": {
+    "spans": 8,
+    "total_mm": 260,
+    "fab_confirmed": false
+  },
+  "population": {
+    "smt": 173,
+    "tht": 26,
+    "unmatched": 13,
+    "total_features": 254
+  },
+  "power": {
+    "ideal_trip_V": 325.0,
+    "ideal_300W_intersection_ohm": 352.083,
+    "legacy_change_first_period_W": 1024.629,
+    "bank_at_340V_J": 0.25432,
+    "ignition_present": false,
+    "hardware_tested": false
+  },
+  "CAM": {
+    "01-Main": {
+      "profile_loops": 4,
+      "paste_flashes": 340,
+      "PTH": 353,
+      "NPTH": 2
+    },
+    "02-GuardMonitor": {
+      "profile_loops": 1,
+      "paste_flashes": 219,
+      "PTH": 146,
+      "NPTH": 4
+    }
+  }
+}

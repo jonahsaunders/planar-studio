@@ -1,73 +1,56 @@
-# PA300FULL · A1
+# PA300FULL · A2
 
-**Three KiCad 10 projects for one proposed 120 V AC laboratory system**  
-16 December 2026 · [Board views](#board-views) · [Scale drawing](PA300FULL-A1.pdf) · [Power and interfaces](SYSTEM.md) · [Assembly review](ASSEMBLY.md) · [Parts still to source](sourcing-gaps.csv)
+**Two PCBs and one system schematic for an OSCAR-related waste-to-gas research concept**
+
+[Board set and edge drawing](A2/PA300FULL-A2.pdf) · [System schematic](A2/PA300FULL_System.pdf) · [Engineering review](A2/README.md) · [Previous three-board version](A1.md)
 
 > [!CAUTION]
-> **Engineering hold. Do not order, assemble, program or energize.** The main board takes protected DC only. Never connect it to the outlet. The two shutdown requests cannot disconnect the charged output. The head is a provisional status interface. No ignition circuit or qualified electrode path exists. Leave main J7 and R31–R34 unpopulated.
+> **Engineering hold. Do not order, populate, program or energize.** These boards cannot generate plasma on their own. The main converter lacks an ignition stage and its drive links remain open. The combined board monitors conditions and requests shutdown. It cannot interrupt hazardous power. No AC input belongs on either PCB.
 
-[![PA300FULL A1 common-scale overview of all three boards](PA300FULL-A1.jpg)](PA300FULL-A1.pdf)
+[![Actual KiCad views of the main converter and combined guard with dimensions](A2/PA300FULL-A2.jpg)](A2/PA300FULL-A2.pdf)
 
-A1 carries the main board’s black mask, gold finish and white instrument markings across the set. Each assembly has an orbital emblem, a board number, a revision and an underside identifier. The visual treatment carries no spaceflight qualification. [A0 is preserved here](https://github.com/jonahsaunders/planar-studio/tree/ac92f98cc8ce87a38da88aecde469860dc09c1e0/examples/PA300FULL).
+## Open the design
 
-| Assembly | Open in KiCad | Schematic | CAD changes | Board size |
-|---|---|---|---|---|
-| **M** · Main enclosure | [PA300FULL.kicad_pro](01-Main/PA300FULL.kicad_pro) | [Main PDF](01-Main/review/schematic.pdf) | USB-C DFM4C with filtered RP2350 current and voltage inputs | 484 × 160 mm · 4 layers |
-| **G** · Main enclosure | [PA300FULL_Guard.kicad_pro](02-Guard/PA300FULL_Guard.kicad_pro) | [Guard PDF](02-Guard/review/schematic.pdf) | G1 with external health chain, stop and arm, isolated head return and a pilot relay driver | 226 × 90 mm · 4 layers |
-| **H** · Remote head | [PA300FULL_Head.kicad_pro](03-Head/PA300FULL_Head.kicad_pro) | [Head PDF](03-Head/review/schematic.pdf) | Local supply supervision, thermal, flow and module contacts, optical status and separate cable pilot | 100 × 80 mm · 2 layers |
+Open each indicated directory separately in Backplane or use the linked KiCad 10 project. Start with the system drawing to follow the signals across boards. The system drawing adds no physical board or parts.
 
-## Board views
+| Project | Native file | PDF | Contents |
+|---|---|---|---|
+| **System A2** | [PA300FULL_System.kicad_pro](A2/PA300FULL_System.kicad_pro) | [Interconnect](A2/PA300FULL_System.pdf) | 64 active or observation connector pins, four electrical domains and external functions |
+| **M · Main A1** | [PA300FULL.kicad_pro](01-Main/PA300FULL.kicad_pro) | [Schematic](01-Main/review/schematic.pdf) | Existing 484 × 160 mm converter with RP2350, planar transformer, DC output and feedback inputs |
+| **G · Guard and monitor A2** | [PA300FULL_GuardMonitor.kicad_pro](02-GuardMonitor/PA300FULL_GuardMonitor.kicad_pro) | [Schematic](02-GuardMonitor/review/schematic.pdf) | New 194 × 86 mm four-layer PCB combining voltage supervision, dual latches, pilot driver and isolated reactor status |
 
-Open any view for the full-resolution KiCad render. The models illustrate placement. The guard’s U7 and J21 use simplified local models.
+## Combined guard and reactor monitor
 
-### 01 · Main converter
+[![KiCad rendering of the combined board with split edge plating, chamfered corners and separate sense, primary and reactor areas](02-GuardMonitor/review/angle.jpg)](02-GuardMonitor/review/top.jpg)
 
-[Top](01-Main/review/top.jpg) · [Perspective](01-Main/review/angle.jpg) · [Underside](01-Main/review/back.jpg)
+[Top](02-GuardMonitor/review/top.jpg) · [Underside](02-GuardMonitor/review/back.jpg) · [Plating map](A2/edge-map.png) · [Eight segment coordinates](A2/edge-map.csv)
 
-[![Main converter showing the retained gold edge pattern, four-layer planar transformer and new identification panel](01-Main/review/angle.jpg)](01-Main/review/top.jpg)
+The combined board replaces the old guard and remote status PCBs with **41.1% less combined board area**. The optical return now runs on the PCB. The actual chamber sensors and pilot stay remote. J22 carries isolated status contacts only. The design requests selective ENIG along eight sections of the two long edges, separated at the isolation boundaries. The drawing shows plating intent. A fabricator still needs to approve the sidewalls and panel supports.
 
-### 02 · Guard
+## Main converter
 
-[Top](02-Guard/review/top.jpg) · [Perspective](02-Guard/review/angle.jpg) · [Underside](02-Guard/review/back.jpg)
+[![A1 converter retained in A2](01-Main/review/angle.jpg)](01-Main/review/top.jpg)
 
-[![Guard showing both sense channels, isolated signal boundary and primary connectors](02-Guard/review/angle.jpg)](02-Guard/review/top.jpg)
+[Top](01-Main/review/top.jpg) · [Underside](01-Main/review/back.jpg) · [System interfaces](A2/interfaces.csv) · [Equipment list](A2/equipment.csv)
 
-### 03 · Head interface
+The proposed 120 V outlet supplies external equipment. The candidate [GENH150-5](https://www.us.lambda.tdk.com/products/programmable-power/pdf/genesys_1u-half-rack.pdf) supplies protected DC through a power path that still needs independent interruption and fault control. M.J1 and M.J2 accept DC only. Keep M.R31–R34 and M.J7 unpopulated.
 
-[Top](03-Head/review/top.jpg) · [Perspective](03-Head/review/angle.jpg) · [Underside](03-Head/review/back.jpg)
+## Can this produce plasma?
 
-[![Head interface showing the local health contacts, isolated return and separate cable pilot](03-Head/review/angle.jpg)](03-Head/review/top.jpg)
+**No.** The [NASA supply report](https://ntrs.nasa.gov/citations/20260008348) describes a dual-purpose magnetic component for ignition and smoothing. M.L1 is a two-terminal choke. A2 also lacks an approved reactor, electrode assembly, energy-limited handover, measured feedback loop and independent shutdown hardware. NASA reported short sparks, a thermally limited 300 W bench result and a remaining need to demonstrate sustained arc transfer. Neither this PCB nor a specific OSCAR interface was validated by that work.
 
-## System layout
+The [load comparison](A2/loads.csv) exposes a separate limit. Delivering 300 W into the assumed 375 Ω case would require 335.41 V, beyond the nominal 325 V guard threshold. Plausible wiring faults can also produce false healthy signals. Read the [engineering review](A2/README.md) before assessing any build.
 
-The main converter and guard share a proposed enclosure. H belongs at the chamber, in a partition isolated from the electrode compartment. The diagrams show **functions**, not a wiring plan. Dashed connections require external engineering.
+## Review evidence
 
-```mermaid
-flowchart TD
-  AC["120 V AC · 60 Hz"] -.-> PS["Enclosed DC source"]
-  PS -.-> K["Independent source cutoff"]
-  K -.-> M["M · converter"]
-  M -.-> L["Load interrupter and discharge"]
-  L -.-> E["Provisional chamber assembly"]
-  M -->|bank sensing| G["G · guard"]
-  G -->|enable request| M
-  G -.->|pilot relay| K
-  H["H · head status"] -->|optical return and pilot| G
-  E -.->|healthy contacts| H
-  E -.->|isolated metering| M
-```
+| Review item | Result |
+|---|---|
+| [System ERC](A2/system-erc.rpt), [main DRC](01-Main/review/drc.rpt), [combined DRC](02-GuardMonitor/review/drc.rpt) | Zero reported violations under the project settings. Both PCB schematics passed ERC and neither board had open pads or parity errors. |
+| [Integration checks](A2/checks.json) | 680 schematic pins across both PCB designs, 64 external pins checked in the system drawing, 10 deliberate swaps rejected, 131,072 settled states and 13 arm recovery sequences |
+| [Chamber wiring fault model](A2/contact-faults.csv) | 13 of 15 evaluated pairwise shorts could mask at least one open contact. Independent protection is essential. |
+| [Combined ledger](A2/parts.csv) and [sourcing gaps](A2/gaps.csv) | 199 candidate placements across two assembly jobs. 13 placements lack a confirmed catalog mapping. No supplier quote or stock commitment. |
+| [M exports](01-Main/review/) and [G exports](02-GuardMonitor/review/) | Review-only BOM, placement and CAM evidence. 559 paste flashes and 505 drill hits checked against CAD. No production authorization. |
 
-## What the evidence covers
+[Regeneration instructions and limitations](A2/README.md#reproduction) · [A1 gallery](A1.md) · [A1 snapshot](https://github.com/jonahsaunders/planar-studio/tree/90a2398551661b9424b99f82163f13ca423d58b5/examples/PA300FULL) · [Original A0 snapshot](https://github.com/jonahsaunders/planar-studio/tree/ac92f98cc8ce87a38da88aecde469860dc09c1e0/examples/PA300FULL)
 
-- A1 changes printed markings, appearance settings, local visualization models and review material. A comparison to A0 found identical copper, mask aperture, paste, board outline and drill data across 31 files after ignoring export dates and revision metadata. The per-board pin lists, BOMs, population tables and placement lists are byte-identical.
-
-- The [inheritance check](inheritance.json) accounts for 140 original main and 88 original guard footprints, including unchanged positions and pad geometry. All 1,493 original track and via records remain. Two previously unused main ADC pads gained connections. Existing projects stay in [pa300-dfm4](../pa300-dfm4/) and [pa300-guard](../pa300-guard/).
-- All three KiCad checks reported zero ERC or DRC violations, zero unconnected pads and zero schematic mismatches under their project settings. [CAM checks](cam.json) compared 559 paste flashes and 517 drilled holes against the layouts.
-- The [integration test](screen.json) covered 72 connector pins, seven deliberate swaps, 131,072 settled logic combinations and 13 held-arm recovery sequences. [Interface assignments](interfaces.csv) use board-qualified references. The test cannot prove electrical timing, isolation, sensor coverage or interruption.
-- **The 300 W target still fails a legacy load change.** A single modeled transition can dissipate more than 1 kW over the first switching period even with the applied voltage held at zero. The output capacitor bank also holds about 0.254 J at 340 V nominal. See [the calculation and release conditions](SYSTEM.md#energy-and-interruption).
-
-## Working with this revision
-
-Open an individual board folder in Backplane. Each has its own `.backplane.json`, native project, schematic, PCB, rule file, symbol and footprint tables. Install the standard KiCad 10 libraries and models. The main project includes the local DFM3 and DFM4 libraries it needs. The three projects share a system contract, with **no fourth PCB**. They do not share reference numbering.
-
-For the engineering evidence, use [the reproduction instructions](ASSEMBLY.md#reproducing-the-review). All order-like exports are for inspection. The [source and peripheral list](equipment.csv) includes equipment that a PCB assembly order does not provide.
+A2 uses only **01-Main**, **02-GuardMonitor** and the **A2** system folder. The legacy 02-Guard and 03-Head projects and the root-level A1 engineering records are preserved. Do not combine exports from different variants.

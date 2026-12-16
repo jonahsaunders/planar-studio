@@ -1,0 +1,23 @@
+Item,Quantity,Candidate or requirement,Domain,Status,Qualification still required
+PS1,1,TDK-Lambda GENH150-5,AC to P,Range candidate,Setpoint integrity overvoltage energy grounding remote inhibit inrush and DC fault isolation
+PS2,1,MEAN WELL MDR-20-5,P,Candidate,Primary 5 V rail budget and brownout monitor
+PS3,1,MEAN WELL HDR-30-15,P,Candidate,Driver voltage at load over pulse and startup corners
+PS4,1,MEAN WELL MDR-20-12,P,Candidate,Pilot coil current and clamp dynamics with feedback
+PS5,1,Independent 5 V isolated supply,S,Open,Working voltage and recurring impulse rating relative to chassis and other rails
+PS6,1,Independent 5 V isolated supply,H,Open,Supervised at G.J22. Remote cable opens shorts insulation and common mode faults remain unresolved
+PS7,1,5 V USB-C source with valid CC advertisement,D,Open,Separate digital domain current budget inrush and no host backfeed
+PS8,1,Protected line inlet with earthed enclosure and distribution,AC,Open,Protective bonding emergency disconnect mains filter fusing fault rating and inrush
+K1,1,Normally open pilot relay with 12 V coil,P,Open,Coil current pickup decay dropout release and feedback
+K2,1,Monitored independent source disconnect and precharge,P,Open,DC breaking rating independent trip and welded contact detection
+K3,1,Energy limiting and discharge assembly,S,Open,Measured terminal energy and redundant fault interruption
+SAFE,1,Independent monitored stop enclosure and reset chain,External,Open,Fault coverage dual channels and manual reset
+SENS,1,Isolated current and voltage transducers plus independent current trip,S to D and P,Open,Calibration bandwidth invalid state response input clamps and withstand
+MAG,1,L1 custom 2.2 mH choke and T1 EELP102 core with insulated restraint,M,Open,Core gap leakage saturation losses insulation and mechanical drawings
+COOL,1,Insulated heat sinks forced cooling and thermal cutouts,External,Open,Flow proof single fan fault live tabs temperature rise and environmental limits
+HARNESS,1,Separate keyed looms feedthroughs and interlocked connectors,External,Open,Working voltage impulse fault current insulation lead forming strain relief and pilot timing
+REACTOR,1,Enclosed process chamber with monitored contacts,H and load,Provisional,Measured gas pressure flow gap discharge curves and independent gas handling review
+CTRL,1,Calibrated controller and fault handling,M,Open,No live drive firmware or closed-loop operating release
+PILOT,1,Sequenced remote contact with independent conductors,S,Open,Removal timing insulation and masking by a short
+IGN,1,Separately contained ignition and handover assembly,External,Open,No ignition on M or G. Need chamber data and proof of pulse containment away from DC bank
+PROC,1,Independent process permissive controller,External,Open,Pressure feedstock oxidizer purge extraction and effluent monitoring. No process logic in G
+SINK,1,Load-side energy protection and diagnostics,External,Open,Distinguish bank vs electrode measurements and validate impulse isolation from K3 and guard inputs
