@@ -8,6 +8,35 @@ One custom board for studying a PA300-derived converter and series pulse ignitio
 
 ![S2 rendered from KiCad. The second core is an envelope with no insulated secondary shown.](review/angle.jpg)
 
+## Auxiliary converters
+
+![Top view of PS1, PS2 and PS3 in the primary services section](review/auxiliary.jpg)
+
+The three numbers are nominal DC output voltages. The simplified KiCad models show the package envelopes and voltage labels. The [TRACO Power TEN 20WIRH series](https://www.tracopower.com/int/series/ten-20wirh) accepts 36–160 V DC and provides input-to-output isolation. Each module is rated at 20 W. On S2 the outputs share `PRI_GND`, so the three rails have the same reference.
+
+| Left to right | Candidate part | Output | Loads on S2 |
+| --- | --- | --- | --- |
+| PS1 | TEN 20-11011WIRH | 5.1 V · `VHOT` | Primary-side logic, supervision and isolator outputs |
+| PS2 | TEN 20-11013WIRH | 15 V · `BIAS` | Main bridge gate drivers U1 and U2 |
+| PS3 | TEN 20-11012WIRH | 12 V · `P_12V` | Pilot relay interface J121 and pulse gate driver U205 |
+
+The [equipment register](equipment.csv) calls for separate protected DC feeds. None of these modules accepts 120 V AC. All three remain [unmatched for assembly](review/sourcing-gaps.csv). See the [net assignments](review/pins.csv) for the complete list of loads.
+
+## Isolated copper views
+
+![Four separate copper plots at the same scale](review/layers/stack.png)
+
+All four views look down from the component side, including the back copper. The gray outline and six cutouts provide registration. Silkscreen, mask, components and other copper layers are hidden. Choose PNG for a 4032 × 3440 pixel image or SVG for a closer look at the traces.
+
+| Layer | Copper visible in this view | Image | Vector |
+| --- | --- | --- | --- |
+| L1 · F.Cu | Component routing, T1 primary section SW_A and the lower-right T2 printed primary | [L1-F_Cu.png](review/layers/L1-F_Cu.png) | [L1-F_Cu.svg](review/layers/L1-F_Cu.svg) |
+| L2 · In1.Cu | T1 primary section SW_B, return pours and signal routing | [L2-In1_Cu.png](review/layers/L2-In1_Cu.png) | [L2-In1_Cu.svg](review/layers/L2-In1_Cu.svg) |
+| L3 · In2.Cu | T1 secondary section SEC_B, primary return and supply pours | [L3-In2_Cu.png](review/layers/L3-In2_Cu.png) | [L3-In2_Cu.svg](review/layers/L3-In2_Cu.svg) |
+| L4 · B.Cu | T1 secondary section SEC_A, rear routing and pulse return | [L4-B_Cu.png](review/layers/L4-B_Cu.png) | [L4-B_Cu.svg](review/layers/L4-B_Cu.svg) |
+
+The [plot script](tools/copper_views.py) uses KiCad 10 and PyMuPDF. It checks the copper geometry and the 798 plated hole symbols against the plot and CAM count. The two unplated USB locating holes are absent from these copper views. These images are for visual review only.
+
 ## Second routing pass
 
 **484 × 410 × 2.0 mm** (19.06 × 16.14 × 0.079 in). The outline fits JLCPCB Standard single-board assembly in one orientation. **Full turnkey is blocked.** U4 has 60 narrow QFN lands, 22 placement references lack catalog matches and three magnetic assemblies require custom work. The [supplier review](REVIEW.md) lists the checks still needed.
