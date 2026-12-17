@@ -100,8 +100,9 @@ exports include the assigned nets. Review final connectivity and DRC in KiCad.
 profile error and continuity, net separation, feed/slot crossings, LPDA polarity,
 parameter boundaries and export preservation. The general creator-family suite
 checks all exports and saved-design round trips for all four families. Whole-app
-DOM tests exercise family selection, controls, saving and export dialogs; the
-browser suite includes the families for environments with working Chromium.
+DOM tests exercise family selection, controls, saving and export dialogs.
+Run `npm run test:antennas` for geometry and `npm run test:creators:browser`
+for the [rendered Chromium checks](development.md#rendered-browser-checks).
 These tests do not establish RF performance or replace physical measurements.
 
 Design background (the generator does not copy these example layouts):

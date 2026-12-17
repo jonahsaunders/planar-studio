@@ -1,4 +1,83 @@
-# R4 reproduction
+# Reproduce the PlasmaBridge reviews
+
+[Current R4M project](../R4M/README.md) · [Backplane project selection](../BACKPLANE.md) · [Release blockers](../READINESS.md) · [Revision guide](../README.md#revision-guide)
+
+**Engineering hold.** Run these checks offline. They verify files and simulated cases. No check grants hardware approval.
+
+## R4M reproduction
+
+Use a writable copy and run the commands from `examples/PlasmaBridge-R4`, or the extracted `PlasmaBridge-R4` directory. Keep all revision folders and libraries together. The R4M reference environment used KiCad CLI 10.0.8 with matching `pcbnew` bindings, Python 3.13 with NumPy and Node.js 24. The examples below use Linux interpreter and FreeCAD paths. Adapt them to your installation. Earlier mechanical studies require FreeCAD and Part. Earlier circuit simulations also use g++ and libngspice.
+
+The following checks compare the CAD and review files without replacing the saved results. They use the bundled KiStack converter, PartFinder code and archived observations. No online credentials are needed.
+
+```sh
+export PYTHONPATH=/usr/lib/freecad/lib
+/usr/bin/python3 -B source/mfg_board.py
+/usr/bin/python3 -B source/mfg_check.py
+node source/sense_stock.mjs --r4m
+node source/mfg_volume.mjs
+/usr/bin/python3 -B source/mfg_fit.py
+/usr/bin/python3 -B source/mfg_gate.py
+/usr/bin/python3 -B source/oscar_report.py
+node source/oscar_review.mjs R4M/oscar/synthetic.csv
+/usr/bin/python3 -B source/test_mfg.py
+node --test source/test_oscar.mjs
+```
+
+### Regenerate in a disposable copy
+
+For regeneration only, append `--write` to the seven programs from `mfg_board.py` through `oscar_report.py`, including the two Node scripts. Keep `--r4m` on the stock replay. Run the two renders below after the board and fit checks and before generating the HTML with `oscar_report.py`. Renders are illustrative and can differ by renderer and platform.
+
+```sh
+kicad-cli pcb render --rotate '-18,0,5' --zoom 5.8 --pivot '-15.35,14.1,0' --width 1500 --height 1150 --quality high --use-board-stackup-colors -o R4M/review/registration.png R4M/PlasmaBridge_R4M.kicad_pcb
+kicad-cli pcb render --rotate '-16,0,4' --zoom .89 --width 1400 --height 1280 --quality high --use-board-stackup-colors -o R4M/fit/full-size.png R4M/fit/R4M-Fit-Only-HOLD.kicad_pcb
+```
+
+### Check supplier and inspection records
+
+Use copies of the [tier inquiry](../R4M/review/tier-inquiry.csv) and [witness form](../R4M/review/fit-trace.csv). Replace filenames and the YYYY-MM-DD review date with actual values. For a five-board-only quote use the [separate checker](../PURCHASE.md#validate-a-response).
+
+```sh
+/usr/bin/python3 -B source/mfg_gate.py prices response.csv YYYY-MM-DD
+/usr/bin/python3 -B source/mfg_gate.py trace inspection.csv
+/usr/bin/python3 -B source/mfg_gate.py paste fit front.gbr back.gbr
+```
+
+The price check expects all rows from tier-inquiry.csv and returns nonzero for any unpriced tier. It assesses quantity, validity and reported cost by tier. It does not combine order scenarios. The trace check expects the 50 rows of fit-trace.csv with exact part identity, consistent serial and assembly lot, reel reference, evidence, reviewer and REVIEWED disposition. It checks completeness only.
+
+The paste check compares KiCad-style X2 flash records with the stored geometry signature for the isolated witness. The comparison mode instead checks the full 913-opening list. This limited parser cannot qualify a stencil or certify general CAM. Process images, material thickness, registration, stencil coating, actual printed paste and supplier process acceptance remain separate. No release state is available.
+
+Use the R4M copies of the forms. The earlier R4P log checker covers a different research question and different exposures. The OSCAR import has no actuator code. See [data contracts and sources](../R4M/oscar/README.md).
+
+## Offline regression suite
+
+From the same directory and Python environment, run all eight Python suites and the two Node test files. The R4M review passed 81 Python tests and nine Node tests. These are separate from the Planar Studio plugin workflow.
+
+```sh
+set -e
+for suite in review purchase fit guard sense damped protect mfg
+do
+  /usr/bin/python3 -B "source/test_$suite.py"
+done
+node --test source/test_stock.mjs source/test_oscar.mjs
+```
+
+## Verify or package the example
+
+Check any unmodified copy with `sha256sum -c SHA256SUMS.txt` from the PlasmaBridge-R4 directory. The manifest covers all packaged files except itself.
+
+To make a fresh review archive from a Git checkout, confirm the tracked files and stage any intended additions first. The script reads the working contents of tracked files, rewrites `SHA256SUMS.txt` and requires a new output path outside this example. The following command writes the ZIP one level above the repository root.
+
+```sh
+python3 -B source/package_review.py ../../../PlasmaBridge-R4M-HOLD.zip
+sha256sum -c SHA256SUMS.txt
+```
+
+After extraction, repeat the checksum check from the extracted project folder. The ZIP contains the R4 family. Rebuilding the original R4 and verifying its two generated README budgets requires the full repository.
+
+## Original R4 reproduction
+
+Use a disposable full checkout for the following historical steps. `project.py` also rewrites `NOTICE.md` and `magnetics/README.md` using the earlier R3 text. Preserve the maintained copies of those two files before comparing results. For R4M verification alone, skip the older generators.
 
 The review project includes the KiCad schematics, symbols, board and footprints with project-local models. Use KiCad 10 with its standard model libraries. The Renco model is the only output choke.
 
@@ -11,11 +90,12 @@ kicad-cli sch export bom --fields "Reference,Value,MPN,Core qty,Magnetic assembl
 kicad-cli pcb drc PlasmaBridge_R4.kicad_pcb -o review/drc-saved.txt --severity-all --schematic-parity
 kicad-cli pcb drc PlasmaBridge_R4.kicad_pcb -o review/drc.txt --severity-all --schematic-parity --refill-zones
 kicad-cli sch erc PlasmaBridge_R4.kicad_sch -o review/erc.txt --severity-all
+python source/verify.py
 python source/cost.py
 python source/budget.py
 ```
 
-Run `python source/verify.py` using the KiCad Python interpreter with pcbnew after the native export and before the cost checks above. The budget check compares the price ledger, BOM quantities, supplier minimums and fee subtotals with both READMEs. Use `python source/budget.py --write` in a full checkout to refresh the marked sections, then run the check again. The ZIP contains the review outputs. Regeneration needs the full repository.
+Use the KiCad Python interpreter with pcbnew for `verify.py`. The budget check compares the price ledger, BOM quantities, supplier minimums and fee subtotals with both READMEs. Use `python source/budget.py --write` in a full checkout to refresh the marked sections, then run the check again. The ZIP contains the review outputs. Regeneration needs the full repository.
 
 Run `python source/envelope.py` followed by `python source/bank_check.py` with NumPy installed. The transfer replay checks R2 against all 648 inherited reference cases before changing L1 and using the R3 nominal T2 factor. It does not operate hardware. Prices and availability are offline snapshots.
 
@@ -26,11 +106,9 @@ kicad-cli pcb render --rotate '-36,0,-21' --zoom .76 --width 1580 --height 1420 
 kicad-cli pcb render --rotate '-50,0,-28' --pivot '14.3,1.8,2.4' --zoom 3.7 --width 950 --height 860 --quality high --use-board-stackup-colors -o review/Renco.png PlasmaBridge_R4.kicad_pcb
 ```
 
-For this branch, follow the [saved Backplane review](../BACKPLANE.md) after regenerating the baseline. The new checks run directly against the R4 folder. The distribution hashes in [SHA256SUMS.txt](../SHA256SUMS.txt) cover the review package except the manifest itself.
+For the original R4, follow the [saved Backplane review](../BACKPLANE.md) after regenerating the baseline. The new checks run directly against the R4 folder. The distribution hashes in [SHA256SUMS.txt](../SHA256SUMS.txt) cover the review package except the manifest itself.
 
 [Main review](../README.md) · [KiStack notice](KiStack-MIT.txt)
-
-To package a verified branch, stage the intended example files and run `python3 -B source/package_review.py ../PlasmaBridge-R4-Backplane-HOLD.zip` from this folder with a new ZIP path. The packager reads the working contents of tracked files, updates the local SHA256 manifest and leaves the original sibling ZIP alone. Verify the extracted tree with `sha256sum -c SHA256SUMS.txt` from the extracted project folder.
 
 ## Unpowered prototype review
 
@@ -135,7 +213,7 @@ The quote command returns 1 with all 112 lines open on the original form. Use a 
 
 ## R4P reproduction
 
-Run from the PlasmaBridge-R4 directory with R4D and the earlier projects intact. The checks use KiCad CLI 10.0.6, matching pcbnew bindings, Python with NumPy, FreeCAD and Part, g++ with C++17, libngspice and Node.js. They use offline models and archived inventory. Use the KiCad Python interpreter and FreeCAD module directory for the local installation.
+Run from the PlasmaBridge-R4 directory with R4D and the earlier projects intact. The checks use KiCad CLI 10.0.8, matching pcbnew bindings, Python with NumPy, FreeCAD and Part, g++ with C++17, libngspice and Node.js. They use offline models and archived inventory. Use the KiCad Python interpreter and FreeCAD module directory for the local installation.
 
 ```sh
 export PYTHONPATH=/usr/lib/freecad/lib
@@ -166,42 +244,3 @@ kicad-cli pcb render --rotate '-17,0,4' --zoom 4.4 --pivot '16.1,5.2,0' --width 
 - For an already approved dataset use copies of the R4P record and signal templates. Supply separately approved identity, traceability, uncertainty, bandwidth, time alignment, thresholds and units. Run `/usr/bin/python3 -B source/protect_records.py metadata.json signals.csv`. It rejects blank templates. The sample file must have a uniform integer nanosecond timebase, a single flash marker, valid and interlocks_ok fields equal to 1, and a common calibrated basis for the optical channel and its threshold.
 - The record checker requires a quiet prehistory, then coincident positive voltage, current and optical data throughout the declared interval after the flash. The period field is a sample count. It checks the full record for sampled peaks, moving rectangular means, forward and reverse rectangular energy sums and temperature. The electronics, timebase, signed limits and identity of any sample must be independently reviewed. A complete record still yields HOLD. No lab records are bundled.
 - The shared solver preserves R4D behavior when all external actions are absent. The new output-current decay assumes forward current and a fixed aggregate diode drop. It omits contact dynamics and a load driving power back into the card. The standalone ngspice check uses finite switch resistances and an independent integration method.
-
-## R4M reproduction
-
-Run from PlasmaBridge-R4 with the dependencies listed for R4P. The data viewer and volume tiers use Node.js and the local PartFinder code without online credentials. Use a scratch copy for regeneration. These commands verify the tracked files.
-
-```sh
-export PYTHONPATH=/usr/lib/freecad/lib
-/usr/bin/python3 -B source/mfg_board.py
-/usr/bin/python3 -B source/mfg_check.py
-node source/sense_stock.mjs --r4m
-node source/mfg_volume.mjs
-/usr/bin/python3 -B source/mfg_fit.py
-/usr/bin/python3 -B source/mfg_gate.py
-/usr/bin/python3 -B source/oscar_report.py
-node source/oscar_review.mjs R4M/oscar/synthetic.csv
-/usr/bin/python3 -B source/test_mfg.py
-node --test source/test_oscar.mjs
-```
-
-To regenerate, append `--write` to the first seven commands. Render after the board and fit checks and before generating the HTML. Renders are illustrative and can differ by renderer and platform.
-
-```sh
-kicad-cli pcb render --rotate '-18,0,5' --zoom 5.8 --pivot '-15.35,14.1,0' --width 1500 --height 1150 --quality high --use-board-stackup-colors -o R4M/review/registration.png R4M/PlasmaBridge_R4M.kicad_pcb
-kicad-cli pcb render --rotate '-16,0,4' --zoom .89 --width 1400 --height 1280 --quality high --use-board-stackup-colors -o R4M/fit/full-size.png R4M/fit/R4M-Fit-Only-HOLD.kicad_pcb
-```
-
-For separate copies of supplier or inspection records, the following modes validate the selected scope.
-
-```sh
-/usr/bin/python3 -B source/mfg_gate.py prices response.csv YYYY-MM-DD
-/usr/bin/python3 -B source/mfg_gate.py trace inspection.csv
-/usr/bin/python3 -B source/mfg_gate.py paste fit front.gbr back.gbr
-```
-
-The price check expects all rows from tier-inquiry.csv and returns nonzero for any unpriced tier. It assesses quantity, validity and reported cost by tier. It does not combine order scenarios. The trace check expects the 50 rows of fit-trace.csv with exact part identity, consistent serial and assembly lot, reel reference, evidence, reviewer and REVIEWED disposition. It checks completeness only.
-
-The paste check compares KiCad-style X2 flash records with the stored geometry signature for the isolated witness. The comparison mode instead checks the full 913-opening list. This limited parser cannot qualify a stencil or certify general CAM. Process images, material thickness, registration, stencil coating, actual printed paste and supplier process acceptance remain separate. No release state is available.
-
-Use the R4M copies of the forms. The earlier R4P log checker covers a different research question and different exposures. The OSCAR import has no actuator code. See [data contracts and sources](../R4M/oscar/README.md).

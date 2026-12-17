@@ -160,9 +160,8 @@ The clipping implementation is vendored from `clipper-lib` 6.4.2 (upstream JS
 version 6.4.2.2). Only an ESM wrapper was added. Copyright notices and the Boost
 and JSBN licenses are included under `web/js/vendor/` and in the plugin archive.
 
-Validation in the implementation environment: the full `npm test` suite and
-both existing/new DOM interaction suites passed; the plugin archive built.
-Two KiCad-dependent Python checks were skipped because kicad-python is absent.
-Rendered browser verification remains outstanding: the standard Chromium
-download timed out, and a separately supplied Chromium terminated during launch.
-Live KiCad placement/DRC and physical hardware validation were not performed.
+See [development checks](development.md#checks) for the current browser and
+live KiCad jobs. Run `npm run test:design-layout` for geometry,
+`npm run test:design-layout:dom` for interactions and
+`npm run test:design-layout:browser` for the rendered interface. Recheck
+obstacles, connectivity and clearances on the destination board.

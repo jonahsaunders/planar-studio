@@ -1,5 +1,7 @@
 # PlasmaBridge R4D · Damped output bank
 
+**Earlier revision · damped bank.** Use [R4M](../R4M/README.md) for the current project, manufacturing review and sourcing quantities. Keep the records below with R4D. All revisions remain on hold.
+
 **Engineering hold. Do not order, fabricate, assemble, program or energize.** Keep J7, R31–R34, R201 and R211 empty. No mains connection. There is no approved reactor, validated controller, qualified interruption system, physical sample or manufacturer acceptance.
 
 [Interactive review](review/index.html) · [KiCad project](PlasmaBridge_R4D.kicad_pro) · [Schematic](PlasmaBridge_R4D.kicad_sch) · [Board](PlasmaBridge_R4D.kicad_pcb) · [Local STEP check](review/R4D-bank-HOLD.step) · [Inspection form](review/bank-inspection.csv) · [Inquiry](review/vendor-response.csv)

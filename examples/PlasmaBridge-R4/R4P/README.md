@@ -1,5 +1,7 @@
 # PlasmaBridge R4P · Open output review
 
+**Earlier revision · open positive output and conditional interruption model.** Use [R4M](../R4M/README.md) for the current project, manufacturing review and sourcing quantities. Keep the records below with R4P. All revisions remain on hold.
+
 **Engineering hold. Do not order, fabricate, populate, program or energize.** Leave J7, R31–R34, R201 and R211 empty. Keep J123 and J124 unterminated. No mains connection. The board has no approved source, external interrupting equipment, reactor interface, protection timing, laboratory procedure or release decision.
 
 [Offline review](review/index.html) · [KiCad project](PlasmaBridge_R4P.kicad_pro) · [Schematic](PlasmaBridge_R4P.kicad_sch) · [PCB](PlasmaBridge_R4P.kicad_pcb) · [Local STEP review](review/R4P-port-HOLD.step) · [Evidence register](review/evidence.csv) · [Reproduction](../source/README.md#r4p-reproduction)

@@ -1,5 +1,7 @@
 # PlasmaBridge R4 · Five-board purchasing review
 
+**Historical comparison.** This study predates [PlasmaBridge R4M](../PlasmaBridge-R4/R4M/README.md). For current quantities, see the [102-group parts list](../PlasmaBridge-R4/R4M/review/R4M-partfinder-HOLD.csv) and [four-volume review](../PlasmaBridge-R4/PURCHASE.md). No R4M price or availability is confirmed.
+
 [All 95 decisions and unit prices](stock-review.csv) · [Original JLCPCB catalog](PlasmaBridge-R4-JLCPCB.csv) · [Board and BOM](../PlasmaBridge-R4/) · [Purchasing issue #44](https://github.com/jonahsaunders/planar-studio/issues/44)
 
 **December 17, 2026 · USD · Engineering hold.** Of 26 flagged groups, 14 have stock for the specified part, one has the same device on a different reel, and eight have stocked candidates requiring engineering review. Three remain blocked by lead time, value or layout. No stock is reserved. The design BOM, parts fitted, safety limits and fabrication files are unchanged.

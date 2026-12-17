@@ -1,5 +1,7 @@
 # PlasmaBridge R2 · five-board cost and copper thickness
 
+**Historical comparison.** This study predates [PlasmaBridge R4M](../PlasmaBridge-R4/R4M/README.md). For current quantities, see the [102-group parts list](../PlasmaBridge-R4/R4M/review/R4M-partfinder-HOLD.csv) and [four-volume review](../PlasmaBridge-R4/PURCHASE.md). No R4M price or availability is confirmed.
+
 For five complete R2 boards, **$3,163.38** is the low estimate and **$3,396.70** is the planning figure. That is **$632.68** or **$679.34** per board before delivery and taxes. Keep nominal 2 oz copper on all four layers. The thinner options save at most 4.7% of the low estimate and increase winding resistance.
 
 > [!CAUTION]

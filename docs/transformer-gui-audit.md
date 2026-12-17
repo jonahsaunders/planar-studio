@@ -1,6 +1,6 @@
-# Transformer GUI audit — 1.6 development
+# Transformer GUI audit · 1.6 review record
 
-This audit covers Planar Studio's cross-platform browser and webview interface.
+This record captures the browser and webview audit during 1.6 development. Its measurements apply to that revision. For current controls see the [transformer guide](transformer-design.md) and [browser checks](development.md#rendered-browser-checks).
 
 | Audit area | Finding | Implemented change |
 | --- | --- | --- |

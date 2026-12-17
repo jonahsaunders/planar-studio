@@ -1,5 +1,7 @@
 # PlasmaBridge R4G · Guard revision
 
+**Earlier revision · two guard decisions.** Use [R4M](../R4M/README.md) for the current project, manufacturing review and sourcing quantities. Keep the records below with R4G. All revisions remain on hold.
+
 **Engineering hold.** No order, fabrication, assembly, programming or power. Never connect mains to this board. No physical sample, protection validation or supplier approval is represented. Keep J7, R31–R34, R201 and R211 empty.
 
 [KiCad project](PlasmaBridge_R4G.kicad_pro) · [Schematic](PlasmaBridge_R4G.kicad_sch) · [Board](PlasmaBridge_R4G.kicad_pcb) · [Offline review](review/index.html) · [Change list](review/change-list.csv) · [Open release criteria](../READINESS.md)

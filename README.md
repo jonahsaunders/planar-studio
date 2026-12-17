@@ -7,7 +7,7 @@
 Design PCB coils, motors, sensors and RF circuits inside KiCad. Compare layouts
 using your board’s layer stack, then place the copper in one undoable edit.
 
-**[Download v2.0.0 preview](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip)** · [Install](#install) · [Offline demo](#offline-demo) · [Screenshots](docs/gallery.md) · [Examples](#hardware-examples)
+**[Download v2.0.0 preview](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip)** · [Install](#install) · [Offline demo](#offline-demo) · [Documentation](docs/README.md) · [Screenshots](docs/gallery.md) · [Examples](#hardware-examples)
 
 <!-- Refresh the overview and all ten previews with `node scripts/render-workspace-gallery.mjs`. -->
 [![One hexagonal inductor in four views. Copper layout, separated layers, magnetic field and temperature rise.](docs/workspaces/overview.svg)](docs/studio.md#interpreting-views)
@@ -107,25 +107,26 @@ Close Planar Studio and PCB Editor. Remove the older version in **Plugin and Con
 
 ### Offline demo
 
-Sign in to GitHub, open a [successful test run](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml?query=branch%3Aexperimental+is%3Asuccess)
-and download **planar-studio-demo**. Unzip it and open `planar-studio-demo.html`.
-Live board edits and local solver jobs require the plugin.
+Sign in to GitHub and open a [successful experimental test run](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml?query=branch%3Aexperimental+is%3Asuccess).
+Under **Artifacts**, download `planar-studio-demo-<commit SHA>`. Extract it and open `planar-studio-demo.html` in a browser. Live board edits and local solver jobs require the plugin.
 
 ## Hardware examples
 
-Explore two unbuilt KiCad 10 prototypes. Each ZIP includes the board, schematic, local libraries and review files.
+These KiCad 10 projects live in the repository, separately from the plugin installer.
+For PlasmaBridge, [get the complete project tree](examples/PlasmaBridge-R4/README.md#get-the-project) and select the **R4M** subdirectory in KiStack Backplane.
 
 > [!CAUTION]
-> **[PlasmaBridge R4 is on engineering hold](examples/PlasmaBridge-R4/README.md).** Do not order, fabricate, assemble, program or energize it.
+> **[PlasmaBridge R4M is on engineering hold](examples/PlasmaBridge-R4/READINESS.md).** Do not order, fabricate, assemble, connect USB or mains, program or energize the board or its fit witness. The OSCAR work covers offline data review only.
 
 <table>
 <tr>
 <td width="50%" align="center" valign="top">
-<h3><a href="examples/PlasmaBridge-R4/README.md">PlasmaBridge R4</a></h3>
-<a href="examples/PlasmaBridge-R4/README.md"><img src="examples/PlasmaBridge-R4/review/assembly.png" alt="PlasmaBridge R4 with five planar transformers and the finished Renco output choke" width="100%"></a>
-<p><strong>Planar plasma power supply</strong><br>390 × 370 mm · 4 layers · 2 oz copper</p>
-<p><a href="examples/PlasmaBridge-R4/PlasmaBridge_R4.kicad_pcb">PCB</a> · <a href="examples/PlasmaBridge-R4/PlasmaBridge_R4.kicad_sch">Schematic</a> · <a href="examples/PlasmaBridge-R4/READINESS.md">Readiness review</a></p>
-<p><strong><a href="examples/PlasmaBridge-R4-HOLD.zip?raw=true">R4 review package (ZIP)</a></strong></p>
+<h3><a href="examples/PlasmaBridge-R4/R4M/README.md">PlasmaBridge R4M</a></h3>
+<a href="examples/PlasmaBridge-R4/R4M/README.md"><img src="examples/PlasmaBridge-R4/R4M/review/registration.png" alt="R4M controller area with two local fiducials and space for lot identification" width="100%"></a>
+<p><strong>Inhibited power converter · controller detail</strong><br>390 × 370 mm · 4 layers · 2 oz copper</p>
+<p><a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_pro">KiCad project</a> · <a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_pcb">PCB</a> · <a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_sch">Schematic</a></p>
+<p><a href="examples/PlasmaBridge-R4/R4M/review/index.html?raw=true">Offline report</a> · <a href="examples/PlasmaBridge-R4/R4M/fit/README.md">Fit study</a> · <a href="examples/PlasmaBridge-R4/R4M/oscar/README.md">OSCAR reference</a></p>
+
 </td>
 <td width="50%" align="center" valign="top">
 <h3><a href="examples/planar-flyback-5w/README.md">5 W planar flyback · A11</a></h3>
@@ -137,9 +138,29 @@ Explore two unbuilt KiCad 10 prototypes. Each ZIP includes the board, schematic,
 </tr>
 </table>
 
-### PlasmaBridge R4 cost for five boards
+### PlasmaBridge R4M cost and sourcing
 
-**[Check JLCPCB prices and availability](examples/plasmabridge-sourcing/README.md)** · [All 95 component groups](examples/plasmabridge-sourcing/PlasmaBridge-R4-JLCPCB.csv). On December 17, JLCPCB showed enough stock at regular prices for 69 groups. The [review of the 26 remaining groups](examples/plasmabridge-sourcing/STOCK-REVIEW.md) found 14 same-part sources and one reel variant. Parts for 84 groups total **$1,122.23** before eight proposed substitutions, three unresolved groups and manufacturing. [See supplier links and price breaks](examples/plasmabridge-sourcing/stock-review.csv). The catalog comparison overlaps the budget below and is excluded from the sum as a separate charge.
+**No complete price is available.** The [inquiry](examples/PlasmaBridge-R4/R4M/review/tier-inquiry.csv) has 102 component groups and 11 additional cost lines per lot size. All 452 lines are unpriced. The table compares exact demand against archived observations. Unknown quantities are excluded from the shortfall. No inventory is reserved.
+
+| Boards | Component units | Groups covered | Groups short | Groups unknown | Known units short |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 1,715 | 83 | 3 | 16 | 24 |
+| 25 | 8,575 | 79 | 7 | 16 | 298 |
+| 100 | 34,300 | 74 | 12 | 16 | 2,728 |
+| 1,000 | 343,000 | 62 | 24 | 16 | 59,244 |
+
+[Supply gaps by volume](examples/PlasmaBridge-R4/R4M/review/source-actions.csv) · [Supplier brief](examples/PlasmaBridge-R4/RFQ.md) · [Factory questions](examples/PlasmaBridge-R4/R4M/review/factory-review.csv) · [Readiness review](examples/PlasmaBridge-R4/READINESS.md)
+
+<a id="plasmabridge-r4-cost-for-five-boards"></a>
+
+### Original R4 cost archive
+
+The [original R4 ZIP](examples/PlasmaBridge-R4-HOLD.zip?raw=true), [95-group catalog study](examples/plasmabridge-sourcing/README.md) and [follow-up sourcing review](examples/plasmabridge-sourcing/STOCK-REVIEW.md) predate R4M. They remain available for historical comparisons.
+
+<details>
+<summary>Original R4 only · archived five-board estimate</summary>
+
+The USD 2,317.71 subtotal (USD 463.54 per board) covers the original design and excludes open costs. The R4M population and manufacturing scope have changed. Do not use this estimate for R4M.
 
 <!-- R4-BUDGET:START -->
 
@@ -348,6 +369,8 @@ An optional sourcing reserve of USD 179.24 brings the subtotal to **USD 2,496.95
 
 <!-- R4-BUDGET:END -->
 
+</details>
+
 <details>
 <summary>Earlier R1 and R2 estimates and copper comparisons</summary>
 
@@ -372,6 +395,6 @@ R2 and R4 specify 70 µm on every layer. At fixed current, changing just the inn
 
 ## Guides
 
-[Desktop guide](docs/studio.md) · [Design tools](docs/design-tools.md) · [Model limits](docs/engineering-models.md) · [Verification](docs/verification.md) · [Development](docs/development.md) · [Changelog](CHANGELOG.md)
+[Documentation index](docs/README.md) · [Desktop guide](docs/studio.md) · [Design tools](docs/design-tools.md) · [Model limits](docs/engineering-models.md) · [Verification](docs/verification.md) · [Development](docs/development.md) · [Changelog](CHANGELOG.md)
 
 Built on [planar-coil-studio](https://github.com/jonahsaunders/planar-coil-studio). Released under the [MIT license](LICENSE).

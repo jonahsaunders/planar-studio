@@ -1,5 +1,7 @@
 # PlasmaBridge R4S · Overvoltage monitor revision
 
+**Earlier revision · monitor filters.** Use [R4M](../R4M/README.md) for the current project, manufacturing review and sourcing quantities. Keep the records below with R4S. All revisions remain on hold.
+
 **Engineering hold. Do not order, fabricate, assemble, program or energize.** Keep J7, R31–R34, R201 and R211 unpopulated. Never connect mains to the card. There is no approved reactor, interruption assembly, validated firmware or physical test evidence. The protections below are design hypotheses. The 300 W and 325 V review limits remain unchanged.
 
 [Offline report](review/index.html) · [KiCad project](PlasmaBridge_R4S.kicad_pro) · [Schematic](PlasmaBridge_R4S.kicad_sch) · [Board](PlasmaBridge_R4S.kicad_pcb) · [Five-board inquiry](review/vendor-response.csv) · [Release tracker](../READINESS.md)

@@ -1,79 +1,75 @@
-# PlasmaBridge R4 · Commercial output choke
+# PlasmaBridge R4 · R4M engineering review
 
-**[Open the release tracker](https://github.com/jonahsaunders/planar-studio/issues/38)** · [Remaining work and evidence](READINESS.md) · [Original R4 ZIP before this review](https://github.com/jonahsaunders/planar-studio/raw/refs/heads/main/examples/PlasmaBridge-R4-HOLD.zip) · [Project](PlasmaBridge_R4.kicad_pro) · [Board](PlasmaBridge_R4.kicad_pcb) · [Schematic](PlasmaBridge_R4.kicad_sch)
+**[Start with R4M](R4M/README.md)** · [Open work](READINESS.md) · [Tracker #38](https://github.com/jonahsaunders/planar-studio/issues/38) · [Backplane](BACKPLANE.md) · [Reproduce checks](source/README.md)
 
 > [!CAUTION]
-> **Engineering hold. Do not order, assemble, program or energize.** The converter is unbuilt and inhibited. The schematic has no approved reactor connection, independent interruption system or live controller firmware. Keep J7, R31–R34, R201 and R211 unpopulated. Never connect mains to this card.
+> **Engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. Leave J7, R31–R34, R201 and R211 empty. Keep J123 and J124 unterminated. The fit boards are also on hold.
+
+R4M is the current 390 × 370 mm converter study. It adds two local fiducials near U4, a lot marking area, connector markings and inspection aids to the R4P design. The four copper layers, five planar transformer positions and finished Renco choke remain. There is no validated protection system, approved load or measured hardware performance.
+
+[![R4M controller detail with two optical targets and the identification field](R4M/review/registration.png)](R4M/README.md)
+
+## Get the project
+
+Keep this entire directory together. For a small checkout from the repository, run the following in a new working directory.
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/jonahsaunders/planar-studio.git
+cd planar-studio
+git sparse-checkout set examples/PlasmaBridge-R4
+```
+
+In KiCad 10 open `examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_pro`. In KiStack Backplane select the **R4M subdirectory**. Opening the parent selects the original R4. Keep parent libraries available. A full checkout is needed to regenerate the earlier studies.
+
+| Task | Start here |
+| --- | --- |
+| Inspect the inhibited converter | [Project](R4M/PlasmaBridge_R4M.kicad_pro) · [Schematic](R4M/PlasmaBridge_R4M.kicad_sch) · [PCB](R4M/PlasmaBridge_R4M.kicad_pcb) · [Native results](R4M/review/summary.json) |
+| Understand the OSCAR reference | [Ground use and data format](R4M/oscar/README.md) · [Offline HTML](R4M/review/index.html?raw=true) · [Synthetic CSV](R4M/oscar/synthetic.csv) |
+| Compare mechanical fit | [Separate ten-position board](R4M/fit/README.md) · [Inspection record](R4M/review/fit-trace.csv) |
+| Review sourcing and cost | [Purchasing scope](PURCHASE.md) · [Supplier brief](RFQ.md) · [PartFinder input](R4M/review/R4M-partfinder-HOLD.csv) |
+| Check release blockers | [Readiness](READINESS.md) · [Engineering evidence](R4P/review/evidence.csv) · [Interface questions](R4M/oscar/interface-review.csv) · [Factory questions](R4M/review/factory-review.csv) |
 
 ## Latest full-board candidate · R4M
 
-**[R4M manufacturing review](R4M/README.md)** · [OSCAR study](R4M/oscar/README.md) · [KiCad project](R4M/PlasmaBridge_R4M.kicad_pro) · [PCB](R4M/PlasmaBridge_R4M.kicad_pcb) · [Offline review and data viewer](R4M/review/index.html) · [Fit-only project](R4M/fit/R4M-Fit-Only-HOLD.kicad_pro)
+R4M preserves the R4P electrical design. The positive path stops at J123 on `OUT_P`. J124 and J5 share the separate `LOAD_P` node. J6 shares the return, so the gap provides no galvanic isolation. The comparison that brought all 108 simulated cases below 300 W assumed external intervention within 4 µs. That equipment is absent. The modeled sense input alone can take 4.80 µs in a separate test. See [what the studies establish](READINESS.md#r4m-decision).
 
-Open R4M in KiStack Backplane. This revision adds local alignment targets and identification, verifies the full-size unpowered fit layout, and compares sourcing at four lot sizes. The OSCAR reference is a ground data study. There is no approved NASA heater or flight interface. Keep the seven inhibits and the positive interruption boundary open.
-
-## Earlier full-board candidate · R4P
-
-**[Open the R4P review](R4P/README.md)** · [KiCad project](R4P/PlasmaBridge_R4P.kicad_pro) · [PCB](R4P/PlasmaBridge_R4P.kicad_pcb) · [Schematic](R4P/PlasmaBridge_R4P.kicad_sch) · [Offline dashboard](R4P/review/index.html) · [Remaining evidence](R4P/review/evidence.csv)
-
-Open the R4P directory in KiStack Backplane. The output path is physically open. J123 replaces the previous upstream J5 land. J5 and J124 are downstream. No external interruption system is provided. Keep all inhibits open. The lower simulated shutdown peak depends on independent actions with unverified timing. Use the [R4P inquiry](R4P/review/vendor-response.csv) and [inspection record](R4P/review/inspection.csv) for this revision only.
-
-## Previous full-board candidate · R4D
-
-**[Read the R4D review](R4D/README.md)** · [KiCad project](R4D/PlasmaBridge_R4D.kicad_pro) · [Board](R4D/PlasmaBridge_R4D.kicad_pcb) · [Schematic](R4D/PlasmaBridge_R4D.kicad_sch) · [Offline comparison](R4D/review/index.html) · [Five-board inquiry](R4D/review/vendor-response.csv)
-
-Open R4D in Backplane with this directory intact. The revised output splits the capacitor bank and gives each node its own bleed chain. All 648 modeled nominal transfers settled, with a peak cycle average of 269.21 W. The preloaded shutdown study still exceeds 300 W in 16 of 108 distinct cases. Failures under delayed interruption, component faults and sensor coupling keep the design on hold. The older R4 prices and placement files below do not apply to R4D.
-
-## Previous full-board candidate · R4S
-
-**[Read the R4S design review](R4S/README.md)** · [KiCad project](R4S/PlasmaBridge_R4S.kicad_pro) · [Board](R4S/PlasmaBridge_R4S.kicad_pcb) · [Schematic](R4S/PlasmaBridge_R4S.kicad_sch) · [Offline report](R4S/review/index.html) · [Five-board inquiry](R4S/review/vendor-response.csv)
-
-Open the R4S subfolder in Backplane. This revision adds local filtering and bias at both overvoltage comparators. The matched simulation moved from 12 rail excursions to zero in 42 cases. Passive delay increased. Direct coupling, component faults, undetected demands and stored energy still block release. The [interruption study](R4S/review/isolation-summary.csv) models an ideal device absent from the board. Keep all seven inhibits open and use only the revision-specific review files.
-
-## Previous full-board candidate · R4G
-
-**[Open the R4G review](R4G/README.md)** · [KiCad project](R4G/PlasmaBridge_R4G.kicad_pro) · [Board](R4G/PlasmaBridge_R4G.kicad_pcb) · [Schematic](R4G/PlasmaBridge_R4G.kicad_sch) · [Offline report](R4G/review/index.html) · [Five-board inquiry](R4G/review/vendor-response.csv)
-
-R4G adds a second guard decision circuit, cross-checks the two latch outputs and revises the logic supply divider and request bias. It retains all seven inhibited positions. Open the R4G folder in Backplane. The parent project, fit review and prices below describe the earlier R4 design.
-
-[![Guard area on the full-size R4G board](R4G/review/guard.png)](R4G/README.md)
-
-R4G passes the saved and refilled KiCad checks. The guard still shares upstream inputs and the source-off study still exceeds the 300 W ceiling. Keep both designs on engineering hold.
+The NASA OSCAR reference supports review of recorded ground data. The viewer can compare an event with one heater command, pressure, four temperatures and an optional voltage/current pair. It cannot control a heater or establish compatibility with NASA hardware.
 
 ## Unpowered fit study
 
-**[Prototype review](PROTOTYPE.md)** · [Isolated witness board](witness/R4-Witness-HOLD.kicad_pcb) · [Mechanical STEP gauge](review/fit/PlasmaBridge-R4-Fit-Gauge-HOLD.step) · [Inspection form](review/fit/inspection-HOLD.csv) · [Offline report](review/fit/index.html)
-
-The 80 × 55 mm witness copies ten footprints from the full-size **FIT-HOLD** variant. It preserves U4’s exposed-pad geometry and J3’s locating holes without converter circuitry. Both designs remain on hold. The normal full-board paste export includes 739 unwanted openings for this variant.
-
-[![Unpowered ten-position footprint study](witness/assembly.png)](PROTOTYPE.md)
-
-The [paired stored-energy experiment](BANK-STUDY.md) stayed below 300 W in all 20,736 normal sensitivity cases. Faults exceeded the limits and 504 cases missed the settling target. The electrical design is unchanged.
+Use the [R4M fit-only project](R4M/fit/R4M-Fit-Only-HOLD.kicad_pro) for current mechanical review. It has 126 front paste openings and none on the rear. Reject the full converter's native FIT-HOLD paste export, which retains 913 front openings. See [fit comparisons](PROTOTYPE.md).
 
 ## Five-board quote package
 
-**[Purchase review](PURCHASE.md)** · [Interactive quote report](review/purchase/index.html?raw=true) · [Supplier brief](RFQ.md) · [Quote BOM](review/purchase/quote-bom-HOLD.csv) · [Response form](review/purchase/vendor-response.csv)
-
-Select **RFQ-HOLD** in KiCad 10 to inspect the proposed parts. The default circuit remains inhibited. The separate quote basket covers 95 groups. Archived observations cover 84, identify three listing shortages and leave eight without a matching quantity. No quote, substitution or purchase has been approved. The historical budget below predates these proposals.
+Five boards are the smallest of four independent inquiry sizes. The [volume inquiry](R4M/review/tier-inquiry.csv) covers 5, 25, 100 and 1,000 boards. Each tier has 102 component groups and 11 additional charges. No tier has a confirmed price. The [five-board form](R4M/review/vendor-response.csv) is an alternative for a single scenario.
 
 ## Backplane review
 
-Open this folder in [Backplane](https://github.com/BackplaneWorks/Backplane) to inspect the saved board, schematic and native ERC and DRC results. Download the [offline report](review/backplane/index.html?raw=true) and open it in a browser for cycle plots, a guard fault matrix, a placement map and a searchable five-board inventory replay.
+Open [R4M](R4M/) and confirm the [configuration](R4M/.backplane.json) points to `PlasmaBridge_R4M`. Compare the [saved ERC](R4M/review/erc.json), [DRC](R4M/review/drc.json) and [refill with parity](R4M/review/drc-refill.json). For the interactive report, open the downloaded HTML locally.
 
-**[Review findings, limits and reproduction](BACKPLANE.md)** · [Energy by case](review/backplane/energy.csv) · [Pin map](review/backplane/contacts.csv) · [GitHubPartFinder input](review/backplane/partfinder-HOLD.csv)
+## Revision guide
 
-The six coarse misses reduce to one passive condition. Its exact cycle peak is **300.257 W**. A separate logic model shows that both buffer paths share READY. A stuck-high READY defeats all seven modeled trip demands. Neither finding resolves the release blockers.
+| Project | What changed | Main evidence |
+| --- | --- | --- |
+| [R4M](R4M/README.md) | Registration and inspection, separate full-size fit study, offline OSCAR review and lot comparisons | [Factory questions](R4M/review/factory-review.csv) |
+| [R4P](R4P/README.md) | Split positive path, return diodes and sensing changes | [Interruption comparison](R4P/review/shutdown-cases.csv) |
+| [R4D](R4D/README.md) | Damped capacitor bank with separate bleed paths | [Preloaded interruption](R4D/review/interruption.csv) |
+| [R4S](R4S/README.md) | Input filters and contact review | [Sense replay](R4S/review/sense-summary.csv) |
+| [R4G](R4G/README.md) | Two guard decisions with remaining common inputs | [Guard fault cases](R4G/review/guard-faults.csv) |
+| [Original R4](PlasmaBridge_R4.kicad_pro) | Finished Renco L1, earlier guard, bank, fitting and purchasing studies | [Original report](review/backplane/index.html?raw=true) · [Bank study](BANK-STUDY.md) |
 
 ## Hardware baseline
 
-R4 now specifies **one finished Renco RL-1256-6-2200** on the only L1 pin pair. The 46 mm holes and alternate winding assembly have been retired. Five planar transformers remain. The [L1 selection](L1/README.md) and [transformer study](magnetics/README.md) describe the separate qualification tasks.
+The [original R4 ZIP](https://github.com/jonahsaunders/planar-studio/raw/refs/heads/main/examples/PlasmaBridge-R4-HOLD.zip) predates R4M. The [original board](PlasmaBridge_R4.kicad_pcb), [schematic](PlasmaBridge_R4.kicad_sch), [L1 selection](L1/README.md), [transformer study](magnetics/README.md) and figures below document that baseline.
 
-[![PlasmaBridge R4 with the finished Renco choke at the right of the main board](review/assembly.png)](review/assembly.png)
-
-## Next decision
-
-Resolve [stored energy after interruption](https://github.com/jonahsaunders/planar-studio/issues/39) and [define the reactor and lab boundary](https://github.com/jonahsaunders/planar-studio/issues/40) before considering a build. An offline comparison found that **108 of the 112 high-bank cases** that exceeded the 300 W cycle-average ceiling still exceeded it with zero bridge command. An independent passive model confirmed those 108 cases. The [readiness review](READINESS.md) separates modeled failures from untested hardware and defines the evidence needed for a sustained plasma claim.
+[![Original R4 with the finished Renco choke at right](review/assembly.png)](review/assembly.png)
 
 ## Five-board planning budget
+
+<details>
+<summary>Original R4 only · archived five-board estimate</summary>
+
+The USD 2,317.71 subtotal (USD 463.54 per board) covers the original design and excludes open costs. The R4M population and manufacturing scope have changed. Do not use this estimate for R4M.
 
 <!-- R4-BUDGET:START -->
 
@@ -282,10 +278,12 @@ An optional sourcing reserve of USD 179.24 brings the subtotal to **USD 2,496.95
 
 <!-- R4-BUDGET:END -->
 
+</details>
+
 [Population](BOM/Renco-population.csv) · [Secondary assembly](BOM/Renco-secondary-assembly-HOLD.csv) · [SMT BOM](BOM/SMT-BOM-HOLD.csv) · [Placement](BOM/SMT-CPL-HOLD.csv) · [21 sourcing positions](BOM/supplier-review.csv) · [Open RFQs](BOM/unquoted-HOLD.csv) · [DNP list](BOM/do-not-fit.csv) · [Summary](BOM/cost-summary.json)
 
 ## What changed in KiCad
 
-The main board stays 390 × 370 × 2.0 mm with four nominal 2 oz layers, green solder mask and unplated edges. L1 has two 2.20 mm plated holes 35.56 mm apart and a separate 4.80 mm nonplated center hole. The RECT_P and OUT_P routes terminate on the new pair. The geometry comparison to R3 checks the other pads, 668 copper graphics, board profile and 63 zone outlines. The 290 front-side SMT positions match between BOM, placement file and population. No fabrication package is released.
+The original R4 board measures 390 × 370 × 2.0 mm with four nominal 2 oz layers, green solder mask and unplated edges. L1 has two 2.20 mm plated holes 35.56 mm apart and a separate 4.80 mm nonplated center hole. The RECT_P and OUT_P routes terminate on the new pair. The geometry comparison to R3 checks the other pads, 668 copper graphics, board profile and 63 zone outlines. The 290 front-side SMT positions match between BOM, placement file and population. No fabrication package is released.
 
 [Geometry checks](review/checks.json) · [Saved board DRC](review/drc-saved.txt) · [Refilled DRC and schematic parity](review/drc.txt) · [ERC](review/erc.txt) · [Schematic export](review/schematic.csv) · [Reproduce](source/README.md) · [Notices](NOTICE.md) · [License](LICENSE)

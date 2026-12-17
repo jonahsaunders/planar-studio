@@ -1,18 +1,21 @@
 # Development
 
-[Back to Planar Studio](../README.md)
+[Documentation](README.md) · [Back to Planar Studio](../README.md) · [Test workflow](../.github/workflows/tests.yml)
 
 ## Run without KiCad
 
-From the repository root, run:
+From the repository root, create a Python 3 virtual environment. On Linux and macOS use the following commands.
 
 ```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
 python ipc_entry.py --browser --verbose
 ```
 
-Use `python3` if that is the Python 3 command on your system. Design, analysis and
-file exports work without KiCad; actions on an open board require a KiCad
-connection. The optional native-window backend is described in
+On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. Stop the local server when finished.
+
+The commands below use `python` or `python3` for the selected Python 3 interpreter. Design, analysis and file exports work without KiCad. Editing an open board requires a KiCad connection. The optional native-window backend is described in
 [requirements.txt](../requirements.txt).
 
 ## Build the offline demo
@@ -38,7 +41,7 @@ modules. The rest of the runtime remains JavaScript.
 ## Build an installer
 
 ```sh
-python scripts/build_package.py
+python3 scripts/build_package.py
 ```
 
 The cross-platform builder reads the version from `metadata.json`, checks the
@@ -46,44 +49,50 @@ release notes and writes `dist/planar-studio-<version>.zip`. It validates the
 archive's Plugin and Content Manager layout before finishing. Install that ZIP
 using the [README instructions](../README.md#install).
 
-The shell builder, `./build.sh`, is also available where Python 3 and `zip` are
-installed. Published installers are versioned; updating the README does not
-publish a new release.
+For the 2.0.0 preview the default filename is `dist/planar-studio-2.0.0.zip`. Use `--output` to select a different archive path. The Python builder includes the full `docs/` directory. The shell alternative, `npm run build` or `./build.sh`, needs Python 3 and `zip` and copies a subset of the documentation. The hardware examples live in the source repository. Building a local installer does not publish a release.
 
 ## Checks
 
-Node.js and Python 3 are required. From the repository root:
+Use Node.js 24 and the Python environment above. Run these commands at the repository root. Set `PYTHON` to the virtual environment interpreter if it is not selected automatically.
 
 ```sh
 npm ci
 npm test
+npm run test:dom
+npm run test:creators:dom
+npm run test:design-layout:dom
+npm run test:motor:dom
 ```
 
-Useful focused checks:
+The main suite covers engine calculations, geometry, exports and Python integration. The four DOM suites exercise interactions with simulated browser APIs. For quick checks use `npm run test:numerics`, `npm run test:plugin` or `npm run test:transformer`. See [package.json](../package.json) for individual commands.
 
-```sh
-npm run test:numerics       # reference calculations
-npm run test:plugin         # Python RPC and persistence
-npm run test:transformer    # transformer models and workflow
-```
-
-For browser checks:
+### Rendered browser checks
 
 ```sh
 npx playwright install chromium
+npm run test:studio
 npm run test:ui
+npm run test:creators:browser
+npm run test:design-layout:browser
+npm run test:browser
+npm run test:filter:browser
 ```
 
-See [package.json](../package.json) for the full set of checks. Numerical and
-software tests do not establish hardware performance.
+### Continuous integration
 
-The experimental checks also build the PCM archive and launch its packaged
-entry point against disposable boards in PCB Editor on KiCad 9 and 10. They
-verify replacement, Undo, Redo and opening a board produced by the exporter.
-The successful jobs attach the tested archive to the GitHub run. To run the
-same test locally, install KiCad and the Python requirements, then pass the
-path to the built ZIP to `tests/live-kicad.py` with `--major 9` or
-`--major 10`. Use `--pcbnew` if PCB Editor is off your executable path.
+The [test workflow](../.github/workflows/tests.yml) runs on pushes to `experimental` and pull requests targeting `main` or `experimental`. The [merged R4M snapshot](https://github.com/jonahsaunders/planar-studio/actions/runs/50134824977) passed all 11 jobs. Check the [workflow history](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml) for the revision you are reviewing.
+
+| Jobs | Coverage |
+| --- | --- |
+| Engines and interactions | Core and DOM checks, measurement comparisons, validation matrix and coupon regeneration check |
+| Browser and offline demo | Type checks, benchmark, optional WebAssembly build and offline HTML test. The `planar-studio-demo-<SHA>` artifact includes the HTML and `performance.json`. |
+| Six Chromium jobs | The six rendered browser suites above |
+| Two live KiCad jobs | KiCad 9 and 10, disposable boards, replacement, Undo, Redo, exported board opening and selected DRC tests. Installers are attached as `planar-studio-kicad-<major>-<SHA>`. |
+| openEMS | A generated 2.45 GHz patch solved with an external FDTD engine |
+
+To repeat the live plugin check, install KiCad, build the ZIP and run `python tests/live-kicad.py dist/planar-studio-2.0.0.zip --major 10`. Use `--major 9` for KiCad 9. Adjust the archive path to match your build. Use `--pcbnew` if PCB Editor is outside the executable search path.
+
+These jobs cover selected software paths. Check each destination board independently. Run the [PlasmaBridge checks](../examples/PlasmaBridge-R4/source/README.md) separately for the hardware examples.
 
 ## Screenshots
 
@@ -92,6 +101,7 @@ npm run shots
 npm run shots:motor
 npm run shots:experimental
 npm run shots:motor-studies
+node scripts/render-workspace-gallery.mjs
 ```
 
 These commands require the Playwright Chromium installation above. `shots`
@@ -100,7 +110,8 @@ regenerates the vector cover and captures the 15 original gallery views.
 captures all planar constructions, both crossed-stage drives and every
 antenna type in the [feature gallery](gallery.md). `shots:motor-studies`
 captures the radial wave stator and both stepper studies, using a synthetic
-phase torque CSV for the calibration example.
+phase torque CSV for the calibration example. The final command refreshes the
+README overview and workspace illustrations. See [motor capture guidance](publishing-motor-update.md).
 
 Captures use disposable settings and a local application server. Images are
 published only after every requested view succeeds; source revision, viewport,
@@ -149,55 +160,14 @@ segments and it is better to know first.
 
 ## Repository layout
 
-```
-plugin.json           IPC API manifest — identifier, runtime, toolbar action
-ipc_entry.py          entry point KiCad launches
-requirements.txt      kicad-python dependency; optional window setup notes
-metadata.json         Plugin and Content Manager package description
-build.sh              assembles the PCM archive
-
-planar_studio/
-  app.py              the RPC surface and the process lifecycle
-  kicad_link.py       everything that touches kipy — the only file that does
-  server.py           loopback HTTP server, token auth, static assets
-  window.py           native window, with the browser as a first-class fallback
-  library.py          .kicad_mod writer and fp-lib-table registration
-  store.py            preferences, saved designs, placement registry
-
-web/
-  index.html          the shell
-  css/app.css         the design language, light and dark
-  js/
-    app.js            state, recompute scheduling, actions
-    bridge.js         the page's half of the plugin conversation
-    engine/
-      coil.js         geometry generators, stack-up, EM solver
-      coilgeom.js     windings and stator rings into artwork
-      filter.js       prototypes, transforms, topologies, S-parameters
-      filtergeom.js   synthesised networks into copper
-      microstrip.js   Hammerstad–Jensen, coupled lines, planar passives
-      complex.js      complex arithmetic and ABCD matrices
-      artwork.js      the one geometry format everything downstream reads
-      exporters.js    .kicad_mod, .kicad_pcb, SVG, DXF, JSON, spec sheet
-    ui/
-      canvas.js       viewport, rendering, direct manipulation
-      charts.js       response plots
-      controls.js     declarative parameter panels
-    ws/
-      inductor.js     workspace parameters, readouts and charts
-      motor.js
-      filter.js
-      antenna.js
-      transformer.js
-
-tests/
-  verify.mjs          numerical validation against known answers
-  smoke.mjs           headless pass through every workspace and family
-```
-
-The cross-platform package builder is `scripts/build_package.py`; release notes
-are under `docs/releases/`. The flyback example has its own CAD generation and
-validation scripts under `examples/planar-flyback-5w/scripts/`.
+| Area | Files |
+| --- | --- |
+| Plugin and packaging | [KiCad manifest](../plugin.json) · [Entrypoint](../ipc_entry.py) · [Dependencies](../requirements.txt) · [Metadata](../metadata.json) · [Package builder](../scripts/build_package.py) · [Release notes](releases/) |
+| Host and persistence | [Python package](../planar_studio/) · [RPC](../planar_studio/app.py) · [KiCad link](../planar_studio/kicad_link.py) · [Saved designs](../planar_studio/store.py) |
+| Verification and solvers | [DRC](../planar_studio/drc.py) · [Solver jobs](../planar_studio/solvers.py) · [Patch solver](../planar_studio/patch_solver.py) |
+| Interface | [Shell](../web/index.html) · [UI](../web/js/ui/) · [Workspaces](../web/js/ws/) · [Additional instruments](../web/js/ws/instruments.js) |
+| Computation | [Engine](../web/js/engine/) · [Type definitions](../types/) · [Optional Rust acceleration](../accelerator/) |
+| Tests and examples | [Software tests](../tests/) · [Measurement cases](../examples/validation/README.md) · [Flyback scripts](../examples/planar-flyback-5w/scripts/) · [PlasmaBridge guide](../examples/PlasmaBridge-R4/source/README.md) |
 
 ## Local server security
 

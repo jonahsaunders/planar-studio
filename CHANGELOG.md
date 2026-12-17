@@ -1,6 +1,16 @@
 # Changelog
 
-## 2.0.0 — Development preview on experimental
+## Unreleased
+
+### Repository examples and documentation
+
+- Add the PlasmaBridge [R4G through R4M studies](examples/PlasmaBridge-R4/README.md#revision-guide), including an open positive output path, a separate full-size fit board and checks for assembly and sourcing.
+- Document the [OSCAR offline data format](examples/PlasmaBridge-R4/R4M/oscar/README.md), [four-volume inquiry](examples/PlasmaBridge-R4/PURCHASE.md) and [open engineering work](examples/PlasmaBridge-R4/READINESS.md). All hardware remains on hold.
+- Add a [documentation index](docs/README.md) and refresh installer, build, test and contributor instructions.
+
+## 2.0.0 — Development preview
+
+[Published preview and installer](https://github.com/jonahsaunders/planar-studio/releases/tag/v2.0.0)
 
 - Add wireless power, Rogowski and position pickups, impedance matching and PCB heater design.
 - Compare saved revisions, move between layout, 3D and section views, and inspect projected fields and plate-temperature rise.
@@ -228,7 +238,7 @@ See [the guide and limitations](docs/studio.md).
 - Add numerical, export, IPC serialization and UI regression coverage; align runtime, package and PCM versions.
 - Models are starting points: patch matching needs EM/VNA tuning; transformer inner terminals need insulated breakout and the model excludes ferrite cores and AC/parasitic losses.
 
-## Unreleased — Design Tools
+## Design Tools · earlier development work
 
 - Add constrained coil optimization, measurement import/overlays and fitting,
   coupled-coil exploration, manufacturing tolerance studies, direct and automatic
@@ -240,7 +250,7 @@ See [the guide and limitations](docs/studio.md).
 - Run studies in cancelable workers; dispose canvas observers when views are replaced.
 - Flush the standalone server URL so automated clients can connect through a pipe.
 - Add numerical, DOM/worker, snapshot, and reproducible browser integration tests.
-- See docs/design-tools.md for supported cases, model limits, and validation status.
+- See [Design tools](docs/design-tools.md) for supported cases, model limits and validation.
 
 
 ## 1.0.0
@@ -295,4 +305,3 @@ because each is easy to get wrong the same way again:
   wide, and equal-ripple maxima make "the peak frequency" meaningless.
 - **A rejected POST must have its body drained** before the response. On a
   keep-alive connection an unread body corrupts every subsequent request.
-

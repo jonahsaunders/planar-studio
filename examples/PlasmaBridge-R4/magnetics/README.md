@@ -1,6 +1,8 @@
 # Transformer cores and spacers
 
-**Engineering hold.** These are candidate combinations for a supplier review. The ferrite comes from stock. All spacers are separate nonmagnetic parts and the stated thicknesses are provisional.
+**Engineering hold.** These are candidate combinations for a supplier review. Ferrite availability and pricing require fresh confirmation. All spacers are separate nonmagnetic parts and the stated thicknesses are provisional.
+
+For [R4M](../R4M/README.md), compare the inherited [winding calculations](../R4P/review/windings.csv) with the [auxiliary rail sweep](../R4P/review/rails.csv). Five transformer locations use ten core halves per board. Spacers, T2’s external secondary, retention and qualification appear separately in the [inquiry](../R4M/review/tier-inquiry.csv). The original R4 estimates below are historical.
 
 ## Core selection
 

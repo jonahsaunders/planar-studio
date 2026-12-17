@@ -217,6 +217,8 @@ stators also support [Motor sizing](design-tools.md#motor-sizing) and imported
 
 ## Validation and references
 
+Run `npm run test:motor` for layouts, families, motion studies and planar constructions. Use `npm run test:motor:dom` for controls. The [gallery guide](publishing-motor-update.md) covers motor captures and the synthetic calibration example.
+
 `node tests/motor-families.mjs` checks 54 layout combinations and independent
 physics invariants: isolated routing without coil bypass, export finiteness,
 board containment, configuration round trips, uniform-field cancellation,

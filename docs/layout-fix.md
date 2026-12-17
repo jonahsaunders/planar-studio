@@ -1,4 +1,4 @@
-# Lumped-filter layout correction — 1.0.1 development build
+# Lumped-filter layout correction
 
 ## Corrected behavior
 
@@ -13,29 +13,17 @@
   for the rounded finger tips.
 - Bring the second plate-capacitor electrode to the signal layer using an escape
   lead and a via outside both plates. A via inside a plate would short it.
-- Show version 1.0.1 in the app and mark the package as a development build.
 
 ## Validation performed
 
-45 automated checks passed in this environment:
+The original 1.0.1 review recorded 45 checks across 20 physical layout cases,
+22 design-tool checks and three mock-board tests. The fifth-order 90–110 MHz
+Butterworth band-pass case fell from 378 perpendicular capacitor-finger
+centerline crossings to zero. The comparison used exported artwork.
 
-- 20 physical-layout regression checks: all four lumped-filter bands, series-first
-  and shunt-first, both capacitor styles; narrow-band orders 3 and 7; IDC end gaps;
-  and the KiCad placement geometry/export path.
-- 22 existing Design Tools numerical and behavioral checks.
-- 3 existing board-snapshot contract tests (mock board, not live KiCad).
-
-The new physical suite rejects the original build. The reproduced 90–110 MHz,
-fifth-order Butterworth band-pass had 378 perpendicular capacitor-finger
-centerline crossings; the corrected geometry has zero. The before/after image
-is rendered from the actual exported artwork, not a screenshot of a live browser.
-The server was checked for startup and delivery of the updated interface.
-
-A live KiCad placement/DRC test and browser interaction test have not been run
-here. No browser binary or live KiCad is available. The original 104-check
-numerical and RPC suites are not inside the uploaded installable archive, so
-those suites were not rerun. Run the complete repository tests after applying
-the source patches.
+The [current checks](development.md#checks) include the geometry regression,
+rendered filter interactions and separate live KiCad tests. Review the actual
+destination board for connectivity and DRC after placing or replacing copper.
 
 ## Scope and remaining limits
 
@@ -55,9 +43,11 @@ copper is unchanged until you regenerate/export or replace it.
 
 ## Source checkout
 
-Apply `planar-studio-layout-fix.patch` after the original Design Tools patch.
-It adds `tests/lumped-layout.mjs` to `npm test`. You can also run it directly:
+The correction is included in the repository. Run the [layout regression](../tests/lumped-layout.mjs) directly or as part of `npm test`.
 
 ```sh
 node tests/lumped-layout.mjs
+npm run test:filter:browser
 ```
+
+The second command needs [Playwright Chromium](development.md#rendered-browser-checks).

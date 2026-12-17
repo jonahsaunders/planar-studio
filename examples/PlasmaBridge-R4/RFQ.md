@@ -1,21 +1,38 @@
-# Budgetary quotation request · PlasmaBridge R4 · RFQ-HOLD
+# PlasmaBridge R4M · request for pricing and process review
 
-**Quantity 5 · USD · quotation and feasibility only.** No permission to order material, fabricate, assemble, program, test or energize hardware. No CAM files are issued for manufacture. Keep substitutions in a separate proposal with the maker, exact ordering suffix, package, supporting data and reason.
+**Quotation only. Engineering hold.** Please return a written feasibility assessment and pricing. No material reservation, purchase, tooling, fabrication, assembly, programming, connection or powered test is authorized. No production CAM files are released.
 
-Please identify quotation number, date, validity, lead time, MOQ, packaging multiple, attrition, unit price, nonrecurring charges and any exceptions. State whether pricing is for a supplied component, consignment or part included in assembly. Show freight, duties and tax separately. Quote partial scope where necessary and identify all omissions.
+## Requested quotation
 
-## PCB and assembly questions
+Please price **5, 25, 100 and 1,000 converters** as alternative lot sizes using a copy of the [four-tier CSV](R4M/review/tier-inquiry.csv). For a five-board-only response use the [short form](R4M/review/vendor-response.csv). Identify the board revision and quote date in the accompanying offer.
 
-- Quote five finished 390 × 370 mm boards. Confirm additional handling rails, panel efficiency and removal method. The KiCad job's stroked extents are 390.1 × 370.1 mm. The [profile table](review/purchase/profile.csv) lists centreline bounds and 15 internal cutouts. Confirm corner radii and finished tolerances against the actual outline before release.
-- Price 2.0 mm FR-4, four nominal 70 µm finished copper layers, green mask, ENIG, white legend, unplated edges. Return proposed stack, laminate, dielectric tolerances, copper and plating tolerances. Flag any deviation.
-- Confirm [drill categories](review/purchase/drills.csv) and the nine [selective fill and copper cap locations](review/purchase/selective-fill.csv). Do not select by diameter alone. Distinguish the other 176 vias with 0.30 mm bores. Report proposed treatment, planarization, acceptance criteria and inspection evidence.
-- Confirm 0.16 mm design floor and [0.20 mm front mask gaps](review/purchase/mask-limit.csv) at U4 and J3. Explain any changes needed for dams, drill tolerance or stencil. Quote U4 inspection, first-article orientation review and rework policy.
-- Estimate 290 front SMT and 21 conventional through-hole placements per unit. Separately quote one finished Renco choke and five transformer assemblies per unit. Verify lead forming, access, fixture clearance, polarity, mating connectors, magnetic retention and billed joint counts. Do not fit J7, R31–R34, R201 or R211.
+- Keep each row, ID, description, need, unit, review note and HOLD status unchanged. Fill only the fields below. Leave unavailable lines blank and explain exclusions separately.
+- Quote the [specified parts](R4M/review/R4M-partfinder-HOLD.csv). Include packaging, reel identity, availability, allocation, minimum quantities, feeder losses and any excess purchase. List proposed substitutions separately for engineering review.
+- Include the 11 additional lines per tier. Separate nonrecurring costs from unit pricing. Itemize freight, duties and taxes and identify any delivery assumptions. Explain bundled costs without charging twice.
+- Exclude the [separate unpowered witness](R4M/fit/README.md), external protection, reactor, instrumentation and heater equipment. Identify any separate witness estimate explicitly.
 
-## Commercial scope
+| Editable field | Requested value |
+| --- | --- |
+| `Supplier`, `Quote_ID` | Supplier name and traceable offer reference |
+| `Quoted_quantity` | Whole chargeable units at least equal to `Need`. Respect the stated piece, board or lot basis. |
+| `Unit_USD`, `One_time_USD` | Nonnegative USD decimal amounts without currency symbols or separators. Use zero for a charge that does not apply. Explain any zero-total line separately. |
+| `Lead_days`, `Valid_until` | Whole days and expiry date in YYYY-MM-DD format |
 
-Use the [quote basket](review/purchase/quote-bom-HOLD.csv) and [response form](review/purchase/vendor-response.csv). The basket describes proposed identities for pricing only. A listed stock observation carries no supply commitment. Include exact lead times for all constrained lines and document alternate reel quantities separately.
+## Placement coordinates
 
-The six special items cover 10 S100, 5 S130 and 5 S175 separators, five external T2 secondary assemblies, 30 magnetic retention and fitting operations, and a separately priced qualification lot. Identify specifications and approvals still required to quote secondary and qualification work. Leave the description of any proposed qualification methods for independent engineering review. No physical work is requested.
+The [SMT review file](R4M/review/R4M-placement-review.csv) uses a bottom-edge Y datum. The [mechanical witness](R4M/fit/README.md) uses a top-edge Y datum. Compare against the [fiducial table](R4M/review/registration.csv), which shows both. Please return a first-article orientation preview and flag any rotation or datum corrections before further review.
 
-Please keep component pricing separate from FAB, SMT, THT, QA and FREIGHT. In the consolidated response use the full chargeable quantity, decimal USD unit price, explicit one-time USD fee (zero if waived), lead time in days and ISO expiry date. Do not assign a zero cost to unknown items.
+## Process questions
+
+Return the [12 factory questions](R4M/review/factory-review.csv) with supporting capability data, exceptions, drawings and report identifiers. Leave approval decisions to engineering.
+
+| Area | Information requested |
+| --- | --- |
+| Construction | [390 × 370 mm profile](R4M/review/profile.csv), 2 mm thickness, four nominal 70 µm copper layers, ENIG, 15 cutouts and eight mounts. Confirm stack, finished widths, [hole and plating tolerances](R4M/review/drills.csv), registration and electrical test coverage. |
+| Handling | Review single-board support, edge clearance at J3, bow, strain, tooling, carrier and depaneling. The 390 × 380 mm handling concept includes two provisional allowances. No rail or tab design is approved. |
+| Fine pitch | Resolve [60 U4 lands](R4M/review/fine-pitch.csv) at 0.20 mm width and 0.40 mm pitch. A 0.25 mm land would leave 0.15 mm clearance. Report actual [mask capability](R4M/review/mask-limit.csv) and treatment of four shared J3 pairs. Do not modify artwork. |
+| U4 exposed pad | Identify the process for [nine selective fill and cap locations](R4M/review/selective-fill.csv), microsection evidence, void limits and inspection. |
+| Assembly | Review [305 SMT placements](R4M/review/R4M-placement-review.csv), 27 ordinary through-hole positions, L1 retention and five transformer assemblies. Confirm orientation, five fiducials, lot marking, traceability, inspection criteria and yield reporting. |
+| Exclusions | Document independent [absence checks](R4M/review/inhibit-inspection.csv) for J7, R31–R34, R201 and R211. J123 and J124 must remain unterminated. No links or bypasses. |
+
+For any separate witness assessment, only the full-size fit-only project has the intended 126 front paste openings and zero rear openings. Reject the converter FIT-HOLD export with 913 front openings. [Engineering review and response checks](PURCHASE.md) remain separate from the quotation.

@@ -1,5 +1,7 @@
 # PA300R · source interface R0
 
+For the later [OSCAR ground reference and offline data review](../PlasmaBridge-R4/R4M/oscar/README.md), see PlasmaBridge R4M. PA300R is a separate plasma study. Neither project establishes a direct interface to NASA equipment.
+
 A ground-up study of a 120 V AC laboratory power system for plasma research. R0 implements a **low-voltage command and measurement card** and models the source with resistive loads. It is a separate design from [PA300FULL](../PA300FULL/). Neither its hardware nor its harness is interchangeable with that project.
 
 > [!CAUTION]

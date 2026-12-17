@@ -1,10 +1,47 @@
-# R4 readiness for a controlled plasma demonstration
+# PlasmaBridge R4M readiness
 
-**Decision on December 17, 2026 — engineering hold.** [GitHub issue #38](https://github.com/jonahsaunders/planar-studio/issues/38) tracks status. This file records the review baseline. Close each issue with traceable evidence against the actual board, BOM, controls and fixture revisions. Hardware approvals are separate from issue closure.
+**17 December 2026 · engineering hold.** [Tracker #38](https://github.com/jonahsaunders/planar-studio/issues/38) and all seven work items below remain open. No purchasing, fabrication, assembly, programming, USB or mains connection, powered work or flight use is approved. This includes the separate mechanical project.
 
 ## R4M decision
 
-**HOLD.** [R4M](R4M/README.md) preserves the R4P protection and all its unresolved physical requirements. The [OSCAR reference](R4M/oscar/README.md) is limited to ground study and offline record review. Flight and ground configurations differ. Direct power integration is unsupported. Review the [11 interface decisions](R4M/oscar/interface-review.csv), [12 factory questions](R4M/review/factory-review.csv) and [tier-specific inquiry](R4M/review/tier-inquiry.csv). Neither the isolated fit witness nor the power board has fabrication approval.
+[The R4M review](R4M/README.md) found no reported violations in the saved and refilled checks. It matched 1,066 exported pin assignments to R4P. The manufacturing changes improve identification and inspection. They leave the electrical limits and open hazards in place.
+
+- **Energy.** The [108-state comparison](R4P/review/shutdown-cases.csv) found 16 cases above 300 W with the R4D bank and preloaded inductors. The highest cycle average was 402.32 W. With source removal and an assumed external opening after 4 µs, the model peaked at 246.56 W. The board lacks that equipment. Opening alone can leave more than 300 V at 4 ms.
+- **Detection.** The [input study](R4P/review/sense-delay.json) reached 4.80 µs before comparator, logic or switch delays. At the slow capacitor endpoint, 74 of 512 cases exceeded 4 µs. These studies use different stimuli and establish no end-to-end response time.
+- **OSCAR.** The [reference](R4M/oscar/README.md) covers review of recorded ground data. The flight reference uses thermal ignition. A ground interface needs an identified configuration, approved equipment, instrumentation and independent protection. A plasma demonstration and a flight qualification would each require separate evidence.
+
+## Work remaining
+
+Review the [20 engineering records](R4P/review/evidence.csv), [11 interface items](R4M/oscar/interface-review.csv) and [12 factory questions](R4M/review/factory-review.csv) together. They overlap. Record evidence against the same board, BOM, controls, equipment and fixture revisions. Issue closure alone grants no hardware approval.
+
+| Work item | Current evidence | Still required |
+| --- | --- | --- |
+| [#39 Stored energy](https://github.com/jonahsaunders/planar-studio/issues/39) · P0 | [Interruption cases](R4P/review/shutdown-cases.csv) and [component stress](R4D/review/part-stress.csv) | Reviewed limits, measured interruption and discharge, bounds on reversal, component faults and retained charge. |
+| [#40 Load and facility](https://github.com/jonahsaunders/planar-studio/issues/40) · P0 | [Equipment inquiry](R4P/review/equipment-inquiry.csv) and [OSCAR interfaces](R4M/oscar/interface-review.csv) | Owner-approved configuration, load history, pressure and atmosphere, hazard review, independent instrumentation, uncertainties and acceptance criteria. |
+| [#41 Shutdown](https://github.com/jonahsaunders/planar-studio/issues/41) · P0 | [Sensing](R4P/review/injection-summary.csv) and [redundancy](R4P/review/redundancy.csv) | Resolve shared inputs and rail excursions. Validate independent cutoff, discharge, response time, fault indication and safe manual reset. |
+| [#42 Magnetics and rails](https://github.com/jonahsaunders/planar-studio/issues/42) · P0 | [L1](L1/README.md), [windings](R4P/review/windings.csv) and [rail corners](R4P/review/rails.csv) | Measured AC behavior, mechanical retention, transformer gaps and insulation, T2 secondary and rail margins on representative samples. |
+| [#43 Controls](https://github.com/jonahsaunders/planar-studio/issues/43) · P1 | [Controller mapping](R4P/review/controller-io.csv) and [host replay](R4P/review/host.json) | Target review and isolated evidence of inert startup, timeout, latching, fault handling and inhibit behavior. |
+| [#44 Manufacturing](https://github.com/jonahsaunders/planar-studio/issues/44) · P1 | [Fit comparison](PROTOTYPE.md), [factory review](R4M/review/factory-review.csv) and [inquiry](PURCHASE.md) | Resolve U4 process limits, mask and selective fill, support and retention, supplier capability, traceability, current prices and revision-matched CAM review. |
+| [#45 Independent review](https://github.com/jonahsaunders/planar-studio/issues/45) · P2 | [Inhibit inspection form](R4M/review/inhibit-inspection.csv) | Close #39–44, obtain independent stage approvals and document actual inspection, negative controls, synchronized observations and shutdown. |
+
+## Equipment outside the PCB
+
+The card expects protected DC equipment. No mains connection is approved. Confirm independent source and branch isolation including the pulser feed, the three auxiliary inputs and common J12 return, the controller supply and separate monitoring domains. Treat chassis bonding, protective earth, cooling and conditioned sensor signals as external design work. J121 commands a pilot coil. Neither that command nor guard permission removes stored energy. Review the stop, arm, cable and reactor contact interfaces for both open and short faults.
+
+In the [R4M schematic](R4M/PlasmaBridge_R4M.kicad_sch), J123 is upstream on `OUT_P`. J124 and J5 are downstream on `LOAD_P`. J6 shares `SEC_GND`. No galvanic isolation exists across this break. Leave J123 and J124 unterminated. J101–J105 are monitor interfaces. T2's secondary and the reactor are external. Keep J7, R31–R34, R201 and R211 empty.
+
+## What counts as a demonstration
+
+Before testing, agree with the laboratory on the observation window beyond ignition, allowed load envelope, explicit abort criteria, repetition count and uncertainty. A demonstration needs optical evidence coincident with measured load voltage and current after the ignition transient, repeatable behavior relative to a negative control and evidence of safe shutdown. Report failures and missed strikes. Keep efficiency, 300 W capability and thermal duration as independent claims requiring their own evidence.
+
+Record the board and BOM revision, fixture identity, controls build, external protection, instrument calibration, timestamps, raw traces, interlock history, integrated energy, temperature, termination reason, residual energy disposition and independent review. A qualified laboratory must approve each change in test exposure. See the [project requirements history](https://github.com/jonahsaunders/planar-studio/blob/73142e02435cbe461a962adea496930fbf728479/examples/PA300ONE-S3/REQUIREMENTS.md) and [OSHA electrical work practices](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333) for context. Applicability and site procedures require local review.
+
+## Revision history
+
+The following records explain how the requirements arose. Use the R4M work list above for the current decision.
+
+<details>
+<summary>R4P, R4D, R4S, R4G and original R4 comparisons</summary>
 
 ## R4P decision
 
@@ -32,20 +69,6 @@ The [R4G candidate](R4G/README.md) physically separates the two guard decisions 
 
 The [unpowered prototype review](PROTOTYPE.md) adds the isolated footprint witness, native FIT-HOLD variant, paste comparison and mechanical gauge for #42 and #44. The [new energy study](BANK-STUDY.md) reduces modeled nominal overshoot but retains failures under interruption and component faults. All work items below remain open. The witness board has no functional electrical circuit and provides no evidence of powered operation.
 
-## Work remaining
-
-P0 items affect the system boundary or energy containment. P1 work can proceed offline while those decisions are open. P2 is the independent review of evidence for each physical stage.
-
-| Work item | Priority | Inputs for closure | Evidence required |
-| --- | --- | --- | --- |
-| [#39 Resolve the stored-energy overshoot](https://github.com/jonahsaunders/planar-studio/issues/39) | P0 | Start now | Reviewed energy budget and enforceable hardware limits. All admitted transfer and fault cases within bounds, with exclusions independently enforced. |
-| [#40 Define the reactor, external equipment and demonstration criteria](https://github.com/jonahsaunders/planar-studio/issues/40) | P0 | Start now | Chamber, gas, pressure, load history, electrodes, cabling, hazards and measurement uncertainty documented. Pass criteria signed before testing. |
-| [#41 Prove independent shutdown, sensing and safe reset](https://github.com/jonahsaunders/planar-studio/issues/41) | P0 | #39, #40 | Independent interruption, discharge and lockout proven against a fault matrix. Resolve rail excursions and document response latency. |
-| [#42 Qualify the Renco choke, five transformers and auxiliary rails](https://github.com/jonahsaunders/planar-studio/issues/42) | P0 | #40 | Renco fit and AC behavior, T1 and T2 parameters, external secondary insulation and auxiliary corners characterized. Link remaining sample checks. |
-| [#43 Verify the controller, inhibit paths and fault handling offline](https://github.com/jonahsaunders/planar-studio/issues/43) | P1 | #39, #41 | Verified input mapping, inert startup, timeout and latched faults. Target controller design review and host or isolated simulator logs. |
-| [#44 Complete JLCPCB fabrication, purchasing and mechanical review](https://github.com/jonahsaunders/planar-studio/issues/44) | P1 | #40, #42 | Approved stack, U4 selective fill, connector fit, mechanical retention, purchasing and revision-matched CAM evidence. |
-| [#45 Review the inhibited prototype and evidence for sustained plasma](https://github.com/jonahsaunders/planar-studio/issues/45) | P2 | #39, #40, #41, #42, #43, #44 | Separate lab authorization, inhibited and non-plasma checks, synchronized measurements, negative control and safe shutdown records. |
-
 ## Why the first blocker is stored energy
 
 The [nominal replay](review/transfer-screen.csv) uses 648 inherited resistive-load cases and the R3 estimate of T2 series inductance. A second run forces the bridge command to zero from the first sample but retains the initial bank charge. This isolates a hazard that survives command removal. It does not simulate a physical disconnect or actual plasma.
@@ -68,7 +91,7 @@ The [Backplane review](BACKPLANE.md) reconciles the six classification changes, 
 
 ### Five-board quote preparation
 
-The [RFQ-HOLD review](PURCHASE.md) adds a separate native variant, resolves a supplier-code conflict for quoting, and checks the stencil, mask, drill, outline and winding plots offline. The 17 changed references need engineering disposition. Written fabrication acceptance, complete pricing, safety evidence and release remain open.
+The [original RFQ-HOLD review](PURCHASE.md#decision) adds a separate native variant, resolves a supplier-code conflict for quoting, and checks the stencil, mask, drill, outline and winding plots offline. The 17 changed references need engineering disposition. Written fabrication acceptance, complete pricing, safety evidence and release remain open.
 
 ## What the evidence covers
 
@@ -82,14 +105,4 @@ The [RFQ-HOLD review](PURCHASE.md) adds a separate native variant, resolves a su
 | Magnetics | Renco replaces L1. Five [transformer assemblies](magnetics/README.md) remain. The T2 PCB includes only the primary. | External secondary, spacer tolerance, insulation, retention, leakage, bias, winding heating and ripple. |
 | Assembly | [21 conventional placements](BOM/supplier-review.csv) lack candidate codes. [Six RFQs](BOM/unquoted-HOLD.csv) have blank costs. | Supplier quotes, physical fit and review of revised drill, copper and paste outputs. |
 
-## Equipment outside the PCB
-
-The card expects protected DC equipment. No mains connection is approved. Confirm independent source and branch isolation including the pulser feed, the three auxiliary inputs and common J12 return, the controller supply and separate monitoring domains. Treat chassis bonding, protective earth, cooling and conditioned sensor signals as external design work. J121 commands a pilot coil. Neither that command nor guard permission removes stored energy. Review the stop, arm, cable and reactor contact interfaces for both open and short faults.
-
-J5/J6 mark the stored-energy boundary. J101–J105 are monitor interfaces. T2's secondary and the reactor are off board. The [schematic](PlasmaBridge_R4.kicad_sch) leaves J7, R31–R34, R201 and R211 unpopulated. Preserve this inhibited configuration. No automatic retry, bypass or instruction to apply power is part of this package.
-
-## What counts as a demonstration
-
-Before testing, agree with the laboratory on the observation window beyond ignition, allowed load envelope, explicit abort criteria, repetition count and uncertainty. A demonstration needs optical evidence coincident with measured load voltage and current after the ignition transient, repeatable behavior relative to a negative control and evidence of safe shutdown. Report failures and missed strikes. Keep efficiency, 300 W capability and thermal duration as independent claims requiring their own evidence.
-
-Record the board and BOM revision, fixture identity, controls build, external protection, instrument calibration, timestamps, raw traces, interlock history, integrated energy, temperature, termination reason, residual energy disposition and independent review. A qualified laboratory must approve each change in test exposure. See the [project requirements history](https://github.com/jonahsaunders/planar-studio/blob/73142e02435cbe461a962adea496930fbf728479/examples/PA300ONE-S3/REQUIREMENTS.md) and [OSHA electrical work practices](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333) for context. Applicability and site procedures require local review.
+</details>

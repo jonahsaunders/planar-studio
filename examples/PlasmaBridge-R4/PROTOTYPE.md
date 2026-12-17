@@ -1,6 +1,21 @@
-# R4 unpowered prototype review
+# PlasmaBridge unpowered fit reviews
 
-> **HOLD.** No order, fabrication, assembly, programming, USB connection or power. The default converter and the two fit designs remain unapproved. KiCad renders and calculations describe models. No physical measurements have been made.
+**Engineering hold.** No order, fabrication, assembly, programming, cable connection or power. These are virtual checks. No physical fit, stencil process or hardware performance has been demonstrated.
+
+## Choose the correct design
+
+| Scope | Native front paste openings | Intended use |
+| --- | ---: | --- |
+| [R4M separate full-size witness](R4M/fit/README.md) | 126 | Current ten-position fit study. Preserves main-board placement coordinates and five fiducials. |
+| [R4M converter](R4M/README.md) with FIT-HOLD | 913 | Reject for fit use. Includes 787 unwanted openings. |
+| [Original R4](PlasmaBridge_R4.kicad_pro) with FIT-HOLD | 865 | Historical comparison only. Includes 739 unwanted openings. |
+| [Original compact witness](witness/R4-Witness-HOLD.kicad_pro) | 126 | Earlier 80 × 55 mm coupon. Different origins and hole locations. |
+
+For R4M use the [current selection](R4M/review/fit-only.csv), [trace form](R4M/review/fit-trace.csv) and [native witness check](R4M/fit/summary.json). Matching counts alone cannot establish matching locations, orientation or aperture shapes.
+
+## Original R4 studies
+
+The rest of this page describes the original R4 and the compact witness. Their forms, coordinates and mechanical gauge belong to that revision.
 
 [Offline review](review/fit/index.html) · [Inspection record](review/fit/inspection-HOLD.csv) · [STEP gauge](review/fit/PlasmaBridge-R4-Fit-Gauge-HOLD.step) · [Stored-energy study](BANK-STUDY.md)
 

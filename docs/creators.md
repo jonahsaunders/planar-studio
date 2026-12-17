@@ -1,7 +1,7 @@
 # Antenna and Transformer creators
 
 The original creators described here were introduced in 1.1.0.
-See [the 1.2 family guide](creator-families.md) for additional antenna types,
+See [the family guide](creator-families.md) for additional antenna types,
 multilayer/tapped/multi-secondary windings and the ferrite model. Select **Antenna** (shortcut 4) or
 **Transformer** (shortcut 5). The parameter rail, design name, saved designs,
 JSON import, exports and layer visibility work like the existing workspaces.
@@ -101,8 +101,8 @@ The export footprint's winding tracks are copper graphics, following the existin
 exporter convention; review net connectivity and run KiCad DRC after placement.
 
 The generic optimization, measurement fitting, field and tolerance tools still
-support their original workspaces. New creators open Board checks by default;
-unsupported studies explain their scope instead of running an inductor model.
+support their original workspaces. The antenna and transformer creators open Board checks by default.
+Unsupported studies explain their scope instead of running an inductor model.
 Board checks approximate rectangular pads conservatively with enclosing circles,
 so findings near a patch corner can be false positives; verify in KiCad DRC.
 
@@ -114,7 +114,8 @@ so findings near a patch corner can be false positives; verify in KiCad DRC.
 - `npm run test:creators:browser`: full-app browser interaction tests.
 - `python3 -m unittest discover -s tests -p 'test_surface_pads.py'`: actual kicad-python
   pad/footprint serialization with a fake board (requires requirements.txt).
-- `npm run build`: PCM archive including both new engines/workspaces and this guide.
 
-Native KiCad placement, DRC and physical RF/magnetic measurements require a
-separate host/prototype validation pass before publishing a stable release.
+The [package builder](development.md#build-an-installer) includes both workspaces.
+The [live KiCad checks](development.md#continuous-integration) use disposable boards.
+Check placement and DRC on the final board and verify RF and magnetic behavior
+on physical prototypes.

@@ -1,5 +1,7 @@
 # Verify an inductor before laying out the board
 
+[Desktop guide](studio.md) · [Model references](engineering-models.md) · [Validation examples](../examples/validation/README.md) · [Software checks](development.md#checks)
+
 Start with **Starter projects → Square impedance coupon**. In **Guided**,
 enter 0.88 µH and a maximum span of 40 mm. Set the intended frequency and
 RMS current. Keep a named revision before making changes.

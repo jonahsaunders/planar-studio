@@ -1,8 +1,46 @@
-# PlasmaBridge R4 · Five-board quote review
+# PlasmaBridge R4M · purchasing review
 
-> **Engineering hold. Quote requests only.** No approval to procure, fabricate, assemble, program, connect or energize. The seven do-not-fit positions remain inhibited. No manufacturing files are released.
+**Engineering hold. No order or manufacturing approval.** No supplier has confirmed a complete price or allocated inventory. The [supplier brief](RFQ.md) describes a request for information. The converter, fit witness and external equipment have separate scopes.
 
-[Interactive quote review](review/purchase/index.html?raw=true) · [Supplier brief](RFQ.md) · [Quote BOM](review/purchase/quote-bom-HOLD.csv) · [Response form](review/purchase/vendor-response.csv) · [Evidence](review/purchase/summary.json)
+## Select a form
+
+| Purpose | Input | Interpretation |
+| --- | --- | --- |
+| Check part identity | [GitHubPartFinder input](R4M/review/R4M-partfinder-HOLD.csv) and [placements](R4M/review/R4M-placement-review.csv) | Match manufacturer, exact part number, packaging and assembly process. A distributor code alone is insufficient. |
+| Compare 5, 25, 100 and 1,000 boards | [Tier inquiry](R4M/review/tier-inquiry.csv) and [status](R4M/review/quote-status.csv) | Four independent scenarios. All 113 lines per tier remain open. A zero subtotal means no priced rows. |
+| Review just five boards | [Single-lot form](R4M/review/vendor-response.csv) | Alternative to the five-board tier. Its IDs omit the quantity prefix. Never add both. |
+| Resolve manufacturing limits | [Factory review](R4M/review/factory-review.csv) | Twelve open questions including U4, handling, plating, support, inspection and traceability. |
+| Review scope exclusions | [Fit witness](R4M/fit/README.md) and [external equipment](R4P/review/equipment-inquiry.csv) | Excluded from the converter totals. Neither scope has build approval. |
+
+## Reconcile the quantities
+
+One converter has 305 SMT locations, 27 ordinary through-hole locations, one finished L1 and five transformer positions. That gives 338 active placements. Each transformer requires two core halves, bringing exact component demand to **343 units per board**. The 102 part groups are separate from 11 additional lines for magnetic work, fabrication, assembly, quality and delivery.
+
+The [volume comparison](R4M/review/volume.csv) uses archived observations. For five boards, 83 groups had sufficient recorded stock, three were short by 24 pieces in total and 16 had no usable quantity. For 1,000 boards, 24 groups were short by 59,244 pieces, with 16 still unknown. Use the [part-level demand](R4M/review/demand.csv) and [sourcing actions](R4M/review/source-actions.csv) to prioritize fresh checks. The illustrative SMT buffer is excluded from exact demand.
+
+### Five-board sourcing priorities
+
+The [archived shortfalls](R4M/review/source-actions.csv) are 13 TPS3809I50DBVR supervisors, 10 ES1J diodes and one IPW65R019C7 transistor for this lot size. The 16 groups with unknown availability need separate checks. Review the [20 priority inquiries](R4M/review/priority-queries.csv) for part-specific constraints. In particular, keep C35 and C36 distinct and confirm magnetic parts and retention separately.
+
+## Validate a response
+
+Save the completed CSV separately. From `examples/PlasmaBridge-R4` run the matching check, replacing the filename and date with the actual response and review date.
+
+```sh
+python3 -B source/mfg_gate.py prices response.csv YYYY-MM-DD
+python3 -B source/quote_check.py five-boards.csv --r4m --as-of YYYY-MM-DD
+```
+
+Use the first command for four tiers and the second for five boards only. Each valid line costs the quoted quantity times the unit price plus its one-time charge. Missing, expired, undersized or entirely unpriced lines leave the scope open. Inspect the actual offer, process exceptions and exclusions separately. A complete file cannot grant purchasing authority.
+
+## Original R4 archive
+
+<details>
+<summary>Earlier 95-group inquiry and original RFQ-HOLD variant</summary>
+
+The following forms, 290 SMT positions, checks and substitution proposals apply only to the original R4. Do not mix them with R4M.
+
+[Interactive quote review](review/purchase/index.html?raw=true) · [Original supplier brief](https://github.com/jonahsaunders/planar-studio/blob/d66a2e9eb40acdc6b4eef12fb361842a55a20be5/examples/PlasmaBridge-R4/RFQ.md) · [Quote BOM](review/purchase/quote-bom-HOLD.csv) · [Response form](review/purchase/vendor-response.csv) · [Evidence](review/purchase/summary.json)
 
 ## Decision
 
@@ -76,3 +114,5 @@ node --test source/test_stock.mjs
 The purchase check uses temporary Gerbers, Excellon and KiCad exports. It verifies that the saved evidence matches. Use its `--write` option only to regenerate the review directory, including the blank response form. Keep incoming quotes outside that directory. Preserve all IDs and item descriptions in a consolidated copy. Use `python3 -B source/quote_check.py my-response.csv --as-of YYYY-MM-DD` with the actual comparison date. Missing values, expired or insufficient quantities and zero line totals stay open. The subtotal includes valid rows only. It never grants a release.
 
 [Backplane checks](BACKPLANE.md) · [Manufacturing issue #44](https://github.com/jonahsaunders/planar-studio/issues/44) · [Remaining system work](READINESS.md)
+
+</details>

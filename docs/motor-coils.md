@@ -5,7 +5,7 @@ for the stepper, linear, dual-rotor and two-axis planar options.
 
 ![Generated coil shapes with bottom star terminals](motor-shapes.png)
 
-The PCB motor workspace now offers annular-sector, circular, racetrack/oval,
+The PCB motor workspace offers annular-sector, circular, racetrack/oval,
 and polygon coils. Polygon sides include square, hexagonal, octagonal and
 higher-sided profiles. Outer diameter and bore still describe the stator ring;
 conventional coils are fitted into each slot before being rotated around it.
@@ -142,6 +142,8 @@ match the artwork.
 - [PCB motors for sub-fractional HP auxiliary fan drives: a feasibility study](https://link.springer.com/article/10.1007/s00502-022-01006-3): Figure 3 shows grouped A/B/C/N terminals at the bottom of a stator.
 
 ## Validation
+
+For the full group of motor checks, see [motor validation](motor-families.md#validation-and-references). The [winding guide](winding-obstacles.md) covers custom assignments. Recheck connectivity on the final PCB, especially when replacing previously placed copper.
 
 `node tests/motor-layout.mjs` checks physical interconnect components with the
 windings removed, so a series-coil bypass or an unconnected neutral cannot hide

@@ -1,6 +1,6 @@
 # Planar Studio 2.0 desktop guide
 
-[Install a preview](../README.md#install) · [Guided design](experimental.md) · [Verification walkthrough](verification.md) · [Validation data](../examples/validation/README.md)
+[Documentation](README.md) · [Install a preview](../README.md#install) · [Guided design](experimental.md) · [Verification walkthrough](verification.md) · [Validation data](../examples/validation/README.md)
 
 ## Compare two designs in a few minutes
 

@@ -1,10 +1,10 @@
-# Transformer design workflow — 1.6 development
+# Transformer design workflow
 
 The Transformer workspace combines a winding layout, a sinusoidal circuit and
 explicit engineering estimates. Old saved designs keep their previous family,
 DC-loss and supplied-leakage behavior until their settings are changed.
 
-Before integrating generated copper, read [common PCB issues](common-pcb-issues.md). Net-tie DRC does not prove winding topology, and nominal turn spacing must be checked against actual copper. The flyback example records both failures and the independent A9 checks.
+Before integrating generated copper, read [common PCB issues](common-pcb-issues.md). Net-tie DRC does not prove winding topology, and nominal turn spacing must be checked against actual copper. The [A11 flyback](../examples/planar-flyback-5w/README.md) retains the earlier winding fixes and [independent checks](../examples/planar-flyback-5w/COMMON-ISSUES.md).
 
 ## Project workflow additions
 
@@ -288,7 +288,7 @@ catalog persistence. These checks do not establish measured model accuracy.
 
 Run `npm ci`, install `requirements.txt` in the chosen Python environment, then
 `npm test` and `npm run test:transformer`. `PYTHON` can select that interpreter.
-The RPC suite isolates itself from any running KiCad instance. Build a portable
-development PCM package using `python scripts/build_package.py`; the original
-`./build.sh` remains available. Live PCB placement, DRC and physical prototypes
-must be checked separately.
+The RPC suite isolates itself from any running KiCad instance. See the
+[installer instructions](development.md#build-an-installer) and [live PCB Editor
+checks](development.md#continuous-integration). Review connectivity and DRC
+on the intended board and verify the final magnetic assembly independently.

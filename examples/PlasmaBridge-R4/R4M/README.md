@@ -4,6 +4,8 @@
 
 [Offline dashboard](review/index.html) · [OSCAR research and integration boundary](oscar/README.md) · [KiCad project](PlasmaBridge_R4M.kicad_pro) · [Board](PlasmaBridge_R4M.kicad_pcb) · [Schematic](PlasmaBridge_R4M.kicad_sch) · [Full-size fit study](fit/R4M-Fit-Only-HOLD.kicad_pro) · [Reproduction](../source/README.md#r4m-reproduction)
 
+[Get the full project tree](../README.md#get-the-project) · [Open evidence](../READINESS.md) · [Fit project guide](fit/README.md) · [Pricing scope](../PURCHASE.md) · [Supplier brief](../RFQ.md)
+
 Open this directory in KiStack Backplane with its parent libraries intact. The [settings](.backplane.json) select R4M. The [unpowered mechanical layout](fit/) is a separate PCB-only project.
 
 ![Controller area in KiCad with local targets and marking field](review/registration.png)
@@ -29,7 +31,7 @@ R4M has 406 footprints. All 404 earlier locations, 1,066 exported pin assignment
 
 | Scope | Purpose | Constraints |
 | --- | --- | --- |
-| R4M default and RFQ-HOLD | Full-design cost and layout comparison | 338 active placements including 305 SMT. Seven mandatory inhibits. The [placement list](review/R4M-placement-review.csv) is for comparison. |
+| R4M default and RFQ-HOLD | Full-design cost and layout comparison | 338 active placements across 305 SMT, 27 ordinary through-hole, one L1 and five transformer positions. Seven mandatory inhibits. The [placement list](review/R4M-placement-review.csv) is for comparison. |
 | R4M FIT-HOLD | Ten-position unpowered fit comparison with five fiducials | **Reject the native full-board paste export.** KiCad retained 913 front openings in this check. Only 126 belong to the fit selection. |
 | [R4M-Fit-Only-HOLD](fit/R4M-Fit-Only-HOLD.kicad_pcb) | Full-size unrouted witness | Ten placements, five fiducials, eight mounting holes, 15 cutouts and zero tracks or zones. Its native front paste matches the 126 selected openings by reference, coordinate and aperture geometry. No rear paste. |
 

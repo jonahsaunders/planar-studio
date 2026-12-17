@@ -1,5 +1,7 @@
 # Stored-energy design experiment
 
+**Original R4 comparison.** This experiment preceded the [R4D damped bank](R4D/README.md). The later [R4P interruption study](R4P/README.md) assumed external equipment that remains absent from [R4M](R4M/README.md). See the [current decision](READINESS.md#r4m-decision).
+
 **Simulation only. Issue [#39](https://github.com/jonahsaunders/planar-studio/issues/39) remains open.** The existing electrical circuit, controller, purchasing list and inhibits are unchanged. No part substitution, external connection or operating condition is approved. The experiment asks whether a smaller bank and more load-side inductance could limit the energy pulse while keeping the inherited response.
 
 ## Finding

@@ -1,4 +1,4 @@
-# Planar Studio 1.3: layer setup, loaded transformers and antennas
+# Layer setup, loaded transformers and antennas
 
 ## Layer setup assistant
 
@@ -149,7 +149,8 @@ resonance and complete existing family/export regressions. The whole-app
 settings and a mocked two-layer → four-layer board refresh including failure
 recovery. Python IPC tests validate serialized placement data.
 
-All of these checks passed for this development build. The rendered browser
-suite also covers the new selectors/editor/refresh paths, but Chromium cannot
-launch in the implementation environment. Rendered browser checks, live KiCad
-placement/DRC and physical RF/magnetic validation remain outstanding.
+Use `npm run test:creators:browser` for the rendered selectors, editor and board
+refresh behavior. The [test workflow](development.md#continuous-integration)
+also exercises packaged plugins on disposable boards in KiCad 9 and 10.
+Review the final winding connections, layer map and DRC on the destination
+board. RF and magnetic performance require separate physical measurements.

@@ -1,9 +1,6 @@
-# Antenna and transformer families — 1.2.0 development
+# Antenna and transformer families
 
-Version 1.3 adds a [layer assistant, visual winding editor, loaded circuit
-analysis and two antenna families](stack-load-antennas.md). The imposed-current
-and open-secondary limits below describe the original drive mode; the new guide
-explains voltage-source operation.
+See [layer setup, visual winding editing, loaded circuit analysis and additional antenna families](stack-load-antennas.md) for voltage-source operation. The imposed-current and open-secondary limits below describe the original drive mode.
 
 Choose **Antenna type** or **Transformer type** in the existing workspace.
 Old 1.1 designs retain their original edge-fed patch or two-layer air-core
@@ -282,11 +279,8 @@ shapes, ideal LC/array-factor/magnetic-circuit references, convergence,
 via isolation, sparse layers, core openings, invalid inputs and export round trips.
 `npm run test:creators:dom` covers family selection, conditional fields,
 target sizing, saving, material selection and recovery from invalid parameters.
-`npm run test:creators:browser` covers the real rendered application when a
-Playwright Chromium installation is available. `npm run build` produces the
-1.2.0 development PCM archive.
-
-Development validation does not replace live KiCad placement/DRC or physical
-RF/magnetic prototypes. The geometry/model and DOM suites passed in the
-implementation environment. Chromium could not launch there; rendered browser
-checks and live KiCad remain a release gate for this development build.
+`npm run test:creators:browser` checks the rendered application in Chromium.
+See [development checks](development.md#checks) for the browser matrix and
+live KiCad 9 and 10 jobs. The [package builder](development.md#build-an-installer)
+uses the current version in `metadata.json`. Repeat placement and DRC on the
+destination board. RF and magnetic performance require physical verification.

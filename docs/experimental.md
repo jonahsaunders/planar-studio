@@ -1,6 +1,6 @@
 # Working with the development preview
 
-[Install or open the offline demo](../README.md#install) ·
+[Documentation](README.md) · [Install or open the offline demo](../README.md#install) ·
 [2.0 desktop guide](studio.md) · [Workspace tour](workspace-tour.md) · [Model references](engineering-models.md)
 
 ## Start with a target

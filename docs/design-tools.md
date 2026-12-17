@@ -415,19 +415,20 @@ measured phase torque with nominal or corrected currents to compare tracking.
 
 ## Layout correction
 
-The 1.0.1 development build corrects lumped-filter spacing and terminal routing.
+The lumped-filter layout includes corrections to spacing and terminal routing.
 See [layout-fix.md](layout-fix.md) for the changes, tests, and remaining limits.
 
 ## Validation and development
 
 ```sh
-npm install
-npm test                 # existing numerics + new studies + RPC + snapshot contract
-npm run test:dom         # actual DOM events + real workers; stubbed canvas
+npm ci
+npm test
+npm run test:dom
 npx playwright install chromium
-npm run test:ui          # existing browser workspace smoke test
-npm run test:browser     # Design tools under the browser content security policy
-./build.sh              # installable PCM archive in dist/
+npm run test:ui
+npm run test:browser
+npm run test:filter:browser
+python3 scripts/build_package.py
 ```
 
 The DOM integration suite uses Happy DOM and a small node:worker_threads adapter
@@ -437,7 +438,6 @@ The browser suite uses disposable local fixtures and writes a screenshot to
 dist/design-tools-browser.png. Runtime dependencies are unchanged; Happy DOM and
 Playwright are development-only dependencies.
 
-In the implementation environment, the original 104 numerical checks, 22 new
-study checks, 27 RPC checks, 3 snapshot-contract checks, and 16 DOM/worker checks
-passed. A graphical browser could not reach the local server, so rendered
-browser verification and operation inside live KiCad remain outstanding.
+See the [test matrix](development.md#checks) for current browser, packaged
+KiCad and solver coverage. Verify regenerated copper against the destination
+board and repeat its design-rule checks.

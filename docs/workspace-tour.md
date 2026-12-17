@@ -61,7 +61,7 @@ generated square coils, exact geometry, predictions and a procedure for
 comparing measured impedance at the probe pads.
 
 
-## Features on experimental
+## Design options in the preview
 
 ### PCB motors
 
@@ -132,9 +132,17 @@ are covered in the [antenna family guide](creator-families.md#antenna-families),
 
 ## Hardware projects
 
-## 5 W planar flyback example
+The [examples index](../examples/README.md) lists the native files and review status of each project.
 
-A10 retains the winding-short repair, increases measured turn gaps to about 0.289 mm, enlarges T1 annular rings and removes tangent secondary-via contacts. Independent geometry, connection-width and full copper/mask Gerber checks protect these changes. Use the A10 package and the [common PCB issues reference](common-pcb-issues.md) when reviewing or editing the design.
+### PlasmaBridge R4M
+
+Open the [R4M project](../examples/PlasmaBridge-R4/README.md#get-the-project) in KiCad 10 or KiStack Backplane to review the converter, local fiducials and inspection points. The [fit-only project](../examples/PlasmaBridge-R4/R4M/fit/README.md) is a separate unrouted board. The [OSCAR viewer](../examples/PlasmaBridge-R4/R4M/oscar/README.md) reads existing CSV files offline.
+
+**[Engineering hold](../examples/PlasmaBridge-R4/READINESS.md).** No order, fabrication, assembly, USB or mains connection, programming or power. The [volume study](../examples/PlasmaBridge-R4/PURCHASE.md) contains no confirmed price.
+
+### 5 W planar flyback example
+
+A11 changes R1 to 620 kΩ for startup margin and adds input and output LEDs. The indicators show voltage presence without a qualified power-good threshold. See the [winding corrections](common-pcb-issues.md) and [A11 review notes](../examples/planar-flyback-5w/manufacturing/START-HERE.md).
 
 [![KiCad render of the assembled planar flyback converter](../examples/planar-flyback-5w/evidence/audit/board-3d-assembled.png)](../examples/planar-flyback-5w/README.md)
 
@@ -147,10 +155,10 @@ JLCPCB-managed panelization.
 and magnetic qualification remain open.
 
 [Explore the board and schematic](../examples/planar-flyback-5w/README.md)
-· [Review package](../examples/PS-FLYBACK-5W-A10-review-package.zip)
+· [A11 review package](../examples/PS-FLYBACK-5W-A11-review-package.zip?raw=true)
 · [Validation record](../examples/planar-flyback-5w/VALIDATION.md)
 
-## 60 W GaN planar LLC example
+### 60 W GaN planar LLC example
 
 [![KiCad render of PS-GAN-60W with planar magnetics, removable screw-terminal ports and M3 mounting holes](../examples/planar-gan-60w/Board-perspective.png)](../examples/planar-gan-60w/README.md)
 
@@ -176,7 +184,7 @@ installation and turnkey assembly still need confirmation.
 · [PER design study](../examples/planar-gan-60w/PER-DESIGN-STUDY.md)
 · [Validation record](../examples/planar-gan-60w/VALIDATION.md)
 
-## CoilTile USB inductive sensing example
+### CoilTile USB inductive sensing example
 
 [![CoilTile assembled PCB layout](../examples/coil-tile/evidence/assembled-board-top.png)](../examples/coil-tile/README.md)
 

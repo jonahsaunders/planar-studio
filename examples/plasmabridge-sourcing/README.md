@@ -1,6 +1,8 @@
 # PlasmaBridge R4 · Stock and pricing
 
-[95-line price list](PlasmaBridge-R4-JLCPCB.csv) · [Download searchable HTML](PlasmaBridge-R4-JLCPCB.html?raw=true) · [Design and board budget](../PlasmaBridge-R4/README.md) · [Manufacturing review](https://github.com/jonahsaunders/planar-studio/issues/44)
+**Historical comparison.** This study predates [PlasmaBridge R4M](../PlasmaBridge-R4/R4M/README.md). For current quantities, see the [102-group parts list](../PlasmaBridge-R4/R4M/review/R4M-partfinder-HOLD.csv) and [four-volume review](../PlasmaBridge-R4/PURCHASE.md). No R4M price or availability is confirmed.
+
+[95-line price list](PlasmaBridge-R4-JLCPCB.csv) · [Download searchable HTML](PlasmaBridge-R4-JLCPCB.html?raw=true) · [Original board budget](../PlasmaBridge-R4/README.md#five-board-planning-budget) · [Manufacturing review](https://github.com/jonahsaunders/planar-studio/issues/44)
 
 **Five boards · December 17, 2026 · USD**. The public JLCPCB assembly library showed enough stock at regular quantity tiers for 69 groups costing $457.99. The [follow-up review of all 26 flagged groups](STOCK-REVIEW.md) found 14 same-part sources and one packaging variant, eight candidates needing validation and three unresolved groups. No inventory is reserved. The [R4 design](../PlasmaBridge-R4/READINESS.md) remains inhibited and on engineering hold.
 

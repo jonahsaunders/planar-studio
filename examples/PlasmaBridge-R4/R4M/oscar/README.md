@@ -32,7 +32,18 @@ An oxygen-enriched system needs a qualified oxygen compatibility and hazard revi
 
 ## Using an existing data export
 
-Open the downloaded HTML locally. Its **Open local CSV** control reads an existing record without uploading it. **Save example CSV** exports the synthetic parser fixture. The viewer is independent of the PCB. It has no NI driver, TDMS decoder, live control, relay output, actuator or network data path.
+Open the downloaded [R4M viewer](../review/index.html?raw=true) locally. Its **Open local CSV** control reads an existing record without uploading it. **Save example CSV** exports the synthetic parser fixture. The viewer is independent of the PCB. It has no NI driver, TDMS decoder, live control, relay output, actuator or network data path.
+
+Use the header order in the [synthetic example](synthetic.csv). Keep the export mapping with the original acquisition record.
+
+| CSV columns | Meaning |
+| --- | --- |
+| `time_s` | Elapsed seconds on a uniform grid |
+| `event`, `heater_cmd` | Separate 0 or 1 flags for the reference event and command |
+| `pressure_kPa` | Pressure in kPa. Document the reference and tap location separately. |
+| `tc1_C` through `tc4_C` | Four temperatures in °C in documented axial order |
+| `valid` | Quality flag, 1 for every retained sample |
+| `heater_V`, `heater_A` | Optional paired voltage and current. Record polarity for the signed integral. |
 
 1. Use a copy of an existing calibrated export. Map one event, one heater command and one pressure channel to the supplied headers. Identify the actual channel names separately. Preserve originals. Multiple heater channels can be reviewed as separate windows or exports. Do not combine asynchronous records by row index.
 2. Use elapsed seconds, pressure in kPa and four temperatures in °C in documented axial order. The pressure reference must be declared separately. Event and command are separate binary flags. The quality bit must be 1 on every row. The electrical pair is optional. Remove **both columns** if voltage and current have not been measured together.
@@ -45,4 +56,4 @@ The browser accepts at most 100,000 samples and 16 MiB. The Node reader streams 
 node source/oscar_review.mjs R4M/oscar/synthetic.csv
 ```
 
-From the PlasmaBridge-R4 directory, this fixture yields 241 samples, a two-second event-to-command offset and a 28.75 J signed integral. These are invented low-energy software test values with no operational significance. All outcomes retain **HOLD**.
+From the PlasmaBridge-R4 directory, this fixture yields 241 samples over 60 seconds at 0.25-second spacing, a two-second event-to-command offset, a 23-second command and a 28.75 J signed integral. These are invented low-energy software test values with no operational significance. All outcomes retain **HOLD**.

@@ -1,6 +1,6 @@
 # Engineering models
 
-[Back to Planar Studio](../README.md)
+[Documentation](README.md) · [Verify an inductor](verification.md) · [Measured comparisons](../examples/validation/README.md)
 
 Planar Studio combines numerical winding calculations with analytical models for
 motors, transmission lines and filters. These estimates support design and
@@ -11,6 +11,16 @@ For ferrite assemblies, loaded windings, loss estimates and calibration, see the
 [transformer design guide](transformer-design.md). Antenna assumptions are
 documented in the [family guide](creator-families.md) and
 [directional antenna guide](directional-antennas.md).
+
+## Interpreting the 2.0 preview
+
+| Study | What to verify beyond the displayed estimate |
+| --- | --- |
+| [Distributed impedance](studio.md#simulation-and-evidence) | Compare mesh sensitivity and measured self-resonance separately. A converged inductance can still overstate the usable frequency range. |
+| [Wireless power](studio.md#additional-workspaces) | Check coil alignment, drive, compensation losses and real load behavior. Field and thermal views describe the transmitter. |
+| [Current and position pickups](studio.md#additional-workspaces) | Verify the actual conductor position or calibrate the target and electronics. The position response is normalized. |
+| [Transmission lines](studio.md#additional-workspaces) | Confirm the stack, return path and launch geometry before using the quasi-static estimate. |
+| [Heater and thermal views](studio.md#interpreting-views) | Confirm terminal losses, thermal contact, conductivity and cooling with measurements. |
 
 ## Inductance solver
 
@@ -227,4 +237,3 @@ extraction; it does not validate the approximate overlap model implemented here.
 - Hong. *Microstrip Filters for RF/Microwave Applications*, 2nd ed., 2011.
 - Gielis. *A generic geometric transformation that unifies a wide range of
   natural and abstract shapes.* American Journal of Botany 90(3), 2003.
-

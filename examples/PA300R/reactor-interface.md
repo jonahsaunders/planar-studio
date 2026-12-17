@@ -1,5 +1,7 @@
 # Reactor interface · open questions for the laboratory
 
+For the later [OSCAR ground reference and offline data review](../PlasmaBridge-R4/R4M/oscar/README.md), see PlasmaBridge R4M. PA300R is a separate plasma study. Neither project establishes a direct interface to NASA equipment.
+
 **PA300R R0 · Engineering hold**  
 The interface is provisional. This document requests existing engineering data and assigns ownership for the remaining design decisions. It is not a procedure for operating or testing an unqualified reactor.
 
