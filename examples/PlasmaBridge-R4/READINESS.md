@@ -32,6 +32,10 @@ At 128 samples per cycle, 108 of the 112 nominal failures remain when drive is s
 
 [Paired rows](review/bank-comparison.csv) · [Passive check summary](review/passive-check.json) · [Per-case passive results](review/passive-check.csv) · [Replay source](source/envelope.py) · [Independent calculation](source/bank_check.py)
 
+### Follow-up on #39, #41 and #44
+
+The [Backplane review](BACKPLANE.md) reconciles the six classification changes, closes the passive energy ledger numerically and preserves all 648 rows in each sensitivity case. It also records the shared READY dependency, enumerates connector faults and verifies the U4 placement against the full KiCad export. [View the report](review/backplane/index.html?raw=true). The converter, approved operating envelope and physical evidence are unchanged. No issue is closed by these checks.
+
 ## What the evidence covers
 
 | Area | Evidence | Missing proof |

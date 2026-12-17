@@ -26,6 +26,8 @@ kicad-cli pcb render --rotate '-36,0,-21' --zoom .76 --width 1580 --height 1420 
 kicad-cli pcb render --rotate '-50,0,-28' --pivot '14.3,1.8,2.4' --zoom 3.7 --width 950 --height 860 --quality high --use-board-stackup-colors -o review/Renco.png PlasmaBridge_R4.kicad_pcb
 ```
 
-The original distribution hashes are in SHA256SUMS.txt.
+For this branch, follow the [saved Backplane review](../BACKPLANE.md) after regenerating the baseline. The new checks run directly against the R4 folder. The distribution hashes in [SHA256SUMS.txt](../SHA256SUMS.txt) cover the review package except the manifest itself.
 
 [Main review](../README.md) · [KiStack notice](KiStack-MIT.txt)
+
+To package a verified branch, stage the intended example files and run `python3 -B source/package_review.py ../PlasmaBridge-R4-Backplane-HOLD.zip` from this folder with a new ZIP path. The packager reads the working contents of tracked files, updates the local SHA256 manifest and leaves the original sibling ZIP alone. Verify the extracted tree with `sha256sum -c SHA256SUMS.txt` from the extracted project folder.

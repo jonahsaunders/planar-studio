@@ -72,5 +72,7 @@ for suffix in ('sch','pcb','pro','dru'):
     s=rename(read(prev/f'PlasmaBridge_R3.kicad_{suffix}'))
     put(root/f'PlasmaBridge_R4.kicad_{suffix}',pcb(s) if suffix=='pcb' else l1(s) if suffix=='sch' else s)
 put(root/'PA.pretty/PA_L.kicad_mod',footprint(read(prev/'PA.pretty/PA_L.kicad_mod')))
-put(root/'.backplane.json',rename(read(prev/'.backplane.json')))
+config = json.loads(rename(read(prev/'.backplane.json')))
+config.update(drc='review/backplane/drc.json', erc='review/backplane/erc.json')
+put(root/'.backplane.json', json.dumps(config, indent=2)+'\n')
 print('R4 project updated')

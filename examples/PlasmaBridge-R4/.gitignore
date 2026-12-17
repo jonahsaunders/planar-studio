@@ -1,0 +1,5 @@
+/partfinder-live/
+__pycache__/
+*.kicad_prl
+~*.lck
+/org.kicad.kicad/

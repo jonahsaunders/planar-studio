@@ -1,0 +1,1536 @@
+{
+  "date": "2026-12-17",
+  "release": "HOLD",
+  "boards": 5,
+  "extra": 0,
+  "source": "Archived JLCPCB observations only",
+  "ready": 69,
+  "short": 3,
+  "unknown": 21,
+  "lines": [
+    {
+      "refs": [
+        "L1"
+      ],
+      "mpn": "RL-1256-6-2200",
+      "lcsc": "",
+      "qty": 1,
+      "need": 5,
+      "status": "unknown",
+      "archived": "Unpriced",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "T1",
+        "T2"
+      ],
+      "mpn": "B66297G0000X187",
+      "lcsc": "",
+      "qty": 4,
+      "need": 20,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "T321",
+        "T341",
+        "T361"
+      ],
+      "mpn": "B66291G0000X187",
+      "lcsc": "",
+      "qty": 6,
+      "need": 30,
+      "status": "unknown",
+      "archived": "Unpriced",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D201"
+      ],
+      "mpn": "C6D10170H",
+      "lcsc": "C20427275",
+      "qty": 6,
+      "need": 30,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 380,
+      "minimum": 1,
+      "required": 30
+    },
+    {
+      "refs": [
+        "Q201"
+      ],
+      "mpn": "IPW65R019C7",
+      "lcsc": "C537484",
+      "qty": 1,
+      "need": 5,
+      "status": "short",
+      "archived": "Short",
+      "stock": 4,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "C324",
+        "C325",
+        "C344",
+        "C345",
+        "C364",
+        "C365"
+      ],
+      "mpn": "EEH-ZU1E471P",
+      "lcsc": "",
+      "qty": 6,
+      "need": 30,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "C35",
+        "C36"
+      ],
+      "mpn": "B32774P6225J000",
+      "lcsc": "",
+      "qty": 2,
+      "need": 10,
+      "status": "unknown",
+      "archived": "Unpriced",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "U107"
+      ],
+      "mpn": "ISO7840FDWWR",
+      "lcsc": "C2863858",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 23,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "mpn": "IRFP4868PBF",
+      "lcsc": "C415700",
+      "qty": 4,
+      "need": 20,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 3985,
+      "minimum": 1,
+      "required": 20
+    },
+    {
+      "refs": [
+        "Q321",
+        "Q341",
+        "Q361"
+      ],
+      "mpn": "STP6N60M2",
+      "lcsc": "C501046",
+      "qty": 3,
+      "need": 15,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "D8"
+      ],
+      "mpn": "30KPA350A",
+      "lcsc": "C3709880",
+      "qty": 1,
+      "need": 5,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45",
+        "R46",
+        "R203",
+        "R204"
+      ],
+      "mpn": "HVC4020V3303FET",
+      "lcsc": "",
+      "qty": 8,
+      "need": 40,
+      "status": "unknown",
+      "archived": "Unpriced",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "U3",
+        "U201"
+      ],
+      "mpn": "ISO6740FDWR",
+      "lcsc": "C5216422",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 3434,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "D324",
+        "D344",
+        "D364"
+      ],
+      "mpn": "SK1010C",
+      "lcsc": "C65020",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 9949,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "U1",
+        "U2"
+      ],
+      "mpn": "UCC27714DR",
+      "lcsc": "C473332",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 2459,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "U101",
+        "U102",
+        "U116",
+        "U117"
+      ],
+      "mpn": "TLV3201AIDBVR",
+      "lcsc": "C105188",
+      "qty": 4,
+      "need": 20,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 53905,
+      "minimum": 1,
+      "required": 20
+    },
+    {
+      "refs": [
+        "C321",
+        "C341",
+        "C361"
+      ],
+      "mpn": "UUX2D100MNL1GS",
+      "lcsc": "",
+      "qty": 3,
+      "need": 15,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "SW1",
+        "SW2",
+        "SW3"
+      ],
+      "mpn": "434133025816",
+      "lcsc": "C5504987",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 1186,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "U321",
+        "U341",
+        "U361"
+      ],
+      "mpn": "UCC28704DBVR-1",
+      "lcsc": "C2864380",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 77,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "D322",
+        "D342",
+        "D362"
+      ],
+      "mpn": "SMCJ110A",
+      "lcsc": "C5125682",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 2135,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "R101",
+        "R102",
+        "R103",
+        "R104",
+        "R105",
+        "R106",
+        "R108",
+        "R109",
+        "R110",
+        "R111",
+        "R112",
+        "R113"
+      ],
+      "mpn": "TNPW120643K0BEEA",
+      "lcsc": "C1713483",
+      "qty": 12,
+      "need": 60,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "D321",
+        "D323",
+        "D341",
+        "D343",
+        "D361",
+        "D363"
+      ],
+      "mpn": "ES1J",
+      "lcsc": "C19184",
+      "qty": 6,
+      "need": 30,
+      "status": "short",
+      "archived": "Short",
+      "stock": 20,
+      "minimum": 1,
+      "required": 30
+    },
+    {
+      "refs": [
+        "D9",
+        "D102",
+        "D401",
+        "D402",
+        "D403",
+        "D404"
+      ],
+      "mpn": "APT1608LSECK/J3-PRV",
+      "lcsc": "C5357909",
+      "qty": 6,
+      "need": 30,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 3087,
+      "minimum": 1,
+      "required": 30
+    },
+    {
+      "refs": [
+        "U105",
+        "U112",
+        "U114"
+      ],
+      "mpn": "TPS3809I50DBVR",
+      "lcsc": "C202195",
+      "qty": 3,
+      "need": 15,
+      "status": "short",
+      "archived": "Short",
+      "stock": 2,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "C201"
+      ],
+      "mpn": "B32654A4335J000",
+      "lcsc": "C3796857",
+      "qty": 1,
+      "need": 5,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "L2"
+      ],
+      "mpn": "AOTA-B201610S3R3-101-T",
+      "lcsc": "C42411119",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 14813,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "U5"
+      ],
+      "mpn": "AP2112K-3.3TRG1",
+      "lcsc": "C51118",
+      "qty": 1,
+      "need": 5,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "C210"
+      ],
+      "mpn": "C4532C0G2J103K160KA",
+      "lcsc": "C3862427",
+      "qty": 1,
+      "need": 5,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "U8",
+        "U106",
+        "U113",
+        "U202"
+      ],
+      "mpn": "SN74LVC1G17DBVR",
+      "lcsc": "C7836",
+      "qty": 4,
+      "need": 20,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "U115"
+      ],
+      "mpn": "VO617A-3X016",
+      "lcsc": "C17252083",
+      "qty": 1,
+      "need": 5,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "C4",
+        "C8"
+      ],
+      "mpn": "B32652A3105J000",
+      "lcsc": "C3802366",
+      "qty": 2,
+      "need": 10,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "C31",
+        "C32",
+        "C33",
+        "C34",
+        "C211",
+        "C212"
+      ],
+      "mpn": "GRM1885C1H221JA01D",
+      "lcsc": "C77032",
+      "qty": 6,
+      "need": 30,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "R107",
+        "R114",
+        "R140",
+        "R141",
+        "R143"
+      ],
+      "mpn": "TNPW08052K00BEEA",
+      "lcsc": "C844681",
+      "qty": 5,
+      "need": 25,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 861,
+      "minimum": 1,
+      "required": 25
+    },
+    {
+      "refs": [
+        "R27",
+        "R28"
+      ],
+      "mpn": "RC0402FR-0727RL",
+      "lcsc": "C138021",
+      "qty": 2,
+      "need": 10,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "U103",
+        "U104"
+      ],
+      "mpn": "REF3125AIDBZR",
+      "lcsc": "C33297",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 30973,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "U6"
+      ],
+      "mpn": "W25Q32JVSSIQ",
+      "lcsc": "C82344",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 630,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "J3"
+      ],
+      "mpn": "USB4110-GF-A",
+      "lcsc": "C5143397",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 13861,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "R212"
+      ],
+      "mpn": "CRCW25122R20FKEGHP",
+      "lcsc": "C4168885",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 26,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "U4"
+      ],
+      "mpn": "RP2350A",
+      "lcsc": "C42411118",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 5864,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "C322",
+        "C342",
+        "C362"
+      ],
+      "mpn": "EEE-FK1V220R",
+      "lcsc": "C336199",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 13111,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "R324",
+        "R344",
+        "R364"
+      ],
+      "mpn": "CS121WF430LT4E",
+      "lcsc": "C2772302",
+      "qty": 3,
+      "need": 15,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "J122"
+      ],
+      "mpn": "B8B-PH-SM4-TB(LF)(SN)",
+      "lcsc": "C495642",
+      "qty": 1,
+      "need": 5,
+      "status": "unknown",
+      "archived": "Unavailable",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "U108"
+      ],
+      "mpn": "SN74HC21DR",
+      "lcsc": "C75398",
+      "qty": 1,
+      "need": 5,
+      "status": "unknown",
+      "archived": "Preorder",
+      "stock": null,
+      "minimum": null,
+      "required": null
+    },
+    {
+      "refs": [
+        "R321",
+        "R341",
+        "R361"
+      ],
+      "mpn": "25121WF3303T4E",
+      "lcsc": "C620879",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 21,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "R322",
+        "R342",
+        "R362"
+      ],
+      "mpn": "0805W8F100JT5E",
+      "lcsc": "C17415",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 3230903,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "R325",
+        "R345",
+        "R365"
+      ],
+      "mpn": "0805W8F1500T5E",
+      "lcsc": "C17471",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 600440,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "R323",
+        "R343",
+        "R363"
+      ],
+      "mpn": "0805W8F4702T5E",
+      "lcsc": "C17713",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 1160227,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "R326",
+        "R346",
+        "R366"
+      ],
+      "mpn": "0805W8F6802T5E",
+      "lcsc": "C17801",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 234788,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "U109"
+      ],
+      "mpn": "SN74AHC74DR",
+      "lcsc": "C7621",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 2198,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "J118"
+      ],
+      "mpn": "B6B-PH-SM4-TB(LF)(SN)",
+      "lcsc": "C471518",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 4453,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "Y1"
+      ],
+      "mpn": "ABM8-272-T3",
+      "lcsc": "C20625731",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 5945,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "U7"
+      ],
+      "mpn": "SN74LVC125ADR",
+      "lcsc": "C7661",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 12592,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "C11",
+        "C15",
+        "C107",
+        "C108",
+        "C109",
+        "C121"
+      ],
+      "mpn": "GRM21BR71C105KA01L",
+      "lcsc": "C77079",
+      "qty": 6,
+      "need": 30,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 22956,
+      "minimum": 1,
+      "required": 30
+    },
+    {
+      "refs": [
+        "Q101",
+        "Q102",
+        "Q103",
+        "Q104"
+      ],
+      "mpn": "AO3400A",
+      "lcsc": "C20917",
+      "qty": 4,
+      "need": 20,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 1351180,
+      "minimum": 1,
+      "required": 20
+    },
+    {
+      "refs": [
+        "J120"
+      ],
+      "mpn": "B4B-PH-SM4-TB(LF)(SN)",
+      "lcsc": "C160354",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 17663,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "U205"
+      ],
+      "mpn": "UCC27517DBVR",
+      "lcsc": "C99395",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 36077,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "C1",
+        "C5",
+        "C51",
+        "C52",
+        "C53",
+        "C209"
+      ],
+      "mpn": "CL31B105KBHNNNE",
+      "lcsc": "C1848",
+      "qty": 6,
+      "need": 30,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 706857,
+      "minimum": 1,
+      "required": 30
+    },
+    {
+      "refs": [
+        "C9",
+        "C10",
+        "C30",
+        "C37",
+        "C103",
+        "C104",
+        "C105",
+        "C106",
+        "C110",
+        "C112",
+        "C113",
+        "C114",
+        "C115",
+        "C116",
+        "C117",
+        "C118",
+        "C119",
+        "C120",
+        "C122",
+        "C123",
+        "C124",
+        "C202",
+        "C203",
+        "C205",
+        "C206",
+        "C207",
+        "C208",
+        "C323",
+        "C343",
+        "C363"
+      ],
+      "mpn": "CL21B104KBCNNNC",
+      "lcsc": "C1711",
+      "qty": 30,
+      "need": 150,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 2067971,
+      "minimum": 1,
+      "required": 150
+    },
+    {
+      "refs": [
+        "C2",
+        "C3",
+        "C6",
+        "C7"
+      ],
+      "mpn": "CL31B106KAHNNNE",
+      "lcsc": "C14860",
+      "qty": 4,
+      "need": 20,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 1077556,
+      "minimum": 1,
+      "required": 20
+    },
+    {
+      "refs": [
+        "J8"
+      ],
+      "mpn": "B3B-PH-SM4-TB(LF)(SN)",
+      "lcsc": "C160353",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 5701,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "J121"
+      ],
+      "mpn": "L396VH-03PS",
+      "lcsc": "C5140515",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 127,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "U110",
+        "U111",
+        "U203",
+        "U204"
+      ],
+      "mpn": "SN74LVC1G08DBVR",
+      "lcsc": "C7666",
+      "qty": 4,
+      "need": 20,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 210913,
+      "minimum": 1,
+      "required": 20
+    },
+    {
+      "refs": [
+        "D10"
+      ],
+      "mpn": "USBLC6-2SC6",
+      "lcsc": "C7519",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 13846,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "R327"
+      ],
+      "mpn": "0805W8F1502T5E",
+      "lcsc": "C17475",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 508041,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "R347"
+      ],
+      "mpn": "RC0805FR-0716K5L",
+      "lcsc": "C273820",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 2521,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "D101"
+      ],
+      "mpn": "SS14-E3/5AT",
+      "lcsc": "C511349",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 3142,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "D203"
+      ],
+      "mpn": "BAT54WS-7-F",
+      "lcsc": "C124205",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 44782,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "R1",
+        "R2",
+        "R5",
+        "R6"
+      ],
+      "mpn": "25121WJ047JT4E",
+      "lcsc": "C25489",
+      "qty": 4,
+      "need": 20,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 184645,
+      "minimum": 1,
+      "required": 20
+    },
+    {
+      "refs": [
+        "D204",
+        "D205"
+      ],
+      "mpn": "BAS70-04,215",
+      "lcsc": "C389351",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 15711,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "R3",
+        "R4",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R115",
+        "R116",
+        "R120",
+        "R121",
+        "R122",
+        "R123",
+        "R126",
+        "R127",
+        "R128",
+        "R129",
+        "R130",
+        "R131",
+        "R132",
+        "R133",
+        "R135",
+        "R137",
+        "R142",
+        "R144",
+        "R145",
+        "R146",
+        "R205",
+        "R207",
+        "R209",
+        "R210",
+        "R403",
+        "R404"
+      ],
+      "mpn": "0805W8F1002T5E",
+      "lcsc": "C17414",
+      "qty": 38,
+      "need": 190,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 37540681,
+      "minimum": 1,
+      "required": 190
+    },
+    {
+      "refs": [
+        "R18",
+        "R19"
+      ],
+      "mpn": "25121WJ022JT4E",
+      "lcsc": "C25480",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 23011,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "C101",
+        "C102",
+        "C111"
+      ],
+      "mpn": "C0805C220J5GACTU",
+      "lcsc": "C22401914",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 7845,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "R118",
+        "R208"
+      ],
+      "mpn": "CRCW0805100RFKEAHP",
+      "lcsc": "C844813",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 43737,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "R202"
+      ],
+      "mpn": "RC2512FK-0710KL",
+      "lcsc": "C309604",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 23475,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "C204"
+      ],
+      "mpn": "C0805C102J5GACTU",
+      "lcsc": "C2167084",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 576,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "C16",
+        "C17",
+        "C19",
+        "C20"
+      ],
+      "mpn": "GRM155R60J475ME47D",
+      "lcsc": "C82453",
+      "qty": 4,
+      "need": 20,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 105255,
+      "minimum": 1,
+      "required": 20
+    },
+    {
+      "refs": [
+        "D1",
+        "D2"
+      ],
+      "mpn": "ES2J",
+      "lcsc": "C19190519",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 784,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "C38",
+        "C39"
+      ],
+      "mpn": "GRM1885C1H102JA01D",
+      "lcsc": "C77026",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 27096,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "C12",
+        "C18",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28"
+      ],
+      "mpn": "GRM155R71C104KA88D",
+      "lcsc": "C71629",
+      "qty": 10,
+      "need": 50,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 1201269,
+      "minimum": 1,
+      "required": 50
+    },
+    {
+      "refs": [
+        "R17",
+        "R47",
+        "R48",
+        "R49",
+        "R50",
+        "R134",
+        "R138",
+        "R139",
+        "R206",
+        "R401",
+        "R402"
+      ],
+      "mpn": "0805W8F1001T5E",
+      "lcsc": "C17513",
+      "qty": 11,
+      "need": 55,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 33550974,
+      "minimum": 1,
+      "required": 55
+    },
+    {
+      "refs": [
+        "R124",
+        "R125"
+      ],
+      "mpn": "RC0805FR-074R7L",
+      "lcsc": "C137513",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 163496,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "R35",
+        "R36",
+        "R37",
+        "R38",
+        "R39"
+      ],
+      "mpn": "RC0603FR-074K7L",
+      "lcsc": "C99782",
+      "qty": 5,
+      "need": 25,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 8859008,
+      "minimum": 1,
+      "required": 25
+    },
+    {
+      "refs": [
+        "C13",
+        "C14"
+      ],
+      "mpn": "GRM1555C1H150JA01D",
+      "lcsc": "C76950",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 60343,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "R40",
+        "R53",
+        "R54"
+      ],
+      "mpn": "RC0603FR-071KL",
+      "lcsc": "C22548",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 10500586,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "R117"
+      ],
+      "mpn": "RC1206FR-07330RL",
+      "lcsc": "C114944",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 183977,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "R136"
+      ],
+      "mpn": "RC0805FR-07560RL",
+      "lcsc": "C114536",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 94195,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "R119"
+      ],
+      "mpn": "RC0805FR-07680RL",
+      "lcsc": "C114549",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 483764,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "R55",
+        "R56"
+      ],
+      "mpn": "RC0603FR-07100KL",
+      "lcsc": "C14675",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 10633070,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "R22",
+        "R24",
+        "R26"
+      ],
+      "mpn": "RC0402FR-071KL",
+      "lcsc": "C106235",
+      "qty": 3,
+      "need": 15,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 6949956,
+      "minimum": 1,
+      "required": 15
+    },
+    {
+      "refs": [
+        "R51",
+        "R52"
+      ],
+      "mpn": "RC0603FR-075K1L",
+      "lcsc": "C105580",
+      "qty": 2,
+      "need": 10,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 4657749,
+      "minimum": 1,
+      "required": 10
+    },
+    {
+      "refs": [
+        "R25"
+      ],
+      "mpn": "RC0402FR-0733RL",
+      "lcsc": "C138002",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 3573061,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "R30"
+      ],
+      "mpn": "RC0402JR-070RL",
+      "lcsc": "C60485",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 8281627,
+      "minimum": 1,
+      "required": 5
+    },
+    {
+      "refs": [
+        "R21"
+      ],
+      "mpn": "RC0402FR-0710KL",
+      "lcsc": "C60490",
+      "qty": 1,
+      "need": 5,
+      "status": "ready",
+      "archived": "In stock",
+      "stock": 14458567,
+      "minimum": 1,
+      "required": 5
+    }
+  ]
+}

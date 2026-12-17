@@ -1,9 +1,19 @@
 # PlasmaBridge R4 · Commercial output choke
 
-**[Open the release tracker](https://github.com/jonahsaunders/planar-studio/issues/38)** · [Remaining work and evidence](READINESS.md) · [Review ZIP](https://github.com/jonahsaunders/planar-studio/raw/refs/heads/main/examples/PlasmaBridge-R4-HOLD.zip) · [Project](PlasmaBridge_R4.kicad_pro) · [Board](PlasmaBridge_R4.kicad_pcb) · [Schematic](PlasmaBridge_R4.kicad_sch)
+**[Open the release tracker](https://github.com/jonahsaunders/planar-studio/issues/38)** · [Remaining work and evidence](READINESS.md) · [Original R4 ZIP before this review](https://github.com/jonahsaunders/planar-studio/raw/refs/heads/main/examples/PlasmaBridge-R4-HOLD.zip) · [Project](PlasmaBridge_R4.kicad_pro) · [Board](PlasmaBridge_R4.kicad_pcb) · [Schematic](PlasmaBridge_R4.kicad_sch)
 
 > [!CAUTION]
 > **Engineering hold. Do not order, assemble, program or energize.** The converter is unbuilt and inhibited. The schematic has no approved reactor connection, independent interruption system or live controller firmware. Keep J7, R31–R34, R201 and R211 unpopulated. Never connect mains to this card.
+
+## Backplane review
+
+Open this folder in [Backplane](https://github.com/BackplaneWorks/Backplane) to inspect the saved board, schematic and native ERC and DRC results. Download the [offline report](review/backplane/index.html?raw=true) and open it in a browser for cycle plots, a guard fault matrix, a placement map and a searchable five-board inventory replay.
+
+**[Review findings, limits and reproduction](BACKPLANE.md)** · [Energy by case](review/backplane/energy.csv) · [Pin map](review/backplane/contacts.csv) · [GitHubPartFinder input](review/backplane/partfinder-HOLD.csv)
+
+The six coarse misses reduce to one passive condition. Its exact cycle peak is **300.257 W**. A separate logic model shows that both buffer paths share READY. A stuck-high READY defeats all seven modeled trip demands. Neither finding resolves the release blockers.
+
+## Hardware baseline
 
 R4 now specifies **one finished Renco RL-1256-6-2200** on the only L1 pin pair. The 46 mm holes and alternate winding assembly have been retired. Five planar transformers remain. The [L1 selection](L1/README.md) and [transformer study](magnetics/README.md) describe the separate qualification tasks.
 

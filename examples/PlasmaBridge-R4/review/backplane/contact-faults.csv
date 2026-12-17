@@ -1,0 +1,86 @@
+ref,contacts,nets,fault,disposition
+J8,1,FB_I,open,External response and latency unverified
+J8,2,DGND,open,External response and latency unverified
+J8,3,FB_V,open,External response and latency unverified
+J8,1-2,FB_I DGND,short,"Distinct nets joined, response unverified"
+J8,1-3,FB_I FB_V,short,"Distinct nets joined, response unverified"
+J8,2-3,DGND FB_V,short,"Distinct nets joined, response unverified"
+J106,1,PILOT_SEND,open,External response and latency unverified
+J107,1,PILOT_IN,open,External response and latency unverified
+J108,1,EXT_EN,open,External response and latency unverified
+J110,1,SOURCE_OK,open,External response and latency unverified
+J118,1,VHOT,open,External response and latency unverified
+J118,2,I_OK,open,External response and latency unverified
+J118,3,I_OK,open,External response and latency unverified
+J118,4,COOL_OK,open,External response and latency unverified
+J118,5,COOL_OK,open,External response and latency unverified
+J118,6,MON_OK,open,External response and latency unverified
+J118,1-2,VHOT I_OK,short,"Distinct nets joined, response unverified"
+J118,1-3,VHOT I_OK,short,"Distinct nets joined, response unverified"
+J118,1-4,VHOT COOL_OK,short,"Distinct nets joined, response unverified"
+J118,1-5,VHOT COOL_OK,short,"Distinct nets joined, response unverified"
+J118,1-6,VHOT MON_OK,short,"Distinct nets joined, response unverified"
+J118,2-3,I_OK I_OK,short,Same net on board
+J118,2-4,I_OK COOL_OK,short,"Distinct nets joined, response unverified"
+J118,2-5,I_OK COOL_OK,short,"Distinct nets joined, response unverified"
+J118,2-6,I_OK MON_OK,short,"Distinct nets joined, response unverified"
+J118,3-4,I_OK COOL_OK,short,"Distinct nets joined, response unverified"
+J118,3-5,I_OK COOL_OK,short,"Distinct nets joined, response unverified"
+J118,3-6,I_OK MON_OK,short,"Distinct nets joined, response unverified"
+J118,4-5,COOL_OK COOL_OK,short,Same net on board
+J118,4-6,COOL_OK MON_OK,short,"Distinct nets joined, response unverified"
+J118,5-6,COOL_OK MON_OK,short,"Distinct nets joined, response unverified"
+J120,1,VHOT,open,External response and latency unverified
+J120,2,STOP_OK,open,External response and latency unverified
+J120,3,VHOT,open,External response and latency unverified
+J120,4,ARM_IN,open,External response and latency unverified
+J120,1-2,VHOT STOP_OK,short,"Distinct nets joined, response unverified"
+J120,1-3,VHOT VHOT,short,Same net on board
+J120,1-4,VHOT ARM_IN,short,"Distinct nets joined, response unverified"
+J120,2-3,STOP_OK VHOT,short,"Distinct nets joined, response unverified"
+J120,2-4,STOP_OK ARM_IN,short,"Distinct nets joined, response unverified"
+J120,3-4,VHOT ARM_IN,short,"Distinct nets joined, response unverified"
+J121,1,COIL_N,open,External response and latency unverified
+J121,2,P_12V,open,External response and latency unverified
+J121,3,PRI_GND,open,External response and latency unverified
+J121,1-2,COIL_N P_12V,short,"Distinct nets joined, response unverified"
+J121,1-3,COIL_N PRI_GND,short,"Distinct nets joined, response unverified"
+J121,2-3,P_12V PRI_GND,short,"Distinct nets joined, response unverified"
+J122,1,H_5V,open,External response and latency unverified
+J122,2,H_RET,open,External response and latency unverified
+J122,3,H_SEND,open,External response and latency unverified
+J122,4,H_TEMP,open,External response and latency unverified
+J122,5,H_TEMP,open,External response and latency unverified
+J122,6,H_FLOW,open,External response and latency unverified
+J122,7,H_FLOW,open,External response and latency unverified
+J122,8,H_SENSE,open,External response and latency unverified
+J122,1-2,H_5V H_RET,short,"Distinct nets joined, response unverified"
+J122,1-3,H_5V H_SEND,short,"Distinct nets joined, response unverified"
+J122,1-4,H_5V H_TEMP,short,"Distinct nets joined, response unverified"
+J122,1-5,H_5V H_TEMP,short,"Distinct nets joined, response unverified"
+J122,1-6,H_5V H_FLOW,short,"Distinct nets joined, response unverified"
+J122,1-7,H_5V H_FLOW,short,"Distinct nets joined, response unverified"
+J122,1-8,H_5V H_SENSE,short,"Distinct nets joined, response unverified"
+J122,2-3,H_RET H_SEND,short,"Distinct nets joined, response unverified"
+J122,2-4,H_RET H_TEMP,short,"Distinct nets joined, response unverified"
+J122,2-5,H_RET H_TEMP,short,"Distinct nets joined, response unverified"
+J122,2-6,H_RET H_FLOW,short,"Distinct nets joined, response unverified"
+J122,2-7,H_RET H_FLOW,short,"Distinct nets joined, response unverified"
+J122,2-8,H_RET H_SENSE,short,"Distinct nets joined, response unverified"
+J122,3-4,H_SEND H_TEMP,short,"Distinct nets joined, response unverified"
+J122,3-5,H_SEND H_TEMP,short,"Distinct nets joined, response unverified"
+J122,3-6,H_SEND H_FLOW,short,"Distinct nets joined, response unverified"
+J122,3-7,H_SEND H_FLOW,short,"Distinct nets joined, response unverified"
+J122,3-8,H_SEND H_SENSE,short,"Distinct nets joined, response unverified"
+J122,4-5,H_TEMP H_TEMP,short,Same net on board
+J122,4-6,H_TEMP H_FLOW,short,"Distinct nets joined, response unverified"
+J122,4-7,H_TEMP H_FLOW,short,"Distinct nets joined, response unverified"
+J122,4-8,H_TEMP H_SENSE,short,"Distinct nets joined, response unverified"
+J122,5-6,H_TEMP H_FLOW,short,"Distinct nets joined, response unverified"
+J122,5-7,H_TEMP H_FLOW,short,"Distinct nets joined, response unverified"
+J122,5-8,H_TEMP H_SENSE,short,"Distinct nets joined, response unverified"
+J122,6-7,H_FLOW H_FLOW,short,Same net on board
+J122,6-8,H_FLOW H_SENSE,short,"Distinct nets joined, response unverified"
+J122,7-8,H_FLOW H_SENSE,short,"Distinct nets joined, response unverified"
+J201,1,SHOT_BUS,open,External response and latency unverified
+J202,1,PRI_GND,open,External response and latency unverified

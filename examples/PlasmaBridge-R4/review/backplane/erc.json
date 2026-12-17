@@ -1,0 +1,20 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T09:36:56",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/33f61d2f-1d38-5e1d-93f3-fb4059e67918",
+            "violations": []
+        }
+    ],
+    "source": "PlasmaBridge_R4.kicad_sch"
+}

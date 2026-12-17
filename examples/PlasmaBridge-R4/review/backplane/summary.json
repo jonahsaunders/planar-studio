@@ -1,0 +1,147 @@
+{
+  "status": "ENGINEERING HOLD",
+  "inputs": {
+    ".backplane.json": "41b5b66697fac7908f55cf21b75c731382ed90486bd49c62793e36357596476a",
+    "BOM/Renco-population.csv": "2e20982673f403a9f2e1f324810ae536afe5d2d18eaae131089cb9f063e55d2f",
+    "BOM/Renco-secondary-assembly-HOLD.csv": "e56f8cd5b05419c100fdcfe4975ce75ab8e2966980ae3cb8ae0645b1320c911e",
+    "BOM/SMT-BOM-HOLD.csv": "3b6f38efee27b04d9c693106ab6467647e7553e7cc906d78740e7650cfdbf4f8",
+    "BOM/SMT-CPL-HOLD.csv": "65a8c04987d3503541de416068e48698dadb06d113f9b96b61c68baff2bd7cac",
+    "BOM/do-not-fit.csv": "77e2e3d44ebf324d5ac06c4ab6fe69a8595c9b5e447ad4d1a68aa913e97a81b3",
+    "BOM/priced-Renco-HOLD.csv": "76c75d3631b360002a8cefc15949398eb26dab84e5fc7e47bfde80dd0f9ee5f1",
+    "BOM/quotes-SMT.csv": "ed7457d8fd501f77eb202115cb2bf6f9ca782084ed6b0ae26ebb02fd99a88f40",
+    "BOM/supplier-review.csv": "de9e033366681b0749f95a52748d734290f095ae2c7ba5bc42f02cbdc8b30ffe",
+    "BOM/transformer-core-prices.csv": "e1b98a2678519b88fbd221f26e4ca6be559645d7e30917e427a6f0f455f6c005",
+    "BOM/unquoted-HOLD.csv": "4dd32a2f781e43d4cee6e6aa42f7e1b0b27df01416ab70f0e44a0842afadaf00",
+    "PlasmaBridge_R4.kicad_dru": "012cd403a1d873ec60fe218ce58bce483a68bdb3e7cc853ceba298d9dd4dcd94",
+    "PlasmaBridge_R4.kicad_pcb": "61163861a6a4f599c2fe742cbc5bcfe7d49b2ce08cdc0da729ee03c2d9fcbd85",
+    "PlasmaBridge_R4.kicad_pro": "77e90c76b66d53c940d92383c529ecf79cbb73765e3aaec6e2e92f4bf2000311",
+    "PlasmaBridge_R4.kicad_sch": "c3cdd8f992abb576415e4fb412e178702fe20f9a2abb80ef7e67d7e49d27d146",
+    "review/bank-comparison.csv": "3408086d768d82c6a92a23c808e9da5616ecbe0bbb2e7ac42c97c74f7a7c02fb",
+    "review/checks.json": "1ed15d2bced5f5b62e91ffdda8e51e9c2d17c9ada5de752d521bdcc5a5430862",
+    "review/passive-check.csv": "f60b79d53629676c9e13c6fc043af648e89c84e832043f9afd698115f5d29c63",
+    "source/stock-2026-12-17.csv": "a0a3f80a3386babdcd80baf569215e32aee9768228885047279103d8e0887144"
+  },
+  "board": {
+    "pcb": 381,
+    "symbols": 378,
+    "dnp": [
+      "J7",
+      "R201",
+      "R211",
+      "R31",
+      "R32",
+      "R33",
+      "R34"
+    ],
+    "U4_pth_offsets_mm": [
+      [
+        -1.25,
+        -1.25
+      ],
+      [
+        -1.25,
+        0.0
+      ],
+      [
+        -1.25,
+        1.25
+      ],
+      [
+        0.0,
+        -1.25
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.25
+      ],
+      [
+        1.25,
+        -1.25
+      ],
+      [
+        1.25,
+        0.0
+      ],
+      [
+        1.25,
+        1.25
+      ]
+    ],
+    "port_pins": 30,
+    "opens": 30,
+    "shorts": 55,
+    "already_common": 5
+  },
+  "assembly": {
+    "checked": 290,
+    "smd_only_omissions": [
+      "U4"
+    ]
+  },
+  "logic": {
+    "ideal_transitions": 2048,
+    "fault_pairs": 77,
+    "residual_high": 32,
+    "both_high": 18,
+    "single_high": 14
+  },
+  "bank": {
+    "groups": [
+      {
+        "bank": "high",
+        "rows": 324,
+        "driven": 112,
+        "stored": 108,
+        "driven_only": 4,
+        "peak_W": 700.39653
+      },
+      {
+        "bank": "low",
+        "rows": 324,
+        "driven": 0,
+        "stored": 0,
+        "driven_only": 0,
+        "peak_W": 152.5308
+      }
+    ],
+    "branch_ohm": {
+      "bleed A": 990000,
+      "bleed B": 990000,
+      "sense A": 260000,
+      "sense B": 260000
+    },
+    "shunt_with_sense_ohm": 102960.0,
+    "energy_balance_tolerance_J": 1e-10,
+    "corners": 12,
+    "changed_rows": [
+      75,
+      78,
+      81,
+      237,
+      240,
+      243
+    ],
+    "marginal_W": 300.256989,
+    "worst_row": 4,
+    "driven_only": [
+      2,
+      5,
+      164,
+      167
+    ]
+  },
+  "stock": {
+    "date": "2026-12-17",
+    "release": "HOLD",
+    "boards": 5,
+    "extra": 0,
+    "source": "Archived JLCPCB observations only",
+    "ready": 69,
+    "short": 3,
+    "unknown": 21
+  }
+}
