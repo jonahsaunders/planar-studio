@@ -48,18 +48,18 @@ def contract(old,nets):
             'Damping node membership')
 
 
-def layout(board,nets,out):
+def layout(board,nets,out,d=d,parent=parent,pcb=PCB,port=False):
     before=k.LoadBoard(str(parent.PCB))
     x,y=[Counter(g.track(t) for t in b.GetTracks()) for b in (before,board)]
     minus,plus=x-y,y-x
     expected=Counter(('/'+net,'F',pt,width,0.) for net,pt,width in d.routing())
     require(plus==expected and max(y.values())==1,'Unexpected copper addition')
-    require(Counter((n[1:],xy) for n,l,xy,w,h in minus.elements())==Counter(d.OLD) and
+    require(Counter((n[1:],xy) for n,l,xy,w,h in minus.elements())==Counter([] if port else d.OLD) and
             all(l=='F' for n,l,xy,w,h in minus),'Unexpected copper removal')
     save(out/'route-delta.csv',[dict(change=op,net=net,layer=l,x_mm=a,y_mm=b,end_x_mm=u,end_y_mm=v,width_mm=w)
           for op,items in [('remove',minus),('add',plus)] for net,l,(a,b,u,v),w,h in sorted(items.elements())])
     old,fps=[{f.GetReference():f for f in b.GetFootprints()} for b in (before,board)]
-    require(len(fps)==len(board.GetFootprints())==400 and fps.keys()==old.keys()|d.DATA.keys(),'Population drift')
+    require(len(fps)==len(board.GetFootprints())==(404 if port else 400) and fps.keys()==old.keys()|(d.AT.keys() if port else d.DATA.keys()),'Population drift')
     for ref,fp in fps.items():
         if ref in d.AT:
             x,y,rot=d.AT[ref]
@@ -85,32 +85,57 @@ def layout(board,nets,out):
     def zones(b):
         return sorted((z.GetNetname(),z.GetLayerSet().FmtHex(),z.Outline().Format()) for z in b.Zones())
     require(zones(before)==zones(board),'Zone boundary change')
-    require(PCB.with_suffix('.kicad_dru').read_text()==d.rules(
-        parent.PCB.with_suffix('.kicad_dru').read_text().replace('R4S','R4D')),'Bank clearance inheritance')
+    require(pcb.with_suffix('.kicad_dru').read_text()==d.rules(
+        parent.PCB.with_suffix('.kicad_dru').read_text().replace('R4D','R4P') if port else parent.PCB.with_suffix('.kicad_dru').read_text().replace('R4S','R4D')),'Bank clearance inheritance')
     return dict(removed_segments=minus.total(),added_segments=plus.total(),footprints=len(fps),
-                unchanged_locations=len(fps)-len(d.AT),new_positions=4,relocated=3)
+                unchanged_locations=len(fps)-len(d.AT),new_positions=4,relocated=1 if port else 3)
 
 
-def ledger(work,out):
+def ledger(work,out,port=None):
     added={**ADD,**{ref:('C35',d.AT[ref][:2],None,None) for ref in d.DATA if ref not in ['C35','C36']}}
     moved={**MOVE,**{ref:d.AT[ref][:2] for ref in ('C35','C36','D8')}}
     values={r:t[2] for r,t in ADD.items()}|{r:FILTER for r in MOVE}
     fields={r:dict(zip(('Value','MPN','LCSC'),data)) for r,data in values.items()}
     for ref,(v,pn,maker,spec) in d.DATA.items():
         fields[ref]=dict(Value=v,MPN=pn,Manufacturer=maker,LCSC=d.CODES.get(ref,''),Footprint='Bank:'+spec[0])
-    pop,stats=g.ledger(work,out,PCB,SCH,added,moved,fields,EXTRA,'R4D',retired=('B32774P6225J000',))
+    pcb,sch,extra,rev=PCB,SCH,EXTRA,'R4D'
+    if port:
+        pcb,sch,rev=port.PCB,port.SCH,'R4P'
+        for ref,(v,pn,maker,spec) in port.DATA.items():
+            added[ref]=('C35',port.AT[ref][:2],None,None)
+            fields[ref]=dict(Value=v,MPN=pn,Manufacturer=maker,LCSC=port.CODES[ref],Footprint='Bank:'+spec[0])
+        fields['R366']=dict(Value='68k',MPN=port.PRECISION,Manufacturer='YAGEO',LCSC='')
+        for ref in port.FILTERS:
+            fields[ref]=dict(zip(('Value','MPN','LCSC'),port.SENSE))
+        extra=EXTRA|{port.SENSE[1]:('Murata Electronics',port.SENSE[2],
+           'https://www.lcsc.com/product-detail/Others_Murata-Electronics-GRM1885C1H152JA01D_C162204.html',
+           '1.5 nF 5% C0G 50 V 0603. Check exact reel, effective value and bias. C38/C39 remain 1 nF.')}
+    pop,stats=g.ledger(work,out,pcb,sch,added,moved,fields,extra,rev,retired=('B32774P6225J000',))
     for filename,key in [('priority-queries.csv','MPN'),('vendor-response.csv','Description')]:
         previous={r[key]:r['Review'] for r in rows(parent.OUT/filename)}
         new=rows(out/filename)
         for r in new:
             if r[key] in previous:
-                r['Review']=previous[r[key]].replace('R4S','R4D')
+                r['Review']=previous[r[key]].replace('R4S',rev)
+            if port and 'GRM1885C1H102JA01D' in r[key]:
+                r['Review']='C38 and C39 only. 1 nF 5% 50 V 0603. Keep separate from C211/C212.'
+            if port and 'UF5408-E3/54' in r[key]:
+                r['Review']='D206 pitch 15.24 mm. D207 and D208 pitch 20.32 mm. Verify separate lead forming, cathode mark and transient duty.'
         save(out/filename,new)
     change=rows(out/'change-list.csv')
     for r in change:
         if r['Reference'] in d.DATA:
             r['Source']='New bank part' if r['Reference'] in added else 'New bank footprint'
+        if port and r['Reference'] in port.DATA:
+            r['Source']='New return diode'
+        if port and r['Reference'] in port.FILTERS:
+            r['Source']='Changed input filter'
     save(out/'change-list.csv',change)
+    if port:
+        require(rows(out/'R4P-placement-review.csv')==[{**r,'status':'R4P RFQ ONLY - HOLD',
+             'MPN':port.SENSE[1] if r['Ref'] in port.FILTERS else port.PRECISION if r['Ref']=='R366' else r['MPN']}
+             for r in rows(OUT/'R4D-placement-review.csv')],'R4P placement drift')
+        return pop,stats
     require(rows(out/'R4D-placement-review.csv')==[{**r,'status':'R4D RFQ ONLY - HOLD'}
             for r in rows(parent.OUT/'R4S-placement-review.csv')],'Existing SMT drift')
     return pop,stats

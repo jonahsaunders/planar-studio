@@ -1,3 +1,7 @@
+# PlasmaBridge R4P
+
+The offline regression fixture [legacy_s6.py](source/legacy_s6.py) is an unchanged copy of [PA300ONE-S6/control/supervisor.py](https://github.com/jonahsaunders/planar-studio/blob/9b56f29c237bc3ab34e32ba0e7f73fa96349aa3e/examples/PA300ONE-S6/control/supervisor.py), Git blob 9cd68cc04c5838c2eeed2f02a4265ce85208fc62. Copyright 2026 Jonah Saunders. The [MIT license](LICENSE) is included. Its host simulation does not drive hardware. See the [review](R4P/README.md) for R4P changes.
+
 # PlasmaBridge R4
 
 Adapted from [R3](https://github.com/jonahsaunders/planar-studio/tree/4cce19ad37810c618f7f68962d906bebc2989b4a/examples/PlasmaBridge-R3). R4 specifies the finished Renco L1 and changes the footprint, its mechanical models, the local copper, bill of materials and engineering review. Earlier notices follow.

@@ -18,6 +18,7 @@ MATRIX=rows(ROOT/'review/bank-comparison.csv')
 grid(MATRIX)
 INPUT=np.array([[float(r[k]) for k in ('vin','ohm','Lseries_mH','delay_cycles','bank_initial_V')] for r in MATRIX])
 COLS='peak_W rolling_W bus_max_V bus_min_V C35_max_V C35_min_V L1_A load_A settled_W trip_cycle peak_cycle initial_mJ source_mJ load_mJ damping_mJ D8_mJ D206_mJ other_mJ remaining_mJ residual_uJ resistor_peak_W resistor_peak_V D206_A D8_A C35_A C36_A crest_W'.split()
+PORT='flyback_mJ dump_mJ dump_peak_W flyback_A open_V break_A final_V final_bank_V final_A'.split()
 TRACE='cycle time_us bus_V C35_V L1_A load_A cycle_W source_mJ load_mJ damping_mJ D8_mJ D206_mJ remaining_mJ other_mJ residual_uJ'.split()
 MODES=['normal','off','lost','stuck','late']
 
@@ -55,21 +56,23 @@ class Solver:
         self.fn.argtypes=[ctypes.c_void_p,ctypes.c_void_p,ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p]
         self.fn.restype=ctypes.c_int
 
-    def run(self,c,samples,inputs=INPUT,trace=None):
+    def run(self,c,samples,inputs=INPUT,trace=None,port=None):
         params=np.array([c.direct,c.damped,c.parallel,c.lf,c.primary,c.diode,MODES.index(c.mode),
-                c.delay,c.initial,c.preload,c.conductance,c.injection,c.trip,c.d8,c.bleed],dtype=float)
+                c.delay,c.initial,c.preload,c.conductance,c.injection,c.trip,c.d8,c.bleed,*(port or (5000,5000,5000,0,1.5))],dtype=float)
+        require(params.shape==(20,) and np.isfinite(params).all() and (params[15:]>=0).all()
+                and max(params[15:18])<=5000 and (port is None or trace is None),'Bad port options')
         inputs=np.ascontiguousarray(inputs,dtype=float)
         require(inputs.shape[1:]==(5,) and len(inputs)>0 and samples in range(8,513),'Bad input grid')
         if trace is not None:
             require(trace.shape==(520,15) and trace.flags.c_contiguous and trace.dtype==np.float64 and
                     len(inputs)==1,'Trace format')
-        out=np.empty((len(inputs),len(COLS)))
+        out=np.empty((len(inputs),len(COLS+PORT)))
         for row,dest in zip(inputs,out):
             code=self.fn(row.ctypes.data,params.ctypes.data,samples,dest.ctypes.data,
                          trace.ctypes.data if trace is not None else None)
             require(code==0,'KCL or state error '+str(code)+' '+c.name)
         require(np.isfinite(out).all(),'Non-finite output')
-        a=dict(zip(COLS,out.T))
+        a=dict(zip(COLS+PORT if port else COLS,out.T))
         a['settled']=((abs(a['settled_W']-230)<11.5)&(a['trip_cycle']<0)).astype(int)
         return a
 
@@ -188,7 +191,7 @@ def trial(out,work):
     print(audit)
 
 
-def verify(method):
+def verify(method,folder=OUT):
     cli=argparse.ArgumentParser()
     cli.add_argument('--write',action='store_true')
     args=cli.parse_args()
@@ -199,10 +202,10 @@ def verify(method):
         method(out,work)
         for p in out.iterdir():
             if args.write:
-                OUT.mkdir(exist_ok=True,parents=True)
-                (OUT/p.name).write_bytes(p.read_bytes())
+                folder.mkdir(exist_ok=True,parents=True)
+                (folder/p.name).write_bytes(p.read_bytes())
             else:
-                require(p.read_bytes()==(OUT/p.name).read_bytes(),'Stale '+p.name)
+                require(p.read_bytes()==(folder/p.name).read_bytes(),'Stale '+p.name)
 
 
 if __name__=='__main__':

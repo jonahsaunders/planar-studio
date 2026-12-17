@@ -1,0 +1,6 @@
+ref,core,halves,separator,primary,secondary,auxiliary,primary_min_uH,primary_nom_uH,primary_max_uH,AL_nom_nH_turn2,ratio_s_p,primary_R20_ohm,CAD_barrier_mm,required,lot,measured_L_uH,measured_leakage_uH,report,reviewer,status
+T1,B66297G0000X187,2,none,4,14,none,98.4,131.2,164.0,8200.0,3.5,,,"Polarity, gap under load, leakage, interwinding C, core and winding losses, insulation",,,,,,HOLD
+T2,B66297G0000X187,2,S175,4,external and unspecified,none,2.876,3.18,3.543,198.75,,,,"Signed insulation build, termination, polarity, impulse, leakage and partial discharge review",,,,,,HOLD
+T321,B66291G0000X187,2,S100,16,1,4,262.85,298.95,338.18,1167.773,0.0625,1.57434,11.25,"Polarity, gap under load, leakage, interwinding C, core and winding losses, insulation",,,,,,HOLD
+T341,B66291G0000X187,2,S100,16,3,4,262.85,298.95,338.18,1167.773,0.1875,1.57434,8.435,"Polarity, gap under load, leakage, interwinding C, core and winding losses, insulation",,,,,,HOLD
+T361,B66291G0000X187,2,S130,18,3,4,267.48,302.2,340.61,932.716,0.166667,1.79893,8.435,"Polarity, gap under load, leakage, interwinding C, core and winding losses, insulation",,,,,,HOLD

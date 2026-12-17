@@ -2,6 +2,12 @@
 
 **Decision on December 17, 2026 — engineering hold.** [GitHub issue #38](https://github.com/jonahsaunders/planar-studio/issues/38) tracks status. This file records the review baseline. Close each issue with traceable evidence against the actual board, BOM, controls and fixture revisions. Hardware approvals are separate from issue closure.
 
+## R4P decision
+
+**HOLD.** The [R4P project](R4P/README.md) opens the positive load path, revises the two input filters and tightens R366. Do not bridge the interruption boundary. The independent equipment in the simulation is absent. In the separate analog study, 74 of 512 slow corners took longer than the assumed 4 µs response before any comparator or switch propagation. No approved operating envelope or energized test exists.
+
+Use the [evidence register](R4P/review/evidence.csv) for the 20 outstanding records across issues 39–45. The [inspection form](R4P/review/inspection.csv), [board inquiry](R4P/review/vendor-response.csv) and [equipment scope](R4P/review/equipment-inquiry.csv) remain unapproved. The R4D and earlier results below describe their own revisions.
+
 ## R4D decision
 
 [R4D](R4D/README.md) remains on engineering hold. Use the revision-specific [schematic](R4D/PlasmaBridge_R4D.kicad_sch), [placement checks](R4D/review/bank-inspection.csv) and [inquiry](R4D/review/vendor-response.csv). The two capacitor nodes now have separate bleed paths. At 300 V initial charge the capacitors contain 54.9 mJ compared with 198 mJ in R4S. The nominal matrix and 41,472 modeled endpoint cases settled within the limits. A [preloaded interruption](R4D/review/interruption.csv) still produces 402.32 W. [Independent ngspice checks](R4D/review/passive-spice.csv) agree on 16 over-limit states out of 108 with both inductors preloaded.

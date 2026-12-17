@@ -1,0 +1,21 @@
+positions,part,need,archive,observations_date,indexed_quantity,crawl_age_as_reported,apparent_shortfall,link,review,status
+C35,B32672P6105J000,5,,2026-12-17,505,3 months,0,https://www.digikey.com/en/products/detail/epcos-tdk-electronics/B32672P6105J000/6160339,Historical DigiKey search snapshot.,Unconfirmed. HOLD
+C36,B32672P6224J000,5,,2026-12-17,,,,https://www.digikey.com/en/products/detail/tdk/B32672P6224J000/11488807,Catalogue only,Unconfirmed. HOLD
+C201,B32654A4335J000,5,,2026-12-17,,,,https://www.newark.com/tdk/b32654a4335j000/capacitor-3-3uf-200v-radial/dp/68AK3910,Require the complete J000 suffix and insulation review.,Unconfirmed. HOLD
+C210,C4532C0G2J103K160KA,5,,2026-12-17,,,,https://www.digikey.com/en/products/detail/tdk/C4532C0G2J103K160KA/3956642,Confirm exact K grade. Disregard J grade substitutes.,Unconfirmed. HOLD
+"C211,C212",GRM1885C1H152JA01D,10,,2026-12-17,957260,3 months,0,https://www.digikey.com/en/products/detail/murata-electronics/GRM1885C1H152JA01D/587659,Confirm separate 1.5 nF tape.,Unconfirmed. HOLD
+"D1,D2",ES2J,10,,2026-12-17,,,,https://www.digikey.com/en/products/detail/taiwan-semiconductor-corporation/ES2J/7368180,ES2J from Taiwan Semiconductor only.,Unconfirmed. HOLD
+D8,30KPA350A,5,,2026-12-17,,,,https://www.digikey.com/en/products/detail/littelfuse-inc/30KPA350A/11504403,Catalogue only,Unconfirmed. HOLD
+"D206,D207,D208",UF5408-E3/54,15,,2026-12-17,20813,3 months,0,https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/UF5408-E3-54/604948,"One tape identity, two different forming operations.",Unconfirmed. HOLD
+"D321,D323,D341,D343,D361,D363",ES1J,30,20,2026-12-17,20,last month,10,https://jlcpcb.com/partdetail/MDD_Microdiode_Electronics-ES1J/C19184,C19184 is short by ten before setup waste. Do not merge C412438.,Unconfirmed. HOLD
+Q201,IPW65R019C7,5,4,2026-12-17,280,last month,0,https://www.mouser.com/en/ProductDetail/Infineon-Technologies/IPW65R019C7FKSA1?qs=WkdRfq4wf1MB3LgoRoszEw%3D%3D,"OPN lookup only. Confirm case marking, tube, and allocation.",Unconfirmed. HOLD
+"R41,R42,R43,R44,R45,R46,R203,R204",HVC4020V3303FET,40,,2026-12-17,,,,https://www.ohmite.com/res-hvc/,Family only. Exact ordering string and availability unconfirmed.,Unconfirmed. HOLD
+"R101,R102,R103,R104,R105,R106,R108,R109,R110,R111,R112,R113",TNPW120643K0BEEA,60,,2026-12-17,371,2 months,0,https://no.mouser.com/en/ProductDetail/Vishay/TNPW120643K0BEEA?qs=VUHCrPkZ8%2FWLpw6lNPNAYQ%3D%3D,"Regional listing. Confirm destination, tolerance and reel.",Unconfirmed. HOLD
+"R152,R153",RC0603FR-072K2L,10,,2026-12-17,,,,https://www.digikey.com/en/products/detail/yageo/RC0603FR-072K2L/727016,Catalogue only,Unconfirmed. HOLD
+"R154,R155",RC0603FR-07150KL,10,,2026-12-17,301063,3 months,0,https://www.digikey.com/en/products/detail/yageo/RC0603FR-07150KL/726959,Historical DigiKey search snapshot.,Unconfirmed. HOLD
+"R156,R157,R158",PR01000102200FA100,15,,2026-12-17,,,,https://gr.mouser.com/en/ProductDetail/Vishay-BC-Components/PR01000102200FA100?qs=sGAEpiMZZMsPqMdJzcrNwu1dpXCprNQcyHllrgaFi3KfGzLu6E%252Be9w%3D%3D,A100 tape required. A500 inventory is excluded.,Unconfirmed. HOLD
+"R324,R344,R364",CS121WF430LT4E,15,,2026-12-17,,,,https://www.lcsc.com/es/product-detail/C2772302.html,C2772302 430 milliohm. Verify pulse capability.,Unconfirmed. HOLD
+"R326,R366",RT0805BRD0768KL,10,,2026-12-17,,,,https://www.digikey.com/en/products/detail/yageo/RT0805BRD0768KL/1076014,Catalogue only,Unconfirmed. HOLD
+R327,RT0805BRD0714K7L,5,,2026-12-17,,,,https://www.digikey.com/en/products/detail/yageo/RT0805BRD0714K7L/1075606,Catalogue only,Unconfirmed. HOLD
+U4,RP2350A,5,5864,2026-12-17,,,,https://pip-assets.raspberrypi.com/categories/1263-pcn/documents/RP-008771-CC-2-RP235x%20A4%20stepping%20PCN.pdf#page=4,PCN 28. Obtain package photo and lot trace to A4 or an approved disposition.,Unconfirmed. HOLD
+"U105,U112,U114",TPS3809I50DBVR,15,2,2026-12-17,339,3 weeks,0,https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPS3809I50DBVR?qs=B7lSdIxWQkltp6JEI6Jciw%3D%3D,DBVR only. Keep the DBVT line segregated.,Unconfirmed. HOLD

@@ -1,0 +1,5 @@
+revision,ref,rows,target_V,low_V,high_V,min_power_proxy_W,outside_target_5pct,Lmin_outside_270_330,Lmax_outside_270_330,status
+R4P,T321,256,5.2,4.794691,5.425989,22.53969,128,True,True,Sensitivity only
+R4P,T341,256,15,14.344406,15.653742,22.53969,0,True,True,Sensitivity only
+R4D,T361,256,12,11.381683,12.3342,22.93672,16,True,True,Sensitivity only
+R4P,T361,256,12,11.465471,12.248574,22.93672,0,True,True,Sensitivity only

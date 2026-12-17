@@ -1,0 +1,109 @@
+{
+  "status": "ENGINEERING HOLD",
+  "sha256": {
+    ".backplane.json": "ed0077927c2aa15cc804b3e603c3c3ca50d31712a8fb1ccde2aaf10e81415e60",
+    "Bank.pretty/C_MKP_P15_W11.kicad_mod": "b4ce08b14e4a3b1cd2d0bfc85894492673472d1b52fbe24ae2902d228b8d9b65",
+    "Bank.pretty/C_MKP_P15_W6.kicad_mod": "4a3b561d0150827396b1f4ee7aea3f20a834992b6c644d8b215d6909973f6609",
+    "Bank.pretty/D_UF5408_P15.24.kicad_mod": "28ffc3a8a0e4fb2ac61d9c11e9a2ac980693c563b91358f57e7d55efaa05e02f",
+    "Bank.pretty/D_UF5408_P20.32.kicad_mod": "537c24c79083acca7bda55fa86a744d17e050894eae703ae9932022a429acf68",
+    "Bank.pretty/R_PR01_P12.kicad_mod": "4b43adbf4eb1666404be92411cd84bf25a34e2640b7e6d3ff209a7ed046bb07a",
+    "PlasmaBridge_R4P.kicad_dru": "624627a72ba7cf79a38e035b9e679f04ae8825b6c0b16d60b15fd281afcedfc4",
+    "PlasmaBridge_R4P.kicad_pcb": "5c6d98b218841f791506ef6402cca7483864906655f47e4b683a7b06698ccf99",
+    "PlasmaBridge_R4P.kicad_pro": "b64b41210d03ca0799382e5e99334fcf3008080fd06ff4c15507a12cf188ec09",
+    "PlasmaBridge_R4P.kicad_sch": "6309372b1efc9415dacd22be232ebd78e044c264d06d763ac4c760db27811265",
+    "fp-lib-table": "0a8dea370d3670d300cb6c4a308746689dafa072af9ad8ce77cf1358d800ceb6",
+    "sym-lib-table": "cdfa11a42cd55a977a152c71b85a7b11adc1faa7b406ab128277d9387dec53ef"
+  },
+  "layout": {
+    "removed_segments": 0,
+    "added_segments": 7,
+    "footprints": 404,
+    "unchanged_locations": 399,
+    "new_positions": 4,
+    "relocated": 1
+  },
+  "population": {
+    "placements": 305,
+    "active": 338,
+    "nodes": 1066,
+    "RFQ_groups": 102,
+    "priority_queries": 20,
+    "five_units": 1715,
+    "groups_without_code": 9
+  },
+  "ipc": {
+    "matched_records": 1824,
+    "named_nets": 203,
+    "single_site": 0
+  },
+  "cam": {
+    "normalized_layer_sha256": {
+      "F.Cu": "97fed4da9ce49ad9a15833faff8f073402269ce4af4678d6c8258b6f3120c574",
+      "In1.Cu": "6a6c2aeee4fc2727c046c9d58ddb55f2337e4f6d6a78102c9dc5495955b56e49",
+      "In2.Cu": "1d0aa9d5054a6a3137c072a6ec3d9ca20e961e81dac99e32b31ca1f4495e7642",
+      "B.Cu": "564ede82f4694664b0f8e43c27ea0a38af181df8a99e7d1d21484f83de90f5bc",
+      "F.Mask": "74579bce634e3b78c5674fc522648b441c21dcd629f2582d9882c2694f4dd13d",
+      "B.Mask": "c0c5fe2caab4347585c8e7be57d12d38b962d9dcf829a539f49dedc2d89df171",
+      "F.Paste": "e4243c3af6f7dcdde12a08db05b031fd6ef99ac23a0be1bb0abe4f2617f0dc40",
+      "B.Paste": "509f463f039de8677ab7dd81f673d2b4dc779a03bde2525466e46b21e6960b76",
+      "Edge.Cuts": "59df00727a8495a290b7c3c3a927deb43c57d03d93231cc223be1b5722524f62",
+      "F.Silkscreen": "288f84603fb94498450cc4e6ccc94be5d50a6569437fa17fe9b33c711910c892",
+      "B.Silkscreen": "d1e87233146deb89c67123b3b8f02f790cd5f70c0daf5a70746f28ff6bebe98a"
+    },
+    "cutouts": 15,
+    "job_extents_mm": {
+      "X": 390.1,
+      "Y": 370.1
+    },
+    "flashes": {
+      "F.Paste": 913,
+      "B.Paste": 0,
+      "F.Mask": 1059,
+      "B.Mask": 112
+    },
+    "windings": {
+      "T1": 2,
+      "T2": 36,
+      "T321": 198,
+      "T341": 207,
+      "T361": 225
+    },
+    "holes": {
+      "PTH": 874,
+      "NPTH": 3,
+      "vias": 724,
+      "ordinary_030_vias": 174,
+      "U4_fill_review": 9,
+      "min_component_ring_mm": 0.26
+    },
+    "front_mask": {
+      "shared_J3": [
+        [
+          "A1",
+          "B12"
+        ],
+        [
+          "A12",
+          "B1"
+        ],
+        [
+          "A4",
+          "B9"
+        ],
+        [
+          "A9",
+          "B4"
+        ]
+      ],
+      "at_020": {
+        "U4": 56,
+        "J3": 11
+      }
+    }
+  },
+  "fit_paste": {
+    "native": 913,
+    "selected": 126,
+    "unwanted": 787
+  }
+}

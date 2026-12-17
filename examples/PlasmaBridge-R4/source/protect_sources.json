@@ -1,0 +1,122 @@
+{
+  "IPW65R019C7": {
+    "url": "https://www.mouser.com/en/ProductDetail/Infineon-Technologies/IPW65R019C7FKSA1?qs=WkdRfq4wf1MB3LgoRoszEw%3D%3D",
+    "count": 280,
+    "age": "last month",
+    "note": "OPN lookup only. Confirm case marking, tube, and allocation."
+  },
+  "TPS3809I50DBVR": {
+    "url": "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPS3809I50DBVR?qs=B7lSdIxWQkltp6JEI6Jciw%3D%3D",
+    "count": 339,
+    "age": "3 weeks",
+    "note": "DBVR only. Keep the DBVT line segregated."
+  },
+  "ES1J": {
+    "url": "https://jlcpcb.com/partdetail/MDD_Microdiode_Electronics-ES1J/C19184",
+    "count": 20,
+    "age": "last month",
+    "note": "C19184 is short by ten before setup waste. Do not merge C412438."
+  },
+  "B32672P6105J000": {
+    "url": "https://www.digikey.com/en/products/detail/epcos-tdk-electronics/B32672P6105J000/6160339",
+    "count": 505,
+    "age": "3 months",
+    "note": "Historical DigiKey search snapshot."
+  },
+  "B32672P6224J000": {
+    "url": "https://www.digikey.com/en/products/detail/tdk/B32672P6224J000/11488807",
+    "count": "",
+    "age": "",
+    "note": "Catalogue only"
+  },
+  "B32654A4335J000": {
+    "url": "https://www.newark.com/tdk/b32654a4335j000/capacitor-3-3uf-200v-radial/dp/68AK3910",
+    "count": "",
+    "age": "",
+    "note": "Require the complete J000 suffix and insulation review."
+  },
+  "C4532C0G2J103K160KA": {
+    "url": "https://www.digikey.com/en/products/detail/tdk/C4532C0G2J103K160KA/3956642",
+    "count": "",
+    "age": "",
+    "note": "Confirm exact K grade. Disregard J grade substitutes."
+  },
+  "ES2J": {
+    "url": "https://www.digikey.com/en/products/detail/taiwan-semiconductor-corporation/ES2J/7368180",
+    "count": "",
+    "age": "",
+    "note": "ES2J from Taiwan Semiconductor only."
+  },
+  "30KPA350A": {
+    "url": "https://www.digikey.com/en/products/detail/littelfuse-inc/30KPA350A/11504403",
+    "count": "",
+    "age": "",
+    "note": "Catalogue only"
+  },
+  "UF5408-E3/54": {
+    "url": "https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/UF5408-E3-54/604948",
+    "count": 20813,
+    "age": "3 months",
+    "note": "One tape identity, two different forming operations."
+  },
+  "HVC4020V3303FET": {
+    "url": "https://www.ohmite.com/res-hvc/",
+    "count": "",
+    "age": "",
+    "note": "Family only. Exact ordering string and availability unconfirmed."
+  },
+  "TNPW120643K0BEEA": {
+    "url": "https://no.mouser.com/en/ProductDetail/Vishay/TNPW120643K0BEEA?qs=VUHCrPkZ8%2FWLpw6lNPNAYQ%3D%3D",
+    "count": 371,
+    "age": "2 months",
+    "note": "Regional listing. Confirm destination, tolerance and reel."
+  },
+  "RC0603FR-072K2L": {
+    "url": "https://www.digikey.com/en/products/detail/yageo/RC0603FR-072K2L/727016",
+    "count": "",
+    "age": "",
+    "note": "Catalogue only"
+  },
+  "RC0603FR-07150KL": {
+    "url": "https://www.digikey.com/en/products/detail/yageo/RC0603FR-07150KL/726959",
+    "count": 301063,
+    "age": "3 months",
+    "note": "Historical DigiKey search snapshot."
+  },
+  "PR01000102200FA100": {
+    "url": "https://gr.mouser.com/en/ProductDetail/Vishay-BC-Components/PR01000102200FA100?qs=sGAEpiMZZMsPqMdJzcrNwu1dpXCprNQcyHllrgaFi3KfGzLu6E%252Be9w%3D%3D",
+    "count": "",
+    "age": "",
+    "note": "A100 tape required. A500 inventory is excluded."
+  },
+  "CS121WF430LT4E": {
+    "url": "https://www.lcsc.com/es/product-detail/C2772302.html",
+    "count": "",
+    "age": "",
+    "note": "C2772302 430 milliohm. Verify pulse capability."
+  },
+  "RT0805BRD0768KL": {
+    "url": "https://www.digikey.com/en/products/detail/yageo/RT0805BRD0768KL/1076014",
+    "count": "",
+    "age": "",
+    "note": "Catalogue only"
+  },
+  "RT0805BRD0714K7L": {
+    "url": "https://www.digikey.com/en/products/detail/yageo/RT0805BRD0714K7L/1075606",
+    "count": "",
+    "age": "",
+    "note": "Catalogue only"
+  },
+  "RP2350A": {
+    "url": "https://pip-assets.raspberrypi.com/categories/1263-pcn/documents/RP-008771-CC-2-RP235x%20A4%20stepping%20PCN.pdf#page=4",
+    "count": "",
+    "age": "",
+    "note": "PCN 28. Obtain package photo and lot trace to A4 or an approved disposition."
+  },
+  "GRM1885C1H152JA01D": {
+    "url": "https://www.digikey.com/en/products/detail/murata-electronics/GRM1885C1H152JA01D/587659",
+    "count": 957260,
+    "age": "3 months",
+    "note": "Confirm separate 1.5 nF tape."
+  }
+}

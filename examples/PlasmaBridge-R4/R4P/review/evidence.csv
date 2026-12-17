@@ -1,0 +1,21 @@
+ID,owner,subject,required,revision,evidence_id,reviewer,decision,status,release
+39-01,Power,Stored and delivered energy,"Signed time windows, direction, bank, load, current and energy limits",,,,,OPEN,HOLD
+39-02,Power,Independent interruption,"End-to-end timing, safe operating area, source removal, dissipation, forward and reverse energy",,,,,OPEN,HOLD
+39-03,Power,Failure coverage,"Independent action after a weld or open dump, control loss and auxiliary failure. Include ringing and harness inductance",,,,,OPEN,HOLD
+40-04,Reactor owner,Chamber identification,"Drawing revision, electrodes, gap limits, pressure boundary, feedthrough and protective bonding",,,,,OPEN,HOLD
+40-05,Process,Operating envelope,"Medium, flow, pressure, cooling, exhaust, optical containment, by-products, duty and temperature limits",,,,,OPEN,HOLD
+40-06,Instrumentation,Existing reactor data,"Synchronized calibrated terminal V/I, optical response and start, transition, loss and recovery records",,,,,OPEN,HOLD
+40-07,Safety,Equipment and enclosure,"Complete source and branch limits, isolated returns, interlocks, enclosure, ventilation and hazard review",,,,,OPEN,HOLD
+41-08,Protection,Both upstream comparators,"Input absolute limits, clamp recovery, parasitics, common cause, total latency, false crossing disposition",,,,,OPEN,HOLD
+41-09,Protection,Independent sensing,"Separate OUT_P, BANK_D and downstream readings, effective interruption feedback, restart prevention",,,,,OPEN,HOLD
+41-10,Electrical,Harness and interlocks,"As-designed pin map, fault detection and shorts across the loops at J118, J120, J121 and J122",,,,,OPEN,HOLD
+42-11,Supplier,L1 support,"Lead and bore measurement, support for 220 g, shock, near-field coupling, impedance, loss, saturation, temperature",,,,,OPEN,HOLD
+42-12,Supplier,T1 and T2,"Qualified external winding, barrier, construction, retention, dielectric, partial discharge, polarity, leakage and temperature",,,,,OPEN,HOLD
+42-13,Supplier,Auxiliary planars,"Clamped spacer tolerances, dynamic rails, bias startup, brownout, cross-regulation and loss",,,,,OPEN,HOLD
+43-14,Controls,Controller revision,"Independent target review, boot defaults, clocks, sensor integrity, watchdog, lost feedback, frozen stream and measured timing",,,,,OPEN,HOLD
+44-15,Fabricator,Stack and profile,"Written stack, copper and registration, U4 nine filled and capped features, 15 cutouts, mask and J3 shared openings",,,,,OPEN,HOLD
+44-16,Assembler,Stencil and placement,Written acceptance of selective paste and orientations. Native 913-aperture stencil rejected for FIT-HOLD,,,,,OPEN,HOLD
+44-17,Procurement,Lot trace,"All part and service quotes for five, quantities, lead time, suffixes, stepping, tooling and external scope",,,,,OPEN,HOLD
+45-18,Independent reviewer,Sample decision,"Separate inhibited prototype approval, serial and build hashes, inspection and instrument traceability",,,,,OPEN,HOLD
+45-19,Laboratory,Fixture evidence,"Separate protocol and fixture approval, discharge, fault response, trip latency and calibration reports",,,,,OPEN,HOLD
+45-20,Laboratory,Demonstration evidence,"Signed persistence, optical, electrical, thermal and duty criteria, aligned traces and deviations",,,,,OPEN,HOLD

@@ -5,7 +5,13 @@
 > [!CAUTION]
 > **Engineering hold. Do not order, assemble, program or energize.** The converter is unbuilt and inhibited. The schematic has no approved reactor connection, independent interruption system or live controller firmware. Keep J7, R31–R34, R201 and R211 unpopulated. Never connect mains to this card.
 
-## Latest full-board candidate · R4D
+## Latest full-board candidate · R4P
+
+**[Open the R4P review](R4P/README.md)** · [KiCad project](R4P/PlasmaBridge_R4P.kicad_pro) · [PCB](R4P/PlasmaBridge_R4P.kicad_pcb) · [Schematic](R4P/PlasmaBridge_R4P.kicad_sch) · [Offline dashboard](R4P/review/index.html) · [Remaining evidence](R4P/review/evidence.csv)
+
+Open the R4P directory in KiStack Backplane. The output path is physically open. J123 replaces the previous upstream J5 land. J5 and J124 are downstream. No external interruption system is provided. Keep all inhibits open. The lower simulated shutdown peak depends on independent actions with unverified timing. Use the [R4P inquiry](R4P/review/vendor-response.csv) and [inspection record](R4P/review/inspection.csv) for this revision only.
+
+## Previous full-board candidate · R4D
 
 **[Read the R4D review](R4D/README.md)** · [KiCad project](R4D/PlasmaBridge_R4D.kicad_pro) · [Board](R4D/PlasmaBridge_R4D.kicad_pcb) · [Schematic](R4D/PlasmaBridge_R4D.kicad_sch) · [Offline comparison](R4D/review/index.html) · [Five-board inquiry](R4D/review/vendor-response.csv)
 

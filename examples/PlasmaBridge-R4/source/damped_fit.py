@@ -19,12 +19,12 @@ FOLDER=DEST/'models'
 def envelope(spec):
     name,w,l,h,pitch,hole,diameter,lead=spec
     radius=lead/2
-    if spec in (RECT,AXIAL):
+    if spec==AXIAL or name.startswith("D_UF5408"):
         # Bent leads are simple perpendicular segments with an overlapping
         # corner in the envelope. Bend tooling and creepage need vendor review.
         level=w/2+1.
         body=Part.makeCylinder(w/2,l,V((pitch-l)/2,0,level),X)
-        if spec==RECT:
+        if name.startswith("D_UF5408"):
             at=(pitch-l)/2+.8
             # Narrow recessed band near cathode. The adjacent full diameter is retained.
             body=body.cut(Part.makeCylinder(w/2+.1,.55,V(at,0,level),X))
@@ -52,29 +52,46 @@ def export(s,file):
     return read
 
 
-def run(tmp):
+def run(tmp,port=False):
+    data=DATA
+    board=PCB
+    if port:
+        import protect_board as p
+        data=DATA|p.DATA
+        board=p.PCB
     shapes={}
-    for spec in sorted(set(values[3] for values in DATA.values())):
+    for spec in sorted(set(values[3] for values in data.values())):
         shapes[spec]=export(envelope(spec),tmp/(spec[0]+'.step'))
-    pcb=k.LoadBoard(str(PCB))
+    pcb=k.LoadBoard(str(board))
     fps={f.GetReference():f for f in pcb.GetFootprints()}
     parts={}
     leads=[]
     # Top at Z=0, drawing x positive to the right and drawing y downward.
     # This cropped slab preserves all component bores in the study rectangle.
-    sheet=Part.makeBox(82,104,2,V(305,-236,-2))
+    sheet=Part.makeBox(82,150 if port else 104,2,V(305,-236,-2))
     for ref,f in fps.items():
         for p in f.Pads():
             x,y=k.ToMM(p.GetPosition())
             diameter=k.ToMM(p.GetDrillSize().x)
-            if diameter and 305<x<387 and 132<y<236:
+            if diameter and 305<x<387 and (86 if port else 132)<y<236:
                 sheet=sheet.cut(Part.makeCylinder(diameter/2,4,V(x,-y,-3)))
-        if ref not in DATA and ref!='D8':
+        if port and ref in ('J123','J124','J5','J6','D4','D7'):
+            # Conservative above-board connector and neighboring rectifier keep-outs.
+            if ref.startswith('J'):
+                x,y=k.ToMM(f.GetPosition())
+                parts[ref]=Part.makeCylinder(2.7,16,V(x,-y,0))
+            else:
+                box=f.GetBoundingBox(False,False)
+                x,y=k.ToMM(box.GetOrigin())
+                w,h=k.ToMM(box.GetSize())
+                parts[ref]=Part.makeBox(w,h,12,V(x,-y-h,0))
+            continue
+        if ref not in data and ref!='D8':
             continue
         if ref=='D8':
             obj=Part.read(str(ROOT/'models/30KPA.step'))
         else:
-            spec=DATA[ref][3]
+            spec=data[ref][3]
             obj=shapes[spec].copy()
             pitch,hole,diameter,lead=spec[4:]
             # Pitch mismatch can use clearance at both ends for centered insertion.
@@ -93,7 +110,7 @@ def run(tmp):
     parts['L1']=Part.makeCylinder(25.4,38.1,V(338,-167,0)).cut(Part.makeCylinder(2.4,40,V(338,-167,-1)))
     for x in (320.22,355.78):
         parts['L1']=parts['L1'].fuse(Part.makeCylinder(.61,3.7,V(x,-167,-3.5)))
-    require(len(parts)==8 and len(leads)==12,'Bank model coverage')
+    require(len(parts)==(16 if port else 8) and len(leads)==(16 if port else 12),'Bank model coverage')
     for r,part in parts.items():
         require(part.isValid() and abs(part.common(sheet).Volume)<1e-6,'Board collision '+r)
     for row in leads:
@@ -107,19 +124,25 @@ def run(tmp):
                           after_two_025mm_shifts_mm=round(dist-.5,5),status='HOLD'))
     save(tmp/'body-gaps.csv',sorted(pairs,key=lambda r:r['gap_mm']))
     save(tmp/'lead-fit.csv',sorted(leads,key=lambda r:(r['ref'],r['pin'])))
-    export(Part.Compound([sheet]+[parts[n] for n in sorted(parts)]),tmp/'R4D-bank-HOLD.step')
+    export(Part.Compound([sheet]+[parts[n] for n in sorted(parts)]),tmp/('R4P-port-HOLD.step' if port else 'R4D-bank-HOLD.step'))
     print('Minimum modeled body gap',min(r['gap_mm'] for r in pairs),'mm')
 
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--write',action='store_true')
+    cli.add_argument('--r4p',action='store_true')
     args=cli.parse_args()
     with TemporaryDirectory() as d:
         tmp=Path(d)
-        run(tmp)
+        run(tmp,args.r4p)
+        if args.r4p:
+            from protect_board import DEST,OUT
+            FOLDER=DEST/"models"
         for p in tmp.iterdir():
-            path=(FOLDER if p.suffix=='.step' and not p.name.startswith('R4D') else OUT)/p.name
+            if args.r4p and p.name in {spec[3][0]+".step" for spec in DATA.values()}:
+                continue  # R4D models are copied verbatim by protect_board.
+            path=(FOLDER if p.suffix=='.step' and not p.name.startswith('R4') else OUT)/p.name
             if args.write:
                 path.parent.mkdir(exist_ok=True)
                 path.write_bytes(p.read_bytes())

@@ -132,3 +132,37 @@ python3 -B source/quote_check.py --r4d R4D/review/vendor-response.csv
 ```
 
 The quote command returns 1 with all 112 lines open on the original form. Use a separate response file when supplier evidence is available. The self-contained R4D report includes a local selector for all 648 starting cases. See [model exclusions and inspection records](../R4D/README.md) before evaluating the results.
+
+## R4P reproduction
+
+Run from the PlasmaBridge-R4 directory with R4D and the earlier projects intact. The checks use KiCad CLI 10.0.6, matching pcbnew bindings, Python with NumPy, FreeCAD and Part, g++ with C++17, libngspice and Node.js. They use offline models and archived inventory. Use the KiCad Python interpreter and FreeCAD module directory for the local installation.
+
+```sh
+export PYTHONPATH=/usr/lib/freecad/lib
+/usr/bin/python3 -B source/protect_board.py
+/usr/bin/python3 -B source/damped_fit.py --r4p
+/usr/bin/python3 -B source/protect_check.py
+node source/sense_stock.mjs --r4p
+/usr/bin/python3 -B source/protect_study.py
+/usr/bin/python3 -B source/protect_spice.py
+/usr/bin/python3 -B source/protect_sense.py
+/usr/bin/python3 -B source/protect_host.py
+/usr/bin/python3 -B source/protect_magnetics.py
+/usr/bin/python3 -B source/protect_review.py
+/usr/bin/python3 -B source/protect_report.py
+/usr/bin/python3 -B source/test_protect.py
+/usr/bin/python3 -B source/quote_check.py --r4p R4P/review/vendor-response.csv
+```
+
+The last command intentionally returns 1 with 113 unpriced rows on the blank inquiry. Use a separate response copy. Reconcile the external equipment scope separately to prevent double counting.
+
+For regeneration in a disposable working copy add `--write` to the generation commands through protect_report. Render the local view after regenerating the geometry and before rebuilding the report.
+
+```sh
+kicad-cli pcb render --rotate '-17,0,4' --zoom 4.4 --pivot '16.1,5.2,0' --width 1450 --height 1150 --quality high --use-board-stackup-colors -o R4P/review/port.png R4P/PlasmaBridge_R4P.kicad_pcb
+```
+
+- The observer uses synthetic 50 µs frames. It rejects nonmonotonic counters, intervals above 100 µs, data older than 50 µs, nonfinite values or readings outside a synthetic quiet band of ±0.1 V and ±0.01 A. These are regression choices. No discharge, safe contact or timing limits are established. Two consecutive clean low-reset frames and a new edge lead to WAIT. Release returns to observation. Missing samples must be reported to the replay, which has no hardware watchdog.
+- For an already approved dataset use copies of the R4P record and signal templates. Supply separately approved identity, traceability, uncertainty, bandwidth, time alignment, thresholds and units. Run `/usr/bin/python3 -B source/protect_records.py metadata.json signals.csv`. It rejects blank templates. The sample file must have a uniform integer nanosecond timebase, a single flash marker, valid and interlocks_ok fields equal to 1, and a common calibrated basis for the optical channel and its threshold.
+- The record checker requires a quiet prehistory, then coincident positive voltage, current and optical data throughout the declared interval after the flash. The period field is a sample count. It checks the full record for sampled peaks, moving rectangular means, forward and reverse rectangular energy sums and temperature. The electronics, timebase, signed limits and identity of any sample must be independently reviewed. A complete record still yields HOLD. No lab records are bundled.
+- The shared solver preserves R4D behavior when all external actions are absent. The new output-current decay assumes forward current and a fixed aggregate diode drop. It omits contact dynamics and a load driving power back into the card. The standalone ngspice check uses finite switch resistances and an independent integration method.

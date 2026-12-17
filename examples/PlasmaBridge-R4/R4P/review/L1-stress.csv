@@ -1,0 +1,10 @@
+scenario,delay_us,peak_A,DC_5p7A_difference,DCR_peak_proxy_W,max_L_energy_mJ,status
+both paths,4,3.508252,2.19175,3.32311,14.892477,No AC or thermal credit
+one complete channel unavailable,4,3.508252,2.19175,3.32311,14.892477,No AC or thermal credit
+both paths,6,3.756577,1.94342,3.81021,17.075364,No AC or thermal credit
+one complete channel unavailable,6,3.756577,1.94342,3.81021,17.075364,No AC or thermal credit
+both paths,8,4.01061,1.68939,4.34295,19.462841,No AC or thermal credit
+one complete channel unavailable,8,4.01061,1.68939,4.34295,19.462841,No AC or thermal credit
+both paths,12,4.49703,1.20297,5.46029,24.470167,No AC or thermal credit
+one complete channel unavailable,12,4.49703,1.20297,5.46029,24.470167,No AC or thermal credit
+R4D,closed,2.862786,2.83721,2.2128,9.916608,No AC or thermal credit

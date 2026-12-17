@@ -23,7 +23,12 @@ extern "C" int solve(const double *input, const double *p, int samples, double *
     const double gd=cb>0?p[14]:0, ce=cb+q*gd;
     const double decay=cb>0?(cb-q*gd)/ce:1;
     const double h=cb>0 ? q/(rd+q/ce) : 0;
-    const double base=ca+q*(g+k);
+    // Optional external interruption experiment. All legacy runs leave the switches inactive.
+    // Trip at t=0. Times are separate end-to-end delays, rounded up to a substep.
+    const auto ticks=[&](double us){return static_cast<int>(std::ceil(us*1e-6/dt-1e-10));};
+    const int open=ticks(p[15]), stop=ticks(p[16]), divert=ticks(p[17]);
+    const double dump=p[18], fly=p[19];
+    double freeLoss=0, dumped=0, dumpPeak=0, flyPeak=0, breakV=0, breakI=0;
     auto energy=[&](){return .5*(ca*b*b+cb*c*c+lf*i*i+lh*j*j);};
     const double initial=energy(),target=min(3.,std::sqrt(230./load));
     double maxV=b,minV=b,maxC=c,minC=c,maxI=i,maxJ=j,peak=0,sliding=0,moving=0;
@@ -45,9 +50,14 @@ extern "C" int solve(const double *input, const double *p, int samples, double *
         double cycle=0;
         for(int a=0;a<samples;a++){
             // Eliminate the linear branch currents. Endpoint KCL is monotone in OUT_P.
-            const double I=i+f*(2*drive-b-2*rf*i);
-            const double J=j+k*(b-2*r*j);
-            const double rhs=(ca-q*g)*b+q*(i-j-J)+dt*bias;
+            const int n=t*samples+a;
+            const bool cut=n>=open;
+            const double shunt=n>=divert?dump:0, total=g+shunt;
+            const double inputV=n>=stop?0:drive;
+            const double base=ca+q*(total+(cut?0:k));
+            const double I=i+f*(2*inputV-b-2*rf*i);
+            const double J=cut?0:j+k*(b-2*r*j);
+            const double rhs=(ca-q*total)*b+q*(i-(cut?0:j)-J)+dt*bias;
             const double a0=h*(b-(1+decay)*c), a1=-ce*(decay*c+vf);
             // Start with L1 conducting and D206 off. Solve once for each
             // diode state and check the filter constraint on both branches.
@@ -58,7 +68,15 @@ extern "C" int solve(const double *input, const double *p, int samples, double *
                 if(I-f*B<0) B=(rhs-a1)/(base+ce);
             }
             B=max(-clamp,B);
-            const double nextI=max(0.,I-f*B), nextJ=J+k*B;
+            const double nextI=max(0.,I-f*B), nextJ=cut?max(0.,j-2*k*(r*j+fly)):J+k*B;
+            if(cut){
+                if(n==open) breakI=j;
+                breakV=max(b+(j>0?fly:0),breakV);
+                flyPeak=max(flyPeak,j);
+                // Last step may end at zero current. Charge any small
+                // end-step integration remainder to the commutation path.
+                freeLoss+=.5*lh*(j*j-nextJ*nextJ)-dt*r*sq(.5*(j+nextJ));
+            }
             const double Q=cb>0?max(h*B+a0,ce*B+a1):0;
             const double C=cb>0?decay*c+Q/ce:B;
             const double midB=(b+B)*.5, midI=(i+nextI)*.5, midJ=(j+nextJ)*.5;
@@ -67,7 +85,9 @@ extern "C" int solve(const double *input, const double *p, int samples, double *
             const double qD=Q-qR, q8=base*B+Q-q*nextI-rhs;
             if(qD< -1e-13 || q8< -1e-13 || (B> -clamp && std::abs(q8)>1e-13) ||
                (cb>0 && B-C>vf+1e-7) || !std::isfinite(B+C+nextI+nextJ)) return 3;
-            source+=dt*drive*midI;
+            source+=dt*inputV*midI;
+            dumped+=dt*shunt*sq(midB);
+            dumpPeak=max(dumpPeak,shunt*sq(midB));
             const double watt=load*sq(midJ);
             cycle+=watt/samples;
             moving+=(watt-history[a])/samples;
@@ -91,7 +111,7 @@ extern "C" int solve(const double *input, const double *p, int samples, double *
         }
         if(cycle>peak){peak=cycle;idx=t+1;}
         if(t>=455) tail+=cycle/65;
-        const double residual=initial+source-energy()-device-other-clipped-returned-damping;
+        const double residual=initial+source-energy()-device-other-clipped-returned-damping-dumped-freeLoss;
         worstError=max(worstError,std::abs(residual));
         if(trace){
             double row[]={double(t+1),(t+1)*1e6/hz,b,c,i,j,cycle,source*1000,device*1000,
@@ -101,7 +121,8 @@ extern "C" int solve(const double *input, const double *p, int samples, double *
     }
     double res[]={peak,sliding,maxV,minV,maxC,minC,maxI,maxJ,tail,double(first),double(idx),
         initial*1000,source*1000,device*1000,damping*1000,clipped*1000,returned*1000,other*1000,energy()*1000,
-        worstError*1e6,pd,ibank,diode,back,ic35,ic36,crest};
-    std::copy(res,res+27,out);
+        worstError*1e6,pd,ibank,diode,back,ic35,ic36,crest,
+        freeLoss*1000,dumped*1000,dumpPeak,flyPeak,breakV,breakI,b,c,j};
+    std::copy(res,res+36,out);
     return 0;
 }

@@ -123,7 +123,7 @@ def delay(upper,lower,rs,rp,rail,threshold,raw_pf,clean_pf,leak,bias):
     return hi*1e6
 
 
-def tolerance(out):
+def tolerance(out,clean=1000,revision="R4S"):
     checks=[]
     # Opposing endpoint allowances include an illustrative 75 K temperature shift.
     for old in [True,False]:
@@ -143,13 +143,13 @@ def tolerance(out):
                 durations=[top*low/(top+low)*242*scale*1e-6*np.log(40/(340-v)) for scale in (.95,1.05)]
             else:
                 v=dc(top,low,rs,rp,rail,ref,offset,leak,bias)
-                durations=[delay(top,low,rs,rp,rail,ref+offset,22*scale,1000*scale,leak,bias) for scale in (.95,1.05)]
-            checks.append(dict(model='R4G' if old else 'R4S',corner=''.join('H' if i>0 else 'L' for i in signs),
+                durations=[delay(top,low,rs,rp,rail,ref+offset,22*scale,clean*scale,leak,bias) for scale in (.95,1.05)]
+            checks.append(dict(model='R4G' if old else revision,corner=''.join('H' if i>0 else 'L' for i in signs),
                                trip_V=round(v,6),above_325=int(v>325),delay_fast_us=round(float(min(durations)),6),
                                delay_slow_us=round(float(max(durations)),6)))
     save(out/'thresholds.csv',checks)
     metrics={}
-    for model in ('R4G','R4S'):
+    for model in ('R4G',revision):
         data=[r for r in checks if r['model']==model]
         metrics[model]=dict(min_V=min(r['trip_V'] for r in data),max_V=max(r['trip_V'] for r in data),
                             above_325=sum(r['above_325'] for r in data),fast_us=min(r['delay_fast_us'] for r in data),

@@ -95,11 +95,11 @@ def schematic(s):
     return s[:s.rindex(')')]+'\n'.join(new)+'\n)\n'
 
 
-def footprint(ref,lib=False,paths=None):
-    val,pn,maker,spec=DATA[ref]
+def footprint(ref,lib=False,paths=None, *, data=DATA, at=AT, pins=PINS, codes=CODES):
+    val,pn,maker,spec=data[ref]
     name,w,length,h,pitch,hole,size,lead=spec
-    diode=spec==RECT
-    x,y,angle=AT[ref]
+    diode=spec[0].startswith("D_UF5408")
+    x,y,angle=at[ref]
     rotation=0 if lib else angle%360
     def token(label):
         return f'(uuid "{uid("Bank."+ref+label)}")'
@@ -115,8 +115,8 @@ def footprint(ref,lib=False,paths=None):
     init+=prop('Datasheet','','0 0')+prop('Description','','0 0')
     if not lib:
         init+=prop('MPN',pn,'0 0')+prop('Manufacturer',maker,'0 0')
-        if ref in CODES:
-            init+=prop('LCSC',CODES[ref],'0 0')
+        if ref in codes:
+            init+=prop('LCSC',codes[ref],'0 0')
         symbol=paths[ref] if ref in paths else uid('Damp'+ref)
         init+=f'(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/{symbol}")'
     init+='(attr through_hole'+('' if lib else ' exclude_from_pos_files')+')'
@@ -136,7 +136,7 @@ def footprint(ref,lib=False,paths=None):
         shape='rect' if diode and pin==1 else 'circle'
         init+=f'(pad "{pin}" thru_hole {shape}(at {xx} 0 {rotation})(size {size} {size})(drill {hole})(layers "*.Cu" "*.Mask")(remove_unused_layers no)'
         if not lib:
-            init+=f'(net "/{PINS[ref][pin-1]}")'
+            init+=f'(net "/{pins[ref][pin-1]}")'
             if diode:
                 init+='(pinfunction "'+('K' if pin==1 else 'A')+'")'
             init+='(pintype "passive")'

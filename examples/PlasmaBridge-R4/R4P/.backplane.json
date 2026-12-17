@@ -1,0 +1,7 @@
+{
+  "project": "PlasmaBridge_R4P.kicad_pro",
+  "schematic": "PlasmaBridge_R4P.kicad_sch",
+  "pcb": "PlasmaBridge_R4P.kicad_pcb",
+  "drc": "review/drc.json",
+  "erc": "review/erc.json"
+}

@@ -6,6 +6,10 @@
 
 This review extends [the R4 baseline](https://github.com/jonahsaunders/planar-studio/tree/d00c94cb01d44d85cca80a300d0a72400fec5f08/examples/PlasmaBridge-R4). The default circuit, copper, design rules and footprints are unchanged. See the [RFQ-HOLD review](PURCHASE.md) for the separate quote variant. The original sibling ZIP on GitHub predates this work. Use this branch's example folder for the new checks.
 
+## R4P project selection
+
+Select the [R4P directory](R4P/) for the latest open-output study. Its [project settings](R4P/.backplane.json), [native reports](R4P/review/summary.json), [PartFinder basket](R4P/review/R4P-partfinder-HOLD.csv) and [standalone review](R4P/review/index.html) are separate from the root R4 baseline below. Keep parent libraries available.
+
 ## Inspect in Backplane
 
 Open the directory containing [.backplane.json](.backplane.json) as the project root. It selects the R4 project, schematic, PCB and the two saved check reports. In the project home, compare the board and schematic alongside [ERC](review/backplane/erc.json) and [saved-board DRC with schematic parity](review/backplane/drc.json). The [refilled DRC](review/backplane/drc-refill.json) is separate. No zones are saved back. All three reports include errors, warnings and exclusions. Check the source hashes in the summary when comparing revisions.

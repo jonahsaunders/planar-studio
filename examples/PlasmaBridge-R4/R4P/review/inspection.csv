@@ -1,0 +1,131 @@
+slot,ref,x_mm,y_top_mm,rotation,RFQ_comparison_only,FIT_HOLD,check,serial,lot,finding,image,reviewer,status,release
+1,C211,263.75,214.05,-90.0,GRM1885C1H152JA01D,EMPTY,"1.5 nF, keep separate from 1 nF",,,,,,OPEN,HOLD
+1,C212,263.75,173.05,-90.0,GRM1885C1H152JA01D,EMPTY,"1.5 nF, keep separate from 1 nF",,,,,,OPEN,HOLD
+1,C35,345.45,215.5,-90.0,B32672P6105J000,EMPTY,"1 uF, 11 mm width",,,,,,OPEN,HOLD
+1,C36,363.5,199.5,-90.0,B32672P6224J000,EMPTY,"220 nF, 6 mm width",,,,,,OPEN,HOLD
+1,D206,354.6,214.74,90.0,UF5408-E3/54,EMPTY,"K to BANK_D, pitch 15.24",,,,,,OPEN,HOLD
+1,D207,343.5,102.5,-90.0,UF5408-E3/54,EMPTY,"K to LOAD_P, pitch 20.32",,,,,,OPEN,HOLD
+1,D208,364.5,102.5,-90.0,UF5408-E3/54,EMPTY,"K to LOAD_P, pitch 20.32",,,,,,OPEN,HOLD
+1,J123,376.0,167.0,0.0,EMPTY,EMPTY,Unterminated upstream land,,,,,,OPEN,HOLD
+1,J124,354.5,102.5,0.0,EMPTY,EMPTY,Unterminated downstream land,,,,,,OPEN,HOLD
+1,J5,379.0,122.0,0.0,EMPTY,EMPTY,Load positive only,,,,,,OPEN,HOLD
+1,J6,376.0,227.0,0.0,EMPTY,EMPTY,Shared return,,,,,,OPEN,HOLD
+1,J7,335.0,29.0,-90.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+1,L1,338.0,167.0,0.0,RL-1256-6-2200,EMPTY,Support and board clearance unverified,,,,,,OPEN,HOLD
+1,R156,342.75,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+1,R157,346.25,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+1,R158,349.75,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+1,R201,184.0,334.0,180.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+1,R211,150.75,293.0,180.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+1,R31,18.5,74.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+1,R32,18.5,78.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+1,R326,284.0,332.0,0.0,RT0805BRD0768KL,EMPTY,0.1% 68k,,,,,,OPEN,HOLD
+1,R33,18.5,82.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+1,R34,18.5,86.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+1,R366,351.0,332.0,0.0,RT0805BRD0768KL,EMPTY,"0.1% 68k, keep separate from R346",,,,,,OPEN,HOLD
+1,R367,351.0,336.0,0.0,RT0805BRD0722KL,EMPTY,0.1% 22k,,,,,,OPEN,HOLD
+1,U4,24.0,44.0,90.0,RP2350A,inspect only,Stepping and filled vias,,,,,,OPEN,HOLD
+2,C211,263.75,214.05,-90.0,GRM1885C1H152JA01D,EMPTY,"1.5 nF, keep separate from 1 nF",,,,,,OPEN,HOLD
+2,C212,263.75,173.05,-90.0,GRM1885C1H152JA01D,EMPTY,"1.5 nF, keep separate from 1 nF",,,,,,OPEN,HOLD
+2,C35,345.45,215.5,-90.0,B32672P6105J000,EMPTY,"1 uF, 11 mm width",,,,,,OPEN,HOLD
+2,C36,363.5,199.5,-90.0,B32672P6224J000,EMPTY,"220 nF, 6 mm width",,,,,,OPEN,HOLD
+2,D206,354.6,214.74,90.0,UF5408-E3/54,EMPTY,"K to BANK_D, pitch 15.24",,,,,,OPEN,HOLD
+2,D207,343.5,102.5,-90.0,UF5408-E3/54,EMPTY,"K to LOAD_P, pitch 20.32",,,,,,OPEN,HOLD
+2,D208,364.5,102.5,-90.0,UF5408-E3/54,EMPTY,"K to LOAD_P, pitch 20.32",,,,,,OPEN,HOLD
+2,J123,376.0,167.0,0.0,EMPTY,EMPTY,Unterminated upstream land,,,,,,OPEN,HOLD
+2,J124,354.5,102.5,0.0,EMPTY,EMPTY,Unterminated downstream land,,,,,,OPEN,HOLD
+2,J5,379.0,122.0,0.0,EMPTY,EMPTY,Load positive only,,,,,,OPEN,HOLD
+2,J6,376.0,227.0,0.0,EMPTY,EMPTY,Shared return,,,,,,OPEN,HOLD
+2,J7,335.0,29.0,-90.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+2,L1,338.0,167.0,0.0,RL-1256-6-2200,EMPTY,Support and board clearance unverified,,,,,,OPEN,HOLD
+2,R156,342.75,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+2,R157,346.25,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+2,R158,349.75,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+2,R201,184.0,334.0,180.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+2,R211,150.75,293.0,180.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+2,R31,18.5,74.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+2,R32,18.5,78.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+2,R326,284.0,332.0,0.0,RT0805BRD0768KL,EMPTY,0.1% 68k,,,,,,OPEN,HOLD
+2,R33,18.5,82.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+2,R34,18.5,86.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+2,R366,351.0,332.0,0.0,RT0805BRD0768KL,EMPTY,"0.1% 68k, keep separate from R346",,,,,,OPEN,HOLD
+2,R367,351.0,336.0,0.0,RT0805BRD0722KL,EMPTY,0.1% 22k,,,,,,OPEN,HOLD
+2,U4,24.0,44.0,90.0,RP2350A,inspect only,Stepping and filled vias,,,,,,OPEN,HOLD
+3,C211,263.75,214.05,-90.0,GRM1885C1H152JA01D,EMPTY,"1.5 nF, keep separate from 1 nF",,,,,,OPEN,HOLD
+3,C212,263.75,173.05,-90.0,GRM1885C1H152JA01D,EMPTY,"1.5 nF, keep separate from 1 nF",,,,,,OPEN,HOLD
+3,C35,345.45,215.5,-90.0,B32672P6105J000,EMPTY,"1 uF, 11 mm width",,,,,,OPEN,HOLD
+3,C36,363.5,199.5,-90.0,B32672P6224J000,EMPTY,"220 nF, 6 mm width",,,,,,OPEN,HOLD
+3,D206,354.6,214.74,90.0,UF5408-E3/54,EMPTY,"K to BANK_D, pitch 15.24",,,,,,OPEN,HOLD
+3,D207,343.5,102.5,-90.0,UF5408-E3/54,EMPTY,"K to LOAD_P, pitch 20.32",,,,,,OPEN,HOLD
+3,D208,364.5,102.5,-90.0,UF5408-E3/54,EMPTY,"K to LOAD_P, pitch 20.32",,,,,,OPEN,HOLD
+3,J123,376.0,167.0,0.0,EMPTY,EMPTY,Unterminated upstream land,,,,,,OPEN,HOLD
+3,J124,354.5,102.5,0.0,EMPTY,EMPTY,Unterminated downstream land,,,,,,OPEN,HOLD
+3,J5,379.0,122.0,0.0,EMPTY,EMPTY,Load positive only,,,,,,OPEN,HOLD
+3,J6,376.0,227.0,0.0,EMPTY,EMPTY,Shared return,,,,,,OPEN,HOLD
+3,J7,335.0,29.0,-90.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+3,L1,338.0,167.0,0.0,RL-1256-6-2200,EMPTY,Support and board clearance unverified,,,,,,OPEN,HOLD
+3,R156,342.75,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+3,R157,346.25,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+3,R158,349.75,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+3,R201,184.0,334.0,180.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+3,R211,150.75,293.0,180.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+3,R31,18.5,74.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+3,R32,18.5,78.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+3,R326,284.0,332.0,0.0,RT0805BRD0768KL,EMPTY,0.1% 68k,,,,,,OPEN,HOLD
+3,R33,18.5,82.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+3,R34,18.5,86.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+3,R366,351.0,332.0,0.0,RT0805BRD0768KL,EMPTY,"0.1% 68k, keep separate from R346",,,,,,OPEN,HOLD
+3,R367,351.0,336.0,0.0,RT0805BRD0722KL,EMPTY,0.1% 22k,,,,,,OPEN,HOLD
+3,U4,24.0,44.0,90.0,RP2350A,inspect only,Stepping and filled vias,,,,,,OPEN,HOLD
+4,C211,263.75,214.05,-90.0,GRM1885C1H152JA01D,EMPTY,"1.5 nF, keep separate from 1 nF",,,,,,OPEN,HOLD
+4,C212,263.75,173.05,-90.0,GRM1885C1H152JA01D,EMPTY,"1.5 nF, keep separate from 1 nF",,,,,,OPEN,HOLD
+4,C35,345.45,215.5,-90.0,B32672P6105J000,EMPTY,"1 uF, 11 mm width",,,,,,OPEN,HOLD
+4,C36,363.5,199.5,-90.0,B32672P6224J000,EMPTY,"220 nF, 6 mm width",,,,,,OPEN,HOLD
+4,D206,354.6,214.74,90.0,UF5408-E3/54,EMPTY,"K to BANK_D, pitch 15.24",,,,,,OPEN,HOLD
+4,D207,343.5,102.5,-90.0,UF5408-E3/54,EMPTY,"K to LOAD_P, pitch 20.32",,,,,,OPEN,HOLD
+4,D208,364.5,102.5,-90.0,UF5408-E3/54,EMPTY,"K to LOAD_P, pitch 20.32",,,,,,OPEN,HOLD
+4,J123,376.0,167.0,0.0,EMPTY,EMPTY,Unterminated upstream land,,,,,,OPEN,HOLD
+4,J124,354.5,102.5,0.0,EMPTY,EMPTY,Unterminated downstream land,,,,,,OPEN,HOLD
+4,J5,379.0,122.0,0.0,EMPTY,EMPTY,Load positive only,,,,,,OPEN,HOLD
+4,J6,376.0,227.0,0.0,EMPTY,EMPTY,Shared return,,,,,,OPEN,HOLD
+4,J7,335.0,29.0,-90.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+4,L1,338.0,167.0,0.0,RL-1256-6-2200,EMPTY,Support and board clearance unverified,,,,,,OPEN,HOLD
+4,R156,342.75,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+4,R157,346.25,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+4,R158,349.75,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+4,R201,184.0,334.0,180.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+4,R211,150.75,293.0,180.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+4,R31,18.5,74.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+4,R32,18.5,78.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+4,R326,284.0,332.0,0.0,RT0805BRD0768KL,EMPTY,0.1% 68k,,,,,,OPEN,HOLD
+4,R33,18.5,82.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+4,R34,18.5,86.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+4,R366,351.0,332.0,0.0,RT0805BRD0768KL,EMPTY,"0.1% 68k, keep separate from R346",,,,,,OPEN,HOLD
+4,R367,351.0,336.0,0.0,RT0805BRD0722KL,EMPTY,0.1% 22k,,,,,,OPEN,HOLD
+4,U4,24.0,44.0,90.0,RP2350A,inspect only,Stepping and filled vias,,,,,,OPEN,HOLD
+5,C211,263.75,214.05,-90.0,GRM1885C1H152JA01D,EMPTY,"1.5 nF, keep separate from 1 nF",,,,,,OPEN,HOLD
+5,C212,263.75,173.05,-90.0,GRM1885C1H152JA01D,EMPTY,"1.5 nF, keep separate from 1 nF",,,,,,OPEN,HOLD
+5,C35,345.45,215.5,-90.0,B32672P6105J000,EMPTY,"1 uF, 11 mm width",,,,,,OPEN,HOLD
+5,C36,363.5,199.5,-90.0,B32672P6224J000,EMPTY,"220 nF, 6 mm width",,,,,,OPEN,HOLD
+5,D206,354.6,214.74,90.0,UF5408-E3/54,EMPTY,"K to BANK_D, pitch 15.24",,,,,,OPEN,HOLD
+5,D207,343.5,102.5,-90.0,UF5408-E3/54,EMPTY,"K to LOAD_P, pitch 20.32",,,,,,OPEN,HOLD
+5,D208,364.5,102.5,-90.0,UF5408-E3/54,EMPTY,"K to LOAD_P, pitch 20.32",,,,,,OPEN,HOLD
+5,J123,376.0,167.0,0.0,EMPTY,EMPTY,Unterminated upstream land,,,,,,OPEN,HOLD
+5,J124,354.5,102.5,0.0,EMPTY,EMPTY,Unterminated downstream land,,,,,,OPEN,HOLD
+5,J5,379.0,122.0,0.0,EMPTY,EMPTY,Load positive only,,,,,,OPEN,HOLD
+5,J6,376.0,227.0,0.0,EMPTY,EMPTY,Shared return,,,,,,OPEN,HOLD
+5,J7,335.0,29.0,-90.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+5,L1,338.0,167.0,0.0,RL-1256-6-2200,EMPTY,Support and board clearance unverified,,,,,,OPEN,HOLD
+5,R156,342.75,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+5,R157,346.25,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+5,R158,349.75,199.5,-90.0,PR01000102200FA100,EMPTY,"220 ohm, pulse review",,,,,,OPEN,HOLD
+5,R201,184.0,334.0,180.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+5,R211,150.75,293.0,180.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+5,R31,18.5,74.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+5,R32,18.5,78.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+5,R326,284.0,332.0,0.0,RT0805BRD0768KL,EMPTY,0.1% 68k,,,,,,OPEN,HOLD
+5,R33,18.5,82.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+5,R34,18.5,86.0,0.0,EMPTY,EMPTY,Empty and unbridged in every variant,,,,,,OPEN,HOLD
+5,R366,351.0,332.0,0.0,RT0805BRD0768KL,EMPTY,"0.1% 68k, keep separate from R346",,,,,,OPEN,HOLD
+5,R367,351.0,336.0,0.0,RT0805BRD0722KL,EMPTY,0.1% 22k,,,,,,OPEN,HOLD
+5,U4,24.0,44.0,90.0,RP2350A,inspect only,Stepping and filled vias,,,,,,OPEN,HOLD

@@ -1,0 +1,19 @@
+inductance_mH,harmonic,frequency_Hz,resonant_parallel_pF,reactance_ohm,measured_impedance,measured_phase,measured_loss,fixture_id,calibration,status
+1.98,1,130000,756.98691,1617.292,,,,,,Unknown actual parasitics
+1.98,2,260000,189.24673,3234.584,,,,,,Unknown actual parasitics
+1.98,3,390000,84.10966,4851.876,,,,,,Unknown actual parasitics
+1.98,5,650000,30.27948,8086.459,,,,,,Unknown actual parasitics
+1.98,7,910000,15.44871,11321.043,,,,,,Unknown actual parasitics
+1.98,9,1170000,9.34552,14555.627,,,,,,Unknown actual parasitics
+2.2,1,130000,681.28822,1796.991,,,,,,Unknown actual parasitics
+2.2,2,260000,170.32205,3593.982,,,,,,Unknown actual parasitics
+2.2,3,390000,75.69869,5390.973,,,,,,Unknown actual parasitics
+2.2,5,650000,27.25153,8984.955,,,,,,Unknown actual parasitics
+2.2,7,910000,13.90384,12578.937,,,,,,Unknown actual parasitics
+2.2,9,1170000,8.41097,16172.919,,,,,,Unknown actual parasitics
+2.42,1,130000,619.35292,1976.69,,,,,,Unknown actual parasitics
+2.42,2,260000,154.83823,3953.38,,,,,,Unknown actual parasitics
+2.42,3,390000,68.81699,5930.07,,,,,,Unknown actual parasitics
+2.42,5,650000,24.77412,9883.45,,,,,,Unknown actual parasitics
+2.42,7,910000,12.63986,13836.831,,,,,,Unknown actual parasitics
+2.42,9,1170000,7.64633,17790.211,,,,,,Unknown actual parasitics

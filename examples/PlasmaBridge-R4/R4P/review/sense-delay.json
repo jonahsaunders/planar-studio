@@ -1,0 +1,11 @@
+{
+  "min_V": 310.854678,
+  "max_V": 320.995551,
+  "above_325": 0,
+  "fast_us": 1.882547,
+  "slow_us": 4.800208,
+  "old_slow_us": 3.213371,
+  "above_4us": 74,
+  "step": "300 to 340 V, input network only",
+  "status": "HOLD"
+}

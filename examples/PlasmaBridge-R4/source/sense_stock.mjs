@@ -4,8 +4,9 @@ import {check} from './partfinder/check.js';
 import {readFileSync, writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
+const port=process.argv.includes('--r4p');
 const damped=process.argv.includes('--r4d');
-const rev=damped?'R4D':'R4S';
+const rev=port?'R4P':damped?'R4D':'R4S';
 const root=new URL('../'+rev+'/review/',import.meta.url);
 const read = path => readFileSync(new URL(path,root),'utf8');
 const raw = read(rev+'-partfinder-HOLD.csv');
@@ -19,9 +20,9 @@ const archive = records(read('../../review/purchase/quote-bom-HOLD.csv'));
 const quote = records(read('vendor-response.csv'));
 const priority = new Set(records(read('priority-queries.csv')).map(r=>normalize(r.MPN)));
 const offers = {jlcpcb:new Map(),digikey:new Map(),mouser:new Map()};
-assert.equal(parts.length,damped?101:98);
-assert.equal(quote.length,damped?112:109);
-assert.equal(priority.size,damped?19:16);
+assert.equal(parts.length,port?102:damped?101:98);
+assert.equal(quote.length,port?113:damped?112:109);
+assert.equal(priority.size,port?20:damped?19:16);
 const lookup = new Map(archive.map(r=>[normalize(r.MPN),r]));
 const refs = new Set();
 for(const [i,part] of parts.entries()) {
@@ -50,13 +51,13 @@ for(const [i,part] of parts.entries()) {
   offers[via].set(key,{mpn:old.Observed_MPN,sku:old.Observed_SKU,stock:+old.Observed_stock,
     min:+old.Known_minimum||1});
 }
-assert.equal(refs.size,damped?336:332);
+assert.equal(refs.size,port?338:damped?336:332);
 const providers=Object.fromEntries(Object.entries(offers).map(([name,map])=>[name,{
   via:'R4 archive',lookup:async q=>({offers:map.has(q)?[map.get(q)]:[]})
 }]));
 const report=await check(parts,{boards:5,extra:0,providers});
 const total=report.lines.reduce((n,p)=>n+p.need,0);
-assert.equal(total,damped?1705:1685);
+assert.equal(total,port?1715:damped?1705:1685);
 const lines=report.lines.map(p=>{
   const offer=p.offers.find(o=>o.status==='ready') ?? p.offers.find(o=>o.status==='short');
   const coverage=offer?.status==='ready'?'covered':offer?'short':'unknown';

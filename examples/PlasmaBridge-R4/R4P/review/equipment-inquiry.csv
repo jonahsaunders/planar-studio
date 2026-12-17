@@ -1,0 +1,9 @@
+ID,Description,Need,Unit,Review,Supplier,Quote_ID,Quoted_quantity,Unit_USD,One_time_USD,Lead_days,Valid_until,Status
+EXT-MAIN,Protected DC source and independent interruption of every feed,1,scope,"Separate proposal only. Define boundaries, exclusions, quantity and duplicates.",,,,,,,,HOLD
+EXT-AUX,Auxiliary and J201/J202 branch protection and stored energy removal,1,scope,"Separate proposal only. Define boundaries, exclusions, quantity and duplicates.",,,,,,,,HOLD
+EXT-PORT,External DC output interrupter with separate fail-safe channel and monitored state,1,scope,"Separate proposal only. Define boundaries, exclusions, quantity and duplicates.",,,,,,,,HOLD
+EXT-SINK,Independently supervised energy absorption and thermal containment,1,scope,"Separate proposal only. Define boundaries, exclusions, quantity and duplicates.",,,,,,,,HOLD
+EXT-OBS,"Independent measurement of both stored nodes, load voltage, current and switch state",1,scope,"Separate proposal only. Define boundaries, exclusions, quantity and duplicates.",,,,,,,,HOLD
+EXT-CASE,"Insulated enclosure, retention, harness, interlocks, bonding and mechanical safeguards",1,scope,"Separate proposal only. Define boundaries, exclusions, quantity and duplicates.",,,,,,,,HOLD
+EXT-LAB,"Qualified non-reactor fixture, synchronized instrumentation and independent review",1,scope,"Separate proposal only. Define boundaries, exclusions, quantity and duplicates.",,,,,,,,HOLD
+EXT-HEAD,"Identified reactor, head controls, cooling and process safety review",1,scope,"Separate proposal only. Define boundaries, exclusions, quantity and duplicates.",,,,,,,,HOLD
