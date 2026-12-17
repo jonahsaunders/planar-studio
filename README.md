@@ -137,6 +137,23 @@ Explore two unbuilt KiCad 10 prototypes. Each ZIP includes the board, schematic,
 </tr>
 </table>
 
+### PlasmaBridge cost for five complete boards
+
+**Keep 2 oz copper on all four layers.** Five R2 boards come to **$3,163.38** in the low estimate, saving **$118.91** over R1. Budget **$3,396.70** with a parts reserve and higher core prices. JLCPCB priced the panels only. A firm turnkey minimum is still unknown.
+
+| Design · outer / inner copper | Five panels (USD) | Five complete (USD) | Each (USD) | Change for five vs. R2 (USD) |
+| --- | ---: | ---: | ---: | ---: |
+| R1 · black, plated edges · 2 / 2 oz | 621.18 | 3,282.29 | 656.46 | +118.91 |
+| **R2 · green, unplated edges · 2 / 2 oz** | **502.27** | **3,163.38** | **632.68** | **0.00** |
+| R2 · 2 / 1 oz · comparison only | 436.70 | 3,097.81 | 619.56 | −65.57 |
+| R2 · 1 / 1 oz · comparison only | 354.50 | 3,015.61 | 603.12 | −147.77 |
+
+Estimates as of 16 December 2026 include assembly rails, SMT and through-hole parts and labor, six magnetic assemblies per board and a test allowance. Freight, taxes and qualification are extra. The [earlier $752.73 subtotal](examples/PlasmaBridge-R2/README.md#assembly) covered panels and top-side processing alone.
+
+R2 specifies 70 µm on every layer. At fixed current, changing just the inner layers to 35 µm raises auxiliary primary DC loss by **50%**. Using 35 µm throughout **doubles** it. Some circuit simulations use fixed resistances or ideal lines. Neither thinner option has been qualified.
+
+[Five-board pricing, supplier stackups and copper calculations](examples/plasmabridge-study/README.md)
+
 [All examples and review files](examples/README.md) · [Measured results](examples/validation/README.md)
 
 ## Guides
