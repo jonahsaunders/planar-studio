@@ -1,0 +1,39 @@
+{
+  "description": "Independent passive linear discharge screen. Exact per-period integral. L1 and the command path omitted. No plasma or hardware model.",
+  "series_L_scale": 0.99375,
+  "bank_capacitance_F": 4.4e-06,
+  "cycles": 520,
+  "bin_hz": 130000,
+  "groups": {
+    "high": {
+      "input_rows": 324,
+      "nominal_over": 112,
+      "disabled_over": 102,
+      "nominal_128_over": 112,
+      "disabled_128_over": 108,
+      "both_128_over": 108,
+      "disagreements_128_vs_analytic": 0,
+      "max_abs_peak_difference_128_W": 0.541,
+      "analytic_over": 108,
+      "analytic_max_cycle_W": 700.397,
+      "nominal_and_disabled_over": 102,
+      "classification_disagreements": 6,
+      "max_abs_peak_difference_W": 8.504
+    },
+    "low": {
+      "input_rows": 324,
+      "nominal_over": 0,
+      "disabled_over": 0,
+      "nominal_128_over": 0,
+      "disabled_128_over": 0,
+      "both_128_over": 0,
+      "disagreements_128_vs_analytic": 0,
+      "max_abs_peak_difference_128_W": 0.118,
+      "analytic_over": 0,
+      "analytic_max_cycle_W": 152.531,
+      "nominal_and_disabled_over": 0,
+      "classification_disagreements": 0,
+      "max_abs_peak_difference_W": 1.852
+    }
+  }
+}

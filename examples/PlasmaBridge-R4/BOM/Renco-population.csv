@@ -170,7 +170,7 @@ J121,SMT,COIL,L396VH-03PS,C5140515,SMD7:DEALON_L396VH-03PS_1x03_P3.96mm_SMT,161.
 J122,SMT,REACTOR I/O,B8B-PH-SM4-TB(LF)(SN),C495642,SMD7:JST_PH_B8B-PH-SM4-TB_1x08-1MP_P2.00mm_Vertical,129.0,208.0,0.0,footprint origin,HOLD,,
 J201,Interface land,SHOT_BUS,,,Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,204.0,36.0,180.0,excluded,HOLD,,
 J202,Interface land,PRI_GND,,,Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,204.0,52.0,180.0,excluded,HOLD,,
-L1,Magnetic subassembly,2m2_4A,RL-1256-6-2200,,PA:PA_L,338.0,203.0,0.0,excluded,HOLD,,Inner 35.56 mm pair. Finished component replaces all hand-winding lines.
+L1,Finished choke,2.2mH,RL-1256-6-2200,,PA:PA_L,338.0,203.0,0.0,excluded,HOLD,,"One finished Renco choke, 35.56 mm nominal pitch, insulated retention required"
 L2,SMT,3.3uH DOT,AOTA-B201610S3R3-101-T,C42411119,CTRL:L_pol_2016,16.56,328.0,90.0,footprint origin,HOLD,,
 Q1,THT,IRFP4868PBF,IRFP4868PBF,C415700,PA:PA_TO247_3L,116.45,331.0,0.0,lead centre estimate,HOLD,,
 Q2,THT,IRFP4868PBF,IRFP4868PBF,C415700,PA:PA_TO247_3L,116.45,307.0,0.0,lead centre estimate,HOLD,,

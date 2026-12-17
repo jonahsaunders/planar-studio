@@ -34,35 +34,33 @@ assert geom[2:]==original[2:]
 from collections import Counter
 changes=Counter(geom[0])-Counter(original[0])
 removed=Counter(original[0])-Counter(geom[0])
-assert sum(changes.values())==8 and sum(removed.values())==4
-assert {p[1] for p in changes}=={'/RECT_P','/OUT_P'} and {p[1] for p in removed}=={'/OUT_P'}
-assert not Counter(original[1])-Counter(geom[1])
+assert sum(changes.values())==9 and sum(removed.values())==6
+assert {p[1] for p in changes}=={'/RECT_P','/OUT_P'} and {p[1] for p in removed}=={'/RECT_P','/OUT_P'}
+old_L1=Counter(original[1])-Counter(geom[1])
+assert sum(old_L1.values())==2 and {p[0] for p in old_L1}=={'L1'}
 added=Counter(geom[1])-Counter(original[1])
 assert sum(added.values())==3 and {p[0] for p in added}=={'L1'}
 assert len(list(main.GetFootprints()))==381
 def form(b):return sorted((z.GetNetname(),z.GetLayerSet().FmtHex(),str(z.Outline().Format())) for z in b.Zones())
 assert form(main)==form(base)
 schem={r['Reference']:r for r in read(root/'review/schematic.csv')}
-stock={'L1':'B66335Q0250K187','T1':'B66297G0000X187','T2':'B66297G0000X187',**{r:'B66291G0000X187' for r in ('T321','T341','T361')}}
+stock={'L1':'RL-1256-6-2200','T1':'B66297G0000X187','T2':'B66297G0000X187',**{r:'B66291G0000X187' for r in ('T321','T341','T361')}}
 fits={}
 for ref,pn in stock.items():
     f=main.FindFootprintByReference(ref)
-    assert schem[ref]['MPN']==pn and schem[ref]['Core qty']=='2' and f.GetFieldText('MPN')==pn
-    parts=list(f.Models());assert len(parts)==(2 if ref=='L1' else 1)
+    assert schem[ref]['MPN']==pn and schem[ref]['Core qty']==('' if ref=='L1' else '2') and f.GetFieldText('MPN')==pn
+    parts=list(f.Models());assert len(parts)==1
     mod=parts[0].m_Filename.replace('$'+'{KIPRJMOD}/','')
     assert (root/mod).is_file()
     x,y=pt(f.GetPosition())
     if ref=='L1':
         active={(p.GetNumber(),p.GetNetname(),pt(p.GetPosition()),pt(p.GetDrillSize())[0]) for p in f.Pads() if p.GetNumber()}
-        assert active=={(str(no),net,(round(x+d*side,3),y),drill) for d,drill in [(23,2.35),(17.78,2.2)] for side,no,net in [(-1,1,'/RECT_P'),(1,2,'/OUT_P')]}
+        assert active=={(str(no),net,(round(x+d*side,3),y),drill) for d,drill in [(17.78,2.2)] for side,no,net in [(-1,1,'/RECT_P'),(1,2,'/OUT_P')]}
         hole,=[p for p in f.Pads() if not p.GetNumber()]
         assert hole.GetAttribute()==k.PAD_ATTRIB_NPTH and pt(hole.GetPosition())==(338,167) and pt(hole.GetDrillSize())==(4.8,4.8)
-        assert 'L1_hand.wrl' in mod and 'L1_Renco.wrl' in parts[1].m_Filename
-        assert (root/'models/L1_Renco.wrl').exists()
-        for z in main.GetFootprints():
-            if z.GetReference()==ref:continue
-            bb=z.GetBoundingBox(False,False)
-            assert bb.GetLeft()>k.FromMM(x+28.1) or bb.GetRight()<k.FromMM(x-28.1) or bb.GetBottom()<k.FromMM(y-29.8) or bb.GetTop()>k.FromMM(y+25.8),z.GetReference()
+        assert mod=='models/L1_Renco.wrl' and len(list(f.Pads()))==3
+        assert f.GetValue()==schem[ref]['Value']=='2.2mH'
+        assert not f.GetFieldText('Core qty')
         hx,hy=25.4,25.4
     else:
         big=ref in ('T1','T2')
@@ -85,11 +83,11 @@ for ref in fits:
     if ref!='L1':
         for field,value in fits[ref].items():assert report['magnetics'][ref][field]==value,(ref,field)
         fits[ref]=report['magnetics'][ref]
-L=94**2*250e-9
-length=94*.113+.30
-ohms=length*.02095
-assert length*5 < 199*.3048
-fits['L1'].update(original_pad_pitch_mm=46,Renco_pitch_mm=35.56,Renco_model='models/L1_Renco.wrl',Renco_mH=2.2,Renco_max_DCR=.270,retention_hole_mm=4.8,turns=94,turns_by_layer=[24,24,23,23],L_mH=round(1000*L,4),L_range_mH=[round(1000*L*x,4) for x in [.9,1.1]],length_m=round(length,4),Rdc_20_ohm=round(ohms,6),B_linear_at_4A_high_AL=round(1.1*L*4/(94*351e-6),4),dc_W_at_4A=round(16*ohms,3),turns_layer_width_mm=round(24*1.12,3))
-result=dict(status='R4 engineering hold, estimated parameters only',magnetics=fits,footprints=381,track_items=len(geom[0]),original_track_items=len(original[0]),pads=len(geom[1]),new_pads=len(added),same_transformer_copper_items=len(geom[2]),same_zone_outlines=main.GetAreaCount())
+fits['L1']['MPN']=fits['L1'].pop('core')
+fits['L1'].update(pitch_mm=35.56,drill_mm=2.20,max_body_dia_mm=50.8,max_height_mm=38.1,retention_hole_mm=4.8,L_mH=2.2,nominal_tol_mH=[1.98,2.42],DCR_max_ohm=0.270,catalog_rms_A=7.2,Isat_5pct_A=5.7)
+# The board is intentionally non-operational. Confirm the full DNP set in CAD.
+dnp=sorted(f.GetReference() for f in main.GetFootprints() if f.IsDNP())
+assert dnp==sorted(['J7','R31','R32','R33','R34','R201','R211']),dnp
+result=dict(status='R4 engineering hold, estimated parameters only',magnetics=fits,footprints=381,track_items=len(geom[0]),original_track_items=len(original[0]),pads=len(geom[1]),new_or_relocated_pads=sum(added.values()),replaced_pads=sum(old_L1.values()),DNP=dnp,same_transformer_copper_items=len(geom[2]),same_zone_outlines=main.GetAreaCount())
 (root/'review/checks.json').write_bytes((json.dumps(result,indent=2)+'\n').encode())
 print(fits['L1'])

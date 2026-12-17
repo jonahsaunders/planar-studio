@@ -1,6 +1,6 @@
 # PlasmaBridge R4
 
-Adapted from [R3](https://github.com/jonahsaunders/planar-studio/tree/4cce19ad37810c618f7f68962d906bebc2989b4a/examples/PlasmaBridge-R3). R4 changes L1, its mechanical models, the local copper, bill of materials and engineering review. Earlier notices follow.
+Adapted from [R3](https://github.com/jonahsaunders/planar-studio/tree/4cce19ad37810c618f7f68962d906bebc2989b4a/examples/PlasmaBridge-R3). R4 specifies the finished Renco L1 and changes the footprint, its mechanical models, the local copper, bill of materials and engineering review. Earlier notices follow.
 
 # PlasmaBridge R3
 

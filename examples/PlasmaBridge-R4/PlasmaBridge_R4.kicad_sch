@@ -27822,7 +27822,7 @@
 				)
 			)
 		)
-		(property "Value" "2m2_4A"
+		(property "Value" "2.2mH"
 			(at 515.62 50.9016 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27832,9 +27832,9 @@
 				)
 			)
 		)
-		(property "MPN" "B66335Q0250K187" (at 515.62 53.34 0)(hide yes)(effects(font(size 1 1))))
-(property "Core qty" "2" (at 515.62 53.34 0)(hide yes)(effects(font(size 1 1))))
-(property "Magnetic assembly" "46 mm hand wound 94T E55DG pair or 35.56 mm RL-1256-6-2200 only" (at 515.62 53.34 0)(hide yes)(effects(font(size 1 1))))
+		(property "MPN" "RL-1256-6-2200" (at 515.62 53.34 0)(hide yes)(effects(font(size 1 1))))
+(property "Core qty" "" (at 515.62 53.34 0)(hide yes)(effects(font(size 1 1))))
+(property "Magnetic assembly" "One finished Renco choke, 35.56 mm nominal pitch, insulated retention required" (at 515.62 53.34 0)(hide yes)(effects(font(size 1 1))))
 (property "Ordering status" "HOLD - review only" (at 515.62 53.34 0)(hide yes)(effects(font(size 1 1))))
 (property "Footprint" "PA:PA_L"
 			(at 515.62 53.34 90)

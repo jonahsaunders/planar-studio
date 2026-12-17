@@ -2,36 +2,26 @@
   "status": "R4 engineering hold, estimated parameters only",
   "magnetics": {
     "L1": {
-      "core": "B66335Q0250K187",
-      "model": "models/L1_hand.wrl",
+      "model": "models/L1_Renco.wrl",
       "center_from_top_left_mm": [
         338.0,
         167.0
       ],
       "envelope_clear_of_other_footprints": true,
-      "original_pad_pitch_mm": 46,
-      "Renco_pitch_mm": 35.56,
-      "Renco_model": "models/L1_Renco.wrl",
-      "Renco_mH": 2.2,
-      "Renco_max_DCR": 0.27,
+      "MPN": "RL-1256-6-2200",
+      "pitch_mm": 35.56,
+      "drill_mm": 2.2,
+      "max_body_dia_mm": 50.8,
+      "max_height_mm": 38.1,
       "retention_hole_mm": 4.8,
-      "turns": 94,
-      "turns_by_layer": [
-        24,
-        24,
-        23,
-        23
+      "L_mH": 2.2,
+      "nominal_tol_mH": [
+        1.98,
+        2.42
       ],
-      "L_mH": 2.209,
-      "L_range_mH": [
-        1.9881,
-        2.4299
-      ],
-      "length_m": 10.922,
-      "Rdc_20_ohm": 0.228816,
-      "B_linear_at_4A_high_AL": 0.2946,
-      "dc_W_at_4A": 3.661,
-      "turns_layer_width_mm": 26.88
+      "DCR_max_ohm": 0.27,
+      "catalog_rms_A": 7.2,
+      "Isat_5pct_A": 5.7
     },
     "T1": {
       "core": "B66297G0000X187",
@@ -170,10 +160,20 @@
     }
   },
   "footprints": 381,
-  "track_items": 2474,
+  "track_items": 2473,
   "original_track_items": 2470,
-  "pads": 1044,
-  "new_pads": 3,
+  "pads": 1042,
+  "new_or_relocated_pads": 3,
+  "replaced_pads": 2,
+  "DNP": [
+    "J7",
+    "R201",
+    "R211",
+    "R31",
+    "R32",
+    "R33",
+    "R34"
+  ],
   "same_transformer_copper_items": 668,
   "same_zone_outlines": 63
 }

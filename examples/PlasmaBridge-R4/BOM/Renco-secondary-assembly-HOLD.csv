@@ -11,7 +11,7 @@ D6,THT,C6D10170H,C6D10170H,C20427275,PA:PA_TO247_2L,309.0,282.56,270.0,lead cent
 D7,THT,C6D10170H,C6D10170H,C20427275,PA:PA_TO247_2L,335.0,252.56,270.0,lead centre estimate,HOLD,,
 D8,THT,30KPA350A,30KPA350A,C3709880,PA:D_P600_R-6_P20.00mm_Horizontal,371.0,163.0,270.0,lead centre estimate,HOLD,,
 D201,THT,C6D10170H,C6D10170H,C20427275,PA:PA_TO247_2L,115.49,80.0,180.0,lead centre estimate,HOLD,,
-L1,Magnetic subassembly,2m2_4A,RL-1256-6-2200,,PA:PA_L,338.0,203.0,0.0,excluded,HOLD,,Inner 35.56 mm pair. Finished component replaces all hand-winding lines.
+L1,Finished choke,2.2mH,RL-1256-6-2200,,PA:PA_L,338.0,203.0,0.0,excluded,HOLD,,"One finished Renco choke, 35.56 mm nominal pitch, insulated retention required"
 Q1,THT,IRFP4868PBF,IRFP4868PBF,C415700,PA:PA_TO247_3L,116.45,331.0,0.0,lead centre estimate,HOLD,,
 Q2,THT,IRFP4868PBF,IRFP4868PBF,C415700,PA:PA_TO247_3L,116.45,307.0,0.0,lead centre estimate,HOLD,,
 Q3,THT,IRFP4868PBF,IRFP4868PBF,C415700,PA:PA_TO247_3L,116.45,273.0,0.0,lead centre estimate,HOLD,,

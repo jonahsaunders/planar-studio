@@ -59102,7 +59102,7 @@
 				)
 			)
 		)
-		(property "Value" "2m2_4A"
+		(property "Value" "2.2mH"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -59136,15 +59136,15 @@
 			)
 		)
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/62394e54-5817-596a-8604-756621537ed8")
-		(property "MPN" "B66335Q0250K187" (at 0 0 0)(layer "F.Fab")(hide yes)(uuid "16fc35ad-0e6f-552d-b156-c786d0619eb9")(effects(font(size 1 1)(thickness 0.15))))
-		(property "Core qty" "2" (at 0 0 0)(layer "F.Fab")(hide yes)(uuid "9398a16e-67f3-5e74-a774-4f501326200d")(effects(font(size 1 1)(thickness 0.15))))
-		(property "Magnetic assembly" "46 mm hand wound 94T E55DG pair or 35.56 mm RL-1256-6-2200 only" (at 0 0 0)(layer "F.Fab")(hide yes)(uuid "e87ba3b1-7d07-5263-9dc5-2a379d1f322e")(effects(font(size 1 1)(thickness 0.15))))
+		(property "MPN" "RL-1256-6-2200" (at 0 0 0)(layer "F.Fab")(hide yes)(uuid "16fc35ad-0e6f-552d-b156-c786d0619eb9")(effects(font(size 1 1)(thickness 0.15))))
+		(property "Core qty" "" (at 0 0 0)(layer "F.Fab")(hide yes)(uuid "9398a16e-67f3-5e74-a774-4f501326200d")(effects(font(size 1 1)(thickness 0.15))))
+		(property "Magnetic assembly" "One finished Renco choke, 35.56 mm nominal pitch, insulated retention required" (at 0 0 0)(layer "F.Fab")(hide yes)(uuid "e87ba3b1-7d07-5263-9dc5-2a379d1f322e")(effects(font(size 1 1)(thickness 0.15))))
 		(property "Ordering status" "HOLD - review only" (at 0 0 0)(layer "F.Fab")(hide yes)(uuid "f06ff4e3-8ddc-5609-b80c-cbdc9a7b659f")(effects(font(size 1 1)(thickness 0.15))))
 		(attr through_hole exclude_from_pos_files)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -31 -29.9)
-			(end 31 -29.9)
+			(start -31 -26)
+			(end 31 -26)
 			(stroke
 				(width 0.2)
 				(type default)
@@ -59154,7 +59154,7 @@
 		)
 		(fp_line
 			(start -31 26)
-			(end -31 -29.9)
+			(end -31 -26)
 			(stroke
 				(width 0.2)
 				(type default)
@@ -59163,7 +59163,7 @@
 			(uuid "501b1f44-6b25-4ab9-aa63-dd888f8d88c8")
 		)
 		(fp_line
-			(start 31 -29.9)
+			(start 31 -26)
 			(end 31 26)
 			(stroke
 				(width 0.2)
@@ -59183,8 +59183,8 @@
 			(uuid "e9e1b02a-c2e7-434b-ad60-c88b639f3c51")
 		)
 		(fp_line
-			(start -32 -31)
-			(end 32 -31)
+			(start -32 -27)
+			(end 32 -27)
 			(stroke
 				(width 0.05)
 				(type default)
@@ -59194,7 +59194,7 @@
 		)
 		(fp_line
 			(start -32 27)
-			(end -32 -31)
+			(end -32 -27)
 			(stroke
 				(width 0.05)
 				(type default)
@@ -59203,7 +59203,7 @@
 			(uuid "5d2160fc-beec-49a8-b5ad-a260502a6b96")
 		)
 		(fp_line
-			(start 32 -31)
+			(start 32 -27)
 			(end 32 27)
 			(stroke
 				(width 0.05)
@@ -59223,32 +59223,29 @@
 			(uuid "c5b91d6b-f751-4b8c-b445-3f3c2a214456")
 		)
 		(pad "1" thru_hole circle
-			(at -23 0)
-			(size 5 5)
-			(drill 2.35)
+			(at -17.78 0)
+			(size 4.6 4.6)
+			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RECT_P")
 			(uuid "3f74c704-d9e5-45c2-a5c6-6eb639fe2a9a")
 		)
 		(pad "2" thru_hole circle
-			(at 23 0)
-			(size 5 5)
-			(drill 2.35)
+			(at 17.78 0)
+			(size 4.6 4.6)
+			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/OUT_P")
 			(uuid "50a8890a-352c-4a35-94d3-db0ffe2c54fb")
 		)
-		(pad "1" thru_hole circle (at -17.78 0)(size 4.6 4.6)(drill 2.2)(layers "*.Cu" "*.Mask")(remove_unused_layers no)(net "/RECT_P")(uuid "14468011-2510-5c20-8d47-91b3a488a463"))
-(pad "2" thru_hole circle (at 17.78 0)(size 4.6 4.6)(drill 2.2)(layers "*.Cu" "*.Mask")(remove_unused_layers no)(net "/OUT_P")(uuid "ed26c707-23ba-5799-94a9-1e9e99995f87"))
-(pad "" np_thru_hole circle (at 0 0)(size 4.8 4.8)(drill 4.8)(layers "*.Cu" "*.Mask")(uuid "f5591157-7e3c-5c10-8cf0-1fa45aae0761"))
-(fp_text user "L1  /  FIT ONE"(at 0 -11)(layer "F.SilkS")(uuid "0a0b6be5-35a8-5718-b051-d374862b83cd")(effects(font(size 1.1 1.1)(thickness 0.18))))
-(fp_text user "46.00  WOUND"(at 0 10)(layer "F.SilkS")(uuid "09598fab-d321-5d2e-949f-7c5686726026")(effects(font(size 1.1 1.1)(thickness 0.18))))
-(fp_text user "35.56  RENCO"(at 0 13)(layer "F.SilkS")(uuid "19f03d95-a455-5083-83bd-7820be82d19b")(effects(font(size 1.1 1.1)(thickness 0.18))))
+		(pad "" np_thru_hole circle (at 0 0)(size 4.8 4.8)(drill 4.8)(layers "*.Cu" "*.Mask")(uuid "f5591157-7e3c-5c10-8cf0-1fa45aae0761"))
+(fp_text user "L1  /  RENCO"(at 0 -11)(layer "F.SilkS")(uuid "bf51230b-37c4-5916-9a73-86fdc5f2da4e")(effects(font(size 1.1 1.1)(thickness 0.18))))
+(fp_text user "RL-1256-6-2200"(at 0 11)(layer "F.SilkS")(uuid "89643506-3b94-5815-a826-ca56be649624")(effects(font(size 1.1 1.1)(thickness 0.18))))
 (fp_circle(center 0 0)(end 25.4 0)(stroke(width 0.15)(type default))(fill no)(layer "F.Fab")(uuid "7a83e064-f9f6-57dc-8981-e773d57fff6c"))
 (embedded_fonts no)
-		(model "${KIPRJMOD}/models/L1_hand.wrl"
+		(model "${KIPRJMOD}/models/L1_Renco.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -59259,10 +59256,7 @@
 				(xyz 0 0 0)
 			)
 		)
-	
-(model "${KIPRJMOD}/models/L1_Renco.wrl" (hide yes) (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
-)
-
+	)
 	(footprint "Aux:RC0805"
 		(layer "F.Cu")
 		(uuid "b8be7aac-96ac-4172-8419-36e142fe1492")
@@ -92748,7 +92742,7 @@
 		)
 	)
 	(gr_text "L1    /    DC BANK"
-		(at 338 134.6 0)
+		(at 338 136.4 0)
 		(layer "F.SilkS")
 		(uuid "5e5fc9fc-8f03-491d-93ad-5abb134a2760")
 		(effects
@@ -93291,8 +93285,7 @@
 			(justify mirror)
 		)
 	)
-	(segment (start 315 167)(end 320.22 167)(width 2.6)(layer "B.Cu")(net "/RECT_P")(uuid "29db6b86-9e69-505a-bc83-a797fe32a6b2"))
-	(segment (start 355.78 167)(end 361 167)(width 2.6)(layer "F.Cu")(net "/OUT_P")(uuid "b94750e5-7cd8-5df6-8523-2af84bdb496f"))
+	(segment (start 315 161.78)(end 320.22 167)(width 2.6)(layer "B.Cu")(net "/RECT_P")(uuid "ffe3a361-f0e2-5f38-b4ea-d9c2bbdc0746"))
 	(segment (start 317 188)(end 328 177)(width 0.7)(layer "F.Cu")(net "/OUT_P")(uuid "31c69bcd-62ee-5bb2-9974-5a0d0a1ca5b4"))
 	(segment (start 328 177)(end 345.78 177)(width 0.7)(layer "F.Cu")(net "/OUT_P")(uuid "93a027bb-53d7-5c1a-9eb2-abc7a716ca27"))
 	(segment (start 345.78 177)(end 355.78 167)(width 0.7)(layer "F.Cu")(net "/OUT_P")(uuid "e47beb00-be2f-5d35-94b0-0f5a1d1c1255"))
@@ -104012,7 +104005,7 @@
 		(uuid "626bd649-55f2-49b1-b134-ee8eedd4bac4")
 	)
 	(segment
-		(start 361 167)
+		(start 355.78 167)
 		(end 376 167)
 		(width 2.6)
 		(layer "F.Cu")
@@ -104805,7 +104798,7 @@
 	)
 	(segment
 		(start 315 147)
-		(end 315 167)
+		(end 315 161.78)
 		(width 2.6)
 		(layer "B.Cu")
 		(net "/RECT_P")

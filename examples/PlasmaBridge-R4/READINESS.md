@@ -1,0 +1,57 @@
+# R4 readiness for a controlled plasma demonstration
+
+**Decision on December 17, 2026 — engineering hold.** [GitHub issue #38](https://github.com/jonahsaunders/planar-studio/issues/38) tracks status. This file records the review baseline. Close each issue with traceable evidence against the actual board, BOM, controls and fixture revisions. Hardware approvals are separate from issue closure.
+
+## Work remaining
+
+P0 items affect the system boundary or energy containment. P1 work can proceed offline while those decisions are open. P2 is the independent review of evidence for each physical stage.
+
+| Work item | Priority | Inputs for closure | Evidence required |
+| --- | --- | --- | --- |
+| [#39 Resolve the stored-energy overshoot](https://github.com/jonahsaunders/planar-studio/issues/39) | P0 | Start now | Reviewed energy budget and enforceable hardware limits. All admitted transfer and fault cases within bounds, with exclusions independently enforced. |
+| [#40 Define the reactor, external equipment and demonstration criteria](https://github.com/jonahsaunders/planar-studio/issues/40) | P0 | Start now | Chamber, gas, pressure, load history, electrodes, cabling, hazards and measurement uncertainty documented. Pass criteria signed before testing. |
+| [#41 Prove independent shutdown, sensing and safe reset](https://github.com/jonahsaunders/planar-studio/issues/41) | P0 | #39, #40 | Independent interruption, discharge and lockout proven against a fault matrix. Resolve rail excursions and document response latency. |
+| [#42 Qualify the Renco choke, five transformers and auxiliary rails](https://github.com/jonahsaunders/planar-studio/issues/42) | P0 | #40 | Renco fit and AC behavior, T1 and T2 parameters, external secondary insulation and auxiliary corners characterized. Link remaining sample checks. |
+| [#43 Verify the controller, inhibit paths and fault handling offline](https://github.com/jonahsaunders/planar-studio/issues/43) | P1 | #39, #41 | Verified input mapping, inert startup, timeout and latched faults. Target controller design review and host or isolated simulator logs. |
+| [#44 Complete JLCPCB fabrication, purchasing and mechanical review](https://github.com/jonahsaunders/planar-studio/issues/44) | P1 | #40, #42 | Approved stack, U4 selective fill, connector fit, mechanical retention, purchasing and revision-matched CAM evidence. |
+| [#45 Review the inhibited prototype and evidence for sustained plasma](https://github.com/jonahsaunders/planar-studio/issues/45) | P2 | #39, #40, #41, #42, #43, #44 | Separate lab authorization, inhibited and non-plasma checks, synchronized measurements, negative control and safe shutdown records. |
+
+## Why the first blocker is stored energy
+
+The [nominal replay](review/transfer-screen.csv) uses 648 inherited resistive-load cases and the R3 estimate of T2 series inductance. A second run forces the bridge command to zero from the first sample but retains the initial bank charge. This isolates a hazard that survives command removal. It does not simulate a physical disconnect or actual plasma.
+
+| High-bank diagnostic, 324 rows | Cases with a cycle average above 300 W | Largest cycle average |
+| --- | ---: | ---: |
+| Renco, inherited 8 samples per cycle | 112 | 698.01 W |
+| Zero bridge command, 8 samples | 102 | 691.89 W |
+| Renco, 128 samples | 112 | 701.02 W |
+| Zero bridge command, 128 samples | 108 | 699.86 W |
+| Independent passive solution, exact cycle integral | 108 | 700.40 W |
+
+At 128 samples per cycle, 108 of the 112 nominal failures remain when drive is suppressed. Four exceed the limit only in the driven model. The independent check solves the linear bank, bleeder and series R–L discharge without the filter or controller. It agrees on the classification of every row with the finer zero-command replay. The earlier eight-sample method misses six threshold crossings. The model does not establish a permissible initial charge, a safe operating setting or an independent hardware trip time. Zero over-limit cases in the other 324 rows do not qualify that operating range.
+
+[Paired rows](review/bank-comparison.csv) · [Passive check summary](review/passive-check.json) · [Per-case passive results](review/passive-check.csv) · [Replay source](source/envelope.py) · [Independent calculation](source/bank_check.py)
+
+## What the evidence covers
+
+| Area | Evidence | Missing proof |
+| --- | --- | --- |
+| Existing board | [ERC](review/erc.txt), [DRC including refill and parity](review/drc.txt) and [population checks](review/checks.json) pass. | Electrical timing, thermal margins, isolation, equipment safety and manufacturing approval. |
+| Ignition | The inherited [selected analysis](https://github.com/jonahsaunders/planar-studio/blob/73142e02435cbe461a962adea496930fbf728479/examples/PA300ONE-S4/simulation/selected.json) misses the 6 kV comparison in 5/972 cases. 165/225 proxy loads cross the modeled threshold. | No validated HV secondary, fixture capacitance, measured discharge or reactor model. Do not substitute the separate 324-case sweep. |
+| Handoff | The [coupled study](https://github.com/jonahsaunders/planar-studio/blob/73142e02435cbe461a962adea496930fbf728479/examples/PA300ONE-S4/simulation/coupled.json) misses transfer in 4/48 nominal fixtures. | Sustained plasma, loss of discharge and shutdown behavior with a real load. |
+| Sensing | The [prior sense screen](https://github.com/jonahsaunders/planar-studio/blob/73142e02435cbe461a962adea496930fbf728479/examples/PA300ONE-S4/simulation/sense.json) still reports 12 excursions beyond the rails. | Isolated transducers, J8 calibration, timing, tolerance and fault response. |
+| Controls | The [host supervisor](https://github.com/jonahsaunders/planar-studio/blob/73142e02435cbe461a962adea496930fbf728479/examples/PA300ONE-S6/control/supervisor.py) replayed 108 fault cases. The [mock](https://github.com/jonahsaunders/planar-studio/blob/73142e02435cbe461a962adea496930fbf728479/examples/PA300ONE-S6/control/test_hold.py) verified five inactive inputs. | No target drive firmware, startup qualification or hardware shutdown proof. |
+| Magnetics | Renco replaces L1. Five [transformer assemblies](magnetics/README.md) remain. The T2 PCB includes only the primary. | External secondary, spacer tolerance, insulation, retention, leakage, bias, winding heating and ripple. |
+| Assembly | [21 conventional placements](BOM/supplier-review.csv) lack candidate codes. [Six RFQs](BOM/unquoted-HOLD.csv) have blank costs. | Supplier quotes, physical fit and review of revised drill, copper and paste outputs. |
+
+## Equipment outside the PCB
+
+The card expects protected DC equipment. No mains connection is approved. Confirm independent source and branch isolation including the pulser feed, the three auxiliary inputs and common J12 return, the controller supply and separate monitoring domains. Treat chassis bonding, protective earth, cooling and conditioned sensor signals as external design work. J121 commands a pilot coil. Neither that command nor guard permission removes stored energy. Review the stop, arm, cable and reactor contact interfaces for both open and short faults.
+
+J5/J6 mark the stored-energy boundary. J101–J105 are monitor interfaces. T2's secondary and the reactor are off board. The [schematic](PlasmaBridge_R4.kicad_sch) leaves J7, R31–R34, R201 and R211 unpopulated. Preserve this inhibited configuration. No automatic retry, bypass or instruction to apply power is part of this package.
+
+## What counts as a demonstration
+
+Before testing, agree with the laboratory on the observation window beyond ignition, allowed load envelope, explicit abort criteria, repetition count and uncertainty. A demonstration needs optical evidence coincident with measured load voltage and current after the ignition transient, repeatable behavior relative to a negative control and evidence of safe shutdown. Report failures and missed strikes. Keep efficiency, 300 W capability and thermal duration as independent claims requiring their own evidence.
+
+Record the board and BOM revision, fixture identity, controls build, external protection, instrument calibration, timestamps, raw traces, interlock history, integrated energy, temperature, termination reason, residual energy disposition and independent review. A qualified laboratory must approve each change in test exposure. See the [project requirements history](https://github.com/jonahsaunders/planar-studio/blob/73142e02435cbe461a962adea496930fbf728479/examples/PA300ONE-S3/REQUIREMENTS.md) and [OSHA electrical work practices](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333) for context. Applicability and site procedures require local review.

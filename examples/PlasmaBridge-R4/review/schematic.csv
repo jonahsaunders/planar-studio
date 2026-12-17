@@ -130,7 +130,7 @@
 "J120","STOP + ARM","B4B-PH-SM4-TB(LF)(SN)","","",""
 "J121","COIL","L396VH-03PS","","",""
 "J122","REACTOR I/O","B8B-PH-SM4-TB(LF)(SN)","","",""
-"L1","2m2_4A","B66335Q0250K187","2","46 mm hand wound 94T E55DG pair or 35.56 mm RL-1256-6-2200 only","HOLD - review only"
+"L1","2.2mH","RL-1256-6-2200","","One finished Renco choke, 35.56 mm nominal pitch, insulated retention required","HOLD - review only"
 "L2","3.3uH DOT","AOTA-B201610S3R3-101-T","","",""
 "Q1","IRFP4868PBF","IRFP4868PBF","","",""
 "Q2","IRFP4868PBF","IRFP4868PBF","","",""
