@@ -77,4 +77,6 @@ config.update(drc='review/backplane/drc.json', erc='review/backplane/erc.json')
 put(root/'.backplane.json', json.dumps(config, indent=2)+'\n')
 from quote_variant import install
 install()
+from fit_variant import install_fit
+install_fit()
 print('R4 project updated')

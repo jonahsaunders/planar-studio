@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlasmaBridge R4 · Unpowered fit review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f0;color:#172e35;font:16px/1.55 system-ui,sans-serif}main,nav{width:min(1120px,92%);margin:auto}
+header{background:#14333d;color:white}nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:18px;padding:18px 0}
+nav strong{margin-right:auto}nav a{color:#caefe9;font-size:14px}a{text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.15;margin:.4em 0}h1{font-size:clamp(32px,4.5vw,58px);letter-spacing:-.045em}h2{font-size:clamp(23px,3vw,34px);letter-spacing:-.025em}
+h3{font-size:20px}p{max-width:81ch}section{padding:34px 0;border-bottom:1px solid #bbcdcd}article{padding:24px 0}
+small{font-size:12px;letter-spacing:.12em;color:#206562;font-weight:700;text-transform:uppercase}
+.warn{background:#ffdfbd;color:#742c15;font-weight:650;padding:12px 18px;border-left:4px solid #cc5527}
+.grid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:30px}
+img,svg{display:block;width:100%;height:auto}figure{margin:0}figcaption{font-size:14px;color:#49616a;margin:12px 0}
+.dark{background:#112b32;color:#e8f5f0;padding:18px;border-radius:12px}.dark figcaption{color:#cee3dd}
+details{margin:14px 0;background:white;border:1px solid #d2dedd;border-radius:10px;padding:14px}
+summary{font-weight:650;cursor:pointer}.scroll{overflow:auto}table{width:100%;margin-top:16px;border-collapse:collapse;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid #e0e9e7;white-space:nowrap}th{color:#1c5e5b;background:#edf6f3}th:first-child,td:first-child{text-align:left}
+b{color:#075e61}footer{font-size:14px;padding:22px 0 40px}li{margin:.55em 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:18px}nav{gap:12px}section{padding:24px 0}}
+@media print{body{font-size:11pt}details,figure{break-inside:avoid}nav a{display:none}}
+</style>
+<header><nav><strong>PlasmaBridge &nbsp; / &nbsp; R4</strong><a href="#fit">Footprints</a><a href="#u4">U4 pad</a><a href="#frame">Mechanics</a><a href="#power">Power study</a></nav></header>
+<main>
+<div class="bar"><small>Design review &nbsp; / &nbsp; 17 Dec 2026</small></div>
+<div class="warn">Engineering hold. No order, fabrication, assembly, programming or power. Leave USB disconnected.</div>
+<section id="fit">
+<div class="grid"><div><small>01 &nbsp; / &nbsp; Separate KiCad board</small><h1>Check the fit on a smaller board.</h1>
+<p>The 80 × 55 mm witness carries ten R4 footprints and three fiducials. It has no traces or planes. It isolates the USB pegs, fine-pitch package and connector placement from the converter.</p>
+<p><b>@@flashes@@ paste openings</b> match R4 after translation. The witness preserves the 67 tight mask gaps and all nine exposed-pad bores. Its design-rule check returned no violations.</p></div>
+<figure class="dark"><img src="@@witness@@" alt="KiCad render of the unpowered witness PCB"><figcaption>KiCad model · The white dots mark pin 1 or A1. The plugs and switches have no external circuit.</figcaption></figure></div>
+<details><summary>Ten placements and eight candidate part numbers</summary>@@fitlist@@<p>Supplier identifiers are for review. The J122 alternative needs reel and mating confirmation.</p></details>
+</section>
+<section id="u4"><div class="grid"><figure><div style="max-width:360px;margin:auto">@@drills@@</div><figcaption>Top view of the 3.4 mm pad. Teal shows paste. The circles show nominal drill projections, before filling.</figcaption></figure>
+<div><small>02 &nbsp; / &nbsp; Fabrication risk</small><h2>Eight bores intersect paste.</h2>
+<p>Four openings cover <b>@@coverage@@% of the exposed land</b> by area. The four corner bores fall inside the windows. Four more partially intersect them. Only the center bore clears all four windows.</p>
+<p>Obtain a fill, copper cap and flatness proposal for all nine positions. Separate them from the full board’s 176 ordinary vias of the same diameter. Agree inspection and void criteria before release.</p>
+<p>J3 has only <b>0.075 mm</b> of modeled radial peg clearance. Check the finished hole, actual peg and spacing tolerance together.</p></div></div></section>
+<section id="frame"><div class="grid"><div><small>03 &nbsp; / &nbsp; Full-size FIT-HOLD</small><h2>One board, two different stencils.</h2>
+<p>KiCad’s ordinary front paste export retains all 865 openings. It would add <b>@@extra@@ unwanted openings</b> to the reduced assembly. Reject that plot. Only a temporary, selectively filtered plot passed the fit check.</p>
+<p>The separate STEP study includes eight seats, five core gauges and an L1 envelope. All 35 solids passed nominal clash checks. The least core margin falls from 0.70 mm to @@gap@@ mm with 0.20 mm shifts on each axis and 0.20 mm profile encroachment.</p></div>
+<figure class="dark"><img src="@@board@@" alt="Full R4 in FIT-HOLD, ten components present and magnetic parts omitted"><figcaption>Full 390 × 370 mm board · The magnetic gauges appear only in the STEP study. Retention and insulation remain open.</figcaption></figure></div>
+<details><summary>Clearances at all 15 cutouts</summary>@@clearances@@<p>Centered dimensions use the project’s conservative rectangular pole bounds and the routed chamfers. Shift values are assumptions for sensitivity testing.</p></details></section>
+<section id="power"><small>04 &nbsp; / &nbsp; Simulation only</small><h2>Lower peak power still leaves faults open.</h2>
+<p>The paired model reduces the bank to 0.94 µF and adds 4.7 mH on the load side. These changes are absent from both PCB designs. The model reached <b>@@peak@@ W</b> across 20,736 normal sensitivity cases. All @@misses@@ settling misses involved the 34 Ω load.</p>
+<figure style="background:white;padding:18px;border-radius:12px"><figcaption><strong style="color:#b54123">R4 as drawn</strong> &nbsp; / &nbsp; <b>Paired model</b> &nbsp; · &nbsp; Average load power in watts per cycle</figcaption>@@profile@@<figcaption>First 100 cycles of the original worst case, high bank row 4. The horizontal red line marks 300 W. This is a resistive load simulation.</figcaption></figure>
+<p>A short across the extra inductance restores overshoot. Removing command with initial L1 current can exceed both power and voltage limits. Independent shutdown and the actual reactor boundary still need review.</p>
+<details><summary>Scenario results · 648 cases per row</summary>@@faults@@<p>Counts refer to cases. Settled means no trip and the last 65 cycles average within 5% of 230 W. Peaks are separate maxima. The fault scenarios are diagnostic assumptions.</p></details></section>
+<footer>PlasmaBridge R4 · Offline engineering evidence. No physical samples, supplier approval or operating limits are represented here.</footer></main></html>

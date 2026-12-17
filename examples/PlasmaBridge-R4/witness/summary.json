@@ -1,0 +1,40 @@
+{
+  "status": "WITNESS ONLY - HOLD",
+  "pcb_sha256": "662eba30e372e85086f7678f0ce57039a6b1ba6be0c54415d158e520e64615f5",
+  "size_mm": [
+    80,
+    55
+  ],
+  "tracks": 0,
+  "zones": 0,
+  "placements": 10,
+  "fiducials": 3,
+  "copied_pads": 145,
+  "matched_paste": 126,
+  "plated": 9,
+  "unplated": 2,
+  "mask": {
+    "shared_J3": [
+      [
+        "A1",
+        "B12"
+      ],
+      [
+        "A12",
+        "B1"
+      ],
+      [
+        "A4",
+        "B9"
+      ],
+      [
+        "A9",
+        "B4"
+      ]
+    ],
+    "at_020": {
+      "U4": 56,
+      "J3": 11
+    }
+  }
+}

@@ -2,6 +2,10 @@
 
 **Decision on December 17, 2026 — engineering hold.** [GitHub issue #38](https://github.com/jonahsaunders/planar-studio/issues/38) tracks status. This file records the review baseline. Close each issue with traceable evidence against the actual board, BOM, controls and fixture revisions. Hardware approvals are separate from issue closure.
 
+## Follow-up evidence
+
+The [unpowered prototype review](PROTOTYPE.md) adds the isolated footprint witness, native FIT-HOLD variant, paste comparison and mechanical gauge for #42 and #44. The [new energy study](BANK-STUDY.md) reduces modeled nominal overshoot but retains failures under interruption and component faults. All work items below remain open. The witness board has no functional electrical circuit and provides no evidence of powered operation.
+
 ## Work remaining
 
 P0 items affect the system boundary or energy containment. P1 work can proceed offline while those decisions are open. P2 is the independent review of evidence for each physical stage.

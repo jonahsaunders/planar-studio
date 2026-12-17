@@ -1,0 +1,3 @@
+selected_by,name,C_uF,added_mH,added_ohm,L1_mH,L1_ohm,T2_uH,mode,prebias_A,delay_extra,shunt_ohm,samples,rows,above_300W,above_325V,negative_V,peak_W,peak_V,min_V,max_load_A,max_filter_A,trips,settled
+peak_W,sensitivity,0.987,4.23,0.0,1.98,0.27,2.876,normal,0.0,0,495000.0,128,648,0,0,0,272.6533,309.92326,37.44282,2.59962,2.84579,0,648
+peak_V,sensitivity,0.893,5.17,0.608,2.42,0.27,3.543,normal,0.0,0,495000.0,128,648,0,0,0,246.40235,320.01818,41.41082,2.56889,2.77022,0,604

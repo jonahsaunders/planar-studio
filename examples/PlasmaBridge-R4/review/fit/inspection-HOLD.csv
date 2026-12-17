@@ -1,0 +1,16 @@
+Item,Applies to,Feature,Nominal or condition,Requested evidence,Sample ID,Measured or observed,Measurement uncertainty,Document or photo,Reviewer,Disposition
+01,Both,Identity,Distinct R4 and witness revision hashes,Confirm board identity and top view origin before comparing files,,,,,,OPEN
+02,Both,Layer stack,2.00 mm and four 70 um copper layers with ENIG,Proposed construction and finished tolerances with cross section plan,,,,,,OPEN
+03,Both,J3 alignment,Two 0.65 mm NPTH at 5.78 mm centers,Finished diameters and pitch paired with toleranced peg drawing and edge setback,,,,,,OPEN
+04,Both,J3 shared lands,Four coincident pad pairs and 16 paste openings,Check pin 1 and single print per shared land against drawing revision,,,,,,OPEN
+05,Both,U4 exposed pad,Nine 0.30 mm bores on 1.25 mm grid,Selective fill and copper cap process plus flatness and cross section limits,,,,,,OPEN
+06,Both,U4 paste,Four rounded windows and 60 outside openings,Stencil thickness and transfer proposal plus X-ray coverage and void criteria,,,,,,OPEN
+07,Both,Front mask,56 U4 and 11 J3 nominal 0.20 mm webs,Written mask registration and web capability for selected copper construction,,,,,,OPEN
+08,Witness only,Isolation,80 x 55 mm and no traces or planes,Review no external electrical use and check all 10 placements against witness origins,,,,,,OPEN
+09,Full FIT-HOLD only,Stencil,126 top and zero back openings,Reject full 865-opening paste and compare filtered proposal by ref and aperture,,,,,,OPEN
+10,Full FIT-HOLD only,Population,10 selected and 314 omitted component positions,Reconcile against omit.csv and confirm original seven inhibits remain empty,,,,,,OPEN
+11,Full board only,Other small holes,176 ordinary 0.30 mm vias,Prove selective-fill selection is coordinate based rather than tool based,,,,,,OPEN
+12,Full board only,Frame,8 bores at 3.4 mm,Map centers and check board flatness and seat loading with actual panel tolerances,,,,,,OPEN
+13,Full board only,Core fit,15 openings across five sets,Per-leg measurements with router radii and actual pole dimensions and separator thickness,,,,,,OPEN
+14,Full board only,L1,35.56 mm pitch and 2.20 mm lead holes and 4.80 mm center,Lead and mounting drawing plus insulated retention and mechanical load review,,,,,,OPEN
+15,Both,Final disposition,Engineering hold,Document open deviations and separate authorization for any physical stage,,,,,,OPEN

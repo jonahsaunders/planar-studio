@@ -161,7 +161,7 @@
 			(outputdirectory "")
 		)
 	)
-	(variants (variant (name "RFQ-HOLD") (description "Quote candidates only. Engineering hold. No order or assembly.")))
+	(variants (variant (name "FIT-HOLD") (description "Unpowered assembly study only. No order, power or programming.")) (variant (name "RFQ-HOLD") (description "Quote candidates only. Engineering hold. No order or assembly.")))
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "00954abe-30da-4534-a4e0-7cf19e2233d1")
@@ -337,6 +337,7 @@
 			(pintype "passive")
 			(uuid "0db71913-a615-4852-980c-a3f26436c430")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -473,6 +474,7 @@
 			(pinfunction "1")
 			(uuid "58d2bf88-3b31-4c05-98a0-bdf1ee6ca122")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -708,6 +710,7 @@
 			(pintype "passive")
 			(uuid "a21a5129-1ada-41d1-8fca-5ef4708d4872")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/L2016.step"
 			(offset
@@ -1126,6 +1129,7 @@
 			(pintype "passive")
 			(uuid "0a5e74e8-280c-4ac7-b145-1851b0e0182a")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -1277,6 +1281,7 @@
 			(pintype "passive")
 			(uuid "ce46f97b-721a-436d-a306-ef10d1fbbf25")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMC.wrl"
 			(offset
@@ -1461,6 +1466,7 @@
 			(net "/PRI_GND")
 			(uuid "24fad8a2-3eda-4708-bc59-fc8c9c4779f3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -1686,6 +1692,7 @@
 			(pintype "passive")
 			(uuid "362501aa-b994-4896-b698-ec1a51838380")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step"
 			(offset
@@ -1822,6 +1829,7 @@
 			(pinfunction "1")
 			(uuid "11c2255f-2d0e-4070-894c-1665d071aebc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -2008,6 +2016,7 @@
 			(pinfunction "2")
 			(uuid "051784a1-16ba-4f14-a0c9-3c670dfc3276")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -2234,6 +2243,7 @@
 			(pintype "passive")
 			(uuid "2da93540-78e3-4d54-9878-6c55cba11319")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step"
 			(offset
@@ -2521,6 +2531,7 @@
 			(uuid "5ccdc146-a51e-4f16-82c7-7ca34d27715a")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Jingdao"))(field (name "LCSC") (value "C438180")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMC.step"
 			(offset
@@ -2659,6 +2670,7 @@
 			(pinfunction "1")
 			(uuid "bb03a67a-c376-420b-993c-65507d5899cf")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -3057,6 +3069,7 @@
 			(pintype "passive")
 			(uuid "80eb99f9-55e2-45e8-95c1-0de82cb2315e")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -3216,6 +3229,7 @@
 			(net "/LINK_P")
 			(uuid "617e71fb-505e-4f7a-9485-2bd8116c6f08")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Pigtail.step"
 			(offset
@@ -3357,6 +3371,7 @@
 			(pintype "passive")
 			(uuid "3ba6c1fc-3905-4a57-9cc6-0b01fde2eb08")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -3533,6 +3548,7 @@
 			(pintype "passive")
 			(uuid "3deed51c-d2a9-4512-b7e4-3015173f7fbb")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -3697,6 +3713,7 @@
 			(pintype "passive")
 			(uuid "c7dfced7-f8e9-4843-af4a-eec8e2a58691")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_4020_10251Metric.step"
 			(offset
@@ -3848,6 +3865,7 @@
 			(pintype "passive")
 			(uuid "8703ea29-f640-4923-a0b7-e20c8663c59d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMC.wrl"
 			(offset
@@ -4032,6 +4050,7 @@
 			(net "/DGND")
 			(uuid "e875556a-ebe2-4b9d-85a6-fdfbecfe04f5")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -4323,6 +4342,7 @@
 			(net "/SW_A")
 			(uuid "4e709cfe-053f-4cc9-9409-8346d1c54628")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/IRFP4868.step"
 			(offset
@@ -4736,6 +4756,7 @@
 			(pinfunction "VCC")
 			(uuid "5f819505-2b47-4311-9a39-39088c6787ca")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -4922,6 +4943,7 @@
 			(pinfunction "2")
 			(uuid "6fcf0a83-96c9-4576-abe2-0472bc6c9fa4")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -5110,6 +5132,7 @@
 			(pintype "passive")
 			(uuid "4653eba9-e5e4-44aa-aa06-094d2da4027f")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -5298,6 +5321,7 @@
 			(pintype "passive")
 			(uuid "cfb47602-ec4b-403e-ad13-b4943a1683a0")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -5484,6 +5508,7 @@
 			(pinfunction "2")
 			(uuid "47f63b8a-fccb-409d-9408-4e51fb4af995")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -5672,6 +5697,7 @@
 			(pintype "passive")
 			(uuid "6fe556a0-9507-432c-af20-17175b5eafd9")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -5856,6 +5882,7 @@
 			(net "/SW_B")
 			(uuid "6a3cd9e8-247a-4d46-8d72-33241d739750")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -6030,6 +6057,7 @@
 			(pinfunction "2")
 			(uuid "9ee9afa9-a26c-4ac7-a70b-dd1f4f35f7bc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -6206,6 +6234,7 @@
 			(pintype "passive")
 			(uuid "3664b323-7df7-4ab6-bbb0-edb0c5ecec8d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -6347,6 +6376,7 @@
 			(pintype "passive")
 			(uuid "69b9c759-fc6f-41c6-bd5d-ebf7b9c46d9d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -6573,6 +6603,7 @@
 			(pintype "passive")
 			(uuid "bad3e841-3413-4275-b5a0-06413ae6b5f8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step"
 			(offset
@@ -6893,6 +6924,7 @@
 			(pintype "passive")
 			(uuid "f5e29263-691b-49cb-98e2-eee2cba4cf39")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -7082,6 +7114,7 @@
 			(pintype "passive")
 			(uuid "c0c99b30-2081-480d-9992-9ad386eebebc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -7256,6 +7289,7 @@
 			(pinfunction "2")
 			(uuid "7eb6497a-d5f6-4e58-879f-6a354d7af08d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -7432,6 +7466,7 @@
 			(pintype "passive")
 			(uuid "bd13753c-4c81-4543-9527-3c428d9ccc28")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -7620,6 +7655,7 @@
 			(pintype "passive")
 			(uuid "5021b8e5-afc5-4a9e-997d-2250979d0f3e")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -8361,6 +8397,7 @@
 			(pinfunction "2")
 			(uuid "b997e897-864a-4c5a-935b-1d15b1304b25")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -8535,6 +8572,7 @@
 			(pinfunction "2")
 			(uuid "f957ba5c-5f7d-430b-b1a7-742370d22d6e")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -8709,6 +8747,7 @@
 			(pinfunction "2")
 			(uuid "5d28e163-4787-45bf-b304-f4c174b19adf")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -9009,6 +9048,7 @@
 			(net "/SEC_GND")
 			(uuid "e243433b-412d-48c9-80c7-e8cc1b06653c")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/30KPA.step"
 			(offset
@@ -9160,6 +9200,7 @@
 			(pintype "passive")
 			(uuid "1667b709-7df6-4820-b4d6-be7740ca2f32")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMC.wrl"
 			(offset
@@ -9324,6 +9365,7 @@
 			(pintype "passive")
 			(uuid "09c41f99-1a9c-4f99-a869-1361341076ff")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_4020_10251Metric.step"
 			(offset
@@ -9512,6 +9554,7 @@
 			(pintype "passive")
 			(uuid "ae386d15-273b-4e8e-891d-cf949d136794")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -9700,6 +9743,7 @@
 			(pintype "passive")
 			(uuid "6c173f79-7a56-4302-a83b-a510365d4f88")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -9876,6 +9920,7 @@
 			(pintype "passive")
 			(uuid "67c1ae6c-8f41-40cf-b619-e6cfc6db1385")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
 			(offset
@@ -10050,6 +10095,7 @@
 			(pinfunction "2")
 			(uuid "1afa712b-133d-4489-b3ee-06f1cd854951")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -10226,6 +10272,7 @@
 			(pintype "passive")
 			(uuid "9b7a8248-8572-463e-95b4-3fe0cbc43266")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -10400,6 +10447,7 @@
 			(pinfunction "2")
 			(uuid "31706d89-2c85-459e-9264-cf06de7e25da")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -10865,6 +10913,7 @@
 			(pintype "passive")
 			(uuid "7dca5bbe-9c13-4c96-80ac-dd04ee9c67ca")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_5x5.8.step"
 			(offset
@@ -11321,6 +11370,7 @@
 			(uuid "bd8cba4a-0db5-42a5-b19f-0680962bb19d")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset
@@ -11497,6 +11547,7 @@
 			(pintype "passive")
 			(uuid "49729e66-4f7d-40e8-9c96-c6b8ee741880")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1812_4532Metric.step"
 			(offset
@@ -11593,6 +11644,7 @@
 			(solder_mask_margin 0.05)
 			(uuid "e1f58a6d-b7eb-4a96-988f-fdc2ed762200")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "Aux:R2512"
@@ -11723,6 +11775,7 @@
 			(pintype "passive")
 			(uuid "f86102e5-5a5a-4c9e-9fb7-6a9677c9372d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-R2512.wrl"
 			(offset
@@ -11860,6 +11913,7 @@
 			(pintype "passive")
 			(uuid "e83d0689-896d-49d0-9633-7e0f0430bf8b")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -12325,6 +12379,7 @@
 			(pintype "passive")
 			(uuid "9caf2410-e7a7-418c-8888-f0bfd265e552")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_5x5.8.step"
 			(offset
@@ -12501,6 +12556,7 @@
 			(pintype "passive")
 			(uuid "317c6058-d1a5-4538-b3c5-f973ebbd3108")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -12883,6 +12939,7 @@
 			(net "/SEC_GND")
 			(uuid "3846d801-43cc-4a13-a703-477fa042175e")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C6D10170H.step"
 			(offset
@@ -13019,6 +13076,7 @@
 			(pinfunction "1")
 			(uuid "bff99b4c-2cea-4ad2-aaf7-ecfa13a31d15")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -13437,6 +13495,7 @@
 			(pintype "passive")
 			(uuid "87046836-3cc5-472a-a97e-4d5e71e2e362")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -13566,6 +13625,7 @@
 			(pintype "passive")
 			(uuid "af40dbc4-33b7-4ef3-9ae7-1fd06ee49f97")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -13752,6 +13812,7 @@
 			(pinfunction "2")
 			(uuid "76b1f0cc-b4a0-4a61-98ef-b8f8839daf96")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -14165,6 +14226,7 @@
 			(pinfunction "VCC")
 			(uuid "2fb7d3a8-ad0e-4851-832f-520505bdb5e1")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -14351,6 +14413,7 @@
 			(pinfunction "2")
 			(uuid "157dd5cf-f482-4d17-83b7-e0a8662fef6c")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -14598,6 +14661,7 @@
 			(solder_mask_margin 0.05)
 			(uuid "fefc0384-3c5c-4d32-830a-9e25d3b46f6d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "CTRL:R_0603_1608Metric_NoPaste"
@@ -14945,6 +15009,7 @@
 			(pintype "passive")
 			(uuid "66b2744b-5921-42b6-84d4-9d73d4f149be")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -15171,6 +15236,7 @@
 			(pintype "passive")
 			(uuid "8634a4c7-0eaf-4a6a-8259-965aa0cdb1c3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step"
 			(offset
@@ -15369,6 +15435,7 @@
 			(pintype "passive")
 			(uuid "9a2de131-9f68-4172-b6d4-458c0a44b5bc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4.step"
 			(offset
@@ -15555,6 +15622,7 @@
 			(pinfunction "2")
 			(uuid "be304b8d-384c-4334-a384-b36ec816ece3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -15745,6 +15813,7 @@
 			(pintype "passive")
 			(uuid "cb0c816c-ea5f-4a4b-b9a6-40d0cc112575")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -15919,6 +15988,7 @@
 			(pintype "passive")
 			(uuid "a30389d3-1870-4611-a618-ea79e470c247")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_4020_10251Metric.step"
 			(offset
@@ -16105,6 +16175,7 @@
 			(pinfunction "2")
 			(uuid "ac7cb3cf-5ced-452f-9748-3c037984ad4d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -16241,6 +16312,7 @@
 			(pinfunction "1")
 			(uuid "056a1e7b-4866-40e6-a457-62642b6d0489")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -16476,6 +16548,7 @@
 			(pintype "passive")
 			(uuid "42f44cf9-2552-439d-a42e-b03910fe3516")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -16920,6 +16993,7 @@
 			(pinfunction "VCC")
 			(uuid "0a5c6b79-72f1-4045-9065-0060e969e9a7")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-14_3.9x8.7mm_P1.27mm.step"
 			(offset
@@ -17404,6 +17478,7 @@
 			(pintype "passive")
 			(uuid "09134e52-66fc-4fe5-9c73-c576c50011f3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/E102_T2.wrl"
 			(offset
@@ -17563,6 +17638,7 @@
 			(zone_connect 2)
 			(uuid "2b9d301d-38a7-4743-9836-d722667f6158")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/M3.step"
 			(offset
@@ -17737,6 +17813,7 @@
 			(pinfunction "2")
 			(uuid "bd327b58-aa7c-4de1-8677-548f82bf82a2")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -17925,6 +18002,7 @@
 			(pintype "passive")
 			(uuid "1b45d7b1-41eb-4547-8193-9b7983ff58f5")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -18102,6 +18180,7 @@
 			(pintype "passive")
 			(uuid "2bacb71b-44fb-43c1-a04d-c1e4f92c2140")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -18500,6 +18579,7 @@
 			(pintype "passive")
 			(uuid "44d33aa9-5035-4aa0-8eef-fc6e7b077f87")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -18684,6 +18764,7 @@
 			(net "/DGND")
 			(uuid "489431e0-1b3a-459d-ae5a-7d16e5f41739")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -18868,6 +18949,7 @@
 			(net "/SW_B")
 			(uuid "91f8cd72-c607-435a-9da5-07427ca7d55d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C1206.step"
 			(offset
@@ -19004,6 +19086,7 @@
 			(pinfunction "1")
 			(uuid "491bdca8-36e7-4b0b-bba8-da79ead913d0")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -19180,6 +19263,7 @@
 			(pintype "passive")
 			(uuid "707d699f-43b0-4efa-b8a6-af1f23f762d7")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R2512.step"
 			(offset
@@ -20658,6 +20742,7 @@
 			(pintype "power_in")
 			(uuid "0a858659-c7bd-4d49-9698-6ebc9b6d46c8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8_5.3x5.3mm_P1.27mm.step"
 			(offset
@@ -20817,6 +20902,7 @@
 			(zone_connect 2)
 			(uuid "86898089-f5b5-4c41-b99f-254570e289ca")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/M3.step"
 			(offset
@@ -21215,6 +21301,7 @@
 			(pintype "passive")
 			(uuid "da1da45a-cd5a-473f-9684-ce000ce01f07")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -21753,6 +21840,7 @@
 			(net "/GH_B")
 			(uuid "a98921d3-d71f-4bb7-b42f-b451cb16e252")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R2512.step"
 			(offset
@@ -21943,6 +22031,7 @@
 			(pintype "passive")
 			(uuid "1e8fde32-9446-4f7f-84c2-6a43bad89eb9")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -22084,6 +22173,7 @@
 			(pintype "passive")
 			(uuid "ef1c4d3a-34c9-4621-8287-73758a0eac9d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -22268,6 +22358,7 @@
 			(net "/GL_A")
 			(uuid "67b64724-c0ab-4c21-8aaa-29974a1ac8c4")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R2512.step"
 			(offset
@@ -22559,6 +22650,7 @@
 			(net "/PRI_GND")
 			(uuid "06c7dcdf-2a52-4af7-a129-b0517cdd04d0")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/IRFP4868.step"
 			(offset
@@ -22774,6 +22866,7 @@
 			(pintype "passive")
 			(uuid "2151fff6-6da1-4ff4-b507-def79fced995")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -22949,6 +23042,7 @@
 			(pinfunction "2")
 			(uuid "be827191-d33b-480d-b4d4-e7c0e613816d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -23165,6 +23259,7 @@
 			(pintype "passive")
 			(uuid "cd2d8b77-4baf-4920-9479-d1852bc7f5fc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -23339,6 +23434,7 @@
 			(pinfunction "2")
 			(uuid "184bb748-8736-45d8-b050-2f8740d79158")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -23523,6 +23619,7 @@
 			(net "/PRI_GND")
 			(uuid "66774fd6-91ed-4e68-9604-83b92bf18fda")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C1206.step"
 			(offset
@@ -23707,6 +23804,7 @@
 			(net "/GH_A")
 			(uuid "0b533499-a525-446c-b7d8-9b9543f7929f")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R2512.step"
 			(offset
@@ -23844,6 +23942,7 @@
 			(pintype "passive")
 			(uuid "a44ac39a-fffc-4080-98ff-1f149532a499")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step"
 			(offset
@@ -24028,6 +24127,7 @@
 			(net "/PRI_GND")
 			(uuid "8c9e6bd9-8b3b-5265-8281-d2f5e7c39560")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -24205,6 +24305,7 @@
 			(pintype "passive")
 			(uuid "01054d75-3049-4053-b1a7-0e812e0debbc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -24381,6 +24482,7 @@
 			(pintype "passive")
 			(uuid "f58ffecd-7b11-4318-afeb-897c8835c84d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
 			(offset
@@ -24540,6 +24642,7 @@
 			(zone_connect 2)
 			(uuid "1eb7e7e8-b6f2-43ec-bdd6-955f93e268ff")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/M3.step"
 			(offset
@@ -24728,6 +24831,7 @@
 			(pintype "passive")
 			(uuid "1a78ddc3-3274-444a-979c-4a4d935fd7ff")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -24912,6 +25016,7 @@
 			(net "/PRI_GND")
 			(uuid "034f1169-dc15-481f-a090-06dc8f871382")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C0805.step"
 			(offset
@@ -25008,6 +25113,7 @@
 			(solder_mask_margin 0.05)
 			(uuid "8d1df2f9-040c-42cf-b8f9-64ee18dae536")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "CTRL:TestPoint_Pad_D1.0mm"
@@ -25112,6 +25218,7 @@
 			(pintype "passive")
 			(uuid "bd39aada-55f7-4da3-a5ce-7af3d2a4218a")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "CTRL:TestPoint_Pad_D1.0mm"
@@ -25216,6 +25323,7 @@
 			(pintype "passive")
 			(uuid "0d90e201-34b4-4097-9703-388546b7a719")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23-5"
@@ -25618,6 +25726,7 @@
 			(pinfunction "VCC")
 			(uuid "91df3fab-c51b-4a71-8197-25bd149e5d76")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -25759,6 +25868,7 @@
 			(pintype "passive")
 			(uuid "159f1bee-b080-45ac-a66b-bb72003d5b58")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-R2512.wrl"
 			(offset
@@ -25949,6 +26059,7 @@
 			(pintype "passive")
 			(uuid "669a8614-8ace-4eae-9faf-54ef5d263fa2")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -26245,6 +26356,7 @@
 			(pintype "passive")
 			(uuid "9679acf7-06b6-4815-b3d8-4c55043da1fd")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323.step"
 			(offset
@@ -26396,6 +26508,7 @@
 			(pintype "passive")
 			(uuid "97afa659-2b5e-4ee3-9904-ce6ae5ef8683")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMC.wrl"
 			(offset
@@ -26594,6 +26707,7 @@
 			(net "/BIAS")
 			(uuid "898c3db6-bf20-4b1f-8efa-8bb699d53b0b")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Tails4.step"
 			(offset
@@ -26778,6 +26892,7 @@
 			(net "/SW_A")
 			(uuid "9f07a36e-bb6b-4dd3-bc57-abdc90124920")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C1206.step"
 			(offset
@@ -26964,6 +27079,7 @@
 			(pinfunction "2")
 			(uuid "85cbb7fc-04e2-4dc7-8139-5f424bac82a1")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -27202,6 +27318,7 @@
 			(pintype "passive")
 			(uuid "559802b5-4262-4a6f-a352-a9cb726ce897")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step"
 			(offset
@@ -27646,6 +27763,7 @@
 			(pinfunction "VCC")
 			(uuid "18c9b083-c06d-4f3d-a95b-18f3c2f947af")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-14_3.9x8.7mm_P1.27mm.step"
 			(offset
@@ -27783,6 +27901,7 @@
 			(pintype "passive")
 			(uuid "8bcbd106-a36c-475a-a7de-867874f415e6")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step"
 			(offset
@@ -27989,6 +28108,7 @@
 			(net "/PRI_GND")
 			(uuid "af2b25d1-9f95-4631-a815-aadc1bb77224")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/B32652-envelope.step"
 			(offset
@@ -28104,6 +28224,7 @@
 			(pintype "passive")
 			(uuid "60712b99-8c12-49f0-a7e7-7c4a380c1921")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "PA:R_0805_2012Metric"
@@ -28270,6 +28391,7 @@
 			(pintype "passive")
 			(uuid "40e17f35-055c-40c4-8ffa-caaf9e68ebe3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -28456,6 +28578,7 @@
 			(pinfunction "2")
 			(uuid "015062ba-660b-4ff1-ae8a-d89be0ec88df")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -28642,6 +28765,7 @@
 			(pinfunction "2")
 			(uuid "f655175e-f176-4c0a-97da-5693cb3a98f3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -28816,6 +28940,7 @@
 			(pinfunction "2")
 			(uuid "dd2a61ed-2e3e-4340-a3aa-a76d2d0048d1")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -29006,6 +29131,7 @@
 			(pintype "passive")
 			(uuid "3e1dbb2e-266c-4779-93c2-88885a2d89d5")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -29290,6 +29416,7 @@
 			(pinfunction "2")
 			(uuid "e30b9494-2ad9-47aa-b869-32f61dedd698")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -29708,6 +29835,7 @@
 			(pintype "passive")
 			(uuid "ff4a5303-6bfd-44f4-9282-d1f083bb6d53")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -29896,6 +30024,7 @@
 			(pintype "passive")
 			(uuid "4de29f8c-b5d4-4112-8640-c568282ba4ae")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -30112,6 +30241,7 @@
 			(clearance 0.16)
 			(uuid "761ffae1-7665-41fa-a70d-d356d5c14318")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -30289,6 +30419,7 @@
 			(pintype "passive")
 			(uuid "96973518-82ba-4b21-9cd2-7a7680d66a47")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -30463,6 +30594,7 @@
 			(pinfunction "2")
 			(uuid "7e85cba8-9ff3-4bc2-b3bb-b89ff6c05a1f")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -30905,6 +31037,7 @@
 			(net "unconnected-(U1-NC-Pad14)")
 			(uuid "4143c9de-0a56-4cc8-ba49-491216a7b5b7")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/SOIC14.step"
 			(offset
@@ -31303,6 +31436,7 @@
 			(pintype "passive")
 			(uuid "7ddd040f-14cb-4f7c-b0ba-dd6ca511da08")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -31831,6 +31965,7 @@
 			(pintype "passive")
 			(uuid "a57efa59-4e59-4bcc-9ac8-39f182c9ec46")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_4020_10251Metric.step"
 			(offset
@@ -32017,6 +32152,7 @@
 			(pinfunction "2")
 			(uuid "8fb7c570-6bf9-405a-a2be-b0a0c8f42b5b")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -32155,6 +32291,7 @@
 			(pinfunction "1")
 			(uuid "f1cc16b7-d3da-4348-8883-633c8d7721ec")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -32586,6 +32723,7 @@
 			(pintype "power_out")
 			(uuid "9582b703-0ad0-48e5-958c-b644702de060")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -32801,6 +32939,7 @@
 			(pintype "passive")
 			(uuid "d5372d3a-f086-4e64-abb8-927c47da5142")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -32985,6 +33124,7 @@
 			(net "/PRI_GND")
 			(uuid "86f0a8db-43b6-4319-be8d-6b6aa300b886")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -33173,6 +33313,7 @@
 			(pintype "passive")
 			(uuid "1bf47aa5-0427-4d32-9a41-9d67b93cdf12")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -33350,6 +33491,7 @@
 			(pintype "passive")
 			(uuid "d98e6dfc-e853-425d-87ea-bcb00ef3711a")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -33622,6 +33764,7 @@
 			(net "/SEC_A")
 			(uuid "19201b05-4598-4b1c-b4cf-d1b9148c3d88")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C6D10170H.step"
 			(offset
@@ -33781,6 +33924,7 @@
 			(zone_connect 2)
 			(uuid "3fc99f17-edc4-48df-a538-fbbe1336ad4c")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/M3.step"
 			(offset
@@ -33967,6 +34111,7 @@
 			(pinfunction "2")
 			(uuid "5a91d265-05a2-42a9-9a15-d1a0fc0b6dd1")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -34153,6 +34298,7 @@
 			(pinfunction "2")
 			(uuid "f3a8d4a4-8024-43ce-8eb2-99e719b4f281")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -34339,6 +34485,7 @@
 			(pinfunction "2")
 			(uuid "164656b3-d292-4ecb-97ed-421880970927")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -34555,6 +34702,7 @@
 			(pintype "passive")
 			(uuid "7968d575-50ac-4277-aa33-f3640d2cec27")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -34761,6 +34909,7 @@
 			(net "/PRI_GND")
 			(uuid "8ec9a205-e381-4efd-998d-515227f01589")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/B32652-envelope.step"
 			(offset
@@ -34920,6 +35069,7 @@
 			(zone_connect 2)
 			(uuid "ec2f58de-3491-4282-aee0-e1c459401583")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/M3.step"
 			(offset
@@ -35110,6 +35260,7 @@
 			(pintype "passive")
 			(uuid "c5718776-94c5-45b2-8207-3e369a9589a8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -35284,6 +35435,7 @@
 			(pintype "passive")
 			(uuid "77ff5dc0-a9c6-4f20-a58e-e614cfa0fc66")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_4020_10251Metric.step"
 			(offset
@@ -35468,6 +35620,7 @@
 			(net "/PRI_GND")
 			(uuid "386c2fb9-0d1f-4a48-9d84-c5f5c8d5ab99")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -35654,6 +35807,7 @@
 			(pintype "passive")
 			(uuid "4d12b8d0-4486-4c2a-a67b-d0bdb540d4e3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -35838,6 +35992,7 @@
 			(net "/PRI_GND")
 			(uuid "df03105b-dab1-4002-9086-2ac9b4d81a3c")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C1206.step"
 			(offset
@@ -35976,6 +36131,7 @@
 			(pinfunction "1")
 			(uuid "93f5de99-dfae-44cf-9be2-cc3258383ec8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -36127,6 +36283,7 @@
 			(pintype "passive")
 			(uuid "f15baaad-8845-4e93-b76e-466bc3ae4806")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMC.wrl"
 			(offset
@@ -36343,6 +36500,7 @@
 			(pintype "passive")
 			(uuid "136072ad-30ea-47b5-b67f-5455457682a6")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
 			(offset
@@ -36527,6 +36685,7 @@
 			(net "/PRI_GND")
 			(uuid "22d34687-d678-48a2-a74d-e5194d63894f")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C1206.step"
 			(offset
@@ -36711,6 +36870,7 @@
 			(net "/PRI_GND")
 			(uuid "7a7e43a0-9663-4a23-be8d-fd4f8babe99d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -36807,6 +36967,7 @@
 			(solder_mask_margin 0.05)
 			(uuid "edca502a-d870-4927-b862-5490f64497f5")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
@@ -36972,6 +37133,7 @@
 			(pintype "passive")
 			(uuid "8a009ba7-cd2f-4cf9-ab76-3e3f024ae5c1")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -37367,6 +37529,7 @@
 			(pinfunction "VDD")
 			(uuid "73dfd59b-d4da-4a78-8c91-327df307b228")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -37583,6 +37746,7 @@
 			(pintype "passive")
 			(uuid "b2ae3765-db43-4e8b-9125-77a1e8e225f8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -37725,6 +37889,7 @@
 			(pintype "passive")
 			(uuid "d0fb2db4-a677-491d-99b9-d7dbdc74cf19")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-R2512.wrl"
 			(offset
@@ -37876,6 +38041,7 @@
 			(pintype "passive")
 			(uuid "e533e7a0-cb24-41a3-acc8-4ca131128c2f")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMC.wrl"
 			(offset
@@ -38062,6 +38228,7 @@
 			(pinfunction "2")
 			(uuid "6f8dfd1e-6f3a-410b-9a74-9db6e661daf4")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -38238,6 +38405,7 @@
 			(pintype "passive")
 			(uuid "f1f63b1d-786c-4058-a357-9e9c2131db57")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
 			(offset
@@ -38413,6 +38581,7 @@
 			(pinfunction "2")
 			(uuid "710f996a-26aa-4a5a-8ccc-5eb6d4cea9d8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -38509,6 +38678,7 @@
 			(solder_mask_margin 0.05)
 			(uuid "fd57c4b3-a1be-4def-9596-368d2eaadd6d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "PA:R_0805_2012Metric"
@@ -38682,6 +38852,7 @@
 			(net "/DGND")
 			(uuid "f73bcb78-3e16-4102-9c7f-ce9d3e913175")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -39243,6 +39414,7 @@
 			(pintype "passive")
 			(uuid "638f4c15-64cc-479d-a4cb-ab32ca5a20b0")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -39459,6 +39631,7 @@
 			(pintype "passive")
 			(uuid "67dd775a-b7fa-471e-bcbe-c4da9e9146de")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
 			(offset
@@ -39618,6 +39791,7 @@
 			(zone_connect 2)
 			(uuid "83078f8e-ee52-49a4-af45-4d8301ccd9fb")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/M3.step"
 			(offset
@@ -39806,6 +39980,7 @@
 			(pintype "passive")
 			(uuid "ae125eb4-e95a-447b-91d8-06876606f810")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -39983,6 +40158,7 @@
 			(pintype "passive")
 			(uuid "cd16a762-149c-4974-a110-b5293d387d95")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -40401,6 +40577,7 @@
 			(pintype "passive")
 			(uuid "676f91d1-6081-4c9a-9960-5f88c111eeb9")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -40589,6 +40766,7 @@
 			(pintype "passive")
 			(uuid "f5e6ef5b-a629-43b2-9552-3a89b2c24de2")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -40805,6 +40983,7 @@
 			(pintype "passive")
 			(uuid "8b61405b-2238-484e-b737-666f5a638811")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -40979,6 +41158,7 @@
 			(pintype "passive")
 			(uuid "d2427bf8-0621-4248-862d-a8e371548932")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_4020_10251Metric.step"
 			(offset
@@ -41195,6 +41375,7 @@
 			(pintype "passive")
 			(uuid "512c035d-3237-498f-86b3-6be184af80d7")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
 			(offset
@@ -41383,6 +41564,7 @@
 			(pintype "passive")
 			(uuid "963e9586-6b53-47c4-8573-1df836ff6f6c")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -41572,6 +41754,7 @@
 			(pintype "passive")
 			(uuid "8dc9149f-8f9a-4cdf-b756-b6f308bb5f61")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -41760,6 +41943,7 @@
 			(pintype "passive")
 			(uuid "1a328b5d-3c5e-436d-9c90-43154364ffaf")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -41897,6 +42081,7 @@
 			(pintype "passive")
 			(uuid "f555821f-c6b8-400b-be77-6bb4c3f2ae2f")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step"
 			(offset
@@ -42084,6 +42269,7 @@
 			(pinfunction "2")
 			(uuid "8759a256-d6b0-4cbb-be42-9f552ac05d6a")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -42273,6 +42459,7 @@
 			(pintype "passive")
 			(uuid "224c1f4c-05a1-4eb5-879f-6f50e9b1aa3a")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -42813,6 +43000,7 @@
 			(pinfunction "2")
 			(uuid "5015d771-7fa3-4bd2-b14c-5c77d04163c7")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -42987,6 +43175,7 @@
 			(pinfunction "2")
 			(uuid "88a28bbc-199e-4ab7-b8b7-0f3360e8b6d9")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -43171,6 +43360,7 @@
 			(net "/SW_A")
 			(uuid "af7cfb1a-0e28-4724-86da-0f1150f6568e")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -43649,6 +43839,7 @@
 			(pintype "passive")
 			(uuid "607b40aa-aaa7-40a6-a5d6-5b1df9f3afb1")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/SOIC16W.step"
 			(offset
@@ -44105,6 +44296,7 @@
 			(uuid "3d51bfb1-24a5-45e0-a075-a3718e0635d1")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset
@@ -44503,6 +44695,7 @@
 			(pintype "passive")
 			(uuid "764b80e4-e88b-4b85-9f91-0033207e87b0")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -44679,6 +44872,7 @@
 			(pintype "input")
 			(uuid "6543ee74-d425-4654-abbd-3f4b79727daa")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-DBV6.wrl"
 			(offset
@@ -45077,6 +45271,7 @@
 			(pintype "passive")
 			(uuid "03da20ba-a33b-41ca-a1cd-58b4997c98d9")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -45251,6 +45446,7 @@
 			(pinfunction "2")
 			(uuid "74e1e57a-5475-41ea-a65d-b9265a0beaa9")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -45647,6 +45843,7 @@
 			(pinfunction "GND")
 			(uuid "242f2bb5-2b61-4abf-879c-7a13b1efd6ba")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -45863,6 +46060,7 @@
 			(pintype "passive")
 			(uuid "1e464b9a-221d-4870-a4d5-6ce4b54f6564")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -46626,6 +46824,7 @@
 			(pintype "power_in")
 			(uuid "0af4db33-dee7-4727-8f12-8fab51280763")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-14_3.9x8.7mm_P1.27mm.step"
 			(offset
@@ -46813,6 +47012,7 @@
 			(pinfunction "2")
 			(uuid "f8cc1b15-d536-4230-83b8-eaf7bdc87a6f")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -47155,6 +47355,7 @@
 			(pintype "passive")
 			(uuid "f1815261-ec51-4df5-a18e-4b027ba813f1")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -47573,6 +47774,7 @@
 			(pintype "passive")
 			(uuid "89ac7490-245e-494d-a93e-5fba01e986f6")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -47714,6 +47916,7 @@
 			(pintype "passive")
 			(uuid "4946fa2b-b0c0-441a-a088-cba93ee91264")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -47851,6 +48054,7 @@
 			(pintype "passive")
 			(uuid "f8222052-cf5e-448c-934e-26fcb6bc8534")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step"
 			(offset
@@ -48066,6 +48270,7 @@
 			(pintype "passive")
 			(uuid "1db0587f-c1a8-4669-9d5e-54d8020ec7f8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -48676,6 +48881,7 @@
 			(uuid "eeb01e5f-1522-4872-a953-6ea667071a11")
 		)
 		(variant (name "RFQ-HOLD")(field (name "LCSC") (value "C495548")))
+		(variant (name "FIT-HOLD") (field (name "LCSC") (value "C495548")))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/PH8-envelope.wrl"
 			(offset
@@ -49071,6 +49277,7 @@
 			(pinfunction "VDD")
 			(uuid "d0ca41e1-9b02-4f23-9458-8a2968d0d76a")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -49245,6 +49452,7 @@
 			(pinfunction "2")
 			(uuid "7b703ccb-d91a-4923-9e7e-e39a3fd35af1")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -49431,6 +49639,7 @@
 			(pintype "passive")
 			(uuid "64b1794a-c984-486d-8a53-1f43c126a8dd")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C0805.step"
 			(offset
@@ -49608,6 +49817,7 @@
 			(pintype "passive")
 			(uuid "f21b1f5a-5c9d-40b7-9f07-7433971b50b0")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -49785,6 +49995,7 @@
 			(pintype "passive")
 			(uuid "1c2bba34-d341-411f-81ab-f7eccfcc136c")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -49971,6 +50182,7 @@
 			(pinfunction "2")
 			(uuid "9e9dce00-8268-4165-8a5d-f12d07b905a7")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -50112,6 +50324,7 @@
 			(pintype "passive")
 			(uuid "968c68c2-974c-48f7-b5ee-c4546dd5ae47")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -50288,6 +50501,7 @@
 			(pintype "input")
 			(uuid "a14047b4-41a3-4fab-be22-5d2677ef213c")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-DBV6.wrl"
 			(offset
@@ -50403,6 +50617,7 @@
 			(pintype "passive")
 			(uuid "28cecf69-9026-4cfd-9b1d-4ca0546d7722")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "Service:Probe_1p6"
@@ -50488,6 +50703,7 @@
 			(solder_mask_margin 0.05)
 			(uuid "5151119b-68ff-4805-bf6d-752dc3e6b7bf")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "Aux:RC0805"
@@ -50618,6 +50834,7 @@
 			(pintype "passive")
 			(uuid "64f19801-3218-4bc2-863c-116774728541")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -50792,6 +51009,7 @@
 			(pintype "passive")
 			(uuid "cc91ce53-1d5a-4c90-b086-be9dd8680150")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_4020_10251Metric.step"
 			(offset
@@ -50981,6 +51199,7 @@
 			(pintype "passive")
 			(uuid "8fef6507-df0a-4147-bd4e-9d05eb8cb4d7")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -51178,6 +51397,7 @@
 			(pintype "passive")
 			(uuid "8ffbb698-0598-4944-96c3-f18a2a51c956")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4.step"
 			(offset
@@ -51319,6 +51539,7 @@
 			(pintype "passive")
 			(uuid "a8b63fad-6fe5-494b-954c-cb140e0980e5")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-R2512.wrl"
 			(offset
@@ -51478,6 +51699,7 @@
 			(net "/SEC_GND")
 			(uuid "43c7f78a-6625-43ad-8dd1-2bc3574f05d1")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Pigtail.step"
 			(offset
@@ -51934,6 +52156,7 @@
 			(uuid "0ab55328-fe32-4014-bd95-be9ddb28b8ba")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset
@@ -52390,6 +52613,7 @@
 			(uuid "77af8144-e1b9-4c5c-8b70-3851a1d62855")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Nichicon"))(field (name "LCSC") (value "C2164696")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x10.step"
 			(offset
@@ -52527,6 +52751,7 @@
 			(pintype "passive")
 			(uuid "f1696aba-e4fc-4874-a89e-d25df7852af6")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step"
 			(offset
@@ -52703,6 +52928,7 @@
 			(pintype "passive")
 			(uuid "195c70f0-7470-4bfc-a83e-e7d04fda1ba3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
 			(offset
@@ -52859,6 +53085,7 @@
 			(uuid "77de09f7-9b7d-45a6-81b4-f756584d5d11")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "STMicroelectronics"))(field (name "MPN") (value "STP9N60M2"))(field (name "LCSC") (value "C3280392")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-TO220_form.wrl"
 			(offset
@@ -53043,6 +53270,7 @@
 			(net "/PRI_GND")
 			(uuid "9efa44ba-ff8b-42dd-af06-c612039a0e4e")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C1206.step"
 			(offset
@@ -53258,6 +53486,7 @@
 			(pintype "passive")
 			(uuid "f8a7fc2b-a3a7-4063-b19a-838d883d7609")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
 			(offset
@@ -53671,6 +53900,7 @@
 			(pinfunction "VCC")
 			(uuid "fa082a78-dded-4dae-8a93-3c94c0a900c3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -53845,6 +54075,7 @@
 			(pinfunction "2")
 			(uuid "6f228b33-d8d6-4110-ad2d-709405fd3903")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -53981,6 +54212,7 @@
 			(pinfunction "1")
 			(uuid "de615567-1c55-44aa-99fd-201747f97074")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -54167,6 +54399,7 @@
 			(pinfunction "2")
 			(uuid "646aa657-eeee-4b7e-996c-7e1fdf835f5a")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -54318,6 +54551,7 @@
 			(pintype "passive")
 			(uuid "aa4927d9-fedf-4ee8-8e83-669bbc9ea8f4")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMA.wrl"
 			(offset
@@ -54506,6 +54740,7 @@
 			(pintype "passive")
 			(uuid "481b52bc-6717-401c-a075-f085afb9f2b8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -54648,6 +54883,7 @@
 			(pintype "passive")
 			(uuid "46ef5ef0-62cf-4f01-b82c-82ff92823f69")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-R2512.wrl"
 			(offset
@@ -54744,6 +54980,7 @@
 			(solder_mask_margin 0.05)
 			(uuid "c1512f93-b4c9-474b-abcc-08890279d037")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
@@ -54907,6 +55144,7 @@
 			(pinfunction "2")
 			(uuid "16240050-5c9a-4701-9748-c4f228a50b0b")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -55095,6 +55333,7 @@
 			(pintype "passive")
 			(uuid "ab68f55b-4cd4-44e5-98fa-2fc7bdf6f8ea")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -55292,6 +55531,7 @@
 			(pintype "passive")
 			(uuid "266f6f07-c303-4a34-a9bc-d82e695534f8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4.step"
 			(offset
@@ -55476,6 +55716,7 @@
 			(net "/BOOT_A")
 			(uuid "d4a8f773-cee5-5bd5-a9ab-756cf1d52ca6")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R2512.step"
 			(offset
@@ -55652,6 +55893,7 @@
 			(pintype "passive")
 			(uuid "3adfd10f-4492-462b-97dd-4c47b30693aa")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R2512.step"
 			(offset
@@ -55793,6 +56035,7 @@
 			(pintype "passive")
 			(uuid "35c7ecdc-2c22-4098-89e6-2f6bcb9a3c74")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -56019,6 +56262,7 @@
 			(pintype "passive")
 			(uuid "72a6152a-04fa-4377-8567-db69e4337690")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step"
 			(offset
@@ -56148,6 +56392,7 @@
 			(pintype "passive")
 			(uuid "06991936-bf60-4b28-b895-2507b87295bd")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -56604,6 +56849,7 @@
 			(uuid "ae354c60-4775-46d7-b1b7-cb98f7d2e2a5")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Nichicon"))(field (name "LCSC") (value "C2164696")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x10.step"
 			(offset
@@ -56763,6 +57009,7 @@
 			(zone_connect 2)
 			(uuid "4da7371d-709a-4209-b26a-d6660271cb4d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/M3.step"
 			(offset
@@ -57219,6 +57466,7 @@
 			(uuid "75f6fb35-7f55-464e-8cb5-09850bc866cb")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Nichicon"))(field (name "LCSC") (value "C2164696")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x10.step"
 			(offset
@@ -57435,6 +57683,7 @@
 			(pintype "passive")
 			(uuid "d912484b-079f-4a75-9847-8f0cd6976179")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
 			(offset
@@ -57550,6 +57799,7 @@
 			(pintype "passive")
 			(uuid "a171b119-1b16-4a6e-9194-2dc24efd9042")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "PA:R_2512_6332Metric"
@@ -57723,6 +57973,7 @@
 			(net "/BOOT_B")
 			(uuid "fb90f475-bed2-54e6-ad77-68543ec9d714")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R2512.step"
 			(offset
@@ -58181,6 +58432,7 @@
 			(net "/VHOT")
 			(uuid "b98bdc8b-f20b-49c4-9474-75c102fcac0a")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/SOIC16W.step"
 			(offset
@@ -58317,6 +58569,7 @@
 			(pinfunction "1")
 			(uuid "c825fa41-afa4-4dd4-a247-aa50a9fc5749")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -58458,6 +58711,7 @@
 			(pintype "passive")
 			(uuid "906d98ab-3141-4af0-9a14-b0df9ffc8a3c")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -58595,6 +58849,7 @@
 			(pintype "passive")
 			(uuid "92cd0f02-093f-41e1-b2c9-7d7df4a0cfbc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step"
 			(offset
@@ -58736,6 +58991,7 @@
 			(pintype "passive")
 			(uuid "40e76263-28d2-4869-98b3-ad0441f263fc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -58922,6 +59178,7 @@
 			(pinfunction "2")
 			(uuid "33b58394-18b5-4e43-84b8-e8a0c9aaec80")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -59099,6 +59356,7 @@
 			(pintype "passive")
 			(uuid "e4bce416-778d-4f31-ab00-13e57b4b32e3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -59269,7 +59527,8 @@
 (fp_text user "L1  /  RENCO"(at 0 -11)(layer "F.SilkS")(uuid "bf51230b-37c4-5916-9a73-86fdc5f2da4e")(effects(font(size 1.1 1.1)(thickness 0.18))))
 (fp_text user "RL-1256-6-2200"(at 0 11)(layer "F.SilkS")(uuid "89643506-3b94-5815-a826-ca56be649624")(effects(font(size 1.1 1.1)(thickness 0.18))))
 (fp_circle(center 0 0)(end 25.4 0)(stroke(width 0.15)(type default))(fill no)(layer "F.Fab")(uuid "7a83e064-f9f6-57dc-8981-e773d57fff6c"))
-(embedded_fonts no)
+(variant (name "FIT-HOLD") (dnp yes))
+		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/L1_Renco.wrl"
 			(offset
 				(xyz 0 0 0)
@@ -59398,6 +59657,7 @@
 			(pintype "passive")
 			(uuid "91697589-8aeb-4c19-bc64-e46e931f79a6")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -59494,6 +59754,7 @@
 			(solder_mask_margin 0.05)
 			(uuid "496c9f7d-68ad-4539-a123-6a0c0543406a")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "CTRL:C_0402_1005Metric"
@@ -59699,6 +59960,7 @@
 			(pintype "passive")
 			(uuid "e267defd-8fd6-4758-97de-6eedab547389")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -59837,6 +60099,7 @@
 			(pinfunction "1")
 			(uuid "ae9dc208-af4f-4ca5-b7b8-e940da315616")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -60053,6 +60316,7 @@
 			(clearance 0.16)
 			(uuid "5892c4dc-8ecd-48ba-a2b2-f3fbf412554b")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -60717,6 +60981,7 @@
 			(pintype "passive")
 			(uuid "f8d90da9-e548-4490-b3a6-afe4968ca0a7")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMA.wrl"
 			(offset
@@ -60933,6 +61198,7 @@
 			(pintype "passive")
 			(uuid "06e469af-bd43-4d8e-8746-106d7c97e5ab")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
 			(offset
@@ -61107,6 +61373,7 @@
 			(pinfunction "2")
 			(uuid "8d72047c-2843-4dd2-a537-d6f7d7508eee")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -61281,6 +61548,7 @@
 			(pinfunction "2")
 			(uuid "960121d1-175a-4dc4-abf7-bf73fceea0d7")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -61440,6 +61708,7 @@
 			(net "/OUT_P")
 			(uuid "dd37a2af-7bff-43e3-a4ed-17c9254a1fdb")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Pigtail.step"
 			(offset
@@ -61614,6 +61883,7 @@
 			(pinfunction "2")
 			(uuid "f6cc5aa7-457a-49c8-8117-0a0bf8515945")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -61750,6 +62020,7 @@
 			(pinfunction "1")
 			(uuid "d6f15431-1232-4592-a0cd-60e5f6c2c7de")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -62576,6 +62847,7 @@
 			(pinfunction "2")
 			(uuid "b505065f-14e4-4a82-b233-8eaaeae3d75c")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -62764,6 +63036,7 @@
 			(pintype "passive")
 			(uuid "8ecb6531-9a0a-471f-b021-d5c67600093c")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -62951,6 +63224,7 @@
 			(pintype "passive")
 			(uuid "fd8fae43-2541-4afc-ade0-059c25bf853d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -63135,6 +63409,7 @@
 			(net "/GL_B")
 			(uuid "8008d054-2521-4d49-8ef1-5e5735e3e81a")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R2512.step"
 			(offset
@@ -63323,6 +63598,7 @@
 			(pintype "passive")
 			(uuid "05972abe-17da-459d-9822-d0525ebe99b5")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -63443,6 +63719,7 @@
 			(uuid "b1930ab7-a777-47e9-baff-ecaa26d56d62")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Value") (value "22k"))(field (name "MPN") (value "RT0805BRD0722KL"))(field (name "Manufacturer") (value "YAGEO"))(field (name "LCSC") (value "C865312")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -63629,6 +63906,7 @@
 			(pinfunction "2")
 			(uuid "4110f2e7-7f1d-4ec6-b677-496036fbffa9")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -66330,6 +66608,7 @@
 			(pintype "passive+no_connect")
 			(uuid "640720a3-d4ae-4ca8-972f-0b6f8e8d2071")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/E43_18.wrl"
 			(offset
@@ -66546,6 +66825,7 @@
 			(pintype "passive")
 			(uuid "285130eb-06c6-4e39-a310-2dd22a098274")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -66687,6 +66967,7 @@
 			(pintype "passive")
 			(uuid "422f757f-4621-468f-8689-32aed9977f0f")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -66902,6 +67183,7 @@
 			(pintype "passive")
 			(uuid "9e5343e2-66d8-484d-a937-3fc53c22de95")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -67076,6 +67358,7 @@
 			(pinfunction "2")
 			(uuid "cd3dd412-0ccd-4acc-92c2-57c25ef6e7a1")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -67489,6 +67772,7 @@
 			(pinfunction "VCC")
 			(uuid "dcfd20cd-02d0-4be9-9500-6a6aae8d17c7")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -67931,6 +68215,7 @@
 			(net "unconnected-(U2-NC-Pad14)")
 			(uuid "4614412d-c8cc-4511-9be5-3caa5ec47a58")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/SOIC14.step"
 			(offset
@@ -68082,6 +68367,7 @@
 			(pintype "passive")
 			(uuid "d9ea7dee-5f65-4b54-825f-e589d7922b5b")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMA.wrl"
 			(offset
@@ -68270,6 +68556,7 @@
 			(pintype "passive")
 			(uuid "c04044bf-df60-4659-bf67-8ba3607d7bb2")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -68421,6 +68708,7 @@
 			(pintype "passive")
 			(uuid "38891329-6712-4ea5-9222-ecbe046ef585")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMA.wrl"
 			(offset
@@ -68607,6 +68895,7 @@
 			(pinfunction "2")
 			(uuid "f78ede94-40a8-4579-916f-00bd2d3324f8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -68794,6 +69083,7 @@
 			(pintype "passive")
 			(uuid "3c3667e3-1fe2-433d-8cf0-87b45cfad6e4")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -68969,6 +69259,7 @@
 			(pinfunction "2")
 			(uuid "38748f55-4cb8-4720-8411-1639e1d10c09")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -69286,6 +69577,7 @@
 			(pinfunction "2")
 			(uuid "d5234e50-2a7d-41bf-9c5c-d508e39fa831")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -69474,6 +69766,7 @@
 			(pintype "passive")
 			(uuid "d53e657a-2c79-4718-9be3-e3eda0aaecac")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -69770,6 +70063,7 @@
 			(pintype "passive")
 			(uuid "979aca73-8ae2-4283-a77f-da2e5a226851")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
 			(offset
@@ -69985,6 +70279,7 @@
 			(pintype "passive")
 			(uuid "af8af28c-3ab8-474d-8f5d-620cca2a60f0")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -70276,6 +70571,7 @@
 			(net "/SW_B")
 			(uuid "6c0de1a2-e327-4dc8-a006-7693b30a104c")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/IRFP4868.step"
 			(offset
@@ -70432,6 +70728,7 @@
 			(uuid "ec551284-fb7e-4093-9c1a-f536ae9ce41e")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "STMicroelectronics"))(field (name "MPN") (value "STP9N60M2"))(field (name "LCSC") (value "C3280392")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-TO220_form.wrl"
 			(offset
@@ -70897,6 +71194,7 @@
 			(pintype "passive")
 			(uuid "38325938-b815-4328-aa79-f1aad4096bdc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_5x5.8.step"
 			(offset
@@ -71038,6 +71336,7 @@
 			(pintype "passive")
 			(uuid "349921bc-65e3-47c6-99f7-8703b42f37b3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -71224,6 +71523,7 @@
 			(pinfunction "2")
 			(uuid "17e745bb-9370-4484-b0a7-3621e1ed6244")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -71383,6 +71683,7 @@
 			(net "/PRI_GND")
 			(uuid "d6c51ba9-8f46-4eb0-857b-6fcb1d6cd427")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Pigtail.step"
 			(offset
@@ -71567,6 +71868,7 @@
 			(net "/PRI_GND")
 			(uuid "a5622068-7be0-5970-8d27-60c1ede7ada0")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -72023,6 +72325,7 @@
 			(uuid "5bfcf4fa-d970-4c3b-a03c-294be3f5ceb4")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset
@@ -72174,6 +72477,7 @@
 			(pintype "passive")
 			(uuid "65f9953d-742d-44b8-b9b7-77509293eef3")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMA.wrl"
 			(offset
@@ -72390,6 +72694,7 @@
 			(pintype "passive")
 			(uuid "f011f77e-a0a8-4a4e-a8e2-9dfd8c42016d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
 			(offset
@@ -72566,6 +72871,7 @@
 			(pintype "input")
 			(uuid "04256342-b963-40bf-827a-725d3fb4ea41")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-DBV6.wrl"
 			(offset
@@ -72752,6 +73058,7 @@
 			(pinfunction "2")
 			(uuid "faf8e62f-c357-4c67-846e-ed3d956afacb")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -73024,6 +73331,7 @@
 			(net "/SEC_GND")
 			(uuid "2b563bd5-a9c4-4964-8128-7a9b76cad292")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C6D10170H.step"
 			(offset
@@ -73212,6 +73520,7 @@
 			(pintype "passive")
 			(uuid "34194aa9-a0bd-4d98-a9e4-8c5d77be861b")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -73396,6 +73705,7 @@
 			(net "/PRI_GND")
 			(uuid "2cd4ba45-0b7e-4802-b14e-41774255409e")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -73538,6 +73848,7 @@
 			(pintype "passive")
 			(uuid "6aa7d5c8-1c2e-48c4-87ba-358bc94ce42d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-R2512.wrl"
 			(offset
@@ -73825,6 +74136,7 @@
 			(pintype "passive")
 			(uuid "e228fa0f-8bae-49a3-92ee-5c8152d4fbf0")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-4_W10.16mm.step"
 			(offset
@@ -74011,6 +74323,7 @@
 			(pintype "passive")
 			(uuid "9acb9ecd-3b5c-47b4-ac73-d8a699d0c057")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -74147,6 +74460,7 @@
 			(pinfunction "1")
 			(uuid "4350ccd7-f4c5-4e64-a649-cb761c8ae36b")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -74331,6 +74645,7 @@
 			(net "/PRI_GND")
 			(uuid "28258d86-0705-4bf6-a137-4501c59c01fb")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -74592,6 +74907,7 @@
 			(pintype "passive")
 			(uuid "605cac40-79b9-4d31-92eb-f454262e893f")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step"
 			(offset
@@ -74776,6 +75092,7 @@
 			(net "/DGND")
 			(uuid "077cd602-b058-419d-bb78-1ce896387b4f")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -74891,6 +75208,7 @@
 			(pintype "passive")
 			(uuid "0763a3f6-8e66-4bec-8ffb-e436e2c50046")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
@@ -75069,6 +75387,7 @@
 			(pintype "passive")
 			(uuid "dcb01993-4d09-4b82-94d8-bb5df8671c40")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -75499,6 +75818,7 @@
 			(pintype "power_in")
 			(uuid "b56fd1e9-8456-46eb-b048-ad3805050086")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -75777,6 +76097,7 @@
 			(pinfunction "VCC2")
 			(uuid "bdf42ab7-c6e2-4331-b994-5be2c5cadaac")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/ISO7840-DWW16.wrl"
 			(offset
@@ -76355,6 +76676,7 @@
 			(pinfunction "VCC")
 			(uuid "66d40720-e6a0-49b4-aad9-68565cb6caa6")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -76451,6 +76773,7 @@
 			(solder_mask_margin 0.05)
 			(uuid "a2afa8ec-3547-4c0e-9cc8-fa8ccda41d38")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "Aux:PL43_16_3_4"
@@ -78961,6 +79284,7 @@
 			(pintype "passive+no_connect")
 			(uuid "946d0642-834b-4d81-a71e-3d98f03d8d6d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/E43_16.wrl"
 			(offset
@@ -79147,6 +79471,7 @@
 			(pinfunction "2")
 			(uuid "c6194ed9-87a3-4dcb-a933-43dcaaa603d2")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -79285,6 +79610,7 @@
 			(pinfunction "1")
 			(uuid "65678374-a20e-4c3b-bf85-5455a66a62bc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -79681,6 +80007,7 @@
 			(pinfunction "GND")
 			(uuid "9b181a37-9770-44a9-8e92-347dc5207aae")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -79822,6 +80149,7 @@
 			(pintype "passive")
 			(uuid "1a4c572d-c300-4517-ac20-c69d3f5cc1c4")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -80213,6 +80541,7 @@
 			(pintype "passive")
 			(uuid "960c0f1e-fa54-4ea2-87f2-315044c2ba46")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step"
 			(offset
@@ -80387,6 +80716,7 @@
 			(pintype "passive")
 			(uuid "e27a1b34-5652-4ecc-8350-afa5aa610ba5")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_4020_10251Metric.step"
 			(offset
@@ -80651,6 +80981,7 @@
 			(pintype "passive")
 			(uuid "a517e373-9ecf-451c-8df0-1b6cda3678d7")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C6D10170H.step"
 			(offset
@@ -80923,6 +81254,7 @@
 			(net "/SEC_B")
 			(uuid "b73d0e38-5a6d-40aa-a326-841e9fd72b50")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C6D10170H.step"
 			(offset
@@ -81228,6 +81560,7 @@
 			(uuid "40ae41a6-b6ba-421b-bc8b-3b4f7d5a3f8f")
 		)
 		(variant (name "RFQ-HOLD")(field (name "LCSC") (value "")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/ES2J.step"
 			(offset
@@ -81379,6 +81712,7 @@
 			(pintype "passive")
 			(uuid "dcd7e30b-85b3-48e9-91d9-e0b9a523c020")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-SMA.wrl"
 			(offset
@@ -81520,6 +81854,7 @@
 			(pintype "passive")
 			(uuid "b56c99e6-6ebf-41c7-89c4-22dabb84a27d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -81710,6 +82045,7 @@
 			(pintype "passive")
 			(uuid "fc8d8de4-04ee-496e-834a-289f09a9d292")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -84130,6 +84466,7 @@
 			(pintype "passive+no_connect")
 			(uuid "26fca55a-0f33-4aa3-a2dc-30c3823f8249")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/E43_16.wrl"
 			(offset
@@ -84528,6 +84865,7 @@
 			(pintype "passive")
 			(uuid "b93c64ea-c3dc-4bf3-afd9-a2b13ca0063e")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
 			(offset
@@ -84717,6 +85055,7 @@
 			(pintype "passive")
 			(uuid "fc702347-5a63-4573-a7c6-e9cc054c38dd")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -84891,6 +85230,7 @@
 			(pinfunction "2")
 			(uuid "dcc1a301-5883-4e58-91d8-cc1f828058dc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -85038,6 +85378,7 @@
 			(net "/SEC_B")
 			(uuid "eff84467-92b2-48ac-9644-3d620e69e25f")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/E102_T1.wrl"
 			(offset
@@ -85175,6 +85516,7 @@
 			(pintype "passive")
 			(uuid "60f125ba-a104-49fd-8c0e-8acc83cad517")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -85480,6 +85822,7 @@
 			(uuid "14d9c5bf-f9a4-4564-be80-42fad9d9e22e")
 		)
 		(variant (name "RFQ-HOLD")(field (name "LCSC") (value "")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/ES2J.step"
 			(offset
@@ -85752,6 +86095,7 @@
 			(net "/SEC_GND")
 			(uuid "092b548e-fe54-4fb2-ae6d-01410733e037")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C6D10170H.step"
 			(offset
@@ -86147,6 +86491,7 @@
 			(pintype "passive")
 			(uuid "8068fb77-021b-4628-a477-ca4ec47ba1a8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/IRFP4868.step"
 			(offset
@@ -86603,6 +86948,7 @@
 			(uuid "d689ce26-fb7e-4395-b686-1bff0f24dac4")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset
@@ -86744,6 +87090,7 @@
 			(pintype "passive")
 			(uuid "26356ddf-b62b-4125-9e2f-9fa2bb94888e")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -86859,6 +87206,7 @@
 			(pintype "passive")
 			(uuid "3fb11b9e-0a88-4321-8d0b-005cc9d9191d")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "PA:C_0805_2012Metric"
@@ -87032,6 +87380,7 @@
 			(net "/DGND")
 			(uuid "1f1891d3-2bc6-4621-a254-c874a281ac3a")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/C0805.step"
 			(offset
@@ -87191,6 +87540,7 @@
 			(zone_connect 2)
 			(uuid "6a79f5e7-14c4-40c5-a577-00ed880d6981")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/M3.step"
 			(offset
@@ -87427,6 +87777,7 @@
 			(pintype "passive")
 			(uuid "8dfc63bf-d2b8-4694-8174-836e999010f4")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -87583,6 +87934,7 @@
 			(uuid "a83d90c6-d8a2-4167-a405-4491810dd451")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "STMicroelectronics"))(field (name "MPN") (value "STP9N60M2"))(field (name "LCSC") (value "C3280392")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-TO220_form.wrl"
 			(offset
@@ -87798,6 +88150,7 @@
 			(pintype "passive")
 			(uuid "d23342c6-de31-48d4-aa1d-ce36ad6f28c8")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
@@ -87894,6 +88247,7 @@
 			(solder_mask_margin 0.05)
 			(uuid "44bb4873-c7f9-40d6-8e05-3f447a7960cc")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "SMD7:JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical"
@@ -88571,6 +88925,7 @@
 			(net "/PRI_GND")
 			(uuid "6ef27569-3dd4-496b-932a-2f42021d94f4")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/R0805.step"
 			(offset
@@ -88686,6 +89041,7 @@
 			(pintype "passive")
 			(uuid "8da3efda-7f26-48a7-a848-1b6c5c615bf2")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 	)
 	(footprint "PA:PA_TO247_3L"
@@ -88966,6 +89322,7 @@
 			(net "/PRI_GND")
 			(uuid "043161a5-84b4-472d-aa71-12de763193d9")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/IRFP4868.step"
 			(offset
@@ -89181,6 +89538,7 @@
 			(pintype "passive")
 			(uuid "1f2f377b-7385-4a2b-9ffa-7177b4c05aef")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
 			(offset
@@ -89369,6 +89727,7 @@
 			(pintype "passive")
 			(uuid "35a6cf29-4b4b-4a55-8ac0-45a65f0d0a6e")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -89555,6 +89914,7 @@
 			(pinfunction "2")
 			(uuid "eccd4aa1-e783-4a83-9803-0596825a88d0")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
@@ -89691,6 +90051,7 @@
 			(pinfunction "1")
 			(uuid "f4480c18-89af-490b-8457-c6e6ef6efda2")
 		)
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
 			(offset
@@ -90147,6 +90508,7 @@
 			(uuid "6f2635e2-ea7b-474d-ace9-0624c8fcd683")
 		)
 		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
+		(variant (name "FIT-HOLD") (dnp yes))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset

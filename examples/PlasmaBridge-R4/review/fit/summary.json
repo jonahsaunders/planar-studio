@@ -1,0 +1,32 @@
+{
+  "status": "HOLD - no fabrication, assembly, programming or power",
+  "variant": "FIT-HOLD",
+  "native_inputs": {
+    "PlasmaBridge_R4.kicad_pcb": "153c53a0eae0fe5c5970520d12cc6346845612ceeb5a3f3da9b7c168a87f37e8",
+    "PlasmaBridge_R4.kicad_sch": "a6fd3f7df743ec4f932afff69f7737fcac9284f54196a62246dbdad6b1377bb5"
+  },
+  "parts": 8,
+  "placements": 10,
+  "component_DNP": 314,
+  "unchanged_native_layers": 11,
+  "stencil": {
+    "native": "REJECT full front paste",
+    "native_refs": 290,
+    "native_flashes": 865,
+    "retained": 126,
+    "removed": 739,
+    "back": 0,
+    "by_ref": {
+      "J118": 8,
+      "J120": 6,
+      "J121": 5,
+      "J122": 10,
+      "J3": 16,
+      "J8": 5,
+      "SW1": 4,
+      "SW2": 4,
+      "SW3": 4,
+      "U4": 64
+    }
+  }
+}

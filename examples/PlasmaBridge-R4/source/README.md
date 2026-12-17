@@ -31,3 +31,30 @@ For this branch, follow the [saved Backplane review](../BACKPLANE.md) after rege
 [Main review](../README.md) · [KiStack notice](KiStack-MIT.txt)
 
 To package a verified branch, stage the intended example files and run `python3 -B source/package_review.py ../PlasmaBridge-R4-Backplane-HOLD.zip` from this folder with a new ZIP path. The packager reads the working contents of tracked files, updates the local SHA256 manifest and leaves the original sibling ZIP alone. Verify the extracted tree with `sha256sum -c SHA256SUMS.txt` from the extracted project folder.
+
+## Unpowered prototype review
+
+The main CAD generator applies both RFQ-HOLD and FIT-HOLD after rebuilding the baseline. The scripts below were checked with KiCad 10.0.8, its Python pcbnew module, NumPy and FreeCAD 1.0.0. The archive includes the inputs for these checks. Set PYTHONPATH to the directory containing the local FreeCAD and Part modules if required.
+
+```sh
+python3 -B source/review_r4.py
+python3 -B source/purchase.py
+python3 -B source/fit_review.py
+python3 -B source/witness.py
+PYTHONPATH=/usr/lib/freecad/lib python3 -B source/fit_mechanics.py
+python3 -B source/bank_candidate.py
+python3 -B source/fit_report.py
+PYTHONPATH=/usr/lib/freecad/lib python3 -B source/test_fit.py
+```
+
+These commands verify the saved evidence. KiCad and the witness generator require a writable checkout for temporary work. For deliberate regeneration use --write in the same order on a disposable copy, excluding the tests. The witness generator verifies its temporary PCB in a sibling folder so it can reference the main project libraries. The STEP check reimports the saved solids and compares volumes, surface areas and centroids. Geometry kernel versions can change the exported STEP text.
+
+The auxiliary project is PCB-only. Its DRC checks physical geometry. The full R4 tests retain schematic parity, ERC, saved DRC and zone refill. Dedicated rejection tests cover omissions, wrong coordinates and source codes, paste tools, missing and extra apertures, drill changes, added tracks, diagonal clearances, solid intersections and remaining energy failures. Keep separate inspection records outside the tracked templates.
+
+```sh
+kicad-cli pcb render --variant FIT-HOLD --rotate '-30,0,-20' --zoom 0.82 --width 1550 --height 1290 --quality high --use-board-stackup-colors -o review/fit/assembly.png PlasmaBridge_R4.kicad_pcb
+kicad-cli pcb render --rotate '-21,0,-12' --zoom 0.89 --width 1440 --height 1050 --quality high --use-board-stackup-colors -o witness/assembly.png witness/R4-Witness-HOLD.kicad_pcb
+python3 -B source/fit_report.py --standalone ../PlasmaBridge-R4-Fit-Review.html
+```
+
+The review report uses local images. Standalone export embeds both KiCad renders. No order file or production CAM is generated.

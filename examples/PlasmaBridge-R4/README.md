@@ -5,6 +5,16 @@
 > [!CAUTION]
 > **Engineering hold. Do not order, assemble, program or energize.** The converter is unbuilt and inhibited. The schematic has no approved reactor connection, independent interruption system or live controller firmware. Keep J7, R31–R34, R201 and R211 unpopulated. Never connect mains to this card.
 
+## Unpowered fit study
+
+**[Prototype review](PROTOTYPE.md)** · [Isolated witness board](witness/R4-Witness-HOLD.kicad_pcb) · [Mechanical STEP gauge](review/fit/PlasmaBridge-R4-Fit-Gauge-HOLD.step) · [Inspection form](review/fit/inspection-HOLD.csv) · [Offline report](review/fit/index.html)
+
+The 80 × 55 mm witness copies ten footprints from the full-size **FIT-HOLD** variant. It preserves U4’s exposed-pad geometry and J3’s locating holes without converter circuitry. Both designs remain on hold. The normal full-board paste export includes 739 unwanted openings for this variant.
+
+[![Unpowered ten-position footprint study](witness/assembly.png)](PROTOTYPE.md)
+
+The [paired stored-energy experiment](BANK-STUDY.md) stayed below 300 W in all 20,736 normal sensitivity cases. Faults exceeded the limits and 504 cases missed the settling target. The electrical design is unchanged.
+
 ## Five-board quote package
 
 **[Purchase review](PURCHASE.md)** · [Interactive quote report](review/purchase/index.html?raw=true) · [Supplier brief](RFQ.md) · [Quote BOM](review/purchase/quote-bom-HOLD.csv) · [Response form](review/purchase/vendor-response.csv)

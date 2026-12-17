@@ -1,0 +1,9 @@
+Station,X_mm,Y_mm,Drill_mm,Role
+H1,9.0,362.0,3.4,Round datum
+H2,133.0,362.0,3.4,Free support
+H3,257.0,362.0,3.4,Free support
+H4,381.0,362.0,3.4,X relieved datum
+H5,9.0,8.0,3.4,Free support
+H6,133.0,8.0,3.4,Free support
+H7,257.0,8.0,3.4,Free support
+H8,381.0,8.0,3.4,Free support

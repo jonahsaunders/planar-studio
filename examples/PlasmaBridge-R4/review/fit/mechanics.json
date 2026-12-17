@@ -1,0 +1,16 @@
+{
+  "status": "HOLD - dimensional screen only",
+  "units": "mm",
+  "datum": "lower left, board top z=0",
+  "solids": 35,
+  "features": 26,
+  "overlaps": 0,
+  "cutouts": 15,
+  "supports": 8,
+  "min_static_mm": 0.7,
+  "min_sensitivity_mm": 0.3,
+  "peg_radial_mm": 0.075,
+  "lead_radial_mm": 0.49,
+  "datum_radial_mm": 0.2,
+  "lowest_core_z_mm": -21.3
+}

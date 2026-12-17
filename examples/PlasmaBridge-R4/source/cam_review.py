@@ -50,7 +50,7 @@ def artwork(text):
     region = False
     flashes, wind, edge = Counter(),Counter(),Counter()
     profile = '%TF.FileFunction,Profile,NP*%' in text
-    stencil = 'SolderPaste,' in text or 'Soldermask,' in text
+    stencil = 'FileFunction,Paste,' in text or 'SolderPaste,' in text or 'Soldermask,' in text
     for line in text.splitlines():
         if line.startswith('%TO.C,'):
             ref = line[6:-2]
