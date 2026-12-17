@@ -1,0 +1,8 @@
+Reference,Process,Value,MPN,Candidate code,Footprint,X mm,Y mm,Angle deg,Position basis,Status
+J7,DNP,RC_OPTION,,,PA:PA_SN,335.0,341.0,270.0,excluded,HOLD
+R201,DNP,10k 1W DNP,,,Shot:R2512_Open,184.0,36.0,180.0,excluded,HOLD
+R211,DNP,4R7 DNP,,,Shot:R2512_Open,150.75,77.0,180.0,excluded,HOLD
+R31,DNP,100R,,,CTRL:R_0603_1608Metric_NoPaste,18.5,296.0,0.0,excluded,HOLD
+R32,DNP,100R,,,CTRL:R_0603_1608Metric_NoPaste,18.5,292.0,0.0,excluded,HOLD
+R33,DNP,100R,,,CTRL:R_0603_1608Metric_NoPaste,18.5,288.0,0.0,excluded,HOLD
+R34,DNP,100R,,,CTRL:R_0603_1608Metric_NoPaste,18.5,284.0,0.0,excluded,HOLD

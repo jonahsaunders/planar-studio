@@ -1,0 +1,41 @@
+{
+  "S7J": {
+    "vias": 705,
+    "total_track_mm": 14892.7551,
+    "changed_nets_mm": 532.6039,
+    "changed_nets_vias": 34
+  },
+  "R1": {
+    "vias": 690,
+    "total_track_mm": 14874.65959,
+    "changed_nets_mm": 514.5084,
+    "changed_nets_vias": 19
+  },
+  "ADC_min_front_track_edge_gap_mm": 0.24,
+  "preserved": {
+    "pads": "4077c91674951b2e005e15b33e5e8ca743eb5ef8fa24f8f72bee2d41ad08b185",
+    "placements": "aae75864bb17da048ea4b55e537ac327312d81546b1e0e3a3d34c7b327fe5409",
+    "zones": "f25919a5d54abd29cb7f23fcd7a8b2ca1ffc12d1706fc00bf5e795f8e5012737",
+    "inner_tracks": "20708055299a3e0c8215d01ef53e3c853bc0fa8ff429cdeae42c806adfc63c42",
+    "rules": "fc5d83255a5bedd1fe8312d02767ddd9fc1e3bc6df9b7293e4f5371dae5c08bb"
+  },
+  "changed_nets": [
+    "ADC_I",
+    "ADC_V",
+    "VLOGIC",
+    "B_AH",
+    "P_AH",
+    "TEST_N",
+    "FX1_SH",
+    "FX2_SH",
+    "FX3_SH",
+    "H_SENSE",
+    "H_HIGH",
+    "SHOT_REQ"
+  ],
+  "longer_nets": [
+    "TEST_N"
+  ],
+  "unchanged_routed_nets": 182,
+  "methods": "Straight track centerlines, excluding via barrels, pad areas, pours and footprint artwork. Gap compares trace edges only."
+}

@@ -1,0 +1,32 @@
+{
+  "status": "HOLD",
+  "board_sha256": "d91c630983cd678c0939f54619bf93110b03cb635cbbc8828f124e368df02727",
+  "CAM_sha256": "26fd75a2f318f5060aabd5c1c364284c4e321354c178b9882147ea89a6bad773",
+  "same_nets": 1004,
+  "via_count": 690,
+  "min_pth_ring_mm": 0.26,
+  "checked_smt_boxes": 899,
+  "via_land_hits": 0,
+  "min_hole_land_mm": [
+    0.18,
+    "D10",
+    "2",
+    8.97,
+    329.85,
+    0.3,
+    "/DGND"
+  ],
+  "known_SMT_ids": 78,
+  "original_groups": 97,
+  "new_groups": 92,
+  "original_SMT_groups": 84,
+  "new_SMT_groups": 83,
+  "open_smt_groups": 5,
+  "open_smt": 19,
+  "envelope_count": 330,
+  "changed_min": [
+    1.0,
+    "C15",
+    "J8"
+  ]
+}

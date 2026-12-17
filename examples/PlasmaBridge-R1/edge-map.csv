@@ -1,0 +1,7 @@
+Rail,Y mm,X1 mm,X2 mm,Finish,State
+CASE_N,370,10,105,ENIG sidewall,HOLD
+CASE_N,370,121,269,ENIG sidewall,HOLD
+CASE_N,370,285,380,ENIG sidewall,HOLD
+CASE_S,0,10,105,ENIG sidewall,HOLD
+CASE_S,0,121,269,ENIG sidewall,HOLD
+CASE_S,0,285,380,ENIG sidewall,HOLD

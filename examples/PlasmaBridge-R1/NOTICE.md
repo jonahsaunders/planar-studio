@@ -1,0 +1,23 @@
+# PlasmaBridge R1
+Derived from [PA300ONE S7J](https://github.com/jonahsaunders/planar-studio/tree/3df25b5cad3fc60b9fdb804018fe421d8b82ab5d/examples/PA300ONE-S7J). This revision changes the board identity and selected copper traces. It retains the electrical design, footprint libraries, KiStack adapters and engineering hold. The notices below apply to the inherited material.
+
+# PA300ONE S7J source and changes
+
+Derived from [Jonah Saunders’ S6 project](https://github.com/jonahsaunders/planar-studio/tree/6fe4a4bf061bf68bdb2dced7cd38892cdd4d4ad0/examples/PA300ONE-S6). Repository license and inherited notes are included. The earlier design lineage is accessible at the pinned source link. The distributed copy changes routing, component selection, field data, sourcing and review scripts. The PH footprints adapt the KiCad 10 library for silk width and non-electrical clips. The custom three-position landing follows the DEALON drawing. All new housing models are nominal envelopes. Preserve the KiCad library terms and electronic design exception. These changes do not imply manufacturer endorsement.
+
+# PA300ONE S6 source notices
+
+This revision derives from [S5](https://github.com/jonahsaunders/planar-studio/tree/6fe4a4bf061bf68bdb2dced7cd38892cdd4d4ad0/examples/PA300ONE-S5). Its original design and software licenses and third-party notices continue to apply. Keep the S5 and parent source distributions with this directory.
+
+Local copies of [KiCad libraries](https://www.kicad.org/libraries/) are copyright their contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with the [KiCad electronic design exception](https://www.kicad.org/libraries/license/). This includes the standard KiCad footprints copied from KiCad 10 and adapted for legibility and adjusted by tools/build.py for front silkscreen line width. The S6 library also omits nonfunctional signal lands on selected internal layers, retains the two mechanical hold downs of J120 without electrical pin numbers and includes surface-mount capacitor, resistor and connector models. Those library modifications retain the same license. The local RP2350A footprint also changes exposed pad land and drill sizes and locations. Vendor names, mechanical models and supplier data retain their owners' rights.
+
+[KiStack](https://github.com/BackplaneWorks/kistack/tree/91834a1b11c71c28939be9d23f670f174557a523) placement-side inspection and position conversion are covered by [the included MIT notice](tools/KiStack-MIT.txt). The local pin_sides.py adapter operates on a saved KiCad board, skips unnumbered pads and does not assign an arbitrary largest signal pad to the centre.
+
+
+# PA300ONE S5 source notices
+
+This revision derives from [S4](https://github.com/jonahsaunders/planar-studio/tree/6fe4a4bf061bf68bdb2dced7cd38892cdd4d4ad0/examples/PA300ONE-S4). Its original design and software licenses and third-party notices continue to apply. Keep the S4 and parent source distributions with this directory.
+
+Local copies of [KiCad libraries](https://www.kicad.org/libraries/) are copyright their contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with the [KiCad electronic design exception](https://www.kicad.org/libraries/license/). This includes the standard KiCad footprints copied from KiCad 10 and adjusted by tools/dfm.py for front silkscreen line width. Those library modifications retain the same license. The local RP2350A footprint also changes exposed pad land and drill sizes and locations. Vendor names, mechanical models and supplier data retain their owners' rights.
+
+[KiStack](https://github.com/BackplaneWorks/kistack/tree/91834a1b11c71c28939be9d23f670f174557a523) placement-side inspection and position conversion are covered by [the included MIT notice](tools/KiStack-MIT.txt). The local pin_sides.py adapter operates on a saved KiCad board, skips unnumbered pads and does not assign an arbitrary largest signal pad to the centre.

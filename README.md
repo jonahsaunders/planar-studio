@@ -116,16 +116,16 @@ Live board edits and local solver jobs require the plugin.
 Explore two unbuilt KiCad 10 prototypes. Each ZIP includes the board, schematic, local libraries and review files.
 
 > [!CAUTION]
-> **[PA300ONE S7J is on engineering hold](examples/PA300ONE-S7J/README.md#engineering-hold).** Do not order, fabricate, assemble, program or energize it.
+> **[PlasmaBridge R1 is on engineering hold](examples/PlasmaBridge-R1/README.md#engineering-hold).** Do not order, fabricate, assemble, program or energize it.
 
 <table>
 <tr>
 <td width="50%" align="center" valign="top">
-<h3><a href="examples/PA300ONE-S7J/README.md">PA300ONE S7J</a></h3>
-<a href="examples/PA300ONE-S7J/README.md"><img src="examples/PA300ONE-S7J/review/assembly/perspective.png" alt="PA300ONE S7J with the main planar transformer and three auxiliary flyback transformers" width="100%"></a>
+<h3><a href="examples/PlasmaBridge-R1/README.md">PlasmaBridge R1</a></h3>
+<a href="examples/PlasmaBridge-R1/README.md"><img src="examples/PlasmaBridge-R1/review/assembly/perspective.png" alt="PlasmaBridge R1 with the main planar transformer and three auxiliary flyback transformers" width="100%"></a>
 <p><strong>Planar plasma power supply</strong><br>390 × 370 mm · 4 layers</p>
-<p><a href="examples/PA300ONE-S7J/PA300ONE_S7J.kicad_pcb">PCB</a> · <a href="examples/PA300ONE-S7J/PA300ONE_S7J.kicad_sch">Schematic</a> · <a href="examples/PA300ONE-S7J/PA300ONE-Review.pdf">Review PDF</a></p>
-<p><strong><a href="examples/PA300ONE-S7J-HOLD.zip?raw=true">S7J review package (ZIP)</a></strong></p>
+<p><a href="examples/PlasmaBridge-R1/PlasmaBridge_R1.kicad_pcb">PCB</a> · <a href="examples/PlasmaBridge-R1/PlasmaBridge_R1.kicad_sch">Schematic</a> · <a href="examples/PlasmaBridge-R1/PlasmaBridge-R1-review.pdf">Review PDF</a></p>
+<p><strong><a href="examples/PlasmaBridge-R1-HOLD.zip?raw=true">R1 review package (ZIP)</a></strong></p>
 </td>
 <td width="50%" align="center" valign="top">
 <h3><a href="examples/planar-flyback-5w/README.md">5 W planar flyback · A11</a></h3>
