@@ -1,0 +1,5 @@
+Net,Layer,Start X mm,End X mm,Center Y mm from top,Width mm,Minimum edge gap mm,Shared vias,Studs
+CASE_N,F.Cu,9,381,3.15,4,1.15,37,H1-H4
+CASE_N,B.Cu,9,381,3.15,4,1.15,37,H1-H4
+CASE_S,F.Cu,9,381,366.85,4,1.15,37,H5-H8
+CASE_S,B.Cu,9,381,366.85,4,1.15,37,H5-H8

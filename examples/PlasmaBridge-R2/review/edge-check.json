@@ -1,0 +1,37 @@
+{
+  "board_sha256": "294bc0fc67351df63554df4f41a56175c6685dc1854b49aca54ecbff50eda4af",
+  "cam_sha256": "b4d98a67bd89b9effd6f4eabfb149d3029d5c305bfad5973f4a38fc8b5e7a284",
+  "revision": "R2",
+  "green_mask_faces": 2,
+  "sidewall_plating": false,
+  "original_rail_mask_openings_removed": 12,
+  "unchanged_non_chassis_routed_nets": 192,
+  "changed_nets": [
+    "CASE_N",
+    "CASE_S"
+  ],
+  "rails": {
+    "CASE_N": {
+      "trunk_width_mm": 4.0,
+      "stud_branch_width_mm": 3.3,
+      "minimum_copper_to_profile_mm": 1.15,
+      "stud_count": 4,
+      "stitches": 37,
+      "all_stitches_inside_both_trunks": true
+    },
+    "CASE_S": {
+      "trunk_width_mm": 4.0,
+      "stud_branch_width_mm": 3.3,
+      "minimum_copper_to_profile_mm": 1.15,
+      "stud_count": 4,
+      "stitches": 37,
+      "all_stitches_inside_both_trunks": true
+    }
+  },
+  "unchanged_vias": 690,
+  "outer_gerber_segments_verified": 28,
+  "stackup": "R1 nominal retained",
+  "bom_and_placement_match": true,
+  "pin_assignments": 1004,
+  "hold": "No bonding, shielding, thermal, dielectric or electrical qualification"
+}

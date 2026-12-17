@@ -1,0 +1,19 @@
+{
+  "R2": {
+    "pcb_sha256": "294bc0fc67351df63554df4f41a56175c6685dc1854b49aca54ecbff50eda4af",
+    "neither_mm": 7.8925,
+    "unclassified_mm": 0,
+    "via_count": 690,
+    "nets": 76,
+    "no_reference_mm": 55.101,
+    "far_only_mm": 176.4104,
+    "priority_mm": 7.8925
+  },
+  "R1": {
+    "nets": 76,
+    "no_reference_mm": 55.101,
+    "far_only_mm": 176.4104,
+    "priority_mm": 7.8925
+  },
+  "objective_met": true
+}

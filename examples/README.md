@@ -16,6 +16,7 @@
 | --- | --- | --- |
 | [Field Buck](field-buck/README.md) | Compare magnetic coupling across four buck stages. | [KiCad](field-buck/FieldBuck-review.zip?raw=true) · [Test](field-buck/TEST.md) |
 | [FieldBuck Crossover](field-buck-crossover/README.md) | Compare crossed, parallel and spiral windings. | [KiCad](field-buck-crossover/Crossover-review.zip?raw=true) · [Assembly](field-buck-crossover/ASSEMBLY.md) · [Test](field-buck-crossover/TEST.md) |
+| [PlasmaBridge R2](PlasmaBridge-R2/README.md) | Review the two inset chassis rails, green solder mask and updated fabrication prices. | [R2 package](PlasmaBridge-R2-HOLD.zip?raw=true) · [Cost review](PlasmaBridge-R2/PlasmaBridge-R2-review.pdf) · [Price comparison](PlasmaBridge-R2/review/jlcpcb-quote.csv) |
 | [PlasmaBridge R1](PlasmaBridge-R1/README.md) | Compare 12 rerouted nets with S7J and inspect the 15 eliminated vias. | [R1 package](PlasmaBridge-R1-HOLD.zip?raw=true) · [Routing views](PlasmaBridge-R1/review/routes.svg) · [Review PDF](PlasmaBridge-R1/PlasmaBridge-R1-review.pdf) |
 | [PA300ONE S7J](PA300ONE-S7J/README.md) | Inspect the planar windings, top-side SMT layout and connector changes. | [S7J package](PA300ONE-S7J-HOLD.zip?raw=true) · [Review PDF](PA300ONE-S7J/PA300ONE-Review.pdf) · [Engineering hold](PA300ONE-S7J/README.md#engineering-hold) |
 | [5 W planar flyback · A11](planar-flyback-5w/README.md) | Review input and output LEDs, startup margin and winding clearances. | [A11 package](PS-FLYBACK-5W-A11-review-package.zip?raw=true) · [Validation](planar-flyback-5w/VALIDATION.md) |
@@ -27,4 +28,4 @@
 CoilTile and the converters are unbuilt prototypes. Supplier approval and hardware testing remain open. Power ratings are design targets.
 
 > [!CAUTION]
-> **PlasmaBridge R1, PA300ONE S7J, PA300, PA300FULL and PA300R are on hold. Do not order, assemble, program or energize these designs.** [R1 review](PlasmaBridge-R1/README.md#engineering-hold) · [S7J review](PA300ONE-S7J/README.md#engineering-hold) · [PA300 shutdown and load faults](pa300-dfm4/README.md#what-still-blocks-a-build).
+> **PlasmaBridge R2, PlasmaBridge R1, PA300ONE S7J, PA300, PA300FULL and PA300R are on hold. Do not order, assemble, program or energize these designs.** [R2 review](PlasmaBridge-R2/README.md#engineering-hold) · [R1 review](PlasmaBridge-R1/README.md#engineering-hold) · [S7J review](PA300ONE-S7J/README.md#engineering-hold) · [PA300 shutdown and load faults](pa300-dfm4/README.md#what-still-blocks-a-build).

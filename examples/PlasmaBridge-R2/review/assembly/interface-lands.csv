@@ -1,0 +1,29 @@
+Reference,Process,Value,MPN,Candidate code,Footprint,X mm,Y mm,Angle deg,Position basis,Status
+J1,Interface land,LINK_P,,,PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,132.0,343.0,0.0,excluded,HOLD
+J2,Interface land,PRI_GND,,,PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,132.0,237.0,0.0,excluded,HOLD
+J4,Interface land,AUX_TEST,,,PA:Wire_1x04_P2.50mm,70.0,339.0,270.0,excluded,HOLD
+J5,Interface land,OUT_P,,,PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,376.0,203.0,0.0,excluded,HOLD
+J6,Interface land,SEC_GND,,,PA:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,376.0,143.0,0.0,excluded,HOLD
+J9,Interface land,AUX 1,,,Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,247.5,24.0,0.0,excluded,HOLD
+J10,Interface land,AUX 2,,,Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,7.5,140.0,0.0,excluded,HOLD
+J11,Interface land,AUX 3,,,Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,314.5,24.0,0.0,excluded,HOLD
+J12,Interface land,AUX RET,,,Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,302.0,23.0,0.0,excluded,HOLD
+J101,Interface land,OUT_P,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,289.0,174.0,180.0,excluded,HOLD
+J102,Interface land,OUT_P,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,289.0,185.0,180.0,excluded,HOLD
+J103,Interface land,SEC_GND,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,267.0,180.0,180.0,excluded,HOLD
+J104,Interface land,S_5V,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,259.0,173.0,180.0,excluded,HOLD
+J105,Interface land,SEC_GND,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,259.0,180.0,180.0,excluded,HOLD
+J106,Interface land,PILOT_SEND,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,255.0,213.0,180.0,excluded,HOLD
+J107,Interface land,PILOT_IN,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,248.0,213.0,180.0,excluded,HOLD
+J108,Interface land,EXT_EN,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm_Signal,156.0,164.0,180.0,excluded,HOLD
+J109,Interface land,PRI_GND,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,156.0,170.0,180.0,excluded,HOLD
+J110,Interface land,SOURCE_OK,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm_Signal,156.0,197.0,180.0,excluded,HOLD
+J111,Interface land,PRI_GND,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,156.0,203.0,180.0,excluded,HOLD
+J112,Interface land,VHOT,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,213.0,149.0,180.0,excluded,HOLD
+J113,Interface land,PRI_GND,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,206.0,149.0,180.0,excluded,HOLD
+J114,Interface land,STOP_OK,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm_Signal,198.0,213.0,180.0,excluded,HOLD
+J115,Interface land,EXT_OK,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm_Signal,190.0,213.0,180.0,excluded,HOLD
+J116,Interface land,ARM_IN,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm_Signal,182.0,213.0,180.0,excluded,HOLD
+J117,Interface land,PRI_GND,,,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm,174.0,213.0,180.0,excluded,HOLD
+J201,Interface land,SHOT_BUS,,,Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,204.0,36.0,180.0,excluded,HOLD
+J202,Interface land,PRI_GND,,,Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm,204.0,52.0,180.0,excluded,HOLD

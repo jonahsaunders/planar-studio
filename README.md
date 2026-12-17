@@ -116,16 +116,16 @@ Live board edits and local solver jobs require the plugin.
 Explore two unbuilt KiCad 10 prototypes. Each ZIP includes the board, schematic, local libraries and review files.
 
 > [!CAUTION]
-> **[PlasmaBridge R1 is on engineering hold](examples/PlasmaBridge-R1/README.md#engineering-hold).** Do not order, fabricate, assemble, program or energize it.
+> **[PlasmaBridge R2 is on engineering hold](examples/PlasmaBridge-R2/README.md#engineering-hold).** Do not order, fabricate, assemble, program or energize it.
 
 <table>
 <tr>
 <td width="50%" align="center" valign="top">
-<h3><a href="examples/PlasmaBridge-R1/README.md">PlasmaBridge R1</a></h3>
-<a href="examples/PlasmaBridge-R1/README.md"><img src="examples/PlasmaBridge-R1/review/assembly/perspective.png" alt="PlasmaBridge R1 with the main planar transformer and three auxiliary flyback transformers" width="100%"></a>
+<h3><a href="examples/PlasmaBridge-R2/README.md">PlasmaBridge R2</a></h3>
+<a href="examples/PlasmaBridge-R2/README.md"><img src="examples/PlasmaBridge-R2/review/assembly/perspective.png" alt="Green PlasmaBridge R2 with unplated edges, the main planar transformer and three auxiliary flybacks" width="100%"></a>
 <p><strong>Planar plasma power supply</strong><br>390 × 370 mm · 4 layers</p>
-<p><a href="examples/PlasmaBridge-R1/PlasmaBridge_R1.kicad_pcb">PCB</a> · <a href="examples/PlasmaBridge-R1/PlasmaBridge_R1.kicad_sch">Schematic</a> · <a href="examples/PlasmaBridge-R1/PlasmaBridge-R1-review.pdf">Review PDF</a></p>
-<p><strong><a href="examples/PlasmaBridge-R1-HOLD.zip?raw=true">R1 review package (ZIP)</a></strong></p>
+<p><a href="examples/PlasmaBridge-R2/PlasmaBridge_R2.kicad_pcb">PCB</a> · <a href="examples/PlasmaBridge-R2/PlasmaBridge_R2.kicad_sch">Schematic</a> · <a href="examples/PlasmaBridge-R2/PlasmaBridge-R2-review.pdf">Review PDF</a></p>
+<p><strong><a href="examples/PlasmaBridge-R2-HOLD.zip?raw=true">R2 review package (ZIP)</a></strong></p>
 </td>
 <td width="50%" align="center" valign="top">
 <h3><a href="examples/planar-flyback-5w/README.md">5 W planar flyback · A11</a></h3>

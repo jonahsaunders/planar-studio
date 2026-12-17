@@ -1,0 +1,12 @@
+{
+  "R2": {
+    "sha256": "294bc0fc67351df63554df4f41a56175c6685dc1854b49aca54ecbff50eda4af",
+    "pours": 63,
+    "segments": {
+      "track": 1780,
+      "winding": 668
+    },
+    "intersecting_segments": {},
+    "within_local_clearance_pairs": {}
+  }
+}

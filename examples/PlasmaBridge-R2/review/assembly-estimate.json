@@ -1,0 +1,17 @@
+{
+  "usd": {
+    "rail_panel": "502.27",
+    "setup": "25.56",
+    "stencil": "8.21",
+    "two_fixtures": "16.42",
+    "size": "57.46",
+    "feeders": "126.99",
+    "joints_proxy": "6.90",
+    "Xray_U4_only": "8.20",
+    "pack_estimate": "0.72"
+  },
+  "five_board_subtotal": "752.73",
+  "excluded": "Components, wastage, through-hole labor, magnetics, cable changes, tax, shipping and any supplier adjustments.",
+  "method": "Illustrative Standard top-side calculation using 83 feeders, two fixtures, five U4 checks and estimated joints. Not a supplier assembly quote.",
+  "reference": "https://jlcpcb.com/help/article/pcb-assembly-price"
+}

@@ -1,0 +1,10 @@
+Date,Revision,Configuration,Quantity,Web USD,USD per PCB,US shipping estimate USD,Web plus shipping USD,Notes
+2026-12-16,R1,ENIG black plated edges,5,608.58,121.72,52.87,661.45,Earlier Gerber quote
+2026-12-16,R2,ENIG green unplated edges,5,491.28,98.26,52.87,544.15,Uploaded R2 Gerbers and drills
+2026-12-16,R2,ENIG green unplated edges,10,760.38,76.04,87.49,847.87,Same settings
+2026-12-16,R2,ENIG green unplated edges,20,1298.48,64.92,145.33,1443.81,Same settings
+2026-12-16,R2,Standard PCBA panel with two 5 mm rails,5,502.27,100.45,52.87,555.14,PCB price only. Parts and labor blank.
+2026-12-16,Option,OSP replacing ENIG,5,457.98,91.60,,,No contact qualification. Excluded.
+2026-12-16,Option,1 oz inner copper only,5,427.00,85.40,,,Would change planar windings. Excluded.
+2026-12-16,Option,Plugged instead of filled and capped,5,451.74,90.35,,,Does not address U4. Excluded.
+2026-12-16,Option,Copper paste filled and capped,5,907.01,181.40,,,Increases cost. Excluded.
