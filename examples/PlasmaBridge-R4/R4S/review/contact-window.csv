@@ -1,0 +1,6 @@
+total_series_elements,cases,low_margin_mV,high_margin_mV,best_high_margin_mV,classification
+0,128,1581.0842,-1401.8954,-1149.2861,outside
+1,128,941.7943,-708.6241,-509.9962,outside
+2,128,487.2729,-211.1106,-55.4747,outside
+3,128,147.531,147.1771,313.5584,inside
+4,128,-127.6173,411.3394,604.8679,ambiguous

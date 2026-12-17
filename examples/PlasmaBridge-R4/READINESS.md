@@ -2,6 +2,12 @@
 
 **Decision on December 17, 2026 — engineering hold.** [GitHub issue #38](https://github.com/jonahsaunders/planar-studio/issues/38) tracks status. This file records the review baseline. Close each issue with traceable evidence against the actual board, BOM, controls and fixture revisions. Hardware approvals are separate from issue closure.
 
+## R4S decision
+
+Keep [R4S](R4S/README.md) on engineering hold. Use its own Backplane folder and [quote scope](R4S/review/vendor-response.csv). R4S adds a local filter on each overvoltage input. The [replay](R4S/review/sense-summary.csv) has no nominal pin excursions, but direct coupling and component failures can still exceed a rail. The [contact study](R4S/review/contact-demands.csv) records 13 residual command conditions and five unobserved pilot outcomes.
+
+The 300 W and 325 V limits remain in force. [Ideal separation](R4S/review/isolation-summary.csv) still exceeds 300 W in five of 648 persistent-drive states at a 12 µs delay. Independent interruption and discharge are missing. No assumed delay or reactor envelope is approved. Keep all open issues. Before considering release, require actual equipment limits, validated interruption and monitoring, qualified magnetic and isolation assemblies, controller evidence, manufacturer acceptance and current quotes against the same files. The remaining sections record earlier revisions.
+
 ## R4G evidence update
 
 The [R4G candidate](R4G/README.md) physically separates the two guard decisions and requires both qualified outputs. Compare the [238 logic fault cases](R4G/review/guard-faults.csv), [host monitor](R4G/review/host-faults.csv), [rail corners](R4G/review/VHOT-corners.csv), [interruption results](R4G/review/interruption-summary.csv) and [priority sourcing reviews](R4G/review/priority-queries.csv). All seven issues remain open. Counts, stencils, supplier forms, and controller values below refer to the original R4 unless explicitly marked R4G.

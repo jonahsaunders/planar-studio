@@ -28,17 +28,17 @@ SCH=DEST/(NAME+'.kicad_sch')
 CHECKS=('erc','drc','drc-refill')
 
 
-def native(work,out):
+def native(work,out,pcb=PCB,sheet=SCH):
     for mode in CHECKS:
         sch=mode=='erc'
         path=out/(mode+'.json')
         flags=[] if sch else ['--schematic-parity']
         if mode.endswith('refill'):
             flags.append('--refill-zones')
-        source=SCH if sch else PCB
+        source=sheet if sch else pcb
         subprocess.run(['kicad-cli','sch' if sch else 'pcb',mode[:3],source,
                         '--format','json','--severity-all','--exit-code-violations',*flags,'-o',path],
-                       cwd=DEST,check=True)
+                       cwd=source.parent,check=True)
         check_report(json.loads(path.read_text()),source.name)
 
 
@@ -167,11 +167,18 @@ def ipc(board,text,out):
                 single_site=sum(r['land_centers']==1 for r in sites))
 
 
-def ledger(work,out):
+def ledger(work,out,pcb=PCB,sheet=SCH,added=None,moved=None,fields=None,extra=None,rev='R4G'):
+    changes={**NEW,**(added or {})}
+    subs={**SUBS,**(fields or {})}
+    extra=extra or {}
+    label=rev[-1]+'-'
+    count=len(added or {})
     pop=population()
-    for r,(src,(x,y),_,_) in NEW.items():
+    for r,(src,(x,y),_,_) in changes.items():
         pop[r]={**pop[src],'Reference':r,'X mm':str(x),'Y mm':str(370-y)}
-    cfg={'pcb':str(PCB),'schematic':str(SCH)}
+    for r,(x,y) in (moved or {}).items():
+        pop[r].update({'X mm':str(x),'Y mm':str(370-y)})
+    cfg={'pcb':str(pcb),'schematic':str(sheet)}
     active,pins=purchase.native(cfg,work,pop,promoted={'R367','D1','D2'})
     actual=index(rows(work/'bombase.csv'))
     for ref,p in pop.items():
@@ -179,7 +186,7 @@ def ledger(work,out):
             continue
         r=actual[ref]
         values={'MPN':p['MPN'],'LCSC':p['Candidate code'],'Value':p['Value'],'Footprint':p['Footprint']}
-        values.update(SUBS.get(ref,{}))
+        values.update(subs.get(ref,{}))
         require(all(r[k]==v for k,v in values.items()),'BOM drift '+ref)
     convert_positions(work/'posquote.csv',work/'positions.csv')
     pos=index(rows(work/'positions.csv'),'Designator')
@@ -190,6 +197,9 @@ def ledger(work,out):
     archive=index(rows(ROOT/'review/purchase/quote-bom-HOLD.csv'),'MPN')
     sources={'RT0805BRD0768KL':'https://www.digikey.com/en/products/detail/yageo/RT0805BRD0768KL/1076014',
              'RT0805BRD0714K7L':'https://www.digikey.com/en/products/detail/yageo/RT0805BRD0714K7L/1075606'}
+    for pn,(maker,code,link,review) in extra.items():
+        require(pn not in archive,'Unexpected duplicate '+pn)
+        archive[pn]={'Manufacturer':maker,'LCSC Part #':code,'Reference_link':link,'Review':review}
     for ref in sorted(active,key=natural):
         p=pop[ref]
         q=active[ref]
@@ -207,9 +217,9 @@ def ledger(work,out):
                     abs(float(c['Mid Y'])-float(p['Y mm']))<1e-5 and
                     abs(math.remainder(float(c['Rotation'])-float(p['Angle deg']),360))<1e-5,ref+' position')
             placement.append(dict(Ref=ref,MPN=q['MPN'],Footprint=q['Footprint'],X_mm=c['Mid X'],
-                    Y_from_bottom_mm=c['Mid Y'],angle=c['Rotation'],layer=c['Layer'],status='R4G RFQ ONLY - HOLD'))
-    require(len(placement)==301 and len(active)==328,'R4G fit count')
-    save(out/'R4G-placement-review.csv',placement)
+                    Y_from_bottom_mm=c['Mid Y'],angle=c['Rotation'],layer=c['Layer'],status=rev+' RFQ ONLY - HOLD'))
+    require(len(placement)==301+count and len(active)==328+count,rev+' fit count')
+    save(out/f'{rev}-placement-review.csv',placement)
     basket=[]
     forms=[]
     for_review=[]
@@ -226,8 +236,8 @@ def ledger(work,out):
         if part=='0805W8F1001T5E':
             note='Includes the revised R205. Recheck drive current and startup low'
         if part=='RT0805BRD0722KL':
-            note='Verify T361 behavior before approving 22k in R4G'
-        forms.append(dict(ID='G-'+refs[0],Description=maker+' '+part,Need=qty*5,Unit='piece',Review=note,
+            note='Verify T361 behavior before approving 22k in '+rev
+        forms.append(dict(ID=label+refs[0],Description=maker+' '+part,Need=qty*5,Unit='piece',Review=note,
                      Supplier='',Quote_ID='',Quoted_quantity='',Unit_USD='',One_time_USD='',
                      Lead_days='',Valid_until='',Status='HOLD'))
         stock=old.get('Observed_stock','')
@@ -237,26 +247,26 @@ def ledger(work,out):
                                    Review=note,Source=link,Status='HOLD'))
         basket.append(dict(Reference=','.join(refs),MPN=part,**{'LCSC Part #':code},Maker=maker,
                 Qty=qty,Need_five=qty*5,Process=process,Source=link,Review=check,Status='RFQ ONLY - HOLD'))
-    require(len(index(basket,'MPN'))==96 and sum(r['Need_five'] for r in basket)==1665,'Recheck order scope')
-    save(out/'R4G-partfinder-HOLD.csv',basket)
+    require(len(index(basket,'MPN'))==96+len(extra) and sum(r['Need_five'] for r in basket)==1665+count*5,'Recheck order scope')
+    save(out/f'{rev}-partfinder-HOLD.csv',basket)
     save(out/'priority-queries.csv',for_review)
     for service in rows(ROOT/'review/purchase/vendor-response.csv')[95:]:
-        forms.append({**service,'ID':'G-'+service['ID']})
-    require(len(index(forms,'ID'))==107,'Missing service or inquiry')
+        forms.append({**service,'ID':label+service['ID']})
+    require(len(index(forms,'ID'))==107+len(extra),'Missing service or inquiry')
     save(out/'vendor-response.csv',forms)
-    save(out/'change-list.csv',[dict(Reference=r,Source=NEW[r][0] if r in NEW else 'Field change',
+    save(out/'change-list.csv',[dict(Reference=r,Source=changes[r][0] if r in changes else 'Field change',
             Value=actual[r]['Value'],MPN=actual[r]['MPN'],Listing=actual[r]['LCSC'],Status='HOLD')
-            for r in sorted(NEW.keys()|SUBS.keys(),key=natural)])
+            for r in sorted(changes.keys()|subs.keys(),key=natural)])
     return pop,dict(placements=len(placement),active=len(active),nodes=pins,
                     RFQ_groups=len(groups),priority_queries=len(for_review),five_units=sum(r['Need_five'] for r in basket),
                     groups_without_code=sum(not r['LCSC Part #'] for r in basket))
 
 
-def fit_stencil(work):
-    board=k.LoadBoard(str(PCB))
-    all_paste=plot(PCB,work/'fit-native',PASTE)
+def fit_stencil(work,pcb=PCB,total=905):
+    board=k.LoadBoard(str(pcb))
+    all_paste=plot(pcb,work/'fit-native',PASTE)
     full=flashes(all_paste['F.Paste'])
-    require(full.total()==905 and not flashes(all_paste['B.Paste']),'Revisit native FIT-HOLD behavior')
+    require(full.total()==total and not flashes(all_paste['B.Paste']),'Revisit native FIT-HOLD behavior')
     expected=Counter()
     for f in board.GetFootprints():
         for p in f.Pads():
@@ -267,7 +277,7 @@ def fit_stencil(work):
                 layers=p.GetLayerSet()
                 layers.RemoveLayer(k.F_Paste)
                 p.SetLayerSet(layers)
-    scratch=work/PCB.name
+    scratch=work/pcb.name
     k.SaveBoard(str(scratch),board)
     selected=plot(scratch,work/'fit-limited',PASTE)
     counts=check_paste(full,flashes(selected['F.Paste']),expected)
@@ -310,9 +320,9 @@ def checks(work,out):
     print(summary['population'],summary['ipc'],summary['layout'])
 
 
-def verify(folder):
+def verify(folder,base=OUT):
     for path in folder.iterdir():
-        saved=OUT/path.name
+        saved=base/path.name
         if path.stem in CHECKS:
             def stable(p):
                 obj=json.loads(p.read_text())

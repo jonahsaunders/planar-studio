@@ -48,10 +48,12 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('response',type=Path)
     parser.add_argument('--as-of',type=date.fromisoformat,default=date.today())
-    parser.add_argument('--r4g',action='store_true',help='Check the R4G form instead of R4')
+    revision=parser.add_mutually_exclusive_group()
+    revision.add_argument('--r4s',action='store_true',help='Check the R4S form')
+    revision.add_argument('--r4g',action='store_true',help='Check the R4G form instead of R4')
     args=parser.parse_args()
     count,cost,open_items=evaluate(rows(args.response),args.as_of,
-        ROOT/'R4G/review/vendor-response.csv' if args.r4g else FORM)
+        ROOT/'R4S/review/vendor-response.csv' if args.r4s else ROOT/'R4G/review/vendor-response.csv' if args.r4g else FORM)
     print('ENGINEERING HOLD. Quote completeness only.')
     print(f'{count} priced rows, {len(open_items)} open. Valid-row subtotal USD {cost}.')
     for key,reason in open_items.items():

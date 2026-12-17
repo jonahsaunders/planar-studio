@@ -1,0 +1,42 @@
+connector,challenge,demand,observed_low,prior_latched,edge,high_outputs,high_on_recovery,classification,status
+J118,normal opening,current,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J118,series conductor open,current,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J118,contact welded,current,,1,0,2,2,RESIDUAL,HOLD
+J118,full pair short,current,,1,0,2,2,RESIDUAL,HOLD
+J118,normal opening,cooling,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J118,series conductor open,cooling,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J118,contact welded,cooling,,1,0,2,2,RESIDUAL,HOLD
+J118,full pair short,cooling,,1,0,2,2,RESIDUAL,HOLD
+J118,normal opening,protection,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J118,series conductor open,protection,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J118,contact welded,protection,,1,0,2,2,RESIDUAL,HOLD
+J118,full pair short,protection,,1,0,2,2,RESIDUAL,HOLD
+J122,normal opening,temperature,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,series conductor open,temperature,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,contact welded,temperature,,1,0,2,2,RESIDUAL,HOLD
+J122,one full pair short,temperature,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,series element short and contact opened,temperature,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,normal opening,flow,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,series conductor open,flow,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,contact welded,flow,,1,0,2,2,RESIDUAL,HOLD
+J122,one full pair short,flow,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,series element short and contact opened,flow,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,normal opening,module healthy,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,series conductor open,module healthy,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,contact welded,module healthy,,1,0,2,2,RESIDUAL,HOLD
+J122,one full pair short,module healthy,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,series element short and contact opened,module healthy,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,H rail invalid with valid primary supply,rail loss,EXT_OK,1,0,0,0,LOW IN MODEL,HOLD
+J122,U115 output short,any H chain demand,,1,0,2,2,RESIDUAL,HOLD
+J118,common status observation high,fault loop opening,,1,0,2,2,RESIDUAL,HOLD
+J120,stop contact opens,stop,STOP_OK,1,0,0,0,LOW IN MODEL,HOLD
+J120,stop conductor open,stop,STOP_OK,1,0,0,0,LOW IN MODEL,HOLD
+J120,welded stop contact,stop,,1,0,2,2,RESIDUAL,HOLD
+J120,arm conductor open,no arm,,0,0,0,0,LOW IN MODEL,HOLD
+J120,unrequested rising edge while ready,no arm,,0,1,2,2,RESIDUAL,HOLD
+J120,held arm when valid conditions return,restore,,0,0,0,0,LOW IN MODEL,HOLD
+J121,coil conductor open,independent source opening,STOP_OK,1,0,0,0,UNOBSERVED,HOLD
+J121,pilot power lost,independent source opening,STOP_OK,1,0,0,0,UNOBSERVED,HOLD
+J121,pilot contacts welded,independent source opening,STOP_OK,1,0,0,0,UNOBSERVED,HOLD
+J121,Q101 drain-source short,independent source opening,STOP_OK,1,0,0,0,UNOBSERVED,HOLD
+J121,unknown D101 release delay,independent source opening,STOP_OK,1,0,0,0,UNOBSERVED,HOLD

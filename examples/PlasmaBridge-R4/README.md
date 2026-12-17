@@ -5,7 +5,13 @@
 > [!CAUTION]
 > **Engineering hold. Do not order, assemble, program or energize.** The converter is unbuilt and inhibited. The schematic has no approved reactor connection, independent interruption system or live controller firmware. Keep J7, R31–R34, R201 and R211 unpopulated. Never connect mains to this card.
 
-## Latest full-board candidate · R4G
+## Latest full-board candidate · R4S
+
+**[Read the R4S design review](R4S/README.md)** · [KiCad project](R4S/PlasmaBridge_R4S.kicad_pro) · [Board](R4S/PlasmaBridge_R4S.kicad_pcb) · [Schematic](R4S/PlasmaBridge_R4S.kicad_sch) · [Offline report](R4S/review/index.html) · [Five-board inquiry](R4S/review/vendor-response.csv)
+
+Open the R4S subfolder in Backplane. This revision adds local filtering and bias at both overvoltage comparators. The matched simulation moved from 12 rail excursions to zero in 42 cases. Passive delay increased. Direct coupling, component faults, undetected demands and stored energy still block release. The [interruption study](R4S/review/isolation-summary.csv) models an ideal device absent from the board. Keep all seven inhibits open and use only the revision-specific review files.
+
+## Previous full-board candidate · R4G
 
 **[Open the R4G review](R4G/README.md)** · [KiCad project](R4G/PlasmaBridge_R4G.kicad_pro) · [Board](R4G/PlasmaBridge_R4G.kicad_pcb) · [Schematic](R4G/PlasmaBridge_R4G.kicad_sch) · [Offline report](R4G/review/index.html) · [Five-board inquiry](R4G/review/vendor-response.csv)
 

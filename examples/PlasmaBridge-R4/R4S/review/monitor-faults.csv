@@ -1,0 +1,36 @@
+initial_bank_V,challenge,initial_pin_V,settled_pin_V,requests_trip,miss_at_or_above_ceiling,open_to_trip_us,status
+0,healthy,0.135701,0.135701,0,0,,HOLD
+0,upper string open,0.135701,0.136187,0,0,,HOLD
+0,bottom short,0.135701,0.072273,0,0,,HOLD
+0,bias open,0.135701,0.0,0,0,,HOLD
+0,series short,0.135701,0.06529,0,0,,HOLD
+0,clean capacitor short,0.135701,0,0,0,,HOLD
+0,series open after settling,0.135701,5,1,0,99.8448,HOLD
+230,healthy,1.856915,1.856915,0,0,,HOLD
+230,upper string open,1.856915,0.136187,0,0,,HOLD
+230,bottom short,1.856915,0.072273,0,0,,HOLD
+230,bias open,1.856915,1.769231,0,0,,HOLD
+230,series short,1.856915,1.811418,0,0,,HOLD
+230,clean capacitor short,1.856915,0,0,0,,HOLD
+230,series open after settling,1.856915,5,1,0,34.3371,HOLD
+300,healthy,2.380762,2.380762,0,0,,HOLD
+300,upper string open,2.380762,0.136187,0,0,,HOLD
+300,bottom short,2.380762,0.072273,0,0,,HOLD
+300,bias open,2.380762,2.307692,0,0,,HOLD
+300,series short,2.380762,2.342848,0,0,,HOLD
+300,clean capacitor short,2.380762,0,0,0,,HOLD
+300,series open after settling,2.380762,5,1,0,6.9889,HOLD
+325,healthy,2.567851,2.567851,1,0,,HOLD
+325,upper string open,2.567851,0.136187,0,1,,HOLD
+325,bottom short,2.567851,0.072273,0,1,,HOLD
+325,bias open,2.567851,2.5,1,0,,HOLD
+325,series short,2.567851,2.532645,1,0,,HOLD
+325,clean capacitor short,2.567851,0,0,1,,HOLD
+325,series open after settling,2.567851,5,1,0,0.0,HOLD
+340,healthy,2.680104,2.680104,1,0,,HOLD
+340,upper string open,2.680104,0.136187,0,1,,HOLD
+340,bottom short,2.680104,0.072273,0,1,,HOLD
+340,bias open,2.680104,2.615385,1,0,,HOLD
+340,series short,2.680104,2.646523,1,0,,HOLD
+340,clean capacitor short,2.680104,0,0,1,,HOLD
+340,series open after settling,2.680104,5,1,0,0.0,HOLD

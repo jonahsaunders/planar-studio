@@ -1,0 +1,103 @@
+{
+  "status": "ENGINEERING HOLD",
+  "input_sha256": {
+    "PlasmaBridge_R4S.kicad_pcb": "fb8cbae1ff146bb38a49a2a6da85c64b40dca36360700d061d3e89c4fd2cb955",
+    "PlasmaBridge_R4S.kicad_sch": "ce467c0214e16ff84f7017a7c783baa8cbfc4e2eb1703b756bf09084cbb783e9",
+    "PlasmaBridge_R4S.kicad_dru": "1a6bea31412d1c28265e941d4df5972fbeac2b4c6df7ac5ed028d3385ad17d79",
+    "PlasmaBridge_R4S.kicad_pro": "e00bd6809abe9f3fc3325641a9717728d2b739d2c2f05443f2c47db7c481d4c3",
+    ".backplane.json": "df59f6c9da74dee3b7989c4be0c51ced566b8c10014eb01e6774b2cdffccf1e2"
+  },
+  "parent_guard_pins": 156,
+  "layout": {
+    "footprints": 396,
+    "unchanged_positions": 390,
+    "changed_pins": 4,
+    "removed_items": 12,
+    "added_segments": 20,
+    "added_vias": 4
+  },
+  "population": {
+    "placements": 305,
+    "active": 332,
+    "nodes": 1052,
+    "RFQ_groups": 98,
+    "priority_queries": 16,
+    "five_units": 1685,
+    "groups_without_code": 8
+  },
+  "ipc": {
+    "matched_records": 1810,
+    "named_nets": 201,
+    "single_site": 0
+  },
+  "cam": {
+    "normalized_layer_sha256": {
+      "F.Cu": "8b3d28ab6b1f7f512606d732bc79297172103704bc899f7fa48b0dd1069ce3fa",
+      "In1.Cu": "58431a36b9c5565fe989606b2dc989644b229932d0db9161037250b4a093e2c0",
+      "In2.Cu": "ec7ee3cdaad3646a40dc272b9807fe0f3c919c701f123253068c4ad662eaa72e",
+      "B.Cu": "150d5d6b549e0aade1cc932ef732e7a4a0f32e5374243c491d0f04d9d74fa9ec",
+      "F.Mask": "5b12d3ef6946056395adce2e37e377b506721b393bcb8d868563a9de6f902ea6",
+      "B.Mask": "8821b664499647405d0ab4de62c148f6470d0f6138c119230daee2bb967f04a7",
+      "F.Paste": "e80b983471dbfd53436c71d157b6b964af442f003f6c03694e027c2747bfb9f7",
+      "B.Paste": "025a4d224a371d7fd79b379cac119f9d8bd3259f95d5619e613339484dcebd24",
+      "Edge.Cuts": "578022e443dd8f6f31c7bdc28c4b31789ecd04eab6c7f014d9809ec688ef98e9",
+      "F.Silkscreen": "fe39a0bd0f859ea88b33c8d698813d5e9a897e397d0c9fb01959a773d8ae5b15",
+      "B.Silkscreen": "5c41b425340e472d7f5eabb209e5269bcfd2dc32df34fbdbbbed9fc3ca193ce4"
+    },
+    "cutouts": 15,
+    "job_extents_mm": {
+      "X": 390.1,
+      "Y": 370.1
+    },
+    "flashes": {
+      "F.Paste": 913,
+      "B.Paste": 0,
+      "F.Mask": 1045,
+      "B.Mask": 98
+    },
+    "windings": {
+      "T1": 2,
+      "T2": 36,
+      "T321": 198,
+      "T341": 207,
+      "T361": 225
+    },
+    "holes": {
+      "PTH": 860,
+      "NPTH": 3,
+      "vias": 724,
+      "ordinary_030_vias": 174,
+      "U4_fill_review": 9,
+      "min_component_ring_mm": 0.26
+    },
+    "front_mask": {
+      "shared_J3": [
+        [
+          "A1",
+          "B12"
+        ],
+        [
+          "A12",
+          "B1"
+        ],
+        [
+          "A4",
+          "B9"
+        ],
+        [
+          "A9",
+          "B4"
+        ]
+      ],
+      "at_020": {
+        "U4": 56,
+        "J3": 11
+      }
+    }
+  },
+  "fit_paste": {
+    "native": 913,
+    "selected": 126,
+    "unwanted": 787
+  }
+}

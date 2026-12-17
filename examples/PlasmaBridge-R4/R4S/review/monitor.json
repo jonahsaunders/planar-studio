@@ -1,0 +1,157 @@
+{
+  "status": "HOLD - comparator input model only",
+  "solver": "stdout ** ngspice-44.2 shared library",
+  "legacy_rows": 84,
+  "maximum_replay_error_mV": 0.007012,
+  "rows": 250,
+  "dc": {
+    "R4G": {
+      "min_V": 321.106988,
+      "max_V": 328.925657,
+      "above_325": 256,
+      "fast_us": 0.343206,
+      "slow_us": 0.645801
+    },
+    "R4S": {
+      "min_V": 310.854678,
+      "max_V": 320.995551,
+      "above_325": 0,
+      "fast_us": 1.264373,
+      "slow_us": 3.213371
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "R4S",
+      "cases": 42,
+      "rail_violations": 0,
+      "outside_common": 0,
+      "crossings": 25,
+      "minimum_V": 1.094731,
+      "maximum_V": 3.519772,
+      "max_clamp_mA": 10.798067,
+      "max_clamp_nJ": 5.684379
+    },
+    {
+      "scenario": "diode sensitivity",
+      "cases": 42,
+      "rail_violations": 0,
+      "outside_common": 0,
+      "crossings": 25,
+      "minimum_V": 1.026804,
+      "maximum_V": 3.583347,
+      "max_clamp_mA": 10.547315,
+      "max_clamp_nJ": 8.340985
+    },
+    {
+      "scenario": "direct 0.05 pF",
+      "cases": 18,
+      "rail_violations": 0,
+      "outside_common": 0,
+      "crossings": 17,
+      "minimum_V": 0.769821,
+      "maximum_V": 3.845876,
+      "max_clamp_mA": 10.880862,
+      "max_clamp_nJ": 5.719186
+    },
+    {
+      "scenario": "direct 0.1 pF",
+      "cases": 18,
+      "rail_violations": 0,
+      "outside_common": 0,
+      "crossings": 17,
+      "minimum_V": 0.444565,
+      "maximum_V": 4.172161,
+      "max_clamp_mA": 10.9642,
+      "max_clamp_nJ": 5.755212
+    },
+    {
+      "scenario": "direct 0.2 pF",
+      "cases": 18,
+      "rail_violations": 2,
+      "outside_common": 1,
+      "crossings": 18,
+      "minimum_V": -0.206856,
+      "maximum_V": 4.825046,
+      "max_clamp_mA": 11.13231,
+      "max_clamp_nJ": 5.830707
+    },
+    {
+      "scenario": "first draft 0.1 pF",
+      "cases": 18,
+      "rail_violations": 3,
+      "outside_common": 2,
+      "crossings": 18,
+      "minimum_V": -0.307054,
+      "maximum_V": 4.89857,
+      "max_clamp_mA": 11.421627,
+      "max_clamp_nJ": 6.995353
+    },
+    {
+      "scenario": "clean capacitor open",
+      "cases": 18,
+      "rail_violations": 15,
+      "outside_common": 12,
+      "crossings": 18,
+      "minimum_V": -0.353178,
+      "maximum_V": 5.422413,
+      "max_clamp_mA": 11.618227,
+      "max_clamp_nJ": 8.320216
+    },
+    {
+      "scenario": "series short",
+      "cases": 18,
+      "rail_violations": 11,
+      "outside_common": 11,
+      "crossings": 16,
+      "minimum_V": -0.43161,
+      "maximum_V": 5.428507,
+      "max_clamp_mA": 11.611779,
+      "max_clamp_nJ": 2.526499
+    },
+    {
+      "scenario": "bias open",
+      "cases": 18,
+      "rail_violations": 0,
+      "outside_common": 0,
+      "crossings": 15,
+      "minimum_V": 1.018548,
+      "maximum_V": 3.464472,
+      "max_clamp_mA": 10.834679,
+      "max_clamp_nJ": 5.694243
+    },
+    {
+      "scenario": "fast corner",
+      "cases": 18,
+      "rail_violations": 0,
+      "outside_common": 0,
+      "crossings": 17,
+      "minimum_V": 0.297809,
+      "maximum_V": 4.227935,
+      "max_clamp_mA": 10.720988,
+      "max_clamp_nJ": 8.659949
+    },
+    {
+      "scenario": "slow corner",
+      "cases": 18,
+      "rail_violations": 0,
+      "outside_common": 0,
+      "crossings": 17,
+      "minimum_V": 0.449121,
+      "maximum_V": 4.242146,
+      "max_clamp_mA": 10.702286,
+      "max_clamp_nJ": 8.246897
+    },
+    {
+      "scenario": "refinement",
+      "cases": 4,
+      "rail_violations": 0,
+      "outside_common": 0,
+      "crossings": 4,
+      "minimum_V": 1.544752,
+      "maximum_V": 3.519802,
+      "max_clamp_mA": 10.199651,
+      "max_clamp_nJ": 5.558434
+    }
+  ]
+}

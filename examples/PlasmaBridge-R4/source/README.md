@@ -81,3 +81,29 @@ python3 -B source/quote_check.py --r4g R4G/review/vendor-response.csv
 ```
 
 The last command returns a nonzero status for incomplete, stale or invalid quotations. Keep the template unchanged when checking a completed copy. R4 and R4G have distinct line identifiers. Neither the quote checker nor any successful test grants release.
+
+## R4S monitor revision
+
+From the PlasmaBridge-R4 directory, use KiCad 10.0.8 with its pcbnew Python module, NumPy, the ngspice 44.2 shared library and Node. The default ngspice path on Linux is libngspice.so.0. NGSPICE_LIBRARY may name a specific installation. These checks compare saved results, including revision-specific hashes, against a regenerated copy. Keep the R4G project, footprints and shared parent directory in place. The board generator creates a temporary sibling project. Use a writable checkout.
+
+```sh
+python3 -B source/sense_board.py
+python3 -B source/sense_check.py
+python3 -B source/sense_study.py
+python3 -B source/sense_faults.py
+python3 -B source/sense_energy.py
+node source/sense_stock.mjs
+python3 -B source/test_sense.py
+python3 -B source/sense_report.py
+```
+
+Use --write on each generator only for deliberate changes, in the order above. The tests take no generation flag. For a changed layout regenerate the PNG before the report.
+
+```sh
+kicad-cli pcb render --rotate '-14,0,8' --zoom 6.4 --pivot '7.2,-0.6,0' --width 1540 --height 1190 --quality high --use-board-stackup-colors -o R4S/review/monitor.png R4S/PlasmaBridge_R4S.kicad_pcb
+python3 -B source/quote_check.py --r4s R4S/review/vendor-response.csv
+```
+
+The last check should return 1 on the empty template. Check a supplier response against the untouched R4S template. The 109 inquiry rows and archived coverage carry no purchasing authorization. The HTML report is self-contained. Review the [limitations and next steps](../R4S/README.md).
+
+The shared-library adapter and reference CSV in sense_bench are from [PA300ONE-S4 simulation at e54d764](https://github.com/jonahsaunders/planar-studio/tree/e54d764e3225f4bc330bc036e5938b7d9d2eed74/examples/PA300ONE-S4/simulation). The transient template parameterizes that project's shot model for the retained monitor comparisons. See the [repository license](../LICENSE). The stock replay uses the [vendored GitHubPartFinder modules](partfinder/LICENSE) and the archived quote observations only. KiStack's [position converter](kistack/convert_position.py) checks the quote positions.
