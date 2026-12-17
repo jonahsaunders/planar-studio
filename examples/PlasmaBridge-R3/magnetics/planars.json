@@ -1,0 +1,111 @@
+{
+  "T321": {
+    "P": {
+      "parallel_paths": 1,
+      "signed_turns": -16.0,
+      "transition": [
+        7
+      ],
+      "mm": 2173.39,
+      "copper_20C_ohm": 1.57434
+    },
+    "A": {
+      "parallel_paths": 1,
+      "signed_turns": -4.0,
+      "transition": [
+        8
+      ],
+      "mm": 738.76,
+      "copper_20C_ohm": 0.40433
+    },
+    "S": {
+      "parallel_paths": 2,
+      "signed_turns": -1.0,
+      "transition": [],
+      "mm": 139.94,
+      "copper_20C_ohm": 0.00749
+    },
+    "nominal_clearance_mm": {
+      "same_winding": 0.28,
+      "primary_to_bias": 2.25,
+      "barrier": 11.25,
+      "other_copper": 8.59,
+      "other_pours": 9.885
+    },
+    "effective_AL_nH_per_turn2": 1171.88
+  },
+  "T341": {
+    "P": {
+      "parallel_paths": 1,
+      "signed_turns": -16.0,
+      "transition": [
+        7
+      ],
+      "mm": 2173.39,
+      "copper_20C_ohm": 1.57434
+    },
+    "A": {
+      "parallel_paths": 1,
+      "signed_turns": -4.0,
+      "transition": [
+        8
+      ],
+      "mm": 738.76,
+      "copper_20C_ohm": 0.40433
+    },
+    "S": {
+      "parallel_paths": 1,
+      "signed_turns": -3.0,
+      "transition": [
+        9
+      ],
+      "mm": 431.43,
+      "copper_20C_ohm": 0.05313
+    },
+    "nominal_clearance_mm": {
+      "same_winding": 0.28,
+      "primary_to_bias": 2.25,
+      "barrier": 8.435,
+      "other_copper": 11.38561,
+      "other_pours": 8.135
+    },
+    "effective_AL_nH_per_turn2": 1171.88
+  },
+  "T361": {
+    "P": {
+      "parallel_paths": 1,
+      "signed_turns": -18.0,
+      "transition": [
+        7
+      ],
+      "mm": 2483.45,
+      "copper_20C_ohm": 1.79893
+    },
+    "A": {
+      "parallel_paths": 1,
+      "signed_turns": -4.0,
+      "transition": [
+        8
+      ],
+      "mm": 738.76,
+      "copper_20C_ohm": 0.40433
+    },
+    "S": {
+      "parallel_paths": 1,
+      "signed_turns": -3.0,
+      "transition": [
+        9
+      ],
+      "mm": 431.43,
+      "copper_20C_ohm": 0.05313
+    },
+    "nominal_clearance_mm": {
+      "same_winding": 0.28,
+      "primary_to_bias": 2.095,
+      "barrier": 8.435,
+      "other_copper": 10.085,
+      "other_pours": 9.885
+    },
+    "effective_AL_nH_per_turn2": 925.93
+  }
+}

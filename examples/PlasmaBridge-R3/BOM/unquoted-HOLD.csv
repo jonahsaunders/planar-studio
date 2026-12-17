@@ -1,0 +1,11 @@
+Category,Refs,Part_or_service,MPN_or_ID,Candidate_code,Qty_per_board,Need_five,Budget_buy,Unit_USD,Lot_USD,Extra_reserve_USD,Price_basis,Source,Release
+RFQ,T321 T341,"0.100 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",S100,,2,10,,,,,"Supplier quote required, blank cost is unknown",../magnetics/README.md,HOLD
+RFQ,T361,"0.130 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",S130,,1,5,,,,,"Supplier quote required, blank cost is unknown",../magnetics/README.md,HOLD
+RFQ,T2,"1.75 mm nonmagnetic separator, 37.5 x 102 mm",S175,,1,5,,,,,"Supplier quote required, blank cost is unknown",../magnetics/README.md,HOLD
+RFQ,T2,"External secondary, insulation, termination, winding and test, excluding ferrite",T2-SEC,,1,5,,,,,"Supplier quote required, blank cost is unknown",../magnetics/README.md,HOLD
+RFQ,L1,"0.15 mm slotted dielectric interleaf, open contact edge",IL150,,23,115,,,,,"Supplier quote required, blank cost is unknown",../magnetics/README.md,HOLD
+RFQ,L1,"Series face joints, material and assembly",JOIN,,23,115,,,,,"Supplier quote required, blank cost is unknown",../magnetics/README.md,HOLD
+RFQ,L1,"Formed and insulated lead, including termination",TAB,,2,10,,,,,"Supplier quote required, blank cost is unknown",../magnetics/README.md,HOLD
+RFQ,L1,"Alignment tooling, lamination, inspection and support, per stack",STACK,,1,5,,,,,"Supplier quote required, blank cost is unknown",../magnetics/README.md,HOLD
+RFQ,L1 T1 T2 T321 T341 T361,"Restraint, insulation, mounting and labor, per assembly",MOUNT,,6,30,,,,,"Supplier quote required, blank cost is unknown",../magnetics/README.md,HOLD
+RFQ,L1 T1 T2 T321 T341 T361,"Magnetic acceptance and HV insulation qualification, per lot",TEST,,,1,,,,,"Supplier quote required, blank cost is unknown",../magnetics/README.md,HOLD

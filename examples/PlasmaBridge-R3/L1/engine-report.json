@@ -1,0 +1,17 @@
+{
+  "engine": "Planar Studio buildCoil + buildArtwork + analyse",
+  "description": "Air-core model of one two-sided slice. The face contacts replace the default terminal fans. Use the saved PCB for production geometry.",
+  "pitch_mm": 3.0300000000000002,
+  "oz_mm": 0.0348,
+  "foil_mm": 0.1566,
+  "turns_per_face": 2,
+  "slice_length_mm": 483.80698843721603,
+  "slice_Rdc_20_ohm": 0.020380709913114095,
+  "air_core_H": 8.555601873073475e-7,
+  "air_core_Rac_ohm": 0.023806941168089197,
+  "original_untailored_H": 8.640420317405835e-7,
+  "via_R_ohm": 0.00020570197777989918,
+  "track_count": 4,
+  "pad_count": 2,
+  "via_count": 1
+}

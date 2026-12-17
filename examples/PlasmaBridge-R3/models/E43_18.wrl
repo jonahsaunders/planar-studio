@@ -1,0 +1,11 @@
+#VRML V2.0 utf8
+# R3 E43_18 envelope. Insulating separator is amber. No winding or clamp approval.
+Transform { translation 0.000000 0.000000 -2.795276 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 10.984252 17.007874 1.614173}} ] }
+Transform { translation 0.000000 0.000000 -0.925197 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 10.984252 3.188976 2.125984}} ] }
+Transform { translation 0.000000 7.736220 -0.925197 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 10.984252 1.535433 2.125984}} ] }
+Transform { translation 0.000000 -7.736220 -0.925197 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 10.984252 1.535433 2.125984}} ] }
+Transform { translation 0.000000 0.000000 3.122047 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 10.984252 17.007874 1.614173}} ] }
+Transform { translation 0.000000 0.000000 1.251969 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 10.984252 3.188976 2.125984}} ] }
+Transform { translation 0.000000 7.736220 1.251969 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 10.984252 1.535433 2.125984}} ] }
+Transform { translation 0.000000 -7.736220 1.251969 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 10.984252 1.535433 2.125984}} ] }
+Transform { translation 0.000000 0.000000 0.163386 children [ Shape {appearance Appearance {material Material {diffuseColor .88 .56 .14 specularColor .16 .16 .16 shininess .23}} geometry Box {size 10.984252 17.007874 0.051181}} ] }

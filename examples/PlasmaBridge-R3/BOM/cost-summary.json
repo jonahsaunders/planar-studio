@@ -1,0 +1,19 @@
+{
+  "currency": "USD",
+  "qty": 5,
+  "date": "2026-12-17",
+  "status": "Incomplete subtotal. Add all RFQ items, freight, duties, tax and other changes.",
+  "ordinary_materials": "991.78",
+  "panels_with_rails": "502.27",
+  "conventional_work_and_QA": "378.30",
+  "cores_only": "368.00",
+  "winding_PCB_order": "142.18",
+  "subtotal_before_RFQ": "2382.54",
+  "per_board_before_RFQ": "476.51",
+  "optional_conventional_stock_reserve": "179.24",
+  "subtotal_with_stock_reserve_before_RFQ": "2561.78",
+  "open_lines": 10,
+  "R2_original_unrounded_base_USD": "3163.380545",
+  "R3_RFQ_break_even_vs_R2_low": "780.85",
+  "L1_break_even_vs_prior_fitted_allowance": "70.87"
+}

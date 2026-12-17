@@ -1,0 +1,10 @@
+#VRML V2.0 utf8
+# R3 E102_T1 envelope. Insulating separator is amber. No winding or clamp approval.
+Transform { translation 0.000000 0.000000 -7.007874 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 14.763780 40.157480 2.755906}} ] }
+Transform { translation 0.000000 0.000000 -3.011811 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 14.763780 5.511811 5.236220}} ] }
+Transform { translation 0.000000 18.503937 -3.011811 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 14.763780 3.149606 5.236220}} ] }
+Transform { translation 0.000000 -18.503937 -3.011811 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 14.763780 3.149606 5.236220}} ] }
+Transform { translation 0.000000 0.000000 6.220472 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 14.763780 40.157480 2.755906}} ] }
+Transform { translation 0.000000 0.000000 2.224409 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 14.763780 5.511811 5.236220}} ] }
+Transform { translation 0.000000 18.503937 2.224409 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 14.763780 3.149606 5.236220}} ] }
+Transform { translation 0.000000 -18.503937 2.224409 children [ Shape {appearance Appearance {material Material {diffuseColor .17 .20 .22 specularColor .16 .16 .16 shininess .23}} geometry Box {size 14.763780 3.149606 5.236220}} ] }
