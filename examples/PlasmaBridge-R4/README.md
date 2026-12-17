@@ -11,6 +11,10 @@
 
 Open R4M in KiStack Backplane. This revision adds local alignment targets and identification, verifies the full-size unpowered fit layout, and compares sourcing at four lot sizes. The OSCAR reference is a ground data study. There is no approved NASA heater or flight interface. Keep the seven inhibits and the positive interruption boundary open.
 
+[![PlasmaBridge R4M with five planar transformers, the Renco choke and the split capacitor bank](R4M/review/assembly.png)](R4M/README.md#3d-view)
+
+[Download the R4M 3D model for KiCad 10](R4M/review/PlasmaBridge-R4M-3D-HOLD.zip?raw=true) · [Controller detail](R4M/review/registration.png)
+
 ## Earlier full-board candidate · R4P
 
 **[Open the R4P review](R4P/README.md)** · [KiCad project](R4P/PlasmaBridge_R4P.kicad_pro) · [PCB](R4P/PlasmaBridge_R4P.kicad_pcb) · [Schematic](R4P/PlasmaBridge_R4P.kicad_sch) · [Offline dashboard](R4P/review/index.html) · [Remaining evidence](R4P/review/evidence.csv)

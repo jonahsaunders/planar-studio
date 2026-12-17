@@ -7,7 +7,7 @@
 Design PCB coils, motors, sensors and RF circuits inside KiCad. Compare layouts
 using your board’s layer stack, then place the copper in one undoable edit.
 
-**[Download v2.0.0 preview](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip)** · [Install](#install) · [Offline demo](#offline-demo) · [Screenshots](docs/gallery.md) · [Examples](#hardware-examples)
+**[Download v2.0.0 preview](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip)** · [Install](#install) · [Offline demo](#offline-demo) · [Screenshots](docs/gallery.md) · [Examples and 3D models](#hardware-examples)
 
 <!-- Refresh the overview and all ten previews with `node scripts/render-workspace-gallery.mjs`. -->
 [![One hexagonal inductor in four views. Copper layout, separated layers, magnetic field and temperature rise.](docs/workspaces/overview.svg)](docs/studio.md#interpreting-views)
@@ -113,7 +113,7 @@ Live board edits and local solver jobs require the plugin.
 
 ## Hardware examples
 
-Explore two unbuilt KiCad 10 prototypes. Each ZIP includes the board, schematic, local libraries and review files.
+Explore two unbuilt KiCad 10 prototypes. The R4 and A11 review packages include the board, schematic, local libraries and review files.
 
 > [!CAUTION]
 > **[PlasmaBridge R4 is on engineering hold](examples/PlasmaBridge-R4/README.md).** Do not order, fabricate, assemble, program or energize it.
@@ -126,6 +126,7 @@ Explore two unbuilt KiCad 10 prototypes. Each ZIP includes the board, schematic,
 <p><strong>Planar plasma power supply</strong><br>390 × 370 mm · 4 layers · 2 oz copper</p>
 <p><a href="examples/PlasmaBridge-R4/PlasmaBridge_R4.kicad_pcb">PCB</a> · <a href="examples/PlasmaBridge-R4/PlasmaBridge_R4.kicad_sch">Schematic</a> · <a href="examples/PlasmaBridge-R4/READINESS.md">Readiness review</a></p>
 <p><strong><a href="examples/PlasmaBridge-R4-HOLD.zip?raw=true">R4 review package (ZIP)</a></strong></p>
+<p><a href="examples/PlasmaBridge-R4/R4M/README.md#3d-view">R4M preview</a> · <a href="examples/PlasmaBridge-R4/R4M/review/PlasmaBridge-R4M-3D-HOLD.zip?raw=true">R4M KiCad 3D model (ZIP)</a></p>
 </td>
 <td width="50%" align="center" valign="top">
 <h3><a href="examples/planar-flyback-5w/README.md">5 W planar flyback · A11</a></h3>
@@ -133,6 +134,7 @@ Explore two unbuilt KiCad 10 prototypes. Each ZIP includes the board, schematic,
 <p><strong>18–36 V DC to 5 V at 1 A</strong><br>44 × 94 mm · 6 layers</p>
 <p><a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_pcb">PCB</a> · <a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_sch">Schematic</a> · <a href="examples/planar-flyback-5w/PS-FLYBACK-5W-A11-review.pdf">Review PDF</a></p>
 <p><strong><a href="examples/PS-FLYBACK-5W-A11-review-package.zip?raw=true">A11 review package (ZIP)</a></strong></p>
+<p><a href="examples/planar-flyback-5w/mech/PS-FLYBACK-5W.glb?raw=true">3D model (GLB)</a> · <a href="examples/planar-flyback-5w/mech/PS-FLYBACK-5W.step?raw=true">STEP assembly</a></p>
 </td>
 </tr>
 </table>

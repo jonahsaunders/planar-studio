@@ -183,14 +183,18 @@ node source/mfg_volume.mjs
 node source/oscar_review.mjs R4M/oscar/synthetic.csv
 /usr/bin/python3 -B source/test_mfg.py
 node --test source/test_oscar.mjs
+/usr/bin/python3 -B source/mfg_3d.py
 ```
 
 To regenerate, append `--write` to the first seven commands. Render after the board and fit checks and before generating the HTML. Renders are illustrative and can differ by renderer and platform.
 
 ```sh
+kicad-cli pcb render --rotate '-36,0,-21' --zoom .76 --width 1580 --height 1420 --quality high --use-board-stackup-colors -o R4M/review/assembly.png R4M/PlasmaBridge_R4M.kicad_pcb
 kicad-cli pcb render --rotate '-18,0,5' --zoom 5.8 --pivot '-15.35,14.1,0' --width 1500 --height 1150 --quality high --use-board-stackup-colors -o R4M/review/registration.png R4M/PlasmaBridge_R4M.kicad_pcb
 kicad-cli pcb render --rotate '-16,0,4' --zoom .89 --width 1400 --height 1280 --quality high --use-board-stackup-colors -o R4M/fit/full-size.png R4M/fit/R4M-Fit-Only-HOLD.kicad_pcb
 ```
+
+For the full assembly render, set `KICAD10_3DMODEL_DIR` to the KiCad 10 3D library root. To rebuild the [portable 3D ZIP](../R4M/review/PlasmaBridge-R4M-3D-HOLD.zip?raw=true) from a repository checkout, run `/usr/bin/python3 -B source/mfg_3d.py --write /path/to/kicad-packages3D` with the [10.0.6 library](https://gitlab.com/kicad/libraries/kicad-packages3D/-/tree/10.0.6), including credits and license. The script changes model paths only in the viewer copy and drops unavailable wire models from bare solder lands. Run it without arguments to check the ZIP against the source board, local models, 338 active positions and seven inhibits.
 
 For separate copies of supplier or inspection records, the following modes validate the selected scope.
 
