@@ -4,6 +4,8 @@
 
 ## R4M decision
 
+**[Second storage node and home optical exercise](R4M/protection/dual/README.md).** The proposed local discharge cleared 108 trapped-charge simulations. The 4 µs full-preload challenge still fails 24 of 108 cases. The physical circuit is absent. An intact self-powered plasma globe can exercise optical software only. Leave the converter disconnected and unpowered.
+
 **Follow-up for [#39–41](R4M/protection/README.md).** A separate detector and external interruption model kept moving cycle power below 300 W in the selected 0.75 µs comparisons. At a 1.5 µs delay, three of 108 full-preload stress cases exceeded 300 W. The fast detector and cutoffs are absent. The [reactor interface and protocol](R4M/protection/interface.md) still need owner data and qualified review. Keep all holds and the evidence register open.
 
 [The R4M review](R4M/README.md) found no reported violations in the saved and refilled checks. It matched 1,066 exported pin assignments to R4P. The manufacturing changes improve identification and inspection. They leave the electrical limits and open hazards in place.

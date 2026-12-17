@@ -10,10 +10,10 @@ from parts import require,save
 DECK=Path(__file__).with_name('r4m_guard.cir.in').read_text()
 
 
-def circuit(engine,row,c,delay=DELAY,step=100,example=None):
+def circuit(engine,row,c,delay=DELAY,step=100,example=None,*,template=DECK):
     vin,r,l,_,v=row
     current=np.sqrt(c.preload/r)
-    deck=DECK
+    deck=template
     for key,value in dict(V=v,RS=1/(G-1/495000),BIAS=B,SOURCE=vin*3.5*.87 if c.mode=='stuck' else 0,
                           LH=l*.001*3.18/3.2,CURRENT=current,VR=current*r,R=r,DELAY=delay,STEP=step).items():
         deck=deck.replace('@'+key+'@',str(value))

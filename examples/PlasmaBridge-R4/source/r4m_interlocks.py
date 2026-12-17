@@ -86,6 +86,11 @@ class Reading:
     valid:bool=True
     isolated:bool=True
     discharged:bool=True
+    # No implicit freshness. Both acquisition records must name their own source
+    # and advance independently of the observer tick.
+    channel:str=''
+    sequence:int=-1
+    sample_tick:int=-1
 
 
 SUPERVISION={
@@ -106,17 +111,27 @@ class Lockout:
         self.state='LATCHED'
         self.low=0
         self.last=-1
+        self.sequence={'A':-1,'B':-1}
 
     def observe(self,tick,a,b,signals,reset=False,arm=False):
-        def quiet(x):
-            return (type(x) is Reading and x.valid is True and x.isolated is True and
+        def quiet(x,source):
+            return (type(x) is Reading and x.channel==source and
+                type(x.sample_tick) is int and x.sample_tick==tick and
+                type(x.sequence) is int and x.sequence==self.sequence[source]+1 and
+                x.valid is True and x.isolated is True and
                 x.discharged is True and all(type(v) in (int,float) and isfinite(v) and abs(v)<=bound
                 for v,bound in [(x.out,.1),(x.store,.1),(x.downstream,.1),(x.amps,.01)]))
         good=(type(tick) is int and tick==self.last+1 and type(signals) is dict and
               signals.keys()==GOOD.keys() and all(v is True for v in signals.values()) and
-              type(reset) is bool and arm is False and quiet(a) and quiet(b))
+              type(reset) is bool and arm is False and quiet(a,'A') and quiet(b,'B') and
+              all(abs(getattr(a,k)-getattr(b,k))<=limit for k,limit in
+                  [('out',.05),('store',.05),('downstream',.05),('amps',.005)]))
         if type(tick) is int and tick>self.last:
             self.last=tick
+            for source,x in [('A',a),('B',b)]:
+                if (type(x) is Reading and x.channel==source and type(x.sequence) is int and
+                        x.sequence>self.sequence[source] and type(x.sample_tick) is int and x.sample_tick==tick):
+                    self.sequence[source]=x.sequence
         if not good:
             self.state='LATCHED'
             self.low=0
@@ -136,7 +151,10 @@ def replay(out):
     def exercise(**bad):
         lock=Lockout()
         def feed(i,**opts):
-            return lock.observe(**dict(dict(tick=i,a=q,b=q,signals=GOOD),**opts))
+            # In this original fault suite the transport remains healthy.
+            a=replace(opts.pop('a',q),channel='A',sequence=i,sample_tick=i)
+            b=replace(opts.pop('b',q),channel='B',sequence=i,sample_tick=i)
+            return lock.observe(**dict(dict(tick=i,a=a,b=b,signals=GOOD),**opts))
         require([feed(0),feed(1),feed(2,reset=True),feed(3)]==
                 ['LATCHED','LATCHED','ACKNOWLEDGED','INHIBITED'],'Start lock')
         states=[feed(4,**bad),feed(5,reset=True),feed(6,reset=True),feed(7),

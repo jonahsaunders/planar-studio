@@ -24,6 +24,7 @@ SECTIONS={
            'uncertainty_budget','observation_window_rationale','shutdown_record','failed_attempt_log',
            'duration_claim','controller_hash','protection_revision')}
 PARAMS=('trials','negative_controls','min_persistent','power_uncertainty_W','voltage_uncertainty_V',
+        'quiet_tail_ns',
         'bank_max_V','shutdown_report_count')
 
 
@@ -49,7 +50,7 @@ def review(data,blobs):
     c=data['criteria']
     require(set(c)==set(PARAMS) and all(type(v) in (int,float) and isfinite(v) and v>0 for v in c.values()),
             'Unspecified criteria')
-    require(all(type(c[key]) is int for key in ('trials','negative_controls','min_persistent','shutdown_report_count'))
+    require(all(type(c[key]) is int for key in ('trials','negative_controls','min_persistent','shutdown_report_count','quiet_tail_ns'))
             and 2<=c['min_persistent']<=c['trials'],'Repeatability')
     meta=data['record'].copy()
     require(set(meta)==set(blank['record']) and all(meta[k]==blank['record'][k] for k in FILES),'Article identity')
@@ -68,6 +69,7 @@ def review(data,blobs):
     require(len({sha256(b).digest() for b in blobs})==len(blobs),'Reused raw capture')
     seen=set()
     reports=set()
+    samples=set()
     totals={'persistent':0,'miss':0,'control':0}
     for row,blob in zip(attempts,blobs):
         require(set(row)=={'id','outcome','raw_sha256','shutdown_id','bank_peak_V','disposition'}
@@ -86,6 +88,20 @@ def review(data,blobs):
         dt=int(raw[2][0])-int(raw[1][0])
         require(dt>0 and dt<=meta['max_dt_ns'] and abs(dt*meta['period_samples']-1e9/130000)<=dt/2,
                 'Power averaging interval')
+        # Different encodings or renamed files must not inflate the repeat count.
+        canonical=sha256()
+        for fields in raw[1:]:
+            numeric=[int(fields[0]),*map(float,fields[1:5]),*fields[5:]]
+            canonical.update(json.dumps(numeric,allow_nan=False).encode())
+        require(canonical.digest() not in samples,'Repeated numeric capture')
+        samples.add(canonical.digest())
+        # Require a distinct, sampled quiet interval after a persistent event.
+        # This is evidence of loss of emission/current only. Independent bank
+        # measurements and physical shutdown review are still required.
+        tail=(c['quiet_tail_ns']+dt-1)//dt+1
+        require(tail<len(raw)-1 and all(abs(float(x[2]))<meta['current_min_A'] and
+                float(x[3])<meta['optical_min'] and x[7]=='0' for x in raw[-tail:]),
+                'Missing quiet optical and current tail')
         if kind=='persistent':
             assess(dict(meta,raw_sha256=row['raw_sha256']),blob,revision='R4M')
         else:

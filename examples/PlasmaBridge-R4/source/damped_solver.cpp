@@ -23,15 +23,18 @@ static int simulate(const double *input, const double *p, int samples, double *o
     const double dt=1/(hz*samples), q=dt/2, f=q/(lf+q*rf), k=q/(lh+q*r);
     // Each physical storage node has its own bleeder. The unsplit control
     // passes the original parallel combination in g.
-    const double gd=cb>0?p[14]:0, ce=cb+q*gd;
-    const double decay=cb>0?(cb-q*gd)/ce:1;
-    const double h=cb>0 ? q/(rd+q/ce) : 0;
+    const double gd=cb>0?p[14]:0;
+    // A separate discharge branch at BANK_D is a model option only. Recompute
+    // the implicit capacitor companion when it switches, without losing charge.
+    double ce=cb+q*gd, decay=cb>0?(cb-q*gd)/ce:1;
+    double h=cb>0 ? q/(rd+q/ce) : 0;
+    double local=0, localLoss=0, localPeak=0;
     // Optional external interruption experiment. All legacy runs leave the switches inactive.
     // Trip at t=0. Times are separate end-to-end delays, rounded up to a substep.
     const auto ticks=[&](double us){return static_cast<int>(std::ceil(us*1e-6/dt-1e-10));};
     const int never=count*samples+1;
     int open=guarded?never:ticks(p[15]), stop=guarded?never:ticks(p[16]), divert=guarded?never:ticks(p[17]);
-    int detected=-1, cause=0;
+    int detected=-1, cause=0, bankAction=never;
     double after=0, afterOpen=0;
     const double dump=p[18], fly=p[19];
     double freeLoss=0, dumped=0, dumpPeak=0, flyPeak=0, breakV=0, breakI=0;
@@ -53,6 +56,9 @@ static int simulate(const double *input, const double *p, int samples, double *o
         double drive=active?std::clamp(measured+.4*i+85*(ref-i),0.,limit):0;
         if(mode==1) drive=0;
         if(mode==3 || mode==4) drive=(mode==3 || first<0 || t<first+4)?limit:0;
+        if constexpr(guarded){
+            if(p[28]>=0 && t>=p[28]) drive=limit; // inject stuck drive after a normal interval
+        }
         double cycle=0;
         for(int a=0;a<samples;a++){
             // Eliminate the linear branch currents. Endpoint KCL is monotone in OUT_P.
@@ -73,7 +79,14 @@ static int simulate(const double *input, const double *p, int samples, double *o
                         open=n+ticks(p[15]);
                         stop=n+ticks(p[16]);
                         divert=n+ticks(p[17]);
+                        if(p[26]>0 && cb>0) bankAction=n+ticks(p[27]);
                     }
+                }
+                if(n==bankAction){
+                    local=p[26];
+                    ce=cb+q*(gd+local);
+                    decay=(cb-q*(gd+local))/ce;
+                    h=q/(rd+q/ce);
                 }
             }
             const bool cut=n>=open;
@@ -112,6 +125,11 @@ static int simulate(const double *input, const double *p, int samples, double *o
                (cb>0 && B-C>vf+1e-7) || !std::isfinite(B+C+nextI+nextJ)) return 3;
             source+=dt*inputV*midI;
             dumped+=dt*shunt*sq(midB);
+            if constexpr(guarded){
+                const double power=local*sq((c+C)*.5);
+                localLoss+=dt*power;
+                localPeak=max(localPeak,power);
+            }
             dumpPeak=max(dumpPeak,shunt*sq(midB));
             const double watt=load*sq(midJ);
             cycle+=watt/samples;
@@ -140,14 +158,14 @@ static int simulate(const double *input, const double *p, int samples, double *o
         }
         if(cycle>peak){peak=cycle;idx=t+1;}
         if(t>=455) tail+=cycle/65;
-        const double residual=initial+source-energy()-device-other-clipped-returned-damping-dumped-freeLoss;
+        const double residual=initial+source-energy()-device-other-clipped-returned-damping-dumped-freeLoss-localLoss;
         worstError=max(worstError,std::abs(residual));
         if(trace){
             double row[]={double(t+1),(t+1)*1e6/hz,b,c,i,j,cycle,source*1000,device*1000,
                           damping*1000,clipped*1000,returned*1000,energy()*1000,other*1000,residual*1e6};
             double *dst=trace+t*(guarded?17:15);
             std::copy(row,row+15,dst);
-            if constexpr(guarded){dst[15]=dumped*1000; dst[16]=freeLoss*1000;}
+            if constexpr(guarded){dst[15]=(dumped+localLoss)*1000; dst[16]=freeLoss*1000;}
         }
     }
     double res[]={peak,sliding,maxV,minV,maxC,minC,maxI,maxJ,tail,double(first),double(idx),
@@ -159,6 +177,10 @@ static int simulate(const double *input, const double *p, int samples, double *o
         auto us=[&](int n){return n>=0 && n<never?n*dt*1e6:-1.;};
         double events[]={us(detected),double(cause),us(open),us(stop),us(divert),after*1000,afterOpen*1000};
         std::copy(events,events+7,out+36);
+        out[43]=localLoss*1000;
+        out[44]=localPeak;
+        out[45]=us(bankAction);
+        out[46]=i;
     }
     return 0;
 }

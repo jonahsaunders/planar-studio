@@ -10,6 +10,8 @@ from parts import rows,index
 from r4m_energy import OUT,LIMITS,port,FAULT,FULL,STRESS
 from r4m_protocol import template,review,HEADER,SECTIONS
 from r4m_interlocks import Reading,Lockout,GOOD
+from r4m_dual import DEST,OPEN,GUARD
+from glow_bench import build
 
 
 class Energy(unittest.TestCase):
@@ -93,7 +95,85 @@ class Energy(unittest.TestCase):
         self.assertEqual(d['split RC']['above_4us'],'512')
 
 
+class DualReview(unittest.TestCase):
+    def test_trapped_charge(self):
+        pairs=rows(DEST/'trapped.csv')
+        self.assertEqual(len(pairs),108)
+        for x in pairs:
+            self.assertGreater(float(x['control_final_bank_V']),90)
+            self.assertLess(float(x['control_final_V']),.1)
+            self.assertLess(abs(float(x['dual_final_bank_V'])),.1)
+            self.assertGreater(float(x['dual_store_dump_mJ']),0)
+            self.assertLess(float(x['dual_residual_uJ']),.1)
+
+    def test_delays(self):
+        d=index(rows(DEST/'study.csv'),'scenario')
+        for key in ('nominal','drive off','preloaded off','preloaded stuck','300 W challenge',
+                    'lost feedback','auxiliary loss','fault at cycle 10 after normal start / 4 us',
+                    'fault at cycle 240 after normal start / 4 us'):
+            self.assertEqual((d[key]['rows'],d[key]['flags']),('648','0'))
+        self.assertEqual(d['all damping open / no local path']['flags'],'108')
+        self.assertEqual(d['all damping open / with local path']['flags'],'0')
+        self.assertEqual(d['both sinks failed']['flags'],'108')
+        self.assertEqual(d['D206 open / 4 us']['overvoltage'],'12')
+        self.assertEqual(d['300 W challenge / 4 us']['sliding'],'24')
+        self.assertEqual(d['old guard / 4 us']['flags'],'22')
+        self.assertEqual(d['earlier current guard / 4 us']['flags'],'0')
+        self.assertGreater(int(d['300 W challenge']['crest_over_300']),0)
+
+    def test_corners(self):
+        a=rows(DEST/'corners.csv')
+        self.assertEqual(sum(int(x['rows']) for x in a),6912)
+        self.assertTrue(all(int(x['flags'])==0 and float(x['rolling_W'])<=300 for x in a))
+
+    def test_crosscheck(self):
+        a=rows(DEST/'spice.csv')
+        self.assertEqual(len(a),216)
+        self.assertTrue(all(x['local']!=x['retained'] for x in a))
+        self.assertLess(max(abs(float(x['delta_rolling_W'])) for x in a),1)
+        self.assertGreater(max(abs(float(x['coarse_delta_W'])) for x in a),1)
+
+    def test_companion_boundary(self):
+        with TemporaryDirectory() as d:
+            solver=Solver(Path(d))
+            for s in ((0,1),(-1,0),(1,-1),(1,5001),(1,float('nan'))):
+                self.assertRaises(ValueError,solver.run,OPEN,128,STRESS[:1],port=port(),
+                    detector=GUARD,store_dump=s)
+            self.assertRaises(ValueError,solver.run,DESIGN,128,INPUT[:1],store_dump=(1,1))
+            self.assertRaises(ValueError,solver.run,OPEN,128,STRESS[:1],port=port(),
+                    detector=GUARD,stuck_cycle=2)
+            a=solver.run(OPEN,128,STRESS[:1],port=port(),detector=GUARD,store_dump=(1/82,5000))
+            self.assertEqual(a['store_action_us'][0],-1)
+            self.assertEqual(a['store_dump_mJ'][0],0)
+
+    def test_home_tool_is_separate(self):
+        html=build()
+        self.assertIn("connect-src 'none'",html)
+        self.assertIn("optical-only-",html)
+        self.assertNotIn('@@RESULTS@@',html)
+        self.assertNotIn(HEADER,html)
+
+
 class Faults(unittest.TestCase):
+    def test_stale_readings_and_common_sources(self):
+        for field,value in [('sequence',2),('sequence',5),('sequence',True),
+                            ('sample_tick',3),('sample_tick',None),('channel','A'),
+                            ('out',.09),('store',.09),('amps',.009),('downstream',.09)]:
+            lock=Lockout()
+            for i in range(5):
+                a=Reading(channel='A',sequence=i,sample_tick=i)
+                b=Reading(**{**dict(channel='B',sequence=i,sample_tick=i),
+                           **({field:value} if i==4 else {})})
+                state=lock.observe(i,a,b,GOOD,reset=i==2)
+                if i==3:
+                    self.assertEqual(state,'INHIBITED')
+            self.assertEqual(state,'LATCHED',field)
+
+    def test_relabelled_frozen_zero(self):
+        lock=Lockout()
+        for i in range(10):
+            self.assertEqual(lock.observe(i,Reading(),Reading(),GOOD,reset=i==2),'LATCHED')
+
     def test_matrix(self):
         self.assertEqual(len(rows(OUT/'interfaces.csv')),44)
         wires=rows(OUT/'wiring.csv')
@@ -107,9 +187,13 @@ class Faults(unittest.TestCase):
     def test_reset_while_charged(self):
         lock=Lockout()
         for i in range(10):
-            self.assertEqual(lock.observe(i,Reading(),Reading(store=301),GOOD,reset=i%3==2),'LATCHED')
+            a=Reading(channel='A',sequence=i,sample_tick=i)
+            b=Reading(channel='B',sequence=i,sample_tick=i,store=301)
+            self.assertEqual(lock.observe(i,a,b,GOOD,reset=i%3==2),'LATCHED')
         for i in range(10,17):
-            self.assertEqual(lock.observe(i,Reading(),Reading(),GOOD,reset=True),'LATCHED')
+            a=Reading(channel='A',sequence=i,sample_tick=i)
+            b=Reading(channel='B',sequence=i,sample_tick=i)
+            self.assertEqual(lock.observe(i,a,b,GOOD,reset=True),'LATCHED')
 
     def test_spurious_ticks(self):
         for tick in [True,None,-1,3]:
@@ -130,13 +214,13 @@ class Protocol(unittest.TestCase):
                  optical_min=1,current_min_A=1,peak_max_W=10,window_max_W=8,
                  energy_max_J=.01,reverse_max_J=.01,temp_max_C=50)
         d['criteria'].update(trials=3,negative_controls=1,min_persistent=2,power_uncertainty_W=1,
-                             voltage_uncertainty_V=1,bank_max_V=320,shutdown_report_count=4)
+                             voltage_uncertainty_V=1,bank_max_V=320,shutdown_report_count=4,quiet_tail_ns=1924)
         self.d=d
         self.traces=[]
         for i,outcome in enumerate(['persistent','miss','persistent','control']):
             data=[]
             for n in range(20):
-                on=2 if n>=2 and outcome=='persistent' else 0
+                on=2 if 2<=n<16 and outcome=='persistent' else 0
                 data.append([n*962,2,on,on,20+i,1,1,int(n==2 and outcome!='control')])
             self.traces.append(data)
             d['attempts'].append(dict(id=str(i),outcome=outcome,shutdown_id='sample-'+str(i),
@@ -185,6 +269,15 @@ class Protocol(unittest.TestCase):
     def test_missing_trial(self):
         self.traces.pop(1)
         self.assertRaises(ValueError,self.assess)
+
+    def test_tail(self):
+        self.traces[0][-2][2]=2
+        self.assertRaisesRegex(ValueError,'quiet optical',self.assess)
+
+    def test_reformatted_capture(self):
+        self.traces[2]=[list(r) for r in self.traces[0]]
+        self.traces[2][0][1]='2.0'
+        self.assertRaisesRegex(ValueError,'Repeated numeric',self.assess)
 
     def test_duplicate(self):
         self.traces[2]=self.traces[0]

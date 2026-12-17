@@ -55,6 +55,7 @@
     "min_persistent": null,
     "power_uncertainty_W": null,
     "voltage_uncertainty_V": null,
+    "quiet_tail_ns": null,
     "bank_max_V": null,
     "shutdown_report_count": null
   },

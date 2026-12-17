@@ -1,5 +1,7 @@
 # R4M independent shutdown review
 
+**New review for #39–41** · [Two-node discharge, failure cases and the isolated home optical exercise](dual/README.md). The follow-up retains the original results below and adds a separate model. No powered test is authorized.
+
 **Engineering hold · 17 December 2026** · [R4M](../README.md) · [Test procedure](../../source/README.md#r4m-protection-regression) · [Requirements and hazards](interface.md)
 
 The simulation now waits for an independent detector to see a fault. A proposed external circuit clears the modeled power limit at one fast timing assumption. The converter still lacks that circuit, its separate supply and the required measurement channels. The model has no hardware output. The [project hold](../../READINESS.md) remains in force. Leave J123 and J124 unterminated and J7, R31–R34, R201 and R211 empty. No build, programming, USB, mains, test power or reactor connection.

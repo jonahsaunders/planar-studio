@@ -1,5 +1,7 @@
 # PlasmaBridge R4M · Ground reference and production review
 
+[Two-node discharge study and isolated optical test](protection/dual/README.md) · [Generate Glow Bench](../source/README.md#two-node-discharge-and-home-optical-exercise)
+
 [Independent protection study for #39–41](protection/README.md) · [Reactor interface and evidence requirements](protection/interface.md). The external circuit is a simulation only. The board and its seven inhibits are unchanged.
 
 **Engineering hold. No order, fabrication, assembly, mains or USB connection, programming or energization.** Keep J7, R31 through R34, R201 and R211 empty. Leave J123 and J124 unterminated. The separate witness is also unapproved.

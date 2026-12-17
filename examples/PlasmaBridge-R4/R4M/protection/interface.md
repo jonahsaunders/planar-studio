@@ -1,5 +1,7 @@
 # Reactor interface and demonstration criteria
 
+The [sealed-globe exercise](dual/README.md) checks visible light at home without the converter. Its optical-only exports cannot be used as reactor or shutdown records.
+
 **Draft for #40 · no hardware authorization.** This is a functional boundary for review. All electrical links through external equipment below are proposed. Leave both output lands unterminated. The [R4M hold](../../READINESS.md) applies. No chamber, gas, pressure regime, approved fixture, field measurements or facility signatories were available for this review.
 
 ## Interface drawing
@@ -56,6 +58,8 @@ The lab must agree the time windows, allowed energy in both directions, temperat
 **Reject the evidence** if a signal saturates, timing or calibration is invalid, negative control is active, a limit is exceeded, or safe shutdown cannot be verified. Require independent termination for unsafe pressure, gas, flow, temperature, interlock, electrical, containment, control or measurement conditions. A failed or aborted capture must remain in the failure log even when the checker rejects the submission. No automatic retry.
 
 ### File contract
+
+Declare `quiet_tail_ns` in the criteria as a positive integer. Each record must end with at least this duration of below-threshold absolute current and light with the flash flag clear. A quiet tail cannot replace independent evidence of residual voltage, branch isolation or contact state. Reformatting an existing numeric record does not count as a new trial.
 
 1. Copy the JSON template. Use the R4M PCB, schematic and inquiry BOM hashes as design references. The laboratory must also identify the actual sample, as-built BOM, controller, protection equipment and fixture in the controlled records. Changes to those design files invalidate the current template.
 2. Fill criteria and limits with approved numbers. Use at least two persistent candidates and at least one quiet control for the software comparison. The lab sets the required repetitions. The checker compares the declared bank maximum plus uncertainty with 325 V, and the moving power limit plus uncertainty with 300 W. Retain instantaneous peaks separately. A uniform sample count must correspond to one 130 kHz period within half a sample. Check alignment, uncertainty, signal aliasing and the difference between sample and continuous-time peaks independently.

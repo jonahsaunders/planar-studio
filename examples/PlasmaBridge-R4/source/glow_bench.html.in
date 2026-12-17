@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:; connect-src 'none'; base-uri 'none'">
+<title>Glow Bench · Optical test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f9;color:#182037;font:16px/1.48 system-ui,sans-serif}main{max-width:1050px;padding:32px 24px;margin:auto}
+header,nav,.row,.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}
+.logo{font-size:19px;font-weight:760;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}
+.logo svg{color:#5a40c8}small,.sub{color:#5a6376;font-size:14px}.mono{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.1px}
+.hold{color:#87421a;background:#ffedd7;padding:7px 12px;border-radius:6px}nav{margin:22px 0 26px;gap:26px;border-bottom:1px solid #d6dbea}
+button,.btn,select{appearance:none;cursor:pointer;border:1px solid #dce0e9;border-radius:8px;background:white;color:inherit;padding:10px 15px;font:600 14px system-ui}
+button:disabled{opacity:.46;cursor:wait}button:hover,select:hover{border-color:#7769bc}button:focus-visible,select:focus-visible{outline:3px solid #aa9eff;outline-offset:2px}
+nav button{border-radius:0;border:none;border-bottom:3px solid transparent;background:none;padding:10px 0;color:#62697c}
+nav button[aria-selected=true]{color:#5137bd;border-color:#6049d9}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,36px);letter-spacing:-1.2px;line-height:1.18;margin-bottom:10px}
+h2{font-size:18px;letter-spacing:-.4px}h3{font-size:14px}p{color:#4d5569;max-width:80ch}.intro{margin-bottom:23px}
+.grid{display:grid;grid-template-columns: minmax(225px,1fr) minmax(0,2fr);gap:18px;margin:20px 0}
+.card{background:white;border:1px solid #dee1e9;border-radius:15px;padding:22px;min-width:0}
+ol{padding-left:21px;color:#454c60;font-size:14px}li{margin-bottom:11px;padding-left:4px}li::marker{font-weight:bold;color:#6149d6}
+.primary{background:#5640c8;color:white;width:100%;margin:3px 0 10px;border-color:#5640c8;padding:13px}
+.tag{border-radius:5px;color:#5040bb;background:#eeebff;padding:6px 8px;font-size:11px;font-weight:bold}
+select{background:#f4f4f8;width:100%;margin:10px 0 3px;appearance:auto;text-overflow:ellipsis}
+.plot{background:#151931;border-radius:10px;margin:15px 0;padding:12px}
+canvas{display:block;width:100%;height:215px}.legend{font-size:12px;color:#c8cde6;gap:17px;margin:5px 8px}
+.legend span:before{content:"";display:inline-block;background:#50e6c2;width:11px;height:3px;margin:0 5px 3px 0}.legend span+span:before{background:#f6c66b}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:12px 0;align-items:start}
+.value{font-size:22px;font-weight:720;letter-spacing:-.7px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metrics small{font-size:12px;display:block}
+.note{font-size:14px;margin:15px 0 10px}.fine{font-size:13px;color:#596174}.line{border-top:1px solid #e0e3ec;margin:18px 0}
+#verdict{font-weight:720;color:#166651}#verdict.warn,.warn{color:#9d460e}details{margin:12px 0}summary{cursor:pointer;font-size:14px;font-weight:650}details p{font-size:14px;margin-top:7px}
+footer{font-size:13px;margin-top:25px;padding-top:14px;border-top:1px solid #dbdeea;color:#565e76}
+progress{width:100%;accent-color:#5640c8}.track{height:11px;border-radius:8px;background:#e6eaf0;overflow:hidden;margin:13px 0}
+#bar{height:100%;background:#bb4c1a}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+[hidden]{display:none!important}@media(max-width:710px){main{padding:18px 13px}.grid{grid-template-columns:1fr}.card{padding:16px}.metrics{gap:8px}.value{font-size:19px}.mono{font-size:10px}nav{margin:14px 0 20px}canvas{height:190px}}
+</style></head>
+<body>
+<main>
+<header><div class="logo"><svg viewBox="0 0 40 40" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3"><circle cx="20" cy="20" r="18"/><path d="M4 21h8l4-9 7 16 4-9h9"/></svg>Glow Bench</div><span class="hold mono">R4M · Engineering hold</span></header>
+<nav><button id="optical" aria-selected="true">Optical test</button><button id="model" aria-selected="false">R4M fault replay</button></nav>
+<section id="light">
+<div class="intro"><h1>How long does the glow last?</h1>
+<p>Use a phone video of a sealed commercial plasma globe. The camera measures changes in light only. Keep PlasmaBridge disconnected and unpowered.</p></div>
+<div class="grid">
+<div class="card"><h2>Record an 8-second clip</h2>
+<ol><li>Center the intact globe. Fill roughly half the shorter side of the frame. Hold the phone still and lock exposure if available.</li>
+<li>Use only the globe’s own power and switch. Record <b>2 s off, 4 s on, 2 s off</b>. Keep room lighting steady.</li>
+<li>Repeat with the globe off throughout as a control. Compare both clips.</li></ol>
+<input type="file" id="file" hidden accept="video/*"><button class="primary" id="choose">Choose a local video</button>
+<p class="fine">5–30 seconds · browser-supported video. Processing stays on this device.</p>
+<progress hidden id="progress" value="0" max="100"></progress><p id="error" class="note warn" role="alert"></p>
+<div class="line"></div><label for="examples" class="mono">Try a synthetic trace</label>
+<select id="examples"><option value="glow">Steady glow</option><option value="flash">Brief flash</option><option value="off">Dark control</option><option value="interrupted">Interrupted glow</option><option value="held">Still lit at end</option></select></div>
+<div class="card">
+<div class="row"><h2>Light above baseline</h2><span id="source" class="tag">DEMO</span></div>
+<div class="plot"><canvas id="signal" aria-label="Relative light by video time, sampled ten times per second"></canvas><div class="legend"><span>Relative light</span><span>Detection threshold</span></div></div>
+<div aria-live="polite"><div id="verdict"></div><div class="metrics">
+<div><small>Longest interval</small><div class="value" id="duration"></div></div><div><small>Bright samples</small><div class="value" id="above"></div></div><div><small>Final second</small><div class="value" id="tail"></div></div></div><p class="note" id="explain"></p></div>
+<div class="row"><button id="save">Save optical CSV</button><small id="count"></small></div>
+<details><summary>What counts as light?</summary>
+<p>At 10 samples/s the tool compares the brightest 4% of a central circle against the outer background. It subtracts the first second’s median and applies a threshold of 12 intensity units or six median absolute deviations, whichever is larger. Each bright sample contributes 0.1 s. A single dark sample breaks a run.</p>
+<p>Two seconds is a demonstration criterion. Timing is approximate. Camera exposure, reflected light, hands, compression, flicker and a moving camera can change the result. A dark frame cannot prove electrical shutdown. A bright frame cannot establish plasma, power or reactor compatibility.</p></details>
+</div></div>
+</section>
+<section id="fault" hidden>
+<h1>What happens after a fault?</h1>
+<p>Review archived simulations from the R4M study. These use resistive loads and proposed external protection. No hardware connects to this page.</p>
+<div class="card" style="margin-top:22px"><label for="cases" class="mono">Simulation scenario</label><select id="cases"></select>
+<div class="tabs"><button data-case="all damping open / no local path">Trapped charge</button><button data-case="all damping open / with local path">Second discharge path</button><button data-case="300 W challenge / 4 us">Delayed shutdown</button></div>
+<div class="line"></div><div class="row"><h2 id="flags"></h2><small id="delay"></small></div><div class="track"><div id="bar"></div></div>
+<div class="metrics"><div><small>Max moving average</small><div id="watts" class="value"></div></div><div><small>Max bus voltage</small><div id="bus" class="value"></div></div><div><small>Max BANK_D at 4 ms</small><div id="bank" class="value"></div></div></div>
+<p id="detail" class="note"></p><p id="crest" class="note"></p>
+<p class="fine">Maxima may come from different rows. The model checks moving and aligned 130 kHz cycle averages, both storage nodes, currents and expected shutdown or steady state. Trip timing, calibrated sensing and absorption remain unverified. No sample count represents a failure probability.</p></div>
+</section>
+<footer>Offline review only · No controls or drive outputs. Never open the globe or attach it to R4M. No home test here qualifies a power supply.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), set=(id,s)=>$(id).textContent=s;
+const cases=@@RESULTS@@;
+let values=[],cut=0,source='demo',busy=false;
+function view(fault){
+ $('light').hidden=fault;$('fault').hidden=!fault;
+ $('optical').setAttribute('aria-selected',String(!fault));$('model').setAttribute('aria-selected',String(fault));
+ if(!fault)plot();
+}
+$('optical').onclick=()=>view(false);$('model').onclick=()=>view(true);
+function median(a){const b=a.slice().sort((u,v)=>u-v);return (b[4]+b[5])/2}
+function analyze(raw,kind){
+ source=kind;
+ const base=median(raw.slice(0,10));cut=Math.max(12,6*median(raw.slice(0,10).map(v=>Math.abs(v-base))));
+ values=raw.map(v=>v-base);
+ let cur=0,best=0,total=0,starts=0;
+ for(let v of values){if(v>=cut){if(!cur)starts++;cur++;total++;best=Math.max(cur,best)}else cur=0}
+ const quiet=values.slice(-10).every(v=>v<cut);
+ const bad=values.slice(0,10).some(v=>v>=cut)||cut>50;
+ set('verdict',bad?'Unstable baseline':!quiet?'Check the end of the clip':best>=20?'Sustained light observed':total?'Short light event':'No clear light change');
+ $('verdict').className=bad||!quiet?'warn':'';
+ set('duration',(best/10).toFixed(1)+' s');set('above',total+' / '+raw.length);set('tail',quiet?'Quiet':'Bright');
+ set('count','10 Hz · '+(raw.length/10).toFixed(1)+' s');set('source',kind==='demo'?'SYNTHETIC':'LOCAL CLIP');
+ set('explain',bad?'Repeat with a steady dark opening second.':!quiet?'The final second contains light. Repeat with a longer off interval.':starts>1?'Detected '+starts+' separate intervals. Check the trace for dropouts or reflections.':total?'Confirm that a separate all-off control stays quiet. The result describes visible light only.':'Expected for an all-off control. For a lit globe, check framing and exposure.');
+ $('save').disabled=false;plot()
+}
+function plot(){
+ if(!values.length||$('light').hidden)return;
+ const canvas=$('signal'),w=canvas.clientWidth,h=canvas.clientHeight,scale=window.devicePixelRatio||1;
+ canvas.width=w*scale;canvas.height=h*scale;const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
+ const hi=Math.max(24,cut*1.3,...values)*1.14,lo=Math.min(-2,...values);
+ const x=i=>36+(w-53)*i/values.length,y=v=>12+(hi-v)*(h-40)/(hi-lo);
+ ctx.font='11px system-ui';ctx.fillStyle='#c6cbe4';ctx.lineWidth=1;
+ for(let i=0;i<=3;i++){let v=Math.round(i*hi/3);ctx.fillText(v,5,y(v)+4);ctx.strokeStyle='#373b52';ctx.beginPath();ctx.moveTo(36,y(v));ctx.lineTo(w-17,y(v));ctx.stroke()}
+ for(let i=0;i<=4;i++){ctx.textAlign='center';ctx.fillText((values.length*i/40).toFixed(1)+'s',x(i*values.length/4),h-5)}
+ ctx.beginPath();ctx.setLineDash([5,5]);ctx.strokeStyle='#f6c66b';ctx.moveTo(36,y(cut));ctx.lineTo(w-17,y(cut));ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();values.forEach((v,i)=>{ctx.lineTo(x(i),y(v));ctx.lineTo(x(i+1),y(v))});ctx.lineWidth=2;ctx.strokeStyle='#50e6c2';ctx.stroke()
+}
+function demo(){
+ const mode=$('examples').value;
+ analyze(Array.from({length:80},(_,i)=>{
+ let lit=mode==='flash'?i>=20&&i<23:mode==='off'?false:i>=20&&(mode==='held'||i<60)&&(mode!=='interrupted'||i<35||i>45);
+ return 2+Math.sin(i)+(lit?54+6*Math.sin(i*2.4)+5*Math.cos(i*1.2):0)
+ }),'demo');set('error','')
+}
+function brightness(data){
+ const hist=new Uint32Array(256);let n=0,out=0,k=0;
+ for(let i=0;i<14400;i++){
+  const d=(i%120-59.5)**2+(Math.floor(i/120)-59.5)**2,at=4*i;
+  const v=Math.max(data[at],data[at+1],data[at+2]);
+  if(d<38**2){hist[v]++;n++}else if(d>59**2){out+=v;k++}
+ }
+ let left=Math.ceil(.04*n),sum=0,size=left;
+ for(let v=255;v>=0&&left;v--){let m=Math.min(left,hist[v]);left-=m;sum+=m*v}
+ return sum/size-out/k
+}
+function once(video,event,act){
+ return new Promise((ok,fail)=>{
+  const end=fn=>()=>{clearTimeout(timer);video.removeEventListener(event,done);video.removeEventListener('error',bad);fn()};
+  const done=end(ok),bad=end(()=>fail(Error('Video could not be read. Try a shorter MP4 or WebM clip in a desktop browser.')));
+  const timer=setTimeout(bad,12000);video.addEventListener(event,done);video.addEventListener('error',bad);act()
+ })
+}
+async function scan(file){
+ if(!file||busy)return;
+ busy=true;set('error','');$('choose').disabled=$('examples').disabled=$('save').disabled=true;
+ const video=document.createElement('video'),url=URL.createObjectURL(file),p=$('progress');p.value=0;p.hidden=false;
+ video.muted=true;video.playsInline=true;video.preload='auto';
+ try{
+   await once(video,'loadeddata',()=>video.src=url);
+   if(!Number.isFinite(video.duration)||video.duration<5||video.duration>30)throw Error('Select a clip between 5 and 30 seconds.');
+   const c=document.createElement('canvas');c.width=c.height=120;
+   const ctx=c.getContext('2d',{willReadFrequently:true}),w=video.videoWidth,h=video.videoHeight,d=Math.min(w,h);
+   if(!d)throw Error('No video frames found.');
+   const raw=[],n=Math.floor(video.duration*10);
+   for(let i=0;i<n;i++){
+    await once(video,'seeked',()=>video.currentTime=(i+.5)/10);
+    ctx.drawImage(video,(w-d)/2,(h-d)/2,d,d,0,0,120,120);
+    raw.push(brightness(ctx.getImageData(0,0,120,120).data));p.value=100*(i+1)/n
+   }
+   $('examples').selectedIndex=-1;analyze(raw,'local')
+ }catch(e){set('error',e.message+' Previous trace retained.')}
+ finally{video.removeAttribute('src');video.load();URL.revokeObjectURL(url);p.hidden=true;busy=false;$('choose').disabled=$('examples').disabled=$('save').disabled=false;$('file').value=''}
+}
+$('file').onchange=()=>scan($('file').files[0]);$('choose').onclick=()=>$('file').click();
+$('examples').onchange=demo;
+$('save').onclick=()=>{
+ const csv=['source,time_s,relative_light,cutoff,bright',...values.map((v,i)=>[source,((i+.5)/10).toFixed(2),v.toFixed(3),cut.toFixed(3),Number(v>=cut)].join(','))].join('\n');
+ const href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');
+ a.href=href;a.download='optical-only-'+source+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(href),1000)
+};
+function replay(name){
+ $('cases').value=name;
+ const r=cases.find(v=>v.scenario===name);
+ set('flags',r.flags+' of '+r.rows+' rows flagged');set('delay','Assumed delay '+r.delay_us+' µs');
+ $('bar').style.width=(100*r.flags/r.rows)+'%';set('watts',Number(r.rolling_W).toFixed(2)+' W');
+ set('bus',Number(r.bus_max_V).toFixed(2)+' V');set('bank',Number(r.max_end_store_V)<.01?'<0.01 V':Number(r.max_end_store_V).toFixed(2)+' V');
+ set('detail',name==='nominal'?'Normal operation is simulated here. Stored charge is expected.':name.includes('damping open')?'A failed damping network can trap charge on BANK_D. Compare the original and separate discharge paths.':Number(r.flags)?'This case exposes a failure. Check the saved study for the affected limits.':'No modeled limit was exceeded in this set. Hardware qualification is still open.');
+ set('crest',r.crest_over_300+' rows had an instantaneous peak above 300 W. This is separate from the cycle-average limit.')
+}
+for(const r of cases)$('cases').add(new Option(r.scenario,r.scenario));
+$('cases').onchange=()=>replay($('cases').value);
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>replay(b.dataset.case));
+window.addEventListener('resize',plot);demo();replay('all damping open / no local path')
+</script></body></html>

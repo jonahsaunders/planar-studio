@@ -72,9 +72,28 @@ The first five scripts compare regenerated evidence. For intentional updates in 
 
 Run `/usr/bin/python3 -B source/r4m_protocol.py` without arguments to print the blank HOLD template. For authorized archived records, pass a completed protocol JSON path followed by the ordered attempt CSV paths. The checker has no actuation or release state.
 
+## Two-node discharge and home optical exercise
+
+From the same R4 directory, use the [review notes](../R4M/protection/dual/README.md) to distinguish the independent optical demonstration from the simulation and laboratory checks. Generate the self-contained offline HTML with Python 3 and the standard library. Choose a new output path.
+
+```sh
+python3 -B source/glow_bench.py ../../../GlowBench.html
+```
+
+To reproduce the engineering comparisons, run the commands below in the full KiCad environment described above. The two simulation commands compare results by default. Use `--write` only for intentional regeneration in a review copy. The slow coarse comparisons are preserved. No check authorizes hardware work.
+
+```sh
+set -e
+export OPENBLAS_NUM_THREADS=1
+/usr/bin/python3 -B source/r4m_dual.py
+/usr/bin/python3 -B source/r4m_dual_spice.py
+/usr/bin/python3 -B source/r4m_interlocks.py
+/usr/bin/python3 -B source/test_r4m_protection.py
+```
+
 ## Offline regression suite
 
-From the same directory and Python environment, run all nine Python suites and the two Node test files. The R4M protection review passed 103 Python tests and nine Node tests. These are separate from the Planar Studio plugin workflow.
+From the same directory and Python environment, run all nine Python suites and the two Node test files. The two-node review passed 113 Python tests and nine Node tests. These are separate from the Planar Studio plugin workflow.
 
 ```sh
 set -e
