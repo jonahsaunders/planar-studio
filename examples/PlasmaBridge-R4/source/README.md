@@ -2,7 +2,7 @@
 
 The review project includes the KiCad schematics, symbols, board and footprints with project-local models. Use KiCad 10 with its standard model libraries. The Renco model is the only output choke.
 
-To regenerate the CAD and checks, use a disposable copy of this repository with examples/PlasmaBridge-R3 and examples/PA300ONE-S4 alongside this directory. The scripts overwrite R4 outputs. Run these commands from examples/PlasmaBridge-R4 using Python 3 and KiCad CLI 10.0.6.
+To regenerate the CAD and checks, use a disposable copy of this repository with examples/PlasmaBridge-R3 and examples/PA300ONE-S4 alongside this directory. The cost reports also read the adjacent PlasmaBridge-R2 and plasmabridge-study folders. The scripts overwrite R4 outputs. Run these commands from examples/PlasmaBridge-R4 using Python 3 and KiCad CLI 10.0.6.
 
 ```sh
 python source/project.py
@@ -12,9 +12,12 @@ kicad-cli pcb drc PlasmaBridge_R4.kicad_pcb -o review/drc-saved.txt --severity-a
 kicad-cli pcb drc PlasmaBridge_R4.kicad_pcb -o review/drc.txt --severity-all --schematic-parity --refill-zones
 kicad-cli sch erc PlasmaBridge_R4.kicad_sch -o review/erc.txt --severity-all
 python source/cost.py
+python source/budget.py
 ```
 
-Run `python source/verify.py` using the KiCad Python interpreter with pcbnew. Next run `python source/envelope.py` followed by `python source/bank_check.py` with NumPy installed. The transfer replay checks R2 against all 648 inherited reference cases before changing L1 and using the R3 nominal T2 factor. It does not operate hardware. Prices and availability are offline snapshots.
+Run `python source/verify.py` using the KiCad Python interpreter with pcbnew after the native export and before the cost checks above. The budget check compares the price ledger, BOM quantities, supplier minimums and fee subtotals with both READMEs. Use `python source/budget.py --write` in a full checkout to refresh the marked sections, then run the check again. The ZIP contains the review outputs. Regeneration needs the full repository.
+
+Run `python source/envelope.py` followed by `python source/bank_check.py` with NumPy installed. The transfer replay checks R2 against all 648 inherited reference cases before changing L1 and using the R3 nominal T2 factor. It does not operate hardware. Prices and availability are offline snapshots.
 
 The nominal magnetic envelopes use millimetres with the KiCad VRML scale. The Renco model represents the maximum body dimensions and approximate leads. Its axial opening is illustrative.
 
