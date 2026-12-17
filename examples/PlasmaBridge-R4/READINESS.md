@@ -4,6 +4,8 @@
 
 ## R4M decision
 
+**Follow-up for [#39–41](R4M/protection/README.md).** A separate detector and external interruption model kept moving cycle power below 300 W in the selected 0.75 µs comparisons. At a 1.5 µs delay, three of 108 full-preload stress cases exceeded 300 W. The fast detector and cutoffs are absent. The [reactor interface and protocol](R4M/protection/interface.md) still need owner data and qualified review. Keep all holds and the evidence register open.
+
 [The R4M review](R4M/README.md) found no reported violations in the saved and refilled checks. It matched 1,066 exported pin assignments to R4P. The manufacturing changes improve identification and inspection. They leave the electrical limits and open hazards in place.
 
 - **Energy.** The [108-state comparison](R4P/review/shutdown-cases.csv) found 16 cases above 300 W with the R4D bank and preloaded inductors. The highest cycle average was 402.32 W. With source removal and an assumed external opening after 4 µs, the model peaked at 246.56 W. The board lacks that equipment. Opening alone can leave more than 300 V at 4 ms.

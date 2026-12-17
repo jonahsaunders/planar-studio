@@ -53,13 +53,33 @@ The paste check compares KiCad-style X2 flash records with the stored geometry s
 
 Use the R4M copies of the forms. The earlier R4P log checker covers a different research question and different exposures. The OSCAR import has no actuator code. See [data contracts and sources](../R4M/oscar/README.md).
 
-## Offline regression suite
+## R4M protection regression
 
-From the same directory and Python environment, run all eight Python suites and the two Node test files. The R4M review passed 81 Python tests and nine Node tests. These are separate from the Planar Studio plugin workflow.
+Run from the PlasmaBridge-R4 directory. Use the existing KiCad 10 Python environment, NumPy, g++ with C++17 and libngspice 44.2. No network or target is needed. The hub simulation interface is not required. The offline converter in Backplane 0.17.2 (KiStack revision c42eda61158cc935b06098b94a542763be0ef804) matches the vendored copy. Optionally set `KISTACK_CONVERTER` to that release's `kistack/skills/export/scripts/convert_position.py` for a byte-checked external replay.
 
 ```sh
 set -e
-for suite in review purchase fit guard sense damped protect mfg
+export OPENBLAS_NUM_THREADS=1
+/usr/bin/python3 -B source/mfg_check.py
+/usr/bin/python3 -B source/r4m_interlocks.py
+/usr/bin/python3 -B source/r4m_energy.py
+/usr/bin/python3 -B source/r4m_sense.py
+/usr/bin/python3 -B source/r4m_spice.py
+/usr/bin/python3 -B source/test_r4m_protection.py
+```
+
+The first five scripts compare regenerated evidence. For intentional updates in a review copy, append `--write` separately to the affected generator. Run `/usr/bin/python3 -B source/r4m_plot.py` with Matplotlib to regenerate the delay plot. Read [the circuit assumptions](../R4M/protection/README.md) and [acceptance criteria](../R4M/protection/interface.md) before interpreting results. The negative controls deliberately fail their engineering screens.
+
+Run `/usr/bin/python3 -B source/r4m_protocol.py` without arguments to print the blank HOLD template. For authorized archived records, pass a completed protocol JSON path followed by the ordered attempt CSV paths. The checker has no actuation or release state.
+
+## Offline regression suite
+
+From the same directory and Python environment, run all nine Python suites and the two Node test files. The R4M protection review passed 103 Python tests and nine Node tests. These are separate from the Planar Studio plugin workflow.
+
+```sh
+set -e
+export PYTHONPATH=/usr/lib/freecad/lib
+for suite in review purchase fit guard sense damped protect mfg r4m_protection
 do
   /usr/bin/python3 -B "source/test_$suite.py"
 done

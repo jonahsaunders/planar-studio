@@ -19,6 +19,7 @@ grid(MATRIX)
 INPUT=np.array([[float(r[k]) for k in ('vin','ohm','Lseries_mH','delay_cycles','bank_initial_V')] for r in MATRIX])
 COLS='peak_W rolling_W bus_max_V bus_min_V C35_max_V C35_min_V L1_A load_A settled_W trip_cycle peak_cycle initial_mJ source_mJ load_mJ damping_mJ D8_mJ D206_mJ other_mJ remaining_mJ residual_uJ resistor_peak_W resistor_peak_V D206_A D8_A C35_A C36_A crest_W'.split()
 PORT='flyback_mJ dump_mJ dump_peak_W flyback_A open_V break_A final_V final_bank_V final_A'.split()
+EVENTS='detect_us trigger break_us stop_us divert_us after_detect_mJ after_break_mJ'.split()
 TRACE='cycle time_us bus_V C35_V L1_A load_A cycle_W source_mJ load_mJ damping_mJ D8_mJ D206_mJ remaining_mJ other_mJ residual_uJ'.split()
 MODES=['normal','off','lost','stuck','late']
 
@@ -52,27 +53,40 @@ class Solver:
         lib=work/'bank.so'
         subprocess.run(['g++','-std=c++17','-O3','-ffp-contract=off','-Wall','-Werror','-shared','-fPIC',
                         Path(__file__).with_name('damped_solver.cpp'),'-o',lib],check=True)
-        self.fn=ctypes.CDLL(str(lib)).solve
+        dll=ctypes.CDLL(str(lib))
+        self.fn=dll.solve
+        self.guarded=dll.guarded_solve
         self.fn.argtypes=[ctypes.c_void_p,ctypes.c_void_p,ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p]
         self.fn.restype=ctypes.c_int
+        self.guarded.argtypes=self.fn.argtypes
+        self.guarded.restype=self.fn.restype
 
-    def run(self,c,samples,inputs=INPUT,trace=None,port=None):
+    def run(self,c,samples,inputs=INPUT,trace=None,port=None,detector=None):
         params=np.array([c.direct,c.damped,c.parallel,c.lf,c.primary,c.diode,MODES.index(c.mode),
                 c.delay,c.initial,c.preload,c.conductance,c.injection,c.trip,c.d8,c.bleed,*(port or (5000,5000,5000,0,1.5))],dtype=float)
         require(params.shape==(20,) and np.isfinite(params).all() and (params[15:]>=0).all()
-                and max(params[15:18])<=5000 and (port is None or trace is None),'Bad port options')
+                and max(params[15:18])<=5000 and (port is None or trace is None or detector is not None),'Bad port options')
+        fn=self.fn
+        columns=COLS+PORT if port else COLS
+        if detector is not None:
+            d=np.asarray(detector,dtype=float)
+            require(port is not None and d.shape==(6,) and np.isfinite(d).all() and
+                    min(d[:4])>0 and d[4] in (0,1,2) and d[5]>=0,'Bad detector')
+            params=np.concatenate([params,d])
+            fn=self.guarded
+            columns=columns+EVENTS
         inputs=np.ascontiguousarray(inputs,dtype=float)
         require(inputs.shape[1:]==(5,) and len(inputs)>0 and samples in range(8,513),'Bad input grid')
         if trace is not None:
-            require(trace.shape==(520,15) and trace.flags.c_contiguous and trace.dtype==np.float64 and
+            require(trace.shape==(520,17 if detector is not None else 15) and trace.flags.c_contiguous and trace.dtype==np.float64 and
                     len(inputs)==1,'Trace format')
-        out=np.empty((len(inputs),len(COLS+PORT)))
+        out=np.empty((len(inputs),len(COLS+PORT)+(len(EVENTS) if detector is not None else 0)))
         for row,dest in zip(inputs,out):
-            code=self.fn(row.ctypes.data,params.ctypes.data,samples,dest.ctypes.data,
+            code=fn(row.ctypes.data,params.ctypes.data,samples,dest.ctypes.data,
                          trace.ctypes.data if trace is not None else None)
             require(code==0,'KCL or state error '+str(code)+' '+c.name)
         require(np.isfinite(out).all(),'Non-finite output')
-        a=dict(zip(COLS+PORT if port else COLS,out.T))
+        a=dict(zip(columns,out.T))
         a['settled']=((abs(a['settled_W']-230)<11.5)&(a['trip_cycle']<0)).astype(int)
         return a
 

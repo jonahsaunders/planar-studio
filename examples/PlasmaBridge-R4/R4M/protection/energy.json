@@ -1,0 +1,18 @@
+{
+  "status": "HOLD",
+  "time_ms": 4,
+  "nominal_rows": 648,
+  "detector": [
+    285.0,
+    311.0,
+    3.45,
+    3.04,
+    0,
+    3.5
+  ],
+  "assumed_action_delay_us": 0.75,
+  "corner_rows": 6912,
+  "corner_flags": 0,
+  "corner_max_sliding_W": 296.2049753,
+  "corner_max_bus_V": 313.9050081
+}

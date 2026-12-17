@@ -9,7 +9,10 @@ static inline double sq(double x){return x*x;}
 constexpr double hz=130000, rf=.27;
 constexpr int count=520;
 
-extern "C" int solve(const double *input, const double *p, int samples, double *out, double *trace){
+// Only the guarded entry point attaches the external, independently sensed model.
+// Retain the historical fixed-time solver and its ABI as the control.
+template<bool guarded>
+static int simulate(const double *input, const double *p, int samples, double *out, double *trace){
     if(samples<8 || samples>512) return 1;
     const double vin=input[0], load=input[1], lh=input[2]*1e-3*p[4]/3.2;
     const int delay=static_cast<int>(input[3]+p[7]), mode=static_cast<int>(p[6]);
@@ -26,7 +29,10 @@ extern "C" int solve(const double *input, const double *p, int samples, double *
     // Optional external interruption experiment. All legacy runs leave the switches inactive.
     // Trip at t=0. Times are separate end-to-end delays, rounded up to a substep.
     const auto ticks=[&](double us){return static_cast<int>(std::ceil(us*1e-6/dt-1e-10));};
-    const int open=ticks(p[15]), stop=ticks(p[16]), divert=ticks(p[17]);
+    const int never=count*samples+1;
+    int open=guarded?never:ticks(p[15]), stop=guarded?never:ticks(p[16]), divert=guarded?never:ticks(p[17]);
+    int detected=-1, cause=0;
+    double after=0, afterOpen=0;
     const double dump=p[18], fly=p[19];
     double freeLoss=0, dumped=0, dumpPeak=0, flyPeak=0, breakV=0, breakI=0;
     auto energy=[&](){return .5*(ca*b*b+cb*c*c+lf*i*i+lh*j*j);};
@@ -51,6 +57,25 @@ extern "C" int solve(const double *input, const double *p, int samples, double *
         for(int a=0;a<samples;a++){
             // Eliminate the linear branch currents. Endpoint KCL is monotone in OUT_P.
             const int n=t*samples+a;
+            if constexpr(guarded){
+                // Digital twin of an independent latched detector. Vterminal is the
+                // resistive load voltage, beyond the series L, not the bank voltage.
+                if(detected<0){
+                    if(p[24]==1) cause=1;  // independent loss of permissive
+                    else if(p[24]==2 && std::abs(measured-b)>5) cause=7; // independent bus witness
+                    else if(j*j*load>=p[20]) cause=2;
+                    else if(max(b,c)>=p[21]) cause=3;
+                    else if(i>=p[22]) cause=4;
+                    else if(std::abs(j)>=p[23]) cause=5;
+                    else if(b<=p[25]) cause=6;
+                    if(cause){
+                        detected=n;
+                        open=n+ticks(p[15]);
+                        stop=n+ticks(p[16]);
+                        divert=n+ticks(p[17]);
+                    }
+                }
+            }
             const bool cut=n>=open;
             const double shunt=n>=divert?dump:0, total=g+shunt;
             const double inputV=n>=stop?0:drive;
@@ -94,6 +119,10 @@ extern "C" int solve(const double *input, const double *p, int samples, double *
             history[a]=watt;
             if(t || a==samples-1) sliding=max(sliding,moving);
             device+=dt*watt;
+            if constexpr(guarded){
+                if(detected>=0) after+=dt*watt;
+                if(cut) afterOpen+=dt*watt;
+            }
             other+=dt*(gd*sq(.5*(c+C))+rf*sq(midI)+.8*sq(midJ)+(g*midB-bias)*midB);
             damping+=drop*qR;
             clipped-=midB*q8;
@@ -116,7 +145,9 @@ extern "C" int solve(const double *input, const double *p, int samples, double *
         if(trace){
             double row[]={double(t+1),(t+1)*1e6/hz,b,c,i,j,cycle,source*1000,device*1000,
                           damping*1000,clipped*1000,returned*1000,energy()*1000,other*1000,residual*1e6};
-            std::copy(row,row+15,trace+t*15);
+            double *dst=trace+t*(guarded?17:15);
+            std::copy(row,row+15,dst);
+            if constexpr(guarded){dst[15]=dumped*1000; dst[16]=freeLoss*1000;}
         }
     }
     double res[]={peak,sliding,maxV,minV,maxC,minC,maxI,maxJ,tail,double(first),double(idx),
@@ -124,5 +155,17 @@ extern "C" int solve(const double *input, const double *p, int samples, double *
         worstError*1e6,pd,ibank,diode,back,ic35,ic36,crest,
         freeLoss*1000,dumped*1000,dumpPeak,flyPeak,breakV,breakI,b,c,j};
     std::copy(res,res+36,out);
+    if constexpr(guarded){
+        auto us=[&](int n){return n>=0 && n<never?n*dt*1e6:-1.;};
+        double events[]={us(detected),double(cause),us(open),us(stop),us(divert),after*1000,afterOpen*1000};
+        std::copy(events,events+7,out+36);
+    }
     return 0;
+}
+
+extern "C" int solve(const double *in,const double *p,int samples,double *out,double *trace){
+    return simulate<false>(in,p,samples,out,trace);
+}
+extern "C" int guarded_solve(const double *in,const double *p,int samples,double *out,double *trace){
+    return simulate<true>(in,p,samples,out,trace);
 }

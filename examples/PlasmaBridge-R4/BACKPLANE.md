@@ -4,6 +4,8 @@
 
 ## R4M project selection
 
+For issues 39–41, use the same R4M selection and the [independent protection review](R4M/protection/README.md). The [offline checks](source/README.md#r4m-protection-regression) verify the project hashes, KiStack placement conversion, netlist and open load boundary. The additional SPICE model represents missing external equipment and makes no change to the PCB.
+
 1. [Get the project](README.md#get-the-project) and keep all local libraries with it. Select `examples/PlasmaBridge-R4/R4M` as the project directory in [Backplane](https://github.com/BackplaneWorks/Backplane).
 2. Verify [the configuration](R4M/.backplane.json) selects the R4M [project](R4M/PlasmaBridge_R4M.kicad_pro), [schematic](R4M/PlasmaBridge_R4M.kicad_sch) and [board](R4M/PlasmaBridge_R4M.kicad_pcb). The parent directory selects the original R4.
 3. Compare [ERC](R4M/review/erc.json), [saved DRC](R4M/review/drc.json) and the separate [refill and schematic parity result](R4M/review/drc-refill.json). Check the [summary](R4M/review/summary.json) against the selected board. The saved reports do not update when you edit the design.
