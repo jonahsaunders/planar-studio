@@ -1,0 +1,28 @@
+{
+  "cases": 324,
+  "target_W": 230,
+  "periods_over_300W": 112,
+  "tripped": 112,
+  "settled_within_5pct_without_trip": 212,
+  "worst": {
+    "vin": 115,
+    "ohm": 34,
+    "Lseries_mH": 6.14656,
+    "delay_cycles": 0,
+    "bank_initial_V": 300,
+    "peak_W": 696.093,
+    "peak_period_W": 695.712,
+    "peak_load_A": 4.5247,
+    "peak_bank_V": 300,
+    "peak_filter_A": 2.36,
+    "final_mean_W": 0.0,
+    "trip": "power"
+  },
+  "worst_refined_W": 698.113,
+  "limited_initial_bank": {
+    "cases": 324,
+    "trips": 0,
+    "maximum_cycle_W": 278.988,
+    "settled_within_5pct_without_trip": 324
+  }
+}

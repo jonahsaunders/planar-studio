@@ -7,40 +7,12 @@
 Design PCB coils, motors, sensors and RF circuits inside KiCad. Compare layouts
 using your board’s layer stack, then place the copper in one undoable edit.
 
-**[Download v2.0.0 preview](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip)** · [Install](#install) · [Offline demo](#offline-demo) · [Screenshots](docs/gallery.md) · [Board files](#hardware-examples)
-
-## Hardware examples
-
-Explore two unbuilt KiCad 10 prototypes. Each ZIP includes the board, schematic, local libraries and review files.
-
-> [!CAUTION]
-> **[PA300ONE S7J is on engineering hold](examples/PA300ONE-S7J/README.md#engineering-hold).** Do not order, fabricate, assemble, program or energize it.
-
-<table>
-<tr>
-<td width="50%" align="center" valign="top">
-<h3><a href="examples/PA300ONE-S7J/README.md">PA300ONE S7J</a></h3>
-<a href="examples/PA300ONE-S7J/README.md"><img src="examples/PA300ONE-S7J/review/assembly/perspective.png" alt="PA300ONE S7J with the main planar transformer and three auxiliary flyback transformers" width="100%"></a>
-<p><strong>Planar plasma power supply</strong><br>390 × 370 mm · 4 layers</p>
-<p><a href="examples/PA300ONE-S7J/PA300ONE_S7J.kicad_pcb">PCB</a> · <a href="examples/PA300ONE-S7J/PA300ONE_S7J.kicad_sch">Schematic</a> · <a href="examples/PA300ONE-S7J/PA300ONE-Review.pdf">Review PDF</a></p>
-<p><strong><a href="examples/PA300ONE-S7J-HOLD.zip?raw=true">S7J review package (ZIP)</a></strong></p>
-</td>
-<td width="50%" align="center" valign="top">
-<h3><a href="examples/planar-flyback-5w/README.md">5 W planar flyback · A11</a></h3>
-<a href="examples/planar-flyback-5w/README.md"><img src="examples/planar-flyback-5w/evidence/audit/board-3d-assembled.png" alt="A11 flyback with an ELP22 ferrite core between the input and output terminals" width="85%"></a>
-<p><strong>18–36 V DC to 5 V at 1 A</strong><br>44 × 94 mm · 6 layers</p>
-<p><a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_pcb">PCB</a> · <a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_sch">Schematic</a> · <a href="examples/planar-flyback-5w/PS-FLYBACK-5W-A11-review.pdf">Review PDF</a></p>
-<p><strong><a href="examples/PS-FLYBACK-5W-A11-review-package.zip?raw=true">A11 review package (ZIP)</a></strong></p>
-</td>
-</tr>
-</table>
-
-[All examples and review files](examples/README.md) · [Measured results](examples/validation/README.md)
-
-## Explore the workspaces
+**[Download v2.0.0 preview](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip)** · [Install](#install) · [Offline demo](#offline-demo) · [Screenshots](docs/gallery.md) · [Examples](#hardware-examples)
 
 <!-- Refresh the overview and all ten previews with `node scripts/render-workspace-gallery.mjs`. -->
 [![One hexagonal inductor in four views. Copper layout, separated layers, magnetic field and temperature rise.](docs/workspaces/overview.svg)](docs/studio.md#interpreting-views)
+
+## Explore the workspaces
 
 Select a layout for its guide. Values are model estimates.
 
@@ -138,6 +110,34 @@ Close Planar Studio and PCB Editor. Remove the older version in **Plugin and Con
 Sign in to GitHub, open a [successful test run](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml?query=branch%3Aexperimental+is%3Asuccess)
 and download **planar-studio-demo**. Unzip it and open `planar-studio-demo.html`.
 Live board edits and local solver jobs require the plugin.
+
+## Hardware examples
+
+Explore two unbuilt KiCad 10 prototypes. Each ZIP includes the board, schematic, local libraries and review files.
+
+> [!CAUTION]
+> **[PA300ONE S7J is on engineering hold](examples/PA300ONE-S7J/README.md#engineering-hold).** Do not order, fabricate, assemble, program or energize it.
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<h3><a href="examples/PA300ONE-S7J/README.md">PA300ONE S7J</a></h3>
+<a href="examples/PA300ONE-S7J/README.md"><img src="examples/PA300ONE-S7J/review/assembly/perspective.png" alt="PA300ONE S7J with the main planar transformer and three auxiliary flyback transformers" width="100%"></a>
+<p><strong>Planar plasma power supply</strong><br>390 × 370 mm · 4 layers</p>
+<p><a href="examples/PA300ONE-S7J/PA300ONE_S7J.kicad_pcb">PCB</a> · <a href="examples/PA300ONE-S7J/PA300ONE_S7J.kicad_sch">Schematic</a> · <a href="examples/PA300ONE-S7J/PA300ONE-Review.pdf">Review PDF</a></p>
+<p><strong><a href="examples/PA300ONE-S7J-HOLD.zip?raw=true">S7J review package (ZIP)</a></strong></p>
+</td>
+<td width="50%" align="center" valign="top">
+<h3><a href="examples/planar-flyback-5w/README.md">5 W planar flyback · A11</a></h3>
+<a href="examples/planar-flyback-5w/README.md"><img src="examples/planar-flyback-5w/evidence/audit/board-3d-assembled.png" alt="A11 flyback with an ELP22 ferrite core between the input and output terminals" width="85%"></a>
+<p><strong>18–36 V DC to 5 V at 1 A</strong><br>44 × 94 mm · 6 layers</p>
+<p><a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_pcb">PCB</a> · <a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_sch">Schematic</a> · <a href="examples/planar-flyback-5w/PS-FLYBACK-5W-A11-review.pdf">Review PDF</a></p>
+<p><strong><a href="examples/PS-FLYBACK-5W-A11-review-package.zip?raw=true">A11 review package (ZIP)</a></strong></p>
+</td>
+</tr>
+</table>
+
+[All examples and review files](examples/README.md) · [Measured results](examples/validation/README.md)
 
 ## Guides
 

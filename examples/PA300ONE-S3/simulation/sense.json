@@ -1,0 +1,13 @@
+{
+  "transient_cases": 84,
+  "edge_cases": 72,
+  "crossings": {
+    "0": 30,
+    "220": 27
+  },
+  "outside_rails_with_filter": 12,
+  "filter_time_constant_us": 0.480276923076923,
+  "ideal_trip_delay_300_to_340_us": 0.4710696557003086,
+  "shortest_edge_us": 8.694,
+  "longest_edge_us": 17.358
+}

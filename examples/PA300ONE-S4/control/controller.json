@@ -1,0 +1,10 @@
+{
+  "fault_cases": 108,
+  "held_arm_inhibited": true,
+  "no_automatic_retry": true,
+  "manual_reset_qualified": true,
+  "charge_timeout": true,
+  "transfer_loss_latched": true,
+  "run_loss_latched": true,
+  "actuation": "host only"
+}

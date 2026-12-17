@@ -1,0 +1,22 @@
+{
+  "S5": {
+    "sha256": "fe6cb3af9d367702d569c5ca2604db18f68f765a874732de76133ecd255e2fdc",
+    "pours": 63,
+    "segments": {
+      "track": 1768,
+      "winding": 668
+    },
+    "intersecting_segments": {},
+    "within_local_clearance_pairs": {}
+  },
+  "S6": {
+    "sha256": "405b53fcaa6549477c48fd521707cb760fa102c2b2b1750fec98959f288a67de",
+    "pours": 63,
+    "segments": {
+      "track": 1802,
+      "winding": 668
+    },
+    "intersecting_segments": {},
+    "within_local_clearance_pairs": {}
+  }
+}

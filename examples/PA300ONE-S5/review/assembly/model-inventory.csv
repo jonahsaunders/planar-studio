@@ -1,0 +1,382 @@
+Ref,Process,File,Representation,Left mm,Top mm,Min Z mm,Right mm,Bottom mm,Max Z mm
+C1,SMT,C1206.step,model,97.2,48.335,0.0,98.8,51.535,1.6
+C10,SMT,C0805.step,model,50.775,74.555,0.0,52.025,76.555,1.24
+C101,SMT,C_0805_2012Metric.step,model,267.375,208.0,0.0,268.625,210.0,1.25
+C102,SMT,C_0805_2012Metric.step,model,267.375,167.0,0.0,268.625,169.0,1.25
+C103,SMT,C_0805_2012Metric.step,model,264.0,206.375,0.0,266.0,207.625,1.25
+C104,SMT,C_0805_2012Metric.step,model,264.0,165.375,0.0,266.0,166.625,1.25
+C105,SMT,C_0805_2012Metric.step,model,260.0,219.375,0.0,262.0,220.625,1.25
+C106,SMT,C_0805_2012Metric.step,model,260.0,178.375,0.0,262.0,179.625,1.25
+C107,SMT,C_0805_2012Metric.step,model,256.375,215.0,0.0,257.625,217.0,1.25
+C108,SMT,C_0805_2012Metric.step,model,256.375,174.0,0.0,257.625,176.0,1.25
+C109,SMT,C_0805_2012Metric.step,model,254.0,196.375,0.0,256.0,197.625,1.25
+C11,SMT,C_0805_2012Metric.step,model,4.675,30.1,0.0,5.925,32.1,1.25
+C110,SMT,C_0805_2012Metric.step,model,243.875,198.0,0.0,245.125,200.0,1.25
+C111,SMT,C_0805_2012Metric.step,model,243.875,165.0,0.0,245.125,167.0,1.25
+C112,SMT,C_0805_2012Metric.step,model,246.0,175.375,0.0,248.0,176.625,1.25
+C113,SMT,C_0805_2012Metric.step,model,239.375,192.0,0.0,240.625,194.0,1.25
+C114,SMT,C_0805_2012Metric.step,model,215.375,192.0,0.0,216.625,194.0,1.25
+C115,SMT,C_0805_2012Metric.step,model,201.0,195.375,0.0,203.0,196.625,1.25
+C116,SMT,C_0805_2012Metric.step,model,181.0,195.375,0.0,183.0,196.625,1.25
+C117,SMT,C_0805_2012Metric.step,model,169.0,209.375,0.0,171.0,210.625,1.25
+C118,SMT,C_0805_2012Metric.step,model,169.0,176.375,0.0,171.0,177.625,1.25
+C119,SMT,C_0805_2012Metric.step,model,197.375,207.0,0.0,198.625,209.0,1.25
+C12,SMT,C_0402_1005Metric.step,model,6.95,47.315,0.0,7.45,48.315,0.5
+C120,SMT,C_0805_2012Metric.step,model,183.0,174.375,0.0,185.0,175.625,1.25
+C121,SMT,C_0805_2012Metric.step,model,207.0,214.375,0.0,209.0,215.625,1.25
+C122,SMT,C_0805_2012Metric.step,model,127.375,180.0,0.0,128.625,182.0,1.25
+C123,SMT,C_0805_2012Metric.step,model,121.0,201.375,0.0,123.0,202.625,1.25
+C124,SMT,C_0805_2012Metric.step,model,121.0,215.375,0.0,123.0,216.625,1.25
+C13,SMT,C_0402_1005Metric.step,model,32.75,44.9,0.0,33.25,45.9,0.5
+C14,SMT,C_0402_1005Metric.step,model,32.75,41.92,0.0,33.25,42.92,0.5
+C15,SMT,C_0805_2012Metric.step,model,11.875,30.1,0.0,13.125,32.1,1.25
+C16,SMT,C_0402_1005Metric.step,model,18.91,41.5,0.0,19.41,42.5,0.5
+C17,SMT,C_0402_1005Metric.step,model,17.96,41.5,0.0,18.46,42.5,0.5
+C18,SMT,C_0402_1005Metric.step,model,22.75,49.98,0.0,23.25,50.98,0.5
+C19,SMT,C_0402_1005Metric.step,model,18.45,39.55,0.0,19.45,40.05,0.5
+C2,SMT,C1206.step,model,83.7,52.235,0.0,85.3,55.435,1.6
+C20,SMT,C_0402_1005Metric.step,model,30.38,42.95,0.0,31.38,43.45,0.5
+C201,THT,C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4.step,model,108.05,300.7,-1.9,139.55,320.7,26.0
+C202,SMT,C_0805_2012Metric.step,model,33.875,117.4,0.0,35.125,119.4,1.25
+C203,SMT,C_0805_2012Metric.step,model,50.875,117.4,0.0,52.125,119.4,1.25
+C204,SMT,C_0805_2012Metric.step,model,147.0,236.375,0.0,149.0,237.625,1.25
+C205,SMT,C_0805_2012Metric.step,model,158.0,233.075,0.0,160.0,234.325,1.25
+C206,SMT,C_0805_2012Metric.step,model,164.0,243.075,0.0,166.0,244.325,1.25
+C207,SMT,C_0805_2012Metric.step,model,173.0,233.075,0.0,175.0,234.325,1.25
+C208,SMT,C_0805_2012Metric.step,model,158.0,294.775,0.0,160.0,296.025,1.25
+C209,SMT,C_1206_3216Metric.step,model,157.4,297.9,0.0,160.6,299.5,1.6
+C21,SMT,C_0402_1005Metric.step,model,23.15,36.42,0.0,23.65,37.42,0.5
+C210,SMT,C_1812_4532Metric.step,model,130.5,282.25,0.0,133.7,286.75,2.5
+C211,SMT,C_0603_1608Metric.step,model,270.35,213.2,0.0,271.15,214.8,0.8
+C212,SMT,C_0603_1608Metric.step,model,270.35,172.2,0.0,271.15,173.8,0.8
+C22,SMT,C_0402_1005Metric.step,model,16.1,45.85,0.0,17.1,46.35,0.5
+C23,SMT,C_0402_1005Metric.step,model,20.35,49.985,0.0,20.85,50.985,0.5
+C24,SMT,C_0402_1005Metric.step,model,24.15,36.415,0.0,24.65,37.415,0.5
+C25,SMT,C_0402_1005Metric.step,model,25.15,49.985,0.0,25.65,50.985,0.5
+C26,SMT,C_0402_1005Metric.step,model,27.75,37.815,0.0,28.25,38.815,0.5
+C27,SMT,C_0402_1005Metric.step,model,20.75,37.015,0.0,21.25,38.015,0.5
+C28,SMT,C_0402_1005Metric.step,model,29.58,45.55,0.0,30.58,46.05,0.5
+C3,SMT,C1206.step,model,79.8,52.235,0.0,81.4,55.435,1.6
+C30,SMT,C_0603_1608Metric.step,model,11.1,62.6,0.0,12.7,63.4,0.8
+C31,SMT,C_0603_1608Metric.step,model,20.6,73.975,0.0,21.4,75.575,0.8
+C32,SMT,C_0603_1608Metric.step,model,20.6,77.975,0.0,21.4,79.575,0.8
+C321,THT,Aux-C10.wrl,project envelope,245.1,321.1,-0.0,254.9,330.9,20.1
+C322,THT,Aux-C8.wrl,project envelope,271.05,318.05,-0.0,278.95,325.95,13.1
+C323,SMT,Aux-RC0805.wrl,project envelope,272.55,333.3562,0.0,275.15,334.8437,0.9625
+C324,THT,Aux-C10.wrl,project envelope,226.6,243.1,-0.0,236.4,252.9,20.1
+C325,THT,Aux-C10.wrl,project envelope,239.1,243.1,-0.0,248.9,252.9,20.1
+C33,SMT,C_0603_1608Metric.step,model,20.6,81.975,0.0,21.4,83.575,0.8
+C34,SMT,C_0603_1608Metric.step,model,20.6,85.975,0.0,21.4,87.575,0.8
+C341,THT,Aux-C10.wrl,project envelope,5.1,205.1,-0.0,14.9,214.9,20.1
+C342,THT,Aux-C8.wrl,project envelope,31.05,202.05,-0.0,38.95,209.95,13.1
+C343,SMT,Aux-RC0805.wrl,project envelope,32.55,217.3562,0.0,35.15,218.8437,0.9625
+C344,THT,Aux-C10.wrl,project envelope,73.6,196.1,-0.0,83.4,205.9,20.1
+C345,THT,Aux-C10.wrl,project envelope,86.1,196.1,-0.0,95.9,205.9,20.1
+C35,THT,C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4.step,model,338.25,197.5,-1.9,351.25,229.0,26.0
+C36,THT,C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4.step,model,352.5,197.5,-1.9,365.5,229.0,26.0
+C361,THT,Aux-C10.wrl,project envelope,312.1,321.1,-0.0,321.9,330.9,20.1
+C362,THT,Aux-C8.wrl,project envelope,338.05,318.05,-0.0,345.95,325.95,13.1
+C363,SMT,Aux-RC0805.wrl,project envelope,339.55,333.3562,0.0,342.15,334.8437,0.9625
+C364,THT,Aux-C10.wrl,project envelope,354.6,243.1,-0.0,364.4,252.9,20.1
+C365,THT,Aux-C10.wrl,project envelope,367.1,243.1,-0.0,376.9,252.9,20.1
+C37,SMT,C0805.step,model,75.0,31.125,0.0,77.0,32.375,1.24
+C38,SMT,C_0603_1608Metric.step,model,18.15,32.65,0.0,18.95,34.25,0.8
+C39,SMT,C_0603_1608Metric.step,model,20.0,32.65,0.0,20.8,34.25,0.8
+C4,THT,B32652-envelope.step,project envelope,126.5,42.0,-3.5,137.5,60.0,18.75
+C5,SMT,C1206.step,model,97.2,106.335,0.0,98.8,109.535,1.6
+C51,SMT,C_1206_3216Metric.step,model,210.4,247.2,0.0,213.6,248.8,1.6
+C52,SMT,C_1206_3216Metric.step,model,57.4,200.2,0.0,60.6,201.8,1.6
+C53,SMT,C_1206_3216Metric.step,model,338.4,247.2,0.0,341.6,248.8,1.6
+C6,SMT,C1206.step,model,83.7,110.235,0.0,85.3,113.435,1.6
+C7,SMT,C1206.step,model,79.8,110.235,0.0,81.4,113.435,1.6
+C8,THT,B32652-envelope.step,project envelope,126.5,100.0,-3.5,137.5,118.0,18.75
+C9,SMT,C0805.step,model,33.975,74.555,0.0,35.225,76.555,1.24
+D1,SMT,ES2J.step,model,89.19,38.19,0.0,94.81,41.81,2.385
+D10,SMT,SOT-23-6.step,model,9.7,38.7,0.0,12.5,41.6,1.55
+D101,SMT,D_SMA.step,model,169.5,194.65,0.0,174.5,197.35,2.22
+D102,SMT,LED_0603_1608Metric.step,model,132.2,184.6,0.0,133.8,185.4,1.1
+D2,SMT,ES2J.step,model,89.19,96.19,0.0,94.81,99.81,2.385
+D201,THT,C6D10170H.step,model,107.44,287.175,-3.5,123.54,292.4,26.6
+D202,SMT,D_SMC.step,model,131.7,272.3,0.0,139.7,278.2,2.31
+D203,SMT,D_SOD-323.step,model,148.375,240.75,0.0,149.625,243.25,1.11
+D204,SMT,SOT-23.step,model,266.5,214.75,0.0,269.5,217.25,1.2
+D205,SMT,SOT-23.step,model,266.5,173.75,0.0,269.5,176.25,1.2
+D3,THT,C6D10170H.step,model,358.175,48.39,-3.5,363.4,64.49,26.6
+D321,SMT,Aux-SMA.wrl,project envelope,256.4,312.5975,0.0,261.6,315.4025,1.815
+D322,SMT,Aux-SMC.wrl,project envelope,246.4,311.365,0.0,253.6,316.635,2.0
+D323,SMT,Aux-SMA.wrl,project envelope,274.4,312.5975,0.0,279.6,315.4025,1.815
+D324,SMT,Aux-SMC.wrl,project envelope,217.4,247.365,0.0,224.6,252.635,2.0
+D341,SMT,Aux-SMA.wrl,project envelope,16.4,196.5975,0.0,21.6,199.4025,1.815
+D342,SMT,Aux-SMC.wrl,project envelope,6.4,195.365,0.0,13.6,200.635,2.0
+D343,SMT,Aux-SMA.wrl,project envelope,34.4,196.5975,0.0,39.6,199.4025,1.815
+D344,SMT,Aux-SMC.wrl,project envelope,64.4,200.365,0.0,71.6,205.635,2.0
+D361,SMT,Aux-SMA.wrl,project envelope,323.4,312.5975,0.0,328.6,315.4025,1.815
+D362,SMT,Aux-SMC.wrl,project envelope,313.4,311.365,0.0,320.6,316.635,2.0
+D363,SMT,Aux-SMA.wrl,project envelope,341.4,312.5975,0.0,346.6,315.4025,1.815
+D364,SMT,Aux-SMC.wrl,project envelope,345.4,247.365,0.0,352.6,252.635,2.0
+D4,THT,C6D10170H.step,model,358.175,79.39,-3.5,363.4,95.49,26.6
+D401,SMT,LED_0603_1608Metric.step,model,30.7,102.6,0.0,32.3,103.4,1.1
+D402,SMT,LED_0603_1608Metric.step,model,264.7,246.6,0.0,266.3,247.4,1.1
+D403,SMT,LED_0603_1608Metric.step,model,75.7,214.6,0.0,77.3,215.4,1.1
+D404,SMT,LED_0603_1608Metric.step,model,320.7,246.6,0.0,322.3,247.4,1.1
+D5,THT,C6D10170H.step,model,306.175,48.39,-3.5,311.4,64.49,26.6
+D6,THT,C6D10170H.step,model,306.175,79.39,-3.5,311.4,95.49,26.6
+D7,THT,C6D10170H.step,model,332.175,109.39,-3.5,337.4,125.49,26.6
+D8,THT,30KPA.step,model,366.6,196.39,-3.5,375.4,217.61,9.2
+D9,SMT,LED_0603_1608Metric.step,model,26.2,27.75,0.0,27.0,29.35,1.1
+FID1,Tooling / chassis / test,,land only,,,,,,
+FID2,Tooling / chassis / test,,land only,,,,,,
+FID3,Tooling / chassis / test,,land only,,,,,,
+H1,Tooling / chassis / test,M3.step,model,5.5,4.5,-6.0,12.5,11.5,3.0
+H2,Tooling / chassis / test,M3.step,model,129.5,4.5,-6.0,136.5,11.5,3.0
+H3,Tooling / chassis / test,M3.step,model,253.5,4.5,-6.0,260.5,11.5,3.0
+H4,Tooling / chassis / test,M3.step,model,377.5,4.5,-6.0,384.5,11.5,3.0
+H5,Tooling / chassis / test,M3.step,model,5.5,358.5,-6.0,12.5,365.5,3.0
+H6,Tooling / chassis / test,M3.step,model,129.5,358.5,-6.0,136.5,365.5,3.0
+H7,Tooling / chassis / test,M3.step,model,253.5,358.5,-6.0,260.5,365.5,3.0
+H8,Tooling / chassis / test,M3.step,model,377.5,358.5,-6.0,384.5,365.5,3.0
+J1,Interface land,Pigtail.step,model,130.05,25.05,-3.5,133.95,28.95,17.0
+J10,Interface land,SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step,land only,,,,,,
+J101,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J102,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J103,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J104,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J105,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J106,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J107,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J108,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J109,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J11,Interface land,SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step,land only,,,,,,
+J110,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J111,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J112,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J113,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J114,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J115,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J116,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J117,Interface land,SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step,land only,,,,,,
+J118,THT,JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical.step,model,169.05,216.6,-3.4,186.45,222.35,7.0
+J12,Interface land,SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step,land only,,,,,,
+J120,THT,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical.step,model,210.05,155.2,-3.4,219.95,159.75,6.0
+J121,THT,B3P-VH.wrl,project envelope,155.63,187.2,-3.15,167.45,195.7,9.15
+J122,THT,JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical.step,model,118.55,159.65,-3.4,140.95,165.4,7.0
+J2,Interface land,Pigtail.step,model,130.05,131.05,-3.5,133.95,134.95,17.0
+J201,Interface land,SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step,land only,,,,,,
+J202,Interface land,SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step,land only,,,,,,
+J3,SMT,USB4110-envelope.step,project envelope,0.0,34.5,-0.7,7.7,45.8,3.26
+J4,Interface land,Tails4.step,model,69.15,30.15,-3.5,70.85,39.35,15.0
+J5,Interface land,Pigtail.step,model,374.05,165.05,-3.5,377.95,168.95,17.0
+J6,Interface land,Pigtail.step,model,374.05,225.05,-3.5,377.95,228.95,17.0
+J7,DNP,,excluded,,,,,,
+J8,THT,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step,model,14.15,25.07,-3.4,24.05,30.82,7.0
+J9,Interface land,SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm.step,land only,,,,,,
+L1,Custom magnetic,Choke.step,project envelope,307.0,141.0,-3.5,369.0,193.0,46.0
+L2,SMT,L2016.step,model,15.76,41.0,0.05,17.36,43.0,1.015
+Q1,THT,IRFP4868.step,project envelope,108.5,36.6,-3.5,124.4,41.775,26.3
+Q101,SMT,SOT-23.step,model,164.75,181.5,0.0,167.25,184.5,1.2
+Q102,SMT,SOT-23.step,model,131.75,192.5,0.0,134.25,195.5,1.2
+Q103,SMT,SOT-23.step,model,112.75,203.5,0.0,115.25,206.5,1.2
+Q104,SMT,SOT-23.step,model,112.75,217.5,0.0,115.25,220.5,1.2
+Q2,THT,IRFP4868.step,project envelope,108.5,60.6,-3.5,124.4,65.775,26.3
+Q201,THT,IRFP4868.step,project envelope,129.6,290.225,-3.5,145.5,295.4,26.3
+Q3,THT,IRFP4868.step,project envelope,108.5,94.6,-3.5,124.4,99.775,26.3
+Q321,THT,Aux-TO220_form.wrl,project envelope,258.8,321.75,0.5,269.2,326.25,19.5
+Q341,THT,Aux-TO220_form.wrl,project envelope,18.8,205.75,0.5,29.2,210.25,19.5
+Q361,THT,Aux-TO220_form.wrl,project envelope,325.8,321.75,0.5,336.2,326.25,19.5
+Q4,THT,IRFP4868.step,project envelope,108.5,118.6,-3.5,124.4,123.775,26.3
+R1,SMT,R2512.step,model,100.4,41.8875,0.0,106.7,45.0875,0.601
+R10,SMT,R0805.step,model,23.375,77.9125,0.0,24.625,79.9125,0.501
+R101,SMT,R_1206_3216Metric.step,model,292.4,195.2,0.0,295.6,196.8,0.55
+R102,SMT,R_1206_3216Metric.step,model,296.2,200.4,0.0,297.8,203.6,0.55
+R103,SMT,R_1206_3216Metric.step,model,296.2,207.4,0.0,297.8,210.6,0.55
+R104,SMT,R_1206_3216Metric.step,model,286.4,210.2,0.0,289.6,211.8,0.55
+R105,SMT,R_1206_3216Metric.step,model,279.4,210.2,0.0,282.6,211.8,0.55
+R106,SMT,R_1206_3216Metric.step,model,272.4,210.2,0.0,275.6,211.8,0.55
+R107,SMT,R_0805_2012Metric.step,model,269.8,208.0,0.0,271.0,210.0,0.45
+R108,SMT,R_1206_3216Metric.step,model,292.4,184.2,0.0,295.6,185.8,0.55
+R109,SMT,R_1206_3216Metric.step,model,296.2,177.4,0.0,297.8,180.6,0.55
+R11,SMT,R0805.step,model,23.375,81.9125,0.0,24.625,83.9125,0.501
+R110,SMT,R_1206_3216Metric.step,model,296.2,170.4,0.0,297.8,173.6,0.55
+R111,SMT,R_1206_3216Metric.step,model,286.4,169.2,0.0,289.6,170.8,0.55
+R112,SMT,R_1206_3216Metric.step,model,279.4,169.2,0.0,282.6,170.8,0.55
+R113,SMT,R_1206_3216Metric.step,model,272.4,169.2,0.0,275.6,170.8,0.55
+R114,SMT,R_0805_2012Metric.step,model,269.8,167.0,0.0,271.0,169.0,0.45
+R115,SMT,R_0805_2012Metric.step,model,256.4,209.0,0.0,257.6,211.0,0.45
+R116,SMT,R_0805_2012Metric.step,model,256.4,168.0,0.0,257.6,170.0,0.45
+R117,SMT,R_1206_3216Metric.step,model,264.4,196.2,0.0,267.6,197.8,0.55
+R118,SMT,R_0805_2012Metric.step,model,253.0,161.4,0.0,255.0,162.6,0.45
+R119,SMT,R_0805_2012Metric.step,model,247.0,162.4,0.0,249.0,163.6,0.45
+R12,SMT,R0805.step,model,23.375,85.9125,0.0,24.625,87.9125,0.501
+R120,SMT,R_0805_2012Metric.step,model,212.0,190.4,0.0,214.0,191.6,0.45
+R121,SMT,R_0805_2012Metric.step,model,212.0,187.4,0.0,214.0,188.6,0.45
+R122,SMT,R_0805_2012Metric.step,model,212.0,184.4,0.0,214.0,185.6,0.45
+R123,SMT,R_0805_2012Metric.step,model,212.0,181.4,0.0,214.0,182.6,0.45
+R124,SMT,R_0805_2012Metric.step,model,165.0,205.4,0.0,167.0,206.6,0.45
+R125,SMT,R_0805_2012Metric.step,model,165.0,172.4,0.0,167.0,173.6,0.45
+R126,SMT,R_0805_2012Metric.step,model,160.4,204.0,0.0,161.6,206.0,0.45
+R127,SMT,R_0805_2012Metric.step,model,160.4,171.0,0.0,161.6,173.0,0.45
+R128,SMT,R_0805_2012Metric.step,model,197.0,162.4,0.0,199.0,163.6,0.45
+R129,SMT,R_0805_2012Metric.step,model,189.0,162.4,0.0,191.0,163.6,0.45
+R13,SMT,R0805.step,model,61.375,73.9125,0.0,62.625,75.9125,0.501
+R130,SMT,R_0805_2012Metric.step,model,181.0,162.4,0.0,183.0,163.6,0.45
+R131,SMT,R_0805_2012Metric.step,model,192.0,183.4,0.0,194.0,184.6,0.45
+R132,SMT,R_0805_2012Metric.step,model,243.0,185.4,0.0,245.0,186.6,0.45
+R133,SMT,R_0805_2012Metric.step,model,243.0,180.4,0.0,245.0,181.6,0.45
+R134,SMT,R_0805_2012Metric.step,model,158.0,179.4,0.0,160.0,180.6,0.45
+R135,SMT,R_0805_2012Metric.step,model,162.4,176.5,0.0,163.6,178.5,0.45
+R136,SMT,R_0805_2012Metric.step,model,138.4,200.0,0.0,139.6,202.0,0.45
+R137,SMT,R_0805_2012Metric.step,model,125.4,188.0,0.0,126.6,190.0,0.45
+R138,SMT,R_0805_2012Metric.step,model,136.0,184.4,0.0,138.0,185.6,0.45
+R139,SMT,R_0805_2012Metric.step,model,125.4,170.0,0.0,126.6,172.0,0.45
+R14,SMT,R0805.step,model,61.375,77.9125,0.0,62.625,79.9125,0.501
+R140,SMT,R_0805_2012Metric.step,model,132.4,204.0,0.0,133.6,206.0,0.45
+R141,SMT,R_0805_2012Metric.step,model,132.4,209.0,0.0,133.6,211.0,0.45
+R142,SMT,R_0805_2012Metric.step,model,128.4,204.0,0.0,129.6,206.0,0.45
+R143,SMT,R_0805_2012Metric.step,model,128.4,209.0,0.0,129.6,211.0,0.45
+R144,SMT,R_0805_2012Metric.step,model,128.4,214.0,0.0,129.6,216.0,0.45
+R145,SMT,R_0805_2012Metric.step,model,116.4,202.0,0.0,117.6,204.0,0.45
+R146,SMT,R_0805_2012Metric.step,model,116.4,216.0,0.0,117.6,218.0,0.45
+R15,SMT,R0805.step,model,61.375,81.9125,0.0,62.625,83.9125,0.501
+R16,SMT,R0805.step,model,61.375,85.9125,0.0,62.625,87.9125,0.501
+R17,SMT,R0805.step,model,61.375,89.9125,0.0,62.625,91.9125,0.501
+R18,SMT,R2512.step,model,79.85,38.4,0.0,86.15,41.6,0.601
+R19,SMT,R2512.step,model,79.85,96.4,0.0,86.15,99.6,0.601
+R2,SMT,R2512.step,model,100.4,56.9125,0.0,106.7,60.1125,0.601
+R201,DNP,R2512.step,excluded,,,,,,
+R202,SMT,R2512.step,model,165.85,332.4,0.0,172.15,335.6,0.601
+R203,THT,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step,model,132.54,332.75,-3.0,143.3,335.25,2.5
+R204,THT,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step,model,113.54,332.75,-3.0,124.3,335.25,2.5
+R205,SMT,R_0805_2012Metric.step,model,32.4,121.0075,0.0,33.6,123.0075,0.45
+R206,SMT,R_0805_2012Metric.step,model,54.0,120.495,0.0,56.0,121.695,0.45
+R207,SMT,R_0805_2012Metric.step,model,152.4,238.0,0.0,153.6,240.0,0.45
+R208,SMT,R_0805_2012Metric.step,model,178.0,237.35,0.0,180.0,238.55,0.45
+R209,SMT,R_0805_2012Metric.step,model,163.4,288.1375,0.0,164.6,290.1375,0.45
+R21,SMT,R_0402_1005Metric.step,model,5.7,50.75,0.0,6.7,51.25,0.35
+R210,SMT,R_0805_2012Metric.step,model,147.4,287.2,0.0,148.6,289.2,0.45
+R211,DNP,R2512.step,excluded,,,,,,
+R212,SMT,R2512.step,model,137.1,281.85,0.0,140.3,288.15,0.601
+R22,SMT,R_0402_1005Metric.step,model,30.4,44.15,0.0,31.4,44.65,0.35
+R24,SMT,R_0402_1005Metric.step,model,32.6,28.35,0.0,33.6,28.85,0.35
+R25,SMT,R_0402_1005Metric.step,model,16.6,39.55,0.0,17.6,40.05,0.35
+R26,SMT,R_0402_1005Metric.step,model,5.05,54.6,0.0,5.55,55.6,0.35
+R27,SMT,R_0402_1005Metric.step,model,16.1,44.85,0.0,17.1,45.35,0.35
+R28,SMT,R_0402_1005Metric.step,model,16.1,43.85,0.0,17.1,44.35,0.35
+R3,SMT,R0805.step,model,110.375,45.0,0.0,111.625,47.0,0.501
+R30,SMT,R_0402_1005Metric.step,model,6.45,54.6,0.0,6.95,55.6,0.35
+R31,DNP,,excluded,,,,,,
+R32,DNP,,excluded,,,,,,
+R321,SMT,Aux-R2512.wrl,project envelope,249.08,336.47,0.0,254.92,339.53,1.98
+R322,SMT,Aux-RC0805.wrl,project envelope,269.7,337.2562,0.0,272.3,338.7437,0.9625
+R323,SMT,Aux-RC0805.wrl,project envelope,259.7,331.2563,0.0,262.3,332.7438,0.9625
+R324,SMT,Aux-R2512.wrl,project envelope,265.08,330.47,0.0,270.92,333.53,1.98
+R325,SMT,Aux-RC0805.wrl,project envelope,276.7,340.2563,0.0,279.3,341.7438,0.9625
+R326,SMT,Aux-RC0805.wrl,project envelope,282.7,331.2563,0.0,285.3,332.7438,0.9625
+R327,SMT,Aux-RC0805.wrl,project envelope,282.7,335.2563,0.0,285.3,336.7438,0.9625
+R33,DNP,,excluded,,,,,,
+R34,DNP,,excluded,,,,,,
+R341,SMT,Aux-R2512.wrl,project envelope,9.08,220.47,0.0,14.92,223.53,1.98
+R342,SMT,Aux-RC0805.wrl,project envelope,29.7,221.2562,0.0,32.3,222.7437,0.9625
+R343,SMT,Aux-RC0805.wrl,project envelope,19.7,215.2562,0.0,22.3,216.7437,0.9625
+R344,SMT,Aux-R2512.wrl,project envelope,25.08,214.47,0.0,30.92,217.53,1.98
+R345,SMT,Aux-RC0805.wrl,project envelope,36.7,224.2562,0.0,39.3,225.7437,0.9625
+R346,SMT,Aux-RC0805.wrl,project envelope,42.7,215.2562,0.0,45.3,216.7437,0.9625
+R347,SMT,Aux-RC0805.wrl,project envelope,42.7,219.2563,0.0,45.3,220.7438,0.9625
+R35,SMT,R_0603_1608Metric.step,model,12.6,58.2,0.0,13.4,59.8,0.45
+R36,SMT,R_0603_1608Metric.step,model,15.6,58.2,0.0,16.4,59.8,0.45
+R361,SMT,Aux-R2512.wrl,project envelope,316.08,336.47,0.0,321.92,339.53,1.98
+R362,SMT,Aux-RC0805.wrl,project envelope,336.7,337.2562,0.0,339.3,338.7437,0.9625
+R363,SMT,Aux-RC0805.wrl,project envelope,326.7,331.2563,0.0,329.3,332.7438,0.9625
+R364,SMT,Aux-R2512.wrl,project envelope,332.08,330.47,0.0,337.92,333.53,1.98
+R365,SMT,Aux-RC0805.wrl,project envelope,343.7,340.2563,0.0,346.3,341.7438,0.9625
+R366,SMT,Aux-RC0805.wrl,project envelope,349.7,331.2563,0.0,352.3,332.7438,0.9625
+R367,SMT,Aux-RC0805.wrl,project envelope,349.7,335.2563,0.0,352.3,336.7438,0.9625
+R37,SMT,R_0603_1608Metric.step,model,18.6,58.2,0.0,19.4,59.8,0.45
+R38,SMT,R_0603_1608Metric.step,model,21.6,58.2,0.0,22.4,59.8,0.45
+R39,SMT,R_0603_1608Metric.step,model,26.2,58.1,0.0,27.8,58.9,0.45
+R4,SMT,R0805.step,model,110.375,55.0,0.0,111.625,57.0,0.501
+R40,SMT,R_0603_1608Metric.step,model,26.2,31.3,0.0,27.0,32.9,0.45
+R401,SMT,R0805.step,model,25.5,102.375,0.0,27.5,103.625,0.501
+R402,SMT,R0805.step,model,259.5,246.375,0.0,261.5,247.625,0.501
+R403,SMT,R0805.step,model,70.5,214.375,0.0,72.5,215.625,0.501
+R404,SMT,R0805.step,model,315.5,246.375,0.0,317.5,247.625,0.501
+R41,THT,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step,model,306.65,199.2,-3.0,309.15,209.96,2.5
+R42,THT,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step,model,307.6,212.0,-3.0,318.36,214.5,2.5
+R43,THT,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step,model,316.81,216.54,-3.0,319.31,227.3,2.5
+R44,THT,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step,model,324.35,199.2,-3.0,326.85,209.96,2.5
+R45,THT,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step,model,325.3,212.0,-3.0,336.06,214.5,2.5
+R46,THT,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step,model,334.51,216.54,-3.0,337.01,227.3,2.5
+R47,SMT,R0805.step,model,80.2,49.775,0.0,82.2,51.025,0.501
+R48,SMT,R0805.step,model,80.2,107.775,0.0,82.2,109.025,0.501
+R49,SMT,R0805.step,model,72.125,34.0875,0.0,73.375,36.0875,0.501
+R5,SMT,R2512.step,model,100.4,99.8875,0.0,106.7,103.0875,0.601
+R50,SMT,R0805.step,model,72.6625,37.825,0.0,74.6625,39.075,0.501
+R51,SMT,R_0603_1608Metric.step,model,10.3,35.665,0.0,11.1,37.265,0.45
+R52,SMT,R_0603_1608Metric.step,model,9.15,42.9,0.0,9.95,44.5,0.45
+R53,SMT,R_0603_1608Metric.step,model,14.55,32.3,0.0,15.35,33.9,0.45
+R54,SMT,R_0603_1608Metric.step,model,23.6,32.65,0.0,24.4,34.25,0.45
+R55,SMT,R_0603_1608Metric.step,model,16.35,32.65,0.0,17.15,34.25,0.45
+R56,SMT,R_0603_1608Metric.step,model,21.8,32.65,0.0,22.6,34.25,0.45
+R6,SMT,R2512.step,model,100.4,114.9125,0.0,106.7,118.1125,0.601
+R7,SMT,R0805.step,model,110.375,103.0,0.0,111.625,105.0,0.501
+R8,SMT,R0805.step,model,110.375,113.0,0.0,111.625,115.0,0.501
+R9,SMT,R0805.step,model,23.375,73.9125,0.0,24.625,75.9125,0.501
+SW1,SMT,Push.step,model,3.075,58.3,0.02,7.725,61.7,1.91
+SW2,SMT,Push.step,model,29.775,29.875,0.02,33.175,34.525,1.91
+SW3,SMT,Push.step,model,28.675,60.3,0.02,33.325,63.7,1.91
+T1,Custom magnetic,EELP102.step,project envelope,204.5,28.8,-21.3,243.5,131.2,19.3
+T2,Custom magnetic,EELP102.step,project envelope,38.5,238.8,-21.3,77.5,341.2,19.3
+T321,Custom magnetic,PL43.wrl,project envelope,240.0,258.4,-6.1,268.0,301.6,7.57
+T341,Custom magnetic,PL43.wrl,project envelope,32.0,146.4,-6.1,60.0,189.6,7.57
+T361,Custom magnetic,PL43.wrl,project envelope,330.0,258.4,-6.1,358.0,301.6,7.57
+TP1,Tooling / chassis / test,,land only,,,,,,
+TP10,Tooling / chassis / test,,land only,,,,,,
+TP11,Tooling / chassis / test,,land only,,,,,,
+TP12,Tooling / chassis / test,,land only,,,,,,
+TP13,Tooling / chassis / test,,land only,,,,,,
+TP14,Tooling / chassis / test,,land only,,,,,,
+TP15,Tooling / chassis / test,,land only,,,,,,
+TP16,Tooling / chassis / test,,land only,,,,,,
+TP17,Tooling / chassis / test,,land only,,,,,,
+TP18,Tooling / chassis / test,,land only,,,,,,
+TP2,Tooling / chassis / test,,land only,,,,,,
+TP3,Tooling / chassis / test,,land only,,,,,,
+TP4,Tooling / chassis / test,,land only,,,,,,
+TP5,Tooling / chassis / test,,land only,,,,,,
+TP6,Tooling / chassis / test,,land only,,,,,,
+TP7,Tooling / chassis / test,,land only,,,,,,
+TP8,Tooling / chassis / test,,land only,,,,,,
+TP9,Tooling / chassis / test,,land only,,,,,,
+U1,SMT,SOIC14.step,model,88.245,46.675,0.0,93.755,55.325,1.73
+U101,SMT,SOT-23-5.step,model,261.6,208.6,0.0,264.4,211.5,1.55
+U102,SMT,SOT-23-5.step,model,261.6,167.6,0.0,264.4,170.5,1.55
+U103,SMT,SOT-23.step,model,259.75,215.5,0.0,262.25,218.5,1.2
+U104,SMT,SOT-23.step,model,259.75,174.5,0.0,262.25,177.5,1.2
+U105,SMT,SOT-23.step,model,246.75,197.5,0.0,249.25,200.5,1.2
+U106,SMT,SOT-23-5.step,model,246.6,170.55,0.0,249.4,173.45,1.55
+U107,SMT,ISO7840-DWW16.wrl,project envelope,219.42,183.85,0.04,236.58,194.15,2.55
+U108,SMT,SOIC-14_3.9x8.7mm_P1.27mm.step,model,202.0,184.65,0.0,208.0,193.35,1.75
+U109,SMT,SOIC-14_3.9x8.7mm_P1.27mm.step,model,182.0,184.65,0.0,188.0,193.35,1.75
+U110,SMT,SOT-23-5.step,model,169.6,204.55,0.0,172.4,207.45,1.55
+U111,SMT,SOT-23-5.step,model,169.6,171.55,0.0,172.4,174.45,1.55
+U112,SMT,SOT-23.step,model,200.75,206.5,0.0,203.25,209.5,1.2
+U113,SMT,SOT-23-5.step,model,183.6,169.55,0.0,186.4,172.45,1.55
+U114,SMT,SOT-23.step,model,122.75,179.5,0.0,125.25,182.5,1.2
+U115,THT,DIP-4_W10.16mm.step,model,141.713,205.805,-3.3,152.127,210.735,3.68
+U116,SMT,SOT-23-5.step,model,120.6,204.55,0.0,123.4,207.45,1.55
+U117,SMT,SOT-23-5.step,model,120.6,218.55,0.0,123.4,221.45,1.55
+U2,SMT,SOIC14.step,model,88.245,104.675,0.0,93.755,113.325,1.73
+U201,SMT,SOIC16W.step,model,37.96,117.85,0.0,48.04,128.15,2.69
+U202,SMT,SOT-23-5.step,model,157.6,235.55,0.0,160.4,238.45,1.55
+U203,SMT,SOT-23-5.step,model,163.6,245.55,0.0,166.4,248.45,1.55
+U204,SMT,SOT-23-5.step,model,172.6,235.55,0.0,175.4,238.45,1.55
+U205,SMT,SOT-23-5.step,model,156.6,290.6,0.0,159.4,293.5,1.55
+U3,SMT,SOIC16W.step,model,37.96,74.85,0.0,48.04,85.15,2.69
+U321,SMT,Aux-DBV6.wrl,project envelope,275.44,335.6825,0.0,278.56,338.3175,1.705
+U341,SMT,Aux-DBV6.wrl,project envelope,35.44,219.6825,0.0,38.56,222.3175,1.705
+U361,SMT,Aux-DBV6.wrl,project envelope,342.44,335.6825,0.0,345.56,338.3175,1.705
+U4,SMT,RP2350A.step,model,20.48,40.48,0.0,27.52,47.52,0.905
+U5,SMT,SOT-23-5.step,model,7.6,29.55,0.0,10.4,32.45,1.55
+U6,SMT,SOIC-8_5.3x5.3mm_P1.27mm.step,model,8.625,47.05,0.0,13.925,54.85,2.16
+U7,SMT,SOIC-14_3.9x8.7mm_P1.27mm.step,model,11.65,65.0,0.0,20.35,71.0,1.75
+U8,SMT,SOT-23-5.step,model,74.6,33.35,0.0,77.4,36.25,1.55
+Y1,SMT,Crystal_SMD_3225-4Pin_3.2x2.5mm.step,model,35.1505,42.3989,0.0,37.6513,45.5993,0.64

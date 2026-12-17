@@ -1,0 +1,45 @@
+{
+  "decision": "HOLD",
+  "pins": {
+    "main": 419,
+    "monitor": 261,
+    "revised_monitor_pins": 5,
+    "aux": 159,
+    "service": 26,
+    "window": 36,
+    "pulse_and_sense": 103,
+    "total": 1004
+  },
+  "latches": {
+    "settled_states": 131072,
+    "held_arm_sequences": 13
+  },
+  "contacts": {
+    "pairs": 15,
+    "open_with_short_cases": 45,
+    "continuity_only_masking_pairs": 13,
+    "window_masking_pairs": 0,
+    "healthy_range": [
+      0.49193,
+      0.505
+    ],
+    "guaranteed_band": [
+      0.46173,
+      0.53827
+    ],
+    "highest_possible_threshold": 0.55263,
+    "minimum_one_bypass": 0.5625
+  },
+  "pin_changes": {
+    "unchanged": 978,
+    "rail indication or probe": 26
+  },
+  "geometry": {
+    "width_mm": 390.0,
+    "height_mm": 370.0,
+    "area_mm2": 144300.0,
+    "reduction_percent": 27.2828058859101,
+    "fence_vias": 182,
+    "spans": 6
+  }
+}

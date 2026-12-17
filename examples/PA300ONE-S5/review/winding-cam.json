@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "f2eeba10841b028335f12fd939f3080267d92cffaad9260623ef2d15cd26df3a",
+  "matched": 630,
+  "by_part": {
+    "T361": 225,
+    "T341": 207,
+    "T321": 198
+  },
+  "by_layer": {
+    "F.Cu": 279,
+    "In1.Cu": 279,
+    "In2.Cu": 27,
+    "B.Cu": 45
+  }
+}

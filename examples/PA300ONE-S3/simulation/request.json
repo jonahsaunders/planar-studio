@@ -1,0 +1,22 @@
+{
+  "S2": {
+    "cases": 48,
+    "misses": 0,
+    "recrosses": 0,
+    "min_ns": 29.3809,
+    "max_ns": 79.8797,
+    "slow_case_fine_ns": 79.87,
+    "peak_input_V": 4.74562,
+    "peak_unclamped_source_V": 5.3433
+  },
+  "S3": {
+    "cases": 48,
+    "misses": 0,
+    "recrosses": 0,
+    "min_ns": 22.7822,
+    "max_ns": 57.5803,
+    "slow_case_fine_ns": 57.5708,
+    "peak_input_V": 4.7593,
+    "peak_unclamped_source_V": 5.34331
+  }
+}

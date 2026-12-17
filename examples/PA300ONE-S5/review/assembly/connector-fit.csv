@@ -1,0 +1,6 @@
+Ref,Series,Poles,Family max or stated board mm,CAD drill mm,JST drawing min mm,JST drawing max mm,JLC general low mm,JLC general high mm,Status
+J118,XH,6,1.6,0.95,0.9,1.0,0.87,1.08,HOLD
+J120,PH,4,1.6,0.75,0.7,0.8,0.67,0.88,HOLD
+J121,VH,3,1.6,1.7,1.65,1.75,1.62,1.83,HOLD
+J122,XH,8,1.6,0.95,0.9,1.0,0.87,1.08,HOLD
+J8,XH,3,1.6,0.95,0.9,1.0,0.87,1.08,HOLD

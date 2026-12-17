@@ -1,0 +1,22 @@
+{
+  "S5": {
+    "cases": 48,
+    "misses": 0,
+    "recrosses": 0,
+    "min_ns": 22.9647,
+    "max_ns": 58.1994,
+    "slow_case_fine_ns": 58.1891,
+    "peak_input_V": 4.75892,
+    "peak_unclamped_source_V": 5.34331
+  },
+  "S6": {
+    "cases": 48,
+    "misses": 0,
+    "recrosses": 0,
+    "min_ns": 22.9647,
+    "max_ns": 58.1994,
+    "slow_case_fine_ns": 58.1891,
+    "peak_input_V": 4.75892,
+    "peak_unclamped_source_V": 5.34331
+  }
+}

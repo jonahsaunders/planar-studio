@@ -1,0 +1,16 @@
+J122 pin A,J122 pin B,Net A,Net B,Continuity only count,Continuity only masked contact,Window count
+3,4,H_SEND,H_TEMP,1,temperature,0
+3,5,H_SEND,H_TEMP,1,temperature,0
+3,6,H_SEND,H_FLOW,2,temperature + flow,0
+3,7,H_SEND,H_FLOW,2,temperature + flow,0
+3,8,H_SEND,H_SENSE,3,temperature + flow + healthy,0
+4,5,H_TEMP,H_TEMP,0,,0
+4,6,H_TEMP,H_FLOW,1,flow,0
+4,7,H_TEMP,H_FLOW,1,flow,0
+4,8,H_TEMP,H_SENSE,2,flow + healthy,0
+5,6,H_TEMP,H_FLOW,1,flow,0
+5,7,H_TEMP,H_FLOW,1,flow,0
+5,8,H_TEMP,H_SENSE,2,flow + healthy,0
+6,7,H_FLOW,H_FLOW,0,,0
+6,8,H_FLOW,H_SENSE,1,healthy,0
+7,8,H_FLOW,H_SENSE,1,healthy,0
