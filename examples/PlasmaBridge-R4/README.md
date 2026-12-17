@@ -7,7 +7,9 @@
 
 R4M is the current 390 × 370 mm converter study. It adds two local fiducials near U4, a lot marking area, connector markings and inspection aids to the R4P design. The four copper layers, five planar transformer positions and finished Renco choke remain. There is no validated protection system, approved load or measured hardware performance.
 
-[![R4M controller detail with two optical targets and the identification field](R4M/review/registration.png)](R4M/README.md)
+[![PlasmaBridge R4M with five planar transformers, the Renco choke and the split capacitor bank](R4M/review/assembly.png)](R4M/README.md#3d-view)
+
+[Download the R4M 3D model for KiCad 10](R4M/review/PlasmaBridge-R4M-3D-HOLD.zip?raw=true) · [Controller detail](R4M/review/registration.png)
 
 ## Get the project
 

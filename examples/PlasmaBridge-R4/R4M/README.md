@@ -8,6 +8,16 @@
 
 Open this directory in KiStack Backplane with its parent libraries intact. The [settings](.backplane.json) select R4M. The [unpowered mechanical layout](fit/) is a separate PCB-only project.
 
+## 3D view
+
+[![PlasmaBridge R4M with five planar transformers, the Renco choke and the split capacitor bank](review/assembly.png)](review/assembly.png)
+
+**[Download the self-contained KiCad 10 model (ZIP)](review/PlasmaBridge-R4M-3D-HOLD.zip?raw=true)**. Extract the entire folder, open `PlasmaBridge-R4M-3D-HOLD.kicad_pcb` in PCB Editor and press **Alt+3**. Keep the `models` and `kicad` folders beside the board. Use the default variant for the full assembly. The model is for visual review only.
+
+If parts are missing in the source project, keep the complete [PlasmaBridge-R4 directory](../) and install the KiCad 10 3D library. The board uses the parent [models](../models/) and [USB connector](../USB4110-envelope.step), the [R4M models](models/) and `${KICAD10_3DMODEL_DIR}`. The ZIP includes local copies of all 65 model files.
+
+### Controller detail
+
 ![Controller area in KiCad with local targets and marking field](review/registration.png)
 
 ## What this revision addresses

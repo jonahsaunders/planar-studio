@@ -7,7 +7,7 @@
 Design PCB coils, motors, sensors and RF circuits inside KiCad. Compare layouts
 using your board’s layer stack, then place the copper in one undoable edit.
 
-**[Download v2.0.0 preview](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip)** · [Install](#install) · [Offline demo](#offline-demo) · [Documentation](docs/README.md) · [Screenshots](docs/gallery.md) · [Examples](#hardware-examples)
+**[Download v2.0.0 preview](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip)** · [Install](#install) · [Offline demo](#offline-demo) · [Documentation](docs/README.md) · [Screenshots](docs/gallery.md) · [Examples and 3D models](#hardware-examples)
 
 <!-- Refresh the overview and all ten previews with `node scripts/render-workspace-gallery.mjs`. -->
 [![One hexagonal inductor in four views. Copper layout, separated layers, magnetic field and temperature rise.](docs/workspaces/overview.svg)](docs/studio.md#interpreting-views)
@@ -122,11 +122,11 @@ For PlasmaBridge, [get the complete project tree](examples/PlasmaBridge-R4/READM
 <tr>
 <td width="50%" align="center" valign="top">
 <h3><a href="examples/PlasmaBridge-R4/R4M/README.md">PlasmaBridge R4M</a></h3>
-<a href="examples/PlasmaBridge-R4/R4M/README.md"><img src="examples/PlasmaBridge-R4/R4M/review/registration.png" alt="R4M controller area with two local fiducials and space for lot identification" width="100%"></a>
-<p><strong>Inhibited power converter · controller detail</strong><br>390 × 370 mm · 4 layers · 2 oz copper</p>
+<a href="examples/PlasmaBridge-R4/R4M/README.md"><img src="examples/PlasmaBridge-R4/R4M/review/assembly.png" alt="PlasmaBridge R4M with five planar transformers, the Renco choke and the split capacitor bank" width="100%"></a>
+<p><strong>Inhibited power converter</strong><br>390 × 370 mm · 4 layers · 2 oz copper</p>
 <p><a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_pro">KiCad project</a> · <a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_pcb">PCB</a> · <a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_sch">Schematic</a></p>
 <p><a href="examples/PlasmaBridge-R4/R4M/review/index.html?raw=true">Offline report</a> · <a href="examples/PlasmaBridge-R4/R4M/fit/README.md">Fit study</a> · <a href="examples/PlasmaBridge-R4/R4M/oscar/README.md">OSCAR reference</a></p>
-
+<p><strong><a href="examples/PlasmaBridge-R4/R4M/review/PlasmaBridge-R4M-3D-HOLD.zip?raw=true">KiCad 3D model (ZIP)</a></strong> · <a href="examples/PlasmaBridge-R4/R4M/review/registration.png">Controller detail</a></p>
 </td>
 <td width="50%" align="center" valign="top">
 <h3><a href="examples/planar-flyback-5w/README.md">5 W planar flyback · A11</a></h3>
@@ -134,6 +134,7 @@ For PlasmaBridge, [get the complete project tree](examples/PlasmaBridge-R4/READM
 <p><strong>18–36 V DC to 5 V at 1 A</strong><br>44 × 94 mm · 6 layers</p>
 <p><a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_pcb">PCB</a> · <a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_sch">Schematic</a> · <a href="examples/planar-flyback-5w/PS-FLYBACK-5W-A11-review.pdf">Review PDF</a></p>
 <p><strong><a href="examples/PS-FLYBACK-5W-A11-review-package.zip?raw=true">A11 review package (ZIP)</a></strong></p>
+<p><a href="examples/planar-flyback-5w/mech/PS-FLYBACK-5W.glb?raw=true">3D model (GLB)</a> · <a href="examples/planar-flyback-5w/mech/PS-FLYBACK-5W.step?raw=true">STEP assembly</a></p>
 </td>
 </tr>
 </table>
