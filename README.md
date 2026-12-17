@@ -139,7 +139,7 @@ Explore two unbuilt KiCad 10 prototypes. Each ZIP includes the board, schematic,
 
 ### PlasmaBridge R4 cost for five boards
 
-**[Check JLCPCB prices and availability](examples/plasmabridge-sourcing/README.md)** · [All 95 component groups](examples/plasmabridge-sourcing/PlasmaBridge-R4-JLCPCB.csv). On December 17, JLCPCB showed enough stock at regular prices for 69 groups. The other 26 need sourcing review. The catalog comparison overlaps the budget below and is excluded from the sum as a separate charge.
+**[Check JLCPCB prices and availability](examples/plasmabridge-sourcing/README.md)** · [All 95 component groups](examples/plasmabridge-sourcing/PlasmaBridge-R4-JLCPCB.csv). On December 17, JLCPCB showed enough stock at regular prices for 69 groups. The [review of the 26 remaining groups](examples/plasmabridge-sourcing/STOCK-REVIEW.md) found 14 same-part sources and one reel variant. Parts for 84 groups total **$1,122.23** before eight proposed substitutions, three unresolved groups and manufacturing. [See supplier links and price breaks](examples/plasmabridge-sourcing/stock-review.csv). The catalog comparison overlaps the budget below and is excluded from the sum as a separate charge.
 
 <!-- R4-BUDGET:START -->
 
