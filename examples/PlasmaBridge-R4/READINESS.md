@@ -2,6 +2,10 @@
 
 **Decision on December 17, 2026 — engineering hold.** [GitHub issue #38](https://github.com/jonahsaunders/planar-studio/issues/38) tracks status. This file records the review baseline. Close each issue with traceable evidence against the actual board, BOM, controls and fixture revisions. Hardware approvals are separate from issue closure.
 
+## R4G evidence update
+
+The [R4G candidate](R4G/README.md) physically separates the two guard decisions and requires both qualified outputs. Compare the [238 logic fault cases](R4G/review/guard-faults.csv), [host monitor](R4G/review/host-faults.csv), [rail corners](R4G/review/VHOT-corners.csv), [interruption results](R4G/review/interruption-summary.csv) and [priority sourcing reviews](R4G/review/priority-queries.csv). All seven issues remain open. Counts, stencils, supplier forms, and controller values below refer to the original R4 unless explicitly marked R4G.
+
 ## Follow-up evidence
 
 The [unpowered prototype review](PROTOTYPE.md) adds the isolated footprint witness, native FIT-HOLD variant, paste comparison and mechanical gauge for #42 and #44. The [new energy study](BANK-STUDY.md) reduces modeled nominal overshoot but retains failures under interruption and component faults. All work items below remain open. The witness board has no functional electrical circuit and provides no evidence of powered operation.

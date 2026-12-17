@@ -1,0 +1,15 @@
+fault,reason,restored,invalid_ack,ack,held_ack,released
+missing,missing or nonconsecutive sample,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+stale,missing or nonconsecutive sample,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+gap,missing or nonconsecutive sample,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+test pressed,test buffer enabled or unknown,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+unknown command,command active or unknown,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+voltage,invalid observation,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+current,invalid observation,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+rail,invalid observation,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+config,invalid observation,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+P_AH,command active or unknown,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+P_AL,command active or unknown,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+P_BH,command active or unknown,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+P_BL,command active or unknown,LATCHED,LATCHED,WAIT,WAIT,OBSERVING
+SHOT_REQ,command active or unknown,LATCHED,LATCHED,WAIT,WAIT,OBSERVING

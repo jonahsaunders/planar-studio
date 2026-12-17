@@ -1,0 +1,9 @@
+Net,U4_pad,GPIO,Role
+P_AH,4,2,observe only
+P_AL,5,3,observe only
+P_BH,7,4,observe only
+P_BL,8,5,observe only
+SHOT_REQ,27,16,observe only
+TEST_N,9,6,active low buffer enable
+ADC_V,40,26,ADC0
+ADC_I,43,29,ADC3

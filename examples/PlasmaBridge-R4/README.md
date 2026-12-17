@@ -5,6 +5,16 @@
 > [!CAUTION]
 > **Engineering hold. Do not order, assemble, program or energize.** The converter is unbuilt and inhibited. The schematic has no approved reactor connection, independent interruption system or live controller firmware. Keep J7, R31–R34, R201 and R211 unpopulated. Never connect mains to this card.
 
+## Latest full-board candidate · R4G
+
+**[Open the R4G review](R4G/README.md)** · [KiCad project](R4G/PlasmaBridge_R4G.kicad_pro) · [Board](R4G/PlasmaBridge_R4G.kicad_pcb) · [Schematic](R4G/PlasmaBridge_R4G.kicad_sch) · [Offline report](R4G/review/index.html) · [Five-board inquiry](R4G/review/vendor-response.csv)
+
+R4G adds a second guard decision circuit, cross-checks the two latch outputs and revises the logic supply divider and request bias. It retains all seven inhibited positions. Open the R4G folder in Backplane. The parent project, fit review and prices below describe the earlier R4 design.
+
+[![Guard area on the full-size R4G board](R4G/review/guard.png)](R4G/README.md)
+
+R4G passes the saved and refilled KiCad checks. The guard still shares upstream inputs and the source-off study still exceeds the 300 W ceiling. Keep both designs on engineering hold.
+
 ## Unpowered fit study
 
 **[Prototype review](PROTOTYPE.md)** · [Isolated witness board](witness/R4-Witness-HOLD.kicad_pcb) · [Mechanical STEP gauge](review/fit/PlasmaBridge-R4-Fit-Gauge-HOLD.step) · [Inspection form](review/fit/inspection-HOLD.csv) · [Offline report](review/fit/index.html)

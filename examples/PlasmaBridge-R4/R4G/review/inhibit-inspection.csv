@@ -1,0 +1,15 @@
+Ref,Pad,Net,X_mm,Y_from_top_mm,Requirement,Sample,Image,Reviewer,Status
+J7,1,/SEC_A,347.0,29.0,"No paste, no component, no bridge",,,,OPEN
+J7,2,/SEC_B,323.0,29.0,"No paste, no component, no bridge",,,,OPEN
+R201,1,/SHOT_BUS,186.9625,334.0,"No paste, no component, no bridge",,,,OPEN
+R201,2,/CHG_MID,181.0375,334.0,"No paste, no component, no bridge",,,,OPEN
+R211,1,/DRV_OUT,153.7125,293.0,"No paste, no component, no bridge",,,,OPEN
+R211,2,/Q_GATE,147.7875,293.0,"No paste, no component, no bridge",,,,OPEN
+R31,1,/B_AH,17.675,74.0,"No paste, no component, no bridge",,,,OPEN
+R31,2,/IN_AH,19.325,74.0,"No paste, no component, no bridge",,,,OPEN
+R32,1,/B_AL,17.675,78.0,"No paste, no component, no bridge",,,,OPEN
+R32,2,/IN_AL,19.325,78.0,"No paste, no component, no bridge",,,,OPEN
+R33,1,/B_BH,17.675,82.0,"No paste, no component, no bridge",,,,OPEN
+R33,2,/IN_BH,19.325,82.0,"No paste, no component, no bridge",,,,OPEN
+R34,1,/B_BL,17.675,86.0,"No paste, no component, no bridge",,,,OPEN
+R34,2,/IN_BL,19.325,86.0,"No paste, no component, no bridge",,,,OPEN

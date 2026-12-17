@@ -58,3 +58,26 @@ python3 -B source/fit_report.py --standalone ../PlasmaBridge-R4-Fit-Review.html
 ```
 
 The review report uses local images. Standalone export embeds both KiCad renders. No order file or production CAM is generated.
+
+## Full-board R4G review
+
+Run these checks from the parent PlasmaBridge-R4 folder on a writable copy with KiCad 10.0.8, its Python pcbnew module, NumPy and the local libraries. The R4G layout is derived from R4 and [the reviewed route list](guard-routes.json). Keep R4 as the regeneration input.
+
+```sh
+python3 -B source/guard_board.py
+python3 -B source/guard_check.py
+python3 -B source/guard_energy.py
+python3 -B source/guard_host.py
+python3 -B source/test_guard.py
+python3 -B source/production_report.py
+```
+
+The first command builds a temporary sibling project, refills and compares the native CAD files byte for byte. The second compares the netlist, pad assignments, rules, route delta, component data, RFQ and fit variants, IPC-D-356 records, plots, drills, DRC, ERC and schematic parity. The energy command checks the passive ledger with nonzero magnetic states. The host command runs an inert sample observer. Use --write only for deliberate regeneration in a disposable checkout. Do not pass --write to the tests. Validate all outputs again after any change.
+
+```sh
+kicad-cli pcb render --rotate '-16,0,-13' --zoom 5.4 --pivot '-0.5,-0.3,0' --width 1570 --height 1160 --quality high --use-board-stackup-colors -o R4G/review/guard.png R4G/PlasmaBridge_R4G.kicad_pcb
+python3 -B source/production_report.py --standalone ../PlasmaBridge-R4G-Review.html
+python3 -B source/quote_check.py --r4g R4G/review/vendor-response.csv
+```
+
+The last command returns a nonzero status for incomplete, stale or invalid quotations. Keep the template unchanged when checking a completed copy. R4 and R4G have distinct line identifiers. Neither the quote checker nor any successful test grants release.

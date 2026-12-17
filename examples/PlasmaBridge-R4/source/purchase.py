@@ -35,14 +35,21 @@ def snapshot():
     return data
 
 
-def native(cfg,work,pop):
+def native(cfg,work,pop,promoted=()):
     board = k.LoadBoard(str(ROOT/cfg['pcb']))
     require(board.HasVariant(NAME) and not board.GetCurrentVariant(),'Default selection must be unchanged')
     footprints={f.GetReference():f for f in board.GetFootprints()}
     require({r for r,f in footprints.items() if f.HasVariant(NAME)}==OVERRIDES.keys(), 'Variant references')
     for ref, edits in OVERRIDES.items():
         variant=footprints[ref].GetVariant(NAME)
-        require(all(variant.GetFieldValue(a)==b for a,b in edits.items()) and
+        # KiCad drops redundant field overrides when a proposal becomes the default.
+        if ref in promoted:
+            part=footprints[ref]
+            require(all(part.GetFieldText(a)==b==part.GetFieldValueForVariant(NAME,a)
+                        for a,b in edits.items()),ref+' promoted value')
+        else:
+            require(all(variant.GetFieldValue(a)==b for a,b in edits.items()),ref+' override fields')
+        require(
                 not variant.GetDNP() and not variant.GetExcludedFromBOM() and
                 not variant.GetExcludedFromPosFiles(), ref+' board override')
     for channel, ref in enumerate(('Q321','Q341','Q361'),1):

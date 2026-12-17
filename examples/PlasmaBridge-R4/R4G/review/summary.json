@@ -1,0 +1,151 @@
+{
+  "status": "ENGINEERING HOLD",
+  "input_sha256": {
+    "PlasmaBridge_R4G.kicad_pcb": "e25ad6fed6def12052361b73763403cfbf3600ea1c9b475af11f0d73985b1f6e",
+    "PlasmaBridge_R4G.kicad_sch": "cd3c7eaf8a0aa5752b4c064569f226dc7d1adf946d21e2dd14a6795afd0c17e5",
+    "PlasmaBridge_R4G.kicad_dru": "0c054e3283acdbae89de35623af79c494b3cf3e9f04e773db7b22fc371ec152b",
+    "PlasmaBridge_R4G.kicad_pro": "859965c215d27f7d60eb98502a671c4018cee8b6e04e699e5b0bbfda7364519f",
+    "guard-routes.json": "8237edfabb371179dc5307836f81b0460e1d7d9a2899ffdc6de7ca1c738bb49b"
+  },
+  "guard_pins": 156,
+  "layout": {
+    "added_tracks": 128,
+    "added_vias": 34,
+    "removed_items": 36,
+    "changed_existing_pins": 5,
+    "new_parts": 11,
+    "unchanged_footprint_locations": 381
+  },
+  "logic": {
+    "ideal_transitions": 2048,
+    "challenges": 238,
+    "controls": 7,
+    "comparable": 77,
+    "both_high_before": 18,
+    "both_high_after": 7,
+    "single_high_after": 14,
+    "local_challenges": 112,
+    "local_residual": 0,
+    "shared_input_residual": 7,
+    "ready_high_both_before": 7,
+    "ready_high_both_after": 0
+  },
+  "rail": {
+    "R4": {
+      "min_V": 4.620782,
+      "max_V": 5.415539,
+      "min_start_proxy_uA": 413.876,
+      "below_4V65": 2,
+      "below_4V71": 2,
+      "above_5V5": 0
+    },
+    "tight only": {
+      "min_V": 4.701897,
+      "max_V": 5.330969,
+      "min_start_proxy_uA": 417.597,
+      "below_4V65": 0,
+      "below_4V71": 2,
+      "above_5V5": 0
+    },
+    "R4G": {
+      "min_V": 4.794691,
+      "max_V": 5.425989,
+      "min_start_proxy_uA": 417.597,
+      "below_4V65": 0,
+      "below_4V71": 0,
+      "above_5V5": 0
+    },
+    "R4G thermal": {
+      "min_V": 4.777325,
+      "max_V": 5.443839,
+      "min_start_proxy_uA": 416.816,
+      "below_4V65": 0,
+      "below_4V71": 0,
+      "above_5V5": 0
+    }
+  },
+  "population": {
+    "placements": 301,
+    "active": 328,
+    "nodes": 1044,
+    "RFQ_groups": 96,
+    "priority_queries": 14,
+    "five_units": 1665,
+    "groups_without_code": 8
+  },
+  "ipc": {
+    "matched_records": 1800,
+    "named_nets": 199,
+    "single_site": 0
+  },
+  "cam": {
+    "normalized_layer_sha256": {
+      "F.Cu": "784d3466d785872d4780211b674b8a8a995183455aa8aa47d91d9c14b346dcad",
+      "In1.Cu": "d13ceac460ced6c49ac29f7cf7919c03eabf1eb9a3ed516a4b4543c6ea651f04",
+      "In2.Cu": "e5cb82699b03ffe3d62c2ecafcead2ff881ca2656a482852cb3959c18dfe2671",
+      "B.Cu": "d0d1f91110d77fa1812290045ee487caf7f8968693e0a681cddde5e7f2cf6e6a",
+      "F.Mask": "6df95bd07347d91286c64b8c6207608ffee5b5ba2a34b704378726d98eac846c",
+      "B.Mask": "68d47239a8f37a0c601508898ce3e12db00d7aca391b3695bbee90c7cee7e736",
+      "F.Paste": "daed222ae79d3091e774b800f1b4341a0301a6191202850bb304083b9e99b3c0",
+      "B.Paste": "825e64eabc09c6c289057b19fb885c8645e7c30ac8c20d225daaa9b3a15ac7e4",
+      "Edge.Cuts": "45b7d9e59687ef80f9a09c7d0ce5b59872a6eab1a73e5c7fb966e62848ceb8d4",
+      "F.Silkscreen": "87b62223f41fbf8a6f75c3f6fa50307c2525aff27af41587e436573d63442d89",
+      "B.Silkscreen": "f69f5c8fa04593be4fddf3651272adebde94da76347fdc407bf8b61080dd834f"
+    },
+    "cutouts": 15,
+    "job_extents_mm": {
+      "X": 390.1,
+      "Y": 370.1
+    },
+    "flashes": {
+      "F.Paste": 905,
+      "B.Paste": 0,
+      "F.Mask": 1037,
+      "B.Mask": 98
+    },
+    "windings": {
+      "T1": 2,
+      "T2": 36,
+      "T321": 198,
+      "T341": 207,
+      "T361": 225
+    },
+    "holes": {
+      "PTH": 858,
+      "NPTH": 3,
+      "vias": 722,
+      "ordinary_030_vias": 174,
+      "U4_fill_review": 9,
+      "min_component_ring_mm": 0.26
+    },
+    "front_mask": {
+      "shared_J3": [
+        [
+          "A1",
+          "B12"
+        ],
+        [
+          "A12",
+          "B1"
+        ],
+        [
+          "A4",
+          "B9"
+        ],
+        [
+          "A9",
+          "B4"
+        ]
+      ],
+      "at_020": {
+        "U4": 56,
+        "J3": 11
+      }
+    }
+  },
+  "fit_paste": {
+    "native": 905,
+    "selected": 126,
+    "unwanted": 779
+  }
+}

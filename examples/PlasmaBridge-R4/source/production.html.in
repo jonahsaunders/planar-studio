@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlasmaBridge R4G · Production review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#193344;font:16px/1.54 system-ui,sans-serif}
+header{background:#122d37;color:#f4faf6}main,nav{width:min(1160px,92vw);margin:auto}nav{display:flex;align-items:center;padding:18px 0;gap:20px;flex-wrap:wrap}
+a{text-decoration:none;color:#ddf1ed}a:hover{text-decoration:underline}nav strong{margin-right:auto}small{font:700 12px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#116e69}
+h1,h2{letter-spacing:-.04em;line-height:1.12;margin:.42em 0}h1{font-size:clamp(36px,4vw,58px)}h2{font-size:clamp(25px,3vw,36px)}
+p{max-width:84ch}.alert{background:#ffe4cd;color:#803c23;border-left:4px solid #bb4e2b;padding:14px 20px;margin-top:26px;font-weight:650}
+section{padding:32px 0;border-bottom:1px solid #bacac6}.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center}
+figure{margin:0}figcaption{font-size:14px;color:#48616d;margin:10px 0}img,svg{width:100%;display:block;border-radius:12px}svg{background:white;padding:14px;font-size:15px;fill:#193344}
+b{color:#086059}details{border:1px solid #cddbd6;background:white;padding:12px 18px;margin:15px 0;border-radius:10px}
+summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;margin:16px 0 2px}th,td{padding:9px 12px;border-bottom:1px solid #e0e9e6;text-align:left;white-space:nowrap}th{background:#eef4f1}
+.matrix td,.matrix th{padding:7px 10px}.matrix td{text-align:center}.c0{background:#edf6f2;color:#23665c}.c1{background:#fce5aa}.c2{background:#b4492f;color:white}
+footer{padding:24px 0 48px;font-size:14px;overflow-wrap:anywhere}li{margin-bottom:10px}
+@media(max-width:830px){.split{grid-template-columns:1fr;gap:12px}nav{gap:10px}nav strong{width:100%}section{padding:22px 0}}
+@media print{section,details,figure{break-inside:avoid}nav a{display:none}}
+</style>
+<header><nav><strong>PLASMABRIDGE &nbsp; / &nbsp; R4G</strong><a href="#guard">Guard</a><a href="#supply">Supply</a><a href="#energy">Interruption</a><a href="#fab">Fabrication</a></nav></header>
+<main><div class="alert">ENGINEERING HOLD &nbsp; · &nbsp; Do not order, fabricate, assemble, program or energize.</div>
+<section id="guard"><div class="split"><div><small>Full board &nbsp; / &nbsp; 17 Dec 2026</small><h1>Two checks for each permit.</h1>
+<p>R4G adds 11 parts to the 390 × 370 mm board. The two latch clears now have separate decision paths. Both final gates require both qualified signals.</p>
+<p><b>All seven modeled trip demands</b> now take both outputs low with READY stuck high. An input stuck high can still mask the corresponding trip on both paths. A common latch package and shared supply remain.</p></div>
+<figure><img alt="KiCad rendering of the R4G decision and output stages with the new U118, U119 and U120" src="@@picture@@"><figcaption>KiCad rendering · U118 duplicates the decision tree. U119 and U120 qualify the two latch states.</figcaption></figure></div>
+<details><summary>Inspect all 119 stuck-high challenges</summary><p>Columns show the demanded low signal. Each row forces one signal high. The cells show the two settled buffer outputs. Both outputs should be low. No hardware response time or actual contact state is measured.</p>@@matrix@@</details>
+<details><summary>Review 11 additions and six field changes</summary>@@changes@@</details></section>
+<section id="supply"><div class="split"><div><small>01 &nbsp; / &nbsp; Static sensitivity</small><h2>Guard supply margin is still narrow.</h2>
+<p>R326 and R327 now use 68 kΩ and 14.7 kΩ precision parts. Keeping the old values and tightening tolerance alone missed the 4.71 V comparison. The thermal sensitivity leaves about 56 mV at the high end.</p></div>
+<figure>@@bars@@<figcaption>Static estimates. The lower comparison adds typical hysteresis to the maximum falling threshold. The upper line is the latch’s recommended supply limit. Ripple and startup remain unverified.</figcaption></figure></div></section>
+<section id="energy"><small>02 &nbsp; / &nbsp; Source removed</small><h2>Stored energy still exceeds the power limit.</h2>
+<p>With both inductors preloaded, the worst complete cycle reached <b>826.22 W on R4G</b> and <b>408.71 W in the paired study</b>. The comparison ceiling is 300 W. The paired model is absent from the PCB. Physical interruption, energy absorption and the reactor boundary are unresolved.</p>
+<details><summary>Inspect the 1,296 initial conditions by group</summary><p>Each group covers 108 unique bank, resistance and inductance combinations. A preload flag of 1 adds the current corresponding to 230 W in the resistor. Integration stops at the first bank reversal or 4 ms. A reversal remains a failure flag.</p>@@power@@</details></section>
+<section id="fab"><small>03 &nbsp; / &nbsp; Manufacturing evidence</small><h2>What the checks established</h2>
+<ul><li>KiCad ERC, saved and refilled DRC, connectivity and schematic parity have no findings.</li>
+<li>1,800 exported IPC-D-356 records matched CAD. The 199 named nets each have at least two distinct land centers. Actual probe access needs supplier review.</li>
+<li>RFQ-HOLD has 301 top placements. The full stencil has 905 openings. The ten-part FIT-HOLD study needs only 126. Reject an unfiltered fit stencil.</li>
+<li>Confirm nine U4 filled and capped bores, USB peg fit, copper stack, mask registration and retention. Keep all seven inhibited positions empty.</li></ul>
+<details><summary>Review the 14 inhibited pad locations</summary>@@pins@@</details>
+<details><summary>Open 14 priority sourcing reviews</summary><p>R4G has 96 part groups. The five-board inquiry counts both halves of each core set. Stock snapshots cannot establish silicon stepping or order coverage.</p>@@procurement@@</details></section>
+<footer>Board SHA-256 &nbsp; <code>@@hash@@</code><p>These records cover engineering review only. No physical approvals or vendor quotes have been received.</p></footer></main></html>
