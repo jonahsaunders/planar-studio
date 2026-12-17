@@ -1,0 +1,39 @@
+{
+  "footprints": 381,
+  "placements": 311,
+  "groups": 111,
+  "unmatched": [
+    "C35",
+    "C36",
+    "C321",
+    "C324",
+    "C325",
+    "C341",
+    "C344",
+    "C345",
+    "C361",
+    "C364",
+    "C365",
+    "D202",
+    "R41",
+    "R42",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R203",
+    "R204",
+    "R367"
+  ],
+  "process": {
+    "SMT": 290,
+    "THT": 21,
+    "Tooling / chassis / test": 29,
+    "Interface land": 28,
+    "DNP": 7,
+    "Custom magnetic": 6
+  },
+  "schematic_pins": 1004,
+  "F_paste_flashes": 865,
+  "B_paste_flashes": 0
+}

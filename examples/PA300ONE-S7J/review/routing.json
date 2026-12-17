@@ -1,0 +1,19 @@
+{
+  "S7J": {
+    "pcb_sha256": "5a53da3fe0a987f963761ecfc3d81a2aad281a1c2d326c6da61791327719807e",
+    "neither_mm": 7.8925,
+    "unclassified_mm": 0,
+    "via_count": 705,
+    "nets": 76,
+    "no_reference_mm": 70.784,
+    "far_only_mm": 203.2022,
+    "priority_mm": 7.8925
+  },
+  "S6": {
+    "nets": 76,
+    "no_reference_mm": 85.6788,
+    "far_only_mm": 244.8378,
+    "priority_mm": 7.8925
+  },
+  "objective_met": true
+}

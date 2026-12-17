@@ -1,0 +1,21 @@
+match,refs,mpn,maker,code,source,review
+,J8,B3B-PH-SM4-TB(LF)(SN),JST,C160353,https://jlcpcb.com/partdetail/171733-B3B_PH_SM4_TB_LF_SN/C160353,PHR-3
+,J118,B6B-PH-SM4-TB(LF)(SN),JST,C471518,https://jlcpcb.com/partdetail/JST-B6B_PH_SM4_TB_LF_SN/C471518,PHR-6
+,J122,B8B-PH-SM4-TB(LF)(SN),JST,C495642,https://jlcpcb.com/partdetail/JST-B8B_PH_SM4_TB_LF_SN/C495642,PHR-8
+,J121,L396VH-03PS,DEALON,C5140515,https://jlcpcb.com/partdetail/DEALON-L396VH03PS/C5140515,Verify 3.96 mm mating pair and coil inrush
+GRM188R71C104KA01D,,CL21B104KBCNNNC,Samsung,C1711,https://jlcpcb.com/partdetail/CL21B104KBCNNNC/C1711,U7 local bypass 100n 50V X7R verify impedance over frequency
+RC0805FR-0710KL,,0805W8F1002T5E,UNI-ROYAL,C17414,https://jlcpcb.com/partdetail/18102-0805W8F1002T5E/C17414,10k 1% 125mW
+RC0805FR-071KL,,0805W8F1001T5E,UNI-ROYAL,C17513,https://jlcpcb.com/partdetail/0805W8F1001T5E/C17513,1k 1% 125mW
+C0805C104K5RACTU,,CL21B104KBCNNNC,Samsung,C1711,https://jlcpcb.com/partdetail/CL21B104KBCNNNC/C1711,100nF 50V X7R 10% check effective capacitance
+,R208,CRCW0805100RFKEAHP,Vishay,C844813,https://www.lcsc.com/product-detail/C844813.html,100 ohm 1% 0.5 W verify pulse response
+,R321 R341 R361,25121WF3303T4E,UNI-ROYAL,C620879,https://item.szlcsc.com/650750.html,330k 1W startup stress
+,R322 R342 R362,0805W8F100JT5E,UNI-ROYAL,C17415,https://jlcpcb.com/partdetail/18103-0805W8F100JT5E/C17415,10 ohm 1% gate pulse and repetitive energy
+,R323 R343 R363,0805W8F4702T5E,UNI-ROYAL,C17713,https://www.lcsc.com/product-detail/C17713.html,47k 1%
+,R324 R344 R364,CS121WF430LT4E,UNI-ROYAL,C2772302,https://www.lcsc.com/es/product-detail/C2772302.html,430 milliohm 1W 1% check pulse TCR pad Kelvin error and derating
+,R325 R345 R365,0805W8F1500T5E,UNI-ROYAL,C17471,https://jlcpcb.com/partdetail/18159-0805W8F1500T5E/C17471,150 ohm 1%
+,R326 R346 R366,0805W8F6802T5E,UNI-ROYAL,C17801,https://www.lcsc.com/product-detail/C17801.html,68k 1% check VS tolerance
+,R327,0805W8F1502T5E,UNI-ROYAL,C17475,https://www.lcsc.com/product-detail/C17475.html,15k 1% check VS tolerance
+,R347,RC0805FR-0716K5L,YAGEO,C273820,https://jlcpcb.com/partdetail/YAGEO-RC0805FR0716K5L/C273820,16.5k 1% check VS tolerance
+ES1J,,ES1J,MDD,C19184,https://jlcpcb.com/partdetail/MDD_Microdiode_Electronics-ES1J/C19184,Check repetitive reverse recovery loss and thermal derating
+SMCJ110A,,SMCJ110A,BORN,C5125682,https://www.lcsc.com/product-detail/C5125682.html,Check polarity pulse energy and clamp voltage
+SK1010C,,SK1010C,MDD,C65020,https://jlcpcb.com/partdetail/MDD_Microdiode_Semiconductor-SK1010C/C65020,Check voltage derating RMS and thermal impedance

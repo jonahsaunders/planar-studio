@@ -1,0 +1,12 @@
+{
+  "S7J": {
+    "sha256": "5a53da3fe0a987f963761ecfc3d81a2aad281a1c2d326c6da61791327719807e",
+    "pours": 63,
+    "segments": {
+      "track": 1810,
+      "winding": 668
+    },
+    "intersecting_segments": {},
+    "within_local_clearance_pairs": {}
+  }
+}

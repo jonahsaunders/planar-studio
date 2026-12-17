@@ -1,0 +1,61 @@
+{
+  "pcb_sha256": "5a53da3fe0a987f963761ecfc3d81a2aad281a1c2d326c6da61791327719807e",
+  "thickness_mm": 2.0,
+  "header_sites": 5,
+  "header_holes": 0,
+  "small_smd_pads": 60,
+  "drill_edge_minima": {
+    "pad/pad": [
+      0.95,
+      "U4.61",
+      "U4.61",
+      [
+        22.75,
+        45.25
+      ],
+      [
+        24.0,
+        45.25
+      ]
+    ],
+    "pad/via": [
+      0.646375,
+      "U4.61",
+      "/CORE",
+      [
+        25.25,
+        44.0
+      ],
+      [
+        26.175,
+        43.8
+      ]
+    ],
+    "via/via": [
+      0.394025,
+      "/DGND",
+      "/DGND",
+      [
+        38.95,
+        50.17
+      ],
+      [
+        38.2,
+        50.0
+      ]
+    ]
+  },
+  "mask_boxes_le_0p20": 71,
+  "mask_polygon_min_mm": 0.2,
+  "mask_at_0p20": 67,
+  "U4_thermal_tool": "T2",
+  "U4_thermal_cam_class": "ComponentDrill",
+  "U4_thermal_count": 9,
+  "U4_ep_mm": [
+    3.4,
+    3.4
+  ],
+  "U4_stencil_windows": 4,
+  "U4_rect_area_paste_percent": 57.29,
+  "edge_map_in_cam": false
+}

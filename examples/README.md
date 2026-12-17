@@ -16,7 +16,8 @@
 | --- | --- | --- |
 | [Field Buck](field-buck/README.md) | Compare magnetic coupling across four buck stages. | [KiCad](field-buck/FieldBuck-review.zip?raw=true) · [Test](field-buck/TEST.md) |
 | [FieldBuck Crossover](field-buck-crossover/README.md) | Compare crossed, parallel and spiral windings. | [KiCad](field-buck-crossover/Crossover-review.zip?raw=true) · [Assembly](field-buck-crossover/ASSEMBLY.md) · [Test](field-buck-crossover/TEST.md) |
-| [5 W flyback](planar-flyback-5w/README.md) | Review input and output LEDs, startup margin and winding clearances. | [A11 package](PS-FLYBACK-5W-A11-review-package.zip?raw=true) · [Validation](planar-flyback-5w/VALIDATION.md) |
+| [PA300ONE S7J](PA300ONE-S7J/README.md) | Inspect the planar windings, top-side SMT layout and connector changes. | [S7J package](PA300ONE-S7J-HOLD.zip?raw=true) · [Review PDF](PA300ONE-S7J/PA300ONE-Review.pdf) · [Engineering hold](PA300ONE-S7J/README.md#engineering-hold) |
+| [5 W planar flyback · A11](planar-flyback-5w/README.md) | Review input and output LEDs, startup margin and winding clearances. | [A11 package](PS-FLYBACK-5W-A11-review-package.zip?raw=true) · [Validation](planar-flyback-5w/VALIDATION.md) |
 | [60 W GaN LLC](planar-gan-60w/README.md) | Trace the transformer windings through eight layers. | [A14 package](PS-GAN-60W-A14-KiCad.zip?raw=true) · [Supplier review](planar-gan-60w/TURNKEY-READINESS.html) |
 | [PA300 plasma supply · USB-C DFM4C](pa300-dfm4/README.md) | [Trace signals and locate parts](pa300-dfm4/PA300-DFM4.html?raw=true) · [Schematic](pa300-dfm4/evidence/PA300-DFM4.pdf) | [Fabrication hold](pa300-dfm4/REVIEW.md) · [Drawing](pa300-dfm4/evidence/PA300-DFM4-FAB.pdf) · [G1 guard](pa300-guard/README.md) |
 | [PA300FULL · A2](PA300FULL/README.md) | Follow the converter and combined guard through 64 connector pins. | [System schematic](PA300FULL/A2/PA300FULL_System.pdf) · [Engineering hold](PA300FULL/A2/README.md) |
@@ -25,4 +26,4 @@
 CoilTile and the converters are unbuilt prototypes. Supplier approval and hardware testing remain open. Power ratings are design targets.
 
 > [!CAUTION]
-> **PA300, PA300FULL and PA300R are on hold. Do not order, assemble, program or energize these designs.** [Review the unresolved shutdown and load faults](pa300-dfm4/README.md#what-still-blocks-a-build).
+> **PA300ONE S7J, PA300, PA300FULL and PA300R are on hold. Do not order, assemble, program or energize these designs.** [S7J review](PA300ONE-S7J/README.md#engineering-hold) · [PA300 shutdown and load faults](pa300-dfm4/README.md#what-still-blocks-a-build).
