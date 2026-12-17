@@ -1,3 +1,7 @@
+# PlasmaBridge R4M
+
+This independent revision adds local manufacturing targets, a full-size fit witness and offline tools. NASA reports are cited as public technical references. The four historical pressure observations are attributed in the [research note](R4M/oscar/README.md). The included synthetic record is generated locally. NASA has not reviewed, endorsed or qualified this project as far as these records establish.
+
 # PlasmaBridge R4P
 
 The offline regression fixture [legacy_s6.py](source/legacy_s6.py) is an unchanged copy of [PA300ONE-S6/control/supervisor.py](https://github.com/jonahsaunders/planar-studio/blob/9b56f29c237bc3ab34e32ba0e7f73fa96349aa3e/examples/PA300ONE-S6/control/supervisor.py), Git blob 9cd68cc04c5838c2eeed2f02a4265ce85208fc62. Copyright 2026 Jonah Saunders. The [MIT license](LICENSE) is included. Its host simulation does not drive hardware. See the [review](R4P/README.md) for R4P changes.

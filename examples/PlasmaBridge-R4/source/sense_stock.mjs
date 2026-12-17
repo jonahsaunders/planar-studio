@@ -1,12 +1,13 @@
-// Verify five-board R4S and R4D quantities against the saved R4 observations. No live providers.
+// Verify five-board R4 derivatives quantities against the saved R4 observations. No live providers.
 import {parseBom, rows, normalize} from './partfinder/bom.js';
 import {check} from './partfinder/check.js';
 import {readFileSync, writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
-const port=process.argv.includes('--r4p');
+const mfg=process.argv.includes('--r4m');
+const port=mfg || process.argv.includes('--r4p');
 const damped=process.argv.includes('--r4d');
-const rev=port?'R4P':damped?'R4D':'R4S';
+const rev=mfg?'R4M':port?'R4P':damped?'R4D':'R4S';
 const root=new URL('../'+rev+'/review/',import.meta.url);
 const read = path => readFileSync(new URL(path,root),'utf8');
 const raw = read(rev+'-partfinder-HOLD.csv');

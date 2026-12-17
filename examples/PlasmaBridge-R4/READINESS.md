@@ -2,6 +2,10 @@
 
 **Decision on December 17, 2026 — engineering hold.** [GitHub issue #38](https://github.com/jonahsaunders/planar-studio/issues/38) tracks status. This file records the review baseline. Close each issue with traceable evidence against the actual board, BOM, controls and fixture revisions. Hardware approvals are separate from issue closure.
 
+## R4M decision
+
+**HOLD.** [R4M](R4M/README.md) preserves the R4P protection and all its unresolved physical requirements. The [OSCAR reference](R4M/oscar/README.md) is limited to ground study and offline record review. Flight and ground configurations differ. Direct power integration is unsupported. Review the [11 interface decisions](R4M/oscar/interface-review.csv), [12 factory questions](R4M/review/factory-review.csv) and [tier-specific inquiry](R4M/review/tier-inquiry.csv). Neither the isolated fit witness nor the power board has fabrication approval.
+
 ## R4P decision
 
 **HOLD.** The [R4P project](R4P/README.md) opens the positive load path, revises the two input filters and tightens R366. Do not bridge the interruption boundary. The independent equipment in the simulation is absent. In the separate analog study, 74 of 512 slow corners took longer than the assumed 4 µs response before any comparator or switch propagation. No approved operating envelope or energized test exists.

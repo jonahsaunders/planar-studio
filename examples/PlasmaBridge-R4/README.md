@@ -5,7 +5,13 @@
 > [!CAUTION]
 > **Engineering hold. Do not order, assemble, program or energize.** The converter is unbuilt and inhibited. The schematic has no approved reactor connection, independent interruption system or live controller firmware. Keep J7, R31–R34, R201 and R211 unpopulated. Never connect mains to this card.
 
-## Latest full-board candidate · R4P
+## Latest full-board candidate · R4M
+
+**[R4M manufacturing review](R4M/README.md)** · [OSCAR study](R4M/oscar/README.md) · [KiCad project](R4M/PlasmaBridge_R4M.kicad_pro) · [PCB](R4M/PlasmaBridge_R4M.kicad_pcb) · [Offline review and data viewer](R4M/review/index.html) · [Fit-only project](R4M/fit/R4M-Fit-Only-HOLD.kicad_pro)
+
+Open R4M in KiStack Backplane. This revision adds local alignment targets and identification, verifies the full-size unpowered fit layout, and compares sourcing at four lot sizes. The OSCAR reference is a ground data study. There is no approved NASA heater or flight interface. Keep the seven inhibits and the positive interruption boundary open.
+
+## Earlier full-board candidate · R4P
 
 **[Open the R4P review](R4P/README.md)** · [KiCad project](R4P/PlasmaBridge_R4P.kicad_pro) · [PCB](R4P/PlasmaBridge_R4P.kicad_pcb) · [Schematic](R4P/PlasmaBridge_R4P.kicad_sch) · [Offline dashboard](R4P/review/index.html) · [Remaining evidence](R4P/review/evidence.csv)
 

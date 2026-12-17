@@ -1,0 +1,13 @@
+label,link,scope,reviewed
+NASA overview,https://www.nasa.gov/oscar-orbital-syngas-commodity-augmentation-reactor/,Thermal waste processing and separate flight histories,2026-12-17
+Ground rig,https://ntrs.nasa.gov/citations/20190027619,"Powering OSCAR, Figure 1 and heater controls. Six heaters on that rig, NI cDAQ and LabVIEW.",2026-12-17
+Suborbital study,https://ntrs.nasa.gov/citations/20220009118,"Pitts et al., ICES 2022. Section on data acquisition, Figure 4, Table 4 and conclusions.",2026-12-17
+Technology comparison,https://ntrs.nasa.gov/citations/20220013937,"NASA comparison, slides 10–11 and 23. 1.18 kW is a system figure.",2026-12-17
+Ground scale-up,https://ntrs.nasa.gov/citations/20240004481,"ICES 2024 logistics overview, section E, page 12. Ground concept as of October 2023.",2026-12-17
+Induction research,https://ntrs.nasa.gov/citations/20210024446,Separate project objective. No interchangeable cartridge or plasma interface established.,2026-12-17
+Oxygen review,https://ntrs.nasa.gov/citations/20070022345,Compatibility assessment guidance for oxygen components and systems.,2026-12-17
+Material requirements,https://standards.nasa.gov/standard/nasa/nasa-std-6001,Check applicability with the responsible project authority.,2026-12-17
+Workmanship,https://standards.nasa.gov/standard/NASA/NASA-STD-87396,NASA implementation requirements. No certification implied.,2026-12-17
+Assembly route,https://jlcpcb.com/capabilities/pcb-assembly-capabilities,Single-board and panel dimensions and thickness differ.,2026-12-17
+General PCB limits,https://jlcpcb.com/capabilities/Capabilities,"Review 2 oz mask separation, pad width and holes.",2026-12-17
+Panel handling,https://jlcpcb.com/help/article/specifications-for-adding-process-edges-and-positioning-holes,5 mm rail allowance is a planning assumption.,2026-12-17

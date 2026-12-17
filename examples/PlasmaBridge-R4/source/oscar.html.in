@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PlasmaBridge R4M · Ground reference</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162f39;background:#edf1f2;font:16px/1.5 system-ui,sans-serif}main,header{max-width:1160px;margin:auto;padding:22px}
+header,.row,nav,.cards,.tools,section{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:0}nav{gap:18px}nav a,a{color:#006966}nav a{font-weight:600;font-size:14px;text-decoration:none}
+.brand,small,.tag,h4,th{font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}h4{color:#216b68;margin:0 0 10px}
+.tag{border-radius:4px;background:#ffe6c9;color:#873604;padding:5px 10px}
+h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(32px,4vw,52px);line-height:1.03;letter-spacing:-.04em}
+h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.03em;line-height:1.24}h3{font-size:18px}
+section{align-items:stretch;gap:18px;margin:18px 0}
+.box,.hero{background:white;border-radius:14px;overflow:hidden;min-width:0;border:1px solid #d5dee0}
+.box{flex:1 1 390px;padding:24px}.hero{display:grid;grid-template-columns:1fr .88fr;align-items:center;background:#102f36;color:#ecfafa;border:none}
+.hero>div{padding:32px}.hero p{font-size:17px}.hero h4{color:#82dfca;margin-bottom:18px}.hero b{color:#ffd49e;font-size:14px}
+img{width:100%;height:100%;object-fit:cover}.line{height:2px;background:#e8eeef;margin:18px 0}
+.cards{gap:10px;margin:18px 0}.cards>div{flex:1 1 140px;padding:12px;background:#f1f6f6;border-radius:7px;font-size:13px;color:#45626b}.cards b{display:block;color:#173844;font-size:23px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tools{justify-content:flex-start}button,select,input, .upload{font:inherit;font-size:14px;border:1px solid #c0cfd1;background:white;color:#153946;border-radius:7px;padding:9px 14px}
+button,select,.upload{cursor:pointer}.upload{color:white;background:#006961;font-weight:700}.upload:focus-within{outline:3px solid #e19135}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;padding:0}
+#state{font-weight:700;color:#93440b}#state.error{color:#ac2622}
+.muted,footer{font-size:14px;color:#4b646d}aside{padding:14px 17px;background:#fff2df;color:#76421b;border-radius:6px;border-left:4px solid #dc8931}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:11px 10px;vertical-align:top;border-bottom:1px solid #e2e9ea}
+th{background:#f2f6f7;letter-spacing:.03em;white-space:nowrap;position:sticky;top:0}td:first-child{font-weight:600}td:last-child{white-space:nowrap}
+.scroll{overflow:auto;max-height:385px;margin:15px 0}.scroll.narrow{max-height:none}
+#graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));gap:10px 18px}
+.chart{padding:9px 12px;background:#fbfcfc;border:1px solid #e3e9eb;border-radius:8px}.chart svg{width:100%;display:block;font:12px system-ui;fill:#435e65}
+.chart strong{font-size:14px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.legend span{border-bottom:3px solid}
+details{margin-top:16px}summary{font-weight:700;cursor:pointer}li{margin:8px 0}code{overflow-wrap:anywhere;font-size:14px}
+#lots{width:110px}.space{padding:10px 0}p:last-child{margin-bottom:0}
+@media(max-width:760px){main,header{padding:12px}.hero{grid-template-columns:1fr}.box,.hero>div{padding:17px}.hero img{max-height:300px;object-fit:contain;background:#122b20}nav{gap:11px}input{max-width:100%}}
+</style></head><body>
+<header><div class="brand">PlasmaBridge &nbsp; / &nbsp; R4M</div><nav><a href="#basis">OSCAR</a><a href="#data">Data review</a><a href="#scale">Build quantities</a><a href="#decisions">Decisions</a></nav><span class="tag">Engineering hold</span></header>
+<main>
+<div class="hero"><div><h4>17 Dec 2026 &nbsp; / &nbsp; Ground research</h4><h1>OSCAR as a thermal reference</h1><p>NASA’s flight experiment used cartridge heaters. R4M is an inhibited plasma power study. The two systems have no verified electrical interface.</p><b>No purchase, fabrication, programming, USB or power. Keep the output open.</b></div>
+<img src="data:image/png;base64,__IMAGE__" alt="R4M KiCad rendering showing the controller registration marks and lot field"></div>
+<section id="basis"><div class="box"><h4>01 &nbsp; / &nbsp; What transfers</h4><h2>Start with the recorded data</h2>
+<p>NASA documented synchronized event and command records, pressure and four axial temperature locations. The earlier lab rig had six heaters. OSCAR-FS describes a longer-duration ground objective. Those are separate configurations.</p>
+<aside>NASA’s comparison lists 1.18 kW for a system. That figure cannot define a heater connection. R4M’s 300 W comparison limit is unqualified.</aside></div>
+<div class="box"><h4>Flight and ground context</h4><h2>Initial pressure observations</h2>
+<table><thead><tr><th>Campaign</th><th>Flight · kPa</th><th>Lab · kPa</th></tr></thead><tbody><tr><td>1</td><td>291.0</td><td>324.3 ± 25.6</td></tr><tr><td>2</td><td>406.8</td><td>501.9 ± 15.9</td></tr></tbody></table>
+<p class="muted space">Reported spikes from <a href="https://ntrs.nasa.gov/citations/20220009118">ICES 2022-005, Table 4</a>. Each flight is one observation. The lab column is the mean and standard deviation of three tests per campaign. Loads and conditions differed. No pressure rating follows from this table.</p></div></section>
+<section id="data"><div class="box"><h4>02 &nbsp; / &nbsp; Offline instrument review</h4><h2>Compare one recorded event</h2>
+<p>Open a normalized CSV locally. The viewer checks timing and quality flags, then plots the channels. It has no instrument or network connection. The built-in example uses invented bench data for testing the reader.</p>
+<div class="tools"><label class="upload">Open local CSV<input id="input" type="file" accept=".csv,text/csv"></label><button id="reset">Show synthetic example</button><button id="get">Save example CSV</button><button id="result">Save summary</button></div>
+<p class="space" role="status" id="state"></p>
+<div id="metrics" class="cards"></div><div id="graphs"></div>
+<details><summary>Accepted input and limitations</summary>
+<p>Export one already recorded, uniformly sampled window. Convert time to elapsed seconds and use a single synchronized timebase. The first nine names are required. Omit both electrical columns when independent measurements are unavailable. Column order is flexible.</p>
+<code>time_s,event,heater_cmd,pressure_kPa,tc1_C,tc2_C,tc3_C,tc4_C,valid,heater_V,heater_A</code>
+<p>Use numeric fields, flags of 0 or 1, a valid flag of 1 throughout, exactly one complete interval per event and command and low flags at both ends. The pressure reference, tap, sensor order and calibration belong in the accompanying run record. Confirm temperature order against the rig drawing.</p>
+<p>Electrical energy uses the trapezoidal integral of aligned instantaneous voltage times current over the whole window. Do not use averaged, RMS or unsynchronized inputs. Command duration uses a previous-sample hold. The chart may thin traces. Metrics use every accepted sample. Maximum preview size is 100,000 rows and 16 MiB. The included Node reader can stream longer records. No waveform proves safe operation, conversion or flight readiness.</p></details></div></section>
+<section id="scale"><div class="box"><h4>03 &nbsp; / &nbsp; Supply review</h4><h2>What changes at volume?</h2>
+<div class="tools"><label for="lots">Boards</label><select id="lots"><option>5</option><option>25</option><option selected>100</option><option>1000</option></select>
+<label for="filter">Archive</label><select id="filter"><option value="all">All parts</option><option value="short" selected>Short</option><option value="unknown">Unknown</option><option value="covered">Covered</option></select>
+<input id="find" placeholder="Part, manufacturer or reference" aria-label="Search by part, manufacturer or reference"></div>
+<div id="totals" class="cards"></div>
+<div class="muted">Historical GitHubPartFinder observations only. Missing quantities stay unknown. Demand excludes setup waste and service lines. The total gap counts observed shortages only.</div>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Maker</th><th>Need</th><th>Archive</th><th>Gap</th><th>Refs</th></tr></thead><tbody id="partrows"></tbody></table></div>
+<p class="muted" id="matches"></p></div></section>
+<section><div class="box"><h4>04 &nbsp; / &nbsp; Physical changes</h4><h2>Check the fit layout first</h2><p>R4M retains 404 original positions and adds two local optical targets. The separate unpowered layout has ten placements, five fiducials, eight mounting holes and the full 390 × 370 mm outline with 15 cutouts. It contains no traces or zones.</p>
+<aside>126 front openings match the fit subset exactly. Reject the 913-opening main-board paste export for this study.</aside></div>
+<div class="box"><h4>Open fabrication question</h4><h2>U4 has 60 narrow perimeter pads</h2><p>The existing 0.20 mm width and 0.40 mm pitch leave a nominal 0.20 mm gap. Widening the pads to 0.25 mm would leave only 0.15 mm.</p><p>Get a written decision on the land and mask process, selective fill and cap, and the four shared J3 land pairs. All 113 cost lines per tier remain unquoted.</p></div></section>
+<section id="decisions"><div class="box"><h4>05 &nbsp; / &nbsp; Before integration</h4><h2>Eleven open interface decisions</h2>
+<div class="scroll narrow"><table><thead><tr><th>Item</th><th>Evidence needed</th><th>Owner</th></tr></thead><tbody>__REVIEW__</tbody></table></div>
+<details><summary>Sources and scope</summary><ol>__BASIS__</ol></details></div></section>
+<footer>Independent engineering study. No NASA affiliation, endorsement or qualification is implied. All physical and commercial decisions remain on hold.</footer>
+</main><script>
+'use strict';
+__LOGIC__
+const demo=__DEMO__,parts=__PARTS__,volume=__VOLUME__;
+const $=id=>document.getElementById(id);
+const num=v=>v==null?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:4});
+const cards=list=>list.map(([label,value])=>'<div><b>'+value+'</b>'+label+'</div>').join('');
+let summary=null,epoch=0;
+function chart(label,series,data){
+ const colors=['#077267','#ae4b13','#4650a1','#973469'];
+ let low=Infinity,high=-Infinity;
+ for(const [name,get] of series)for(const row of data){low=Math.min(low,get(row));high=Math.max(high,get(row))}
+ const x=t=>60+370*(t-data[0].t)/(data.at(-1).t-data[0].t);
+ const y=v=>high===low?72:124-100*((v-low)/(high-low));
+ const labelAt=(a,b,v)=>'<text x="'+a+'" y="'+b+'">'+num(v)+'</text>';
+ let svg='<svg role="img" aria-label="'+label+'" viewBox="0 0 458 160">';
+ for(const val of low===high?[low]:[high,(high+low)/2,low]){
+  svg+='<path d="M60 '+y(val)+'H430" stroke="#d3e0de"/>'+labelAt(0,y(val)+4,val);
+ }
+ for(const [i,[name,get]] of series.entries()){
+   const stride=Math.max(1,Math.floor(data.length/1200));
+   const points=[];
+   for(let n=0;n<data.length;n++){
+     if(n%stride!==0 && n!==data.length-1 && label!=='Recorded flags')continue;
+     if(label==='Recorded flags' && n!==0 && n!==data.length-1 && get(data[n-1])===get(data[n]))continue;
+     const a=x(data[n].t).toFixed(2);
+     if(label==='Recorded flags'&&n>0)points.push(a+','+y(get(data[n-1])).toFixed(2));
+     points.push(a+','+y(get(data[n])).toFixed(2));
+   }
+   svg+='<polyline fill="none" stroke-width="2" stroke="'+colors[i]+'" points="'+points.join(' ')+'"/>';
+ }
+ svg+=labelAt(60,146,data[0].t)+labelAt(394,146,data.at(-1).t)+'<text x="205" y="146">Time (s)</text></svg>';
+ return '<div class="chart"><strong>'+label+'</strong>'+svg+'<div class="legend">'+series.map(([name],i)=>'<span style="border-color:'+colors[i]+'">'+name+'</span>').join('')+'</div></div>';
+}
+function clearRecord(){
+ $('graphs').innerHTML='';$('metrics').innerHTML='';$('result').disabled=true;summary=null;
+}
+function show(text,name,synthetic){
+ clearRecord();
+ try{
+  const {preview:data,...record}=parseRecord(text);
+  const watts=record.measured_pair;
+  $('metrics').innerHTML=cards([['Samples',num(record.count)],['Command minus event',num(record.command_minus_event_s)+' s'],['Command duration',num(record.command_duration_s)+' s'],['Largest TC spread',num(record.max_axial_spread_C)+' °C'],['Signed energy',watts?num(record.signed_energy_J)+' J':'Unmeasured']]);
+  $('graphs').innerHTML=chart('Axial temperatures · °C',[0,1,2,3].map(i=>['TC '+(i+1),r=>r.temps[i]]),data)+chart('Pressure · kPa',[['Selected tap',r=>r.p]],data)+chart('Recorded flags',[['Event',r=>r.mark],['Heater command',r=>r.cmd]],data)+(watts?chart('Electrical power · W',[['V × I',r=>r.watts]],data):'');
+  $('state').className='';$('state').textContent=(synthetic?'Synthetic example':'Local file · '+name)+' · sampled data only · HOLD';
+  summary={source:name,provenance:synthetic?'synthetic':'unverified local file',...record};$('result').disabled=false;
+ }catch(err){clearRecord();$('state').className='error';$('state').textContent='Rejected · '+err.message}
+}
+function download(name,contents,mime){
+ const url=URL.createObjectURL(new Blob([contents],{type:mime}));
+ const a=document.createElement('a');a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('get').onclick=()=>download('R4M-synthetic.csv',demo,'text/csv');
+$('result').onclick=()=>{if(summary)download('R4M-summary-HOLD.json',JSON.stringify(summary,null,2),'application/json')};
+$('input').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const ticket=++epoch;clearRecord();$('state').textContent='Reading local file…';
+ try{if(file.size>16777216)throw Error('File exceeds 16 MiB. Use the offline CLI.');
+ const text=await file.text();if(ticket===epoch)show(text,file.name,false)}
+ catch(err){if(ticket===epoch)$('state').textContent='Rejected · '+err.message}
+};
+$('reset').onclick=()=>{epoch++;$('input').value='';show(demo,'synthetic.csv',true)};
+function demand(){
+ const n=$('lots').value,v=volume.find(r=>r.boards===n);
+ $('totals').innerHTML=cards([['Pieces',num(v.exact_units)],['SMT placements',num(v.SMT_placements)],['Short groups',v.short],['Unknown groups',v.unknown],['Known gap',num(v.observed_gap)]]);
+ const target=$('partrows');target.replaceChildren();let displayed=0;
+ for(const p of parts){
+  const gap=p['gap_'+n],state=gap===''?'unknown':Number(gap)>0?'short':'covered';
+  if($('filter').value!=='all' && state!==$('filter').value)continue;
+  if(!(p.mpn+' '+p.refs+' '+p.maker).toLowerCase().includes($('find').value.trim().toLowerCase()))continue;
+  const r=document.createElement('tr');
+  for(const val of [p.mpn,p.maker,num(p.each*n),p.available_in_archive===''?'Unknown':num(p.available_in_archive),gap===''?'—':num(gap),p.refs]){
+   const c=document.createElement('td');c.textContent=val;r.append(c);
+  }
+  target.append(r);displayed++;
+ }
+ $('matches').textContent=displayed+' of '+parts.length+' groups shown. Quantities are for the full comparison BOM.';
+}
+$('lots').onchange=$('filter').onchange=$('find').oninput=demand;
+demand();show(demo,'synthetic.csv',true);
+</script></body></html>

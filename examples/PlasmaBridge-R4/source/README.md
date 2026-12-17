@@ -166,3 +166,42 @@ kicad-cli pcb render --rotate '-17,0,4' --zoom 4.4 --pivot '16.1,5.2,0' --width 
 - For an already approved dataset use copies of the R4P record and signal templates. Supply separately approved identity, traceability, uncertainty, bandwidth, time alignment, thresholds and units. Run `/usr/bin/python3 -B source/protect_records.py metadata.json signals.csv`. It rejects blank templates. The sample file must have a uniform integer nanosecond timebase, a single flash marker, valid and interlocks_ok fields equal to 1, and a common calibrated basis for the optical channel and its threshold.
 - The record checker requires a quiet prehistory, then coincident positive voltage, current and optical data throughout the declared interval after the flash. The period field is a sample count. It checks the full record for sampled peaks, moving rectangular means, forward and reverse rectangular energy sums and temperature. The electronics, timebase, signed limits and identity of any sample must be independently reviewed. A complete record still yields HOLD. No lab records are bundled.
 - The shared solver preserves R4D behavior when all external actions are absent. The new output-current decay assumes forward current and a fixed aggregate diode drop. It omits contact dynamics and a load driving power back into the card. The standalone ngspice check uses finite switch resistances and an independent integration method.
+
+## R4M reproduction
+
+Run from PlasmaBridge-R4 with the dependencies listed for R4P. The data viewer and volume tiers use Node.js and the local PartFinder code without online credentials. Use a scratch copy for regeneration. These commands verify the tracked files.
+
+```sh
+export PYTHONPATH=/usr/lib/freecad/lib
+/usr/bin/python3 -B source/mfg_board.py
+/usr/bin/python3 -B source/mfg_check.py
+node source/sense_stock.mjs --r4m
+node source/mfg_volume.mjs
+/usr/bin/python3 -B source/mfg_fit.py
+/usr/bin/python3 -B source/mfg_gate.py
+/usr/bin/python3 -B source/oscar_report.py
+node source/oscar_review.mjs R4M/oscar/synthetic.csv
+/usr/bin/python3 -B source/test_mfg.py
+node --test source/test_oscar.mjs
+```
+
+To regenerate, append `--write` to the first seven commands. Render after the board and fit checks and before generating the HTML. Renders are illustrative and can differ by renderer and platform.
+
+```sh
+kicad-cli pcb render --rotate '-18,0,5' --zoom 5.8 --pivot '-15.35,14.1,0' --width 1500 --height 1150 --quality high --use-board-stackup-colors -o R4M/review/registration.png R4M/PlasmaBridge_R4M.kicad_pcb
+kicad-cli pcb render --rotate '-16,0,4' --zoom .89 --width 1400 --height 1280 --quality high --use-board-stackup-colors -o R4M/fit/full-size.png R4M/fit/R4M-Fit-Only-HOLD.kicad_pcb
+```
+
+For separate copies of supplier or inspection records, the following modes validate the selected scope.
+
+```sh
+/usr/bin/python3 -B source/mfg_gate.py prices response.csv YYYY-MM-DD
+/usr/bin/python3 -B source/mfg_gate.py trace inspection.csv
+/usr/bin/python3 -B source/mfg_gate.py paste fit front.gbr back.gbr
+```
+
+The price check expects all rows from tier-inquiry.csv and returns nonzero for any unpriced tier. It assesses quantity, validity and reported cost by tier. It does not combine order scenarios. The trace check expects the 50 rows of fit-trace.csv with exact part identity, consistent serial and assembly lot, reel reference, evidence, reviewer and REVIEWED disposition. It checks completeness only.
+
+The paste check compares KiCad-style X2 flash records with the stored geometry signature for the isolated witness. The comparison mode instead checks the full 913-opening list. This limited parser cannot qualify a stencil or certify general CAM. Process images, material thickness, registration, stencil coating, actual printed paste and supplier process acceptance remain separate. No release state is available.
+
+Use the R4M copies of the forms. The earlier R4P log checker covers a different research question and different exposures. The OSCAR import has no actuator code. See [data contracts and sources](../R4M/oscar/README.md).

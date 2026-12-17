@@ -1,0 +1,21 @@
+Refs,MPN,Need,Archived_count,Review,Source,Status
+C35,B32672P6105J000,5,,"1 uF 630 V, 15 mm pitch, larger body. Confirm temperature, ripple spectrum and lot.",https://www.digikey.com/en/products/detail/epcos-tdk-electronics/B32672P6105J000/6160339,HOLD
+C36,B32672P6224J000,5,,"220 nF 630 V, 15 mm pitch. Confirm rating and footprint. Do not exchange with C35.",https://www.lcsc.com/product-image/C3793636.html,HOLD
+C201,B32654A4335J000,5,,Exact supply evidence required. Do not use an alternate.,https://jlcpcb.com/parts/componentSearch?searchTxt=C3796857,HOLD
+C210,C4532C0G2J103K160KA,5,,Exact supply evidence required. Do not use an alternate.,https://www.digikey.com/en/products/detail/tdk/C4532C0G2J103K160KA/3952212,HOLD
+"C211,C212",GRM1885C1H152JA01D,10,,"1.5 nF 5% C0G 50 V 0603. Check exact reel, effective value and bias. C38/C39 remain 1 nF.",https://www.lcsc.com/product-detail/Others_Murata-Electronics-GRM1885C1H152JA01D_C162204.html,HOLD
+"D1,D2",ES2J,10,,Taiwan Semiconductor only. TDD code removed.,https://www.digikey.com/en/products/detail/taiwan-semiconductor-corporation/ES2J/7368180,HOLD
+D8,30KPA350A,5,,Hold exact 30KPA350A. No family substitution.,https://www.digikey.com/en/products/detail/littelfuse-inc/30KPA350A/11504403,HOLD
+"D206,D207,D208",UF5408-E3/54,15,,"D206 pitch 15.24 mm. D207 and D208 pitch 20.32 mm. Verify separate lead forming, cathode mark and transient duty.",https://www.lcsc.com/product-image/C467001.html,HOLD
+"D321,D323,D341,D343,D361,D363",ES1J,30,20,MDD only. C19184 archive short by 10. Reconfirm all 30 and feeder allowance on the same SMA tape.,https://jlcpcb.com/parts/componentSearch?searchTxt=C19184,HOLD
+Q201,IPW65R019C7,5,4,"Quote Infineon OPN IPW65R019C7FKSA1, PG-TO247-3, tube cut quantity. Confirm marking and traceability. Keep C537484 separate.",https://jlcpcb.com/parts/componentSearch?searchTxt=C537484,HOLD
+"R41,R42,R43,R44,R45,R46,R203,R204",HVC4020V3303FET,40,,"Request exact 4020 cut quantity, no 2512.",https://www.ohmite.com/assets/images/res-hvc.pdf,HOLD
+"R101,R102,R103,R104,R105,R106,R108,R109,R110,R111,R112,R113",TNPW120643K0BEEA,60,,Exact supply evidence required. Do not use an alternate.,https://www.digikey.com/en/products/detail/vishay-dale/TNPW120643K0BEEA/1608038,HOLD
+"R152,R153",RC0603FR-072K2L,10,,"Confirm 2.2 kΩ, 1%, 0603 and temperature coefficient",https://www.lcsc.com/product-detail/C114662.html,HOLD
+"R154,R155",RC0603FR-07150KL,10,,"Confirm 150 kΩ, 1%, 0603 and temperature coefficient",https://www.lcsc.com/product-detail/C114660.html,HOLD
+"R156,R157,R158",PR01000102200FA100,15,,"Three 220 ohm 1% PR01 per unit. Confirm straight tape form, pulse and mounted thermal ratings.",https://www.vishay.com/docs/28729/pr010203.pdf,HOLD
+"R324,R344,R364",CS121WF430LT4E,15,,Exact supply evidence required. Do not use an alternate.,https://jlcpcb.com/parts/componentSearch?searchTxt=C2772302,HOLD
+"R326,R366",RT0805BRD0768KL,10,,Direct quote for 0.1% 25 ppm/K divider. No alternate assigned,https://www.digikey.com/en/products/detail/yageo/RT0805BRD0768KL/1076014,HOLD
+R327,RT0805BRD0714K7L,5,,Direct quote for 0.1% 25 ppm/K divider. No alternate assigned,https://www.digikey.com/en/products/detail/yageo/RT0805BRD0714K7L/1075606,HOLD
+U4,RP2350A,5,5864,Confirm A4 stepping or submit errata disposition and lot evidence. No substitution,https://jlcpcb.com/parts/componentSearch?searchTxt=C42411118,HOLD
+"U105,U112,U114",TPS3809I50DBVR,15,2,DBVR large reel code only. Quote cut tape for 15 plus separate setup allowance. Confirm lot. Exclude DBVT.,https://jlcpcb.com/parts/componentSearch?searchTxt=C202195,HOLD

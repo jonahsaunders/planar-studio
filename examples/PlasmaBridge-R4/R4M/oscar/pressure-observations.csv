@@ -1,0 +1,5 @@
+campaign,environment,n,reported_spike_kPa,lab_sd_kPa,source,scope
+1,flight,1,291.0,,ICES 2022-005 Table 4,Historical only
+1,ground,3,324.3,25.6,ICES 2022-005 Table 4,Historical only
+2,flight,1,406.8,,ICES 2022-005 Table 4,Historical only
+2,ground,3,501.9,15.9,ICES 2022-005 Table 4,Historical only

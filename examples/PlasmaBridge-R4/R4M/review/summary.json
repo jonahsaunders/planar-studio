@@ -1,0 +1,120 @@
+{
+  "status": "HOLD",
+  "sha256": {
+    ".backplane.json": "cf657bfe99710f3c4dbb6a46e9db2fcb259da65e060d3185ae48f0ef547c3c9d",
+    "Bank.pretty/C_MKP_P15_W11.kicad_mod": "b4ce08b14e4a3b1cd2d0bfc85894492673472d1b52fbe24ae2902d228b8d9b65",
+    "Bank.pretty/C_MKP_P15_W6.kicad_mod": "4a3b561d0150827396b1f4ee7aea3f20a834992b6c644d8b215d6909973f6609",
+    "Bank.pretty/D_UF5408_P15.24.kicad_mod": "28ffc3a8a0e4fb2ac61d9c11e9a2ac980693c563b91358f57e7d55efaa05e02f",
+    "Bank.pretty/D_UF5408_P20.32.kicad_mod": "537c24c79083acca7bda55fa86a744d17e050894eae703ae9932022a429acf68",
+    "Bank.pretty/Local_1mm_Mask3mm.kicad_mod": "d941efff08df847881a34b5af58c82da4e3db7e55aa7c2ef73c75c6bebd30666",
+    "Bank.pretty/R_PR01_P12.kicad_mod": "4b43adbf4eb1666404be92411cd84bf25a34e2640b7e6d3ff209a7ed046bb07a",
+    "PlasmaBridge_R4M.kicad_dru": "624627a72ba7cf79a38e035b9e679f04ae8825b6c0b16d60b15fd281afcedfc4",
+    "PlasmaBridge_R4M.kicad_pcb": "fdddd1da0f826d2a95cc60804474c6fe301b7b508bd6ab19f8b8e1d6dc6293d0",
+    "PlasmaBridge_R4M.kicad_pro": "0014800a0e03610d5998c822edf664fc9e9e1138e03423caee7990a3b8d18261",
+    "PlasmaBridge_R4M.kicad_sch": "fa41fc719b613a1b742d036424c2be0b3fdefd5412f27f1283105b877ad1ea3a",
+    "fp-lib-table": "dbd61aa5c844737d8700cd54221258b6b147bbae6b6c2571df6657207d095d85",
+    "models/C_MKP_P15_W11.step": "09055d84e15e5b105b220116bee6cacef714dbc52bfc8b8bb5bc9f768432ae5e",
+    "models/C_MKP_P15_W6.step": "924d494fd0e9eea9d7e53a418b7747ed7fd7e991d89b4159188c823f7efb69ca",
+    "models/D_UF5408_P15.24.step": "ec7be871d0b6e947aafa0620c31372aa3bf91004b839a702698494e4b2b44761",
+    "models/D_UF5408_P20.32.step": "320d8f9d0c8b1957378e046b5c80381b227b07379f252d6888f9a2b33c8092d6",
+    "models/R_PR01_P12.step": "b6f93d045ae08520ccb8219bf68607054201c3e090b5e806e10ac3fec235e831",
+    "sym-lib-table": "cdfa11a42cd55a977a152c71b85a7b11adc1faa7b406ab128277d9387dec53ef"
+  },
+  "layout": {
+    "footprints": 406,
+    "inherited": 404,
+    "local_targets": 2,
+    "changed_segments": 0,
+    "changed_nets": 0,
+    "changed_zone_outlines": 0
+  },
+  "population": {
+    "placements": 305,
+    "active": 338,
+    "nodes": 1066,
+    "RFQ_groups": 102,
+    "priority_queries": 20,
+    "five_units": 1715,
+    "groups_without_code": 9
+  },
+  "fit_paste": {
+    "native": 913,
+    "native_decision": "REJECT FOR FIT",
+    "retained": 126,
+    "removed": 787,
+    "full_hash": "564b8d09ee841401f175387fa022b05f83b7e12f8b97768e768b0610f3a00969",
+    "fit_hash": "30753a20fb0df9414ff5a8de39e63343378246334e6a6623b0d7082513b5a0aa",
+    "rear": 0,
+    "status": "HOLD"
+  },
+  "ipc": {
+    "matched_records": 1826,
+    "named_nets": 203,
+    "single_site": 0
+  },
+  "cam": {
+    "normalized_layer_sha256": {
+      "F.Cu": "755e5246e354dbb4bab7f5cd574ca39b3c8bd640b31437f3bbfbc3484493d42b",
+      "In1.Cu": "310c44e3b6e6ab937f591c91f2164c95733b15988522fa8ab35c972a8f9e11d6",
+      "In2.Cu": "ed6a48d48db8a104c65a8e4fbc354e0fd6f520a923a5b3c60d815a8514dadc26",
+      "B.Cu": "6b413239cd4eab3b5446d1b5358dc7034768f0f0f0e2ae347fd22094bae8beab",
+      "F.Mask": "0a453b51458df7a9d1a4072456023892a84a0aab78267420a42c1c210c1ca413",
+      "B.Mask": "f418fbf005d8004c73feab9721fda3260b3ad993e238f979fc5fe6a51e70254f",
+      "F.Paste": "64e5eeb5e52599420a04d5fddddadfbdbdb53cdbea8f2843426d80d340251d23",
+      "B.Paste": "cd159a586aa35772352f7d2992d57d0a7db4ff4f9a9a0818eff355b0d03bd89c",
+      "Edge.Cuts": "5985f67a4dcf71174431ff66d91011ce133010c34797ef30531659cebc88041f",
+      "F.Silkscreen": "c2d43c520ebc4dbe12175d571453a3d687675e1a9e4932ceeb80a8f9d3d55da1",
+      "B.Silkscreen": "b1f175d7c18c99484888748275f4e2c88a8d95ce41fd1bad4cdff8f40dc24271"
+    },
+    "cutouts": 15,
+    "job_extents_mm": {
+      "X": 390.1,
+      "Y": 370.1
+    },
+    "flashes": {
+      "F.Paste": 913,
+      "B.Paste": 0,
+      "F.Mask": 1061,
+      "B.Mask": 112
+    },
+    "windings": {
+      "T1": 2,
+      "T2": 36,
+      "T321": 198,
+      "T341": 207,
+      "T361": 225
+    },
+    "holes": {
+      "PTH": 874,
+      "NPTH": 3,
+      "vias": 724,
+      "ordinary_030_vias": 174,
+      "U4_fill_review": 9,
+      "min_component_ring_mm": 0.26
+    },
+    "front_mask": {
+      "shared_J3": [
+        [
+          "A1",
+          "B12"
+        ],
+        [
+          "A12",
+          "B1"
+        ],
+        [
+          "A4",
+          "B9"
+        ],
+        [
+          "A9",
+          "B4"
+        ]
+      ],
+      "at_020": {
+        "U4": 56,
+        "J3": 11
+      }
+    }
+  }
+}

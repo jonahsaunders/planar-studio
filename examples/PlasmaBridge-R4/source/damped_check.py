@@ -100,7 +100,7 @@ def ledger(work,out,port=None):
         fields[ref]=dict(Value=v,MPN=pn,Manufacturer=maker,LCSC=d.CODES.get(ref,''),Footprint='Bank:'+spec[0])
     pcb,sch,extra,rev=PCB,SCH,EXTRA,'R4D'
     if port:
-        pcb,sch,rev=port.PCB,port.SCH,'R4P'
+        pcb,sch,rev=port.PCB,port.SCH,port.DEST.name
         for ref,(v,pn,maker,spec) in port.DATA.items():
             added[ref]=('C35',port.AT[ref][:2],None,None)
             fields[ref]=dict(Value=v,MPN=pn,Manufacturer=maker,LCSC=port.CODES[ref],Footprint='Bank:'+spec[0])
@@ -132,9 +132,9 @@ def ledger(work,out,port=None):
             r['Source']='Changed input filter'
     save(out/'change-list.csv',change)
     if port:
-        require(rows(out/'R4P-placement-review.csv')==[{**r,'status':'R4P RFQ ONLY - HOLD',
+        require(rows(out/(rev+'-placement-review.csv'))==[{**r,'status':rev+' RFQ ONLY - HOLD',
              'MPN':port.SENSE[1] if r['Ref'] in port.FILTERS else port.PRECISION if r['Ref']=='R366' else r['MPN']}
-             for r in rows(OUT/'R4D-placement-review.csv')],'R4P placement drift')
+             for r in rows(OUT/'R4D-placement-review.csv')],rev+' placement drift')
         return pop,stats
     require(rows(out/'R4D-placement-review.csv')==[{**r,'status':'R4D RFQ ONLY - HOLD'}
             for r in rows(parent.OUT/'R4S-placement-review.csv')],'Existing SMT drift')

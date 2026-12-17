@@ -1,0 +1,12 @@
+item,boundary,required,owner,document_id,revision,reviewer,status
+System configuration,"Ground rig, suborbital experiment or OSCAR-FS","Configuration ID, revision, drawings, rated operating environment",Program,,,,OPEN
+Heaters,Do not connect to R4M or infer a heater rating,"Per-zone count, heater type, cold and hot impedance, supply, surge, duty, temperature limits, independent cutouts",Thermal,,,,OPEN
+Heater distribution,External approved equipment only,"Branch protection, contact feedback, isolation, wiring, grounding, fail-safe energy removal and hazard analysis",Electrical,,,,OPEN
+Reactor temperature,Four exported temperatures for flight comparison,"Sensor type, axial order, calibration, cold junction and uncertainty",Instrumentation,,,,OPEN
+Pressure,One exported pressure for a chosen location,"Absolute or gauge basis, tap location, calibrated range, uncertainty and response time",Instrumentation,,,,OPEN
+Event and command,Time-aligned recorded flags only,"Logic meaning, clock origin, command channel, actual state feedback and latency",Controls,,,,OPEN
+Measured power,Optional recorded V and A pair,"Measurement boundary, DC or synchronized instantaneous signals, calibration, time alignment and bandwidth",Metrology,,,,OPEN
+Gas and solids,No conversion or gas-yield decision from electrical data,"Independent analytical records, mass accounting, sampling basis and uncertainty",Process,,,,OPEN
+Oxygen and containment,No energized use or exposure,"Materials, contamination, ignition, overpressure, thermal isolation, off-gas handling and independent safety review",Safety,,,,OPEN
+R4M power path,Unconnected. No approved load compatibility,"Separate design and protection validation including T2, interruption latency and stored energy",Power electronics,,,,OPEN
+Qualification,Ground engineering only,"Defined article, configuration control, applicable standards, supplier capability and verification evidence",Quality,,,,OPEN

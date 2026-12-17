@@ -6,6 +6,10 @@
 
 This review extends [the R4 baseline](https://github.com/jonahsaunders/planar-studio/tree/d00c94cb01d44d85cca80a300d0a72400fec5f08/examples/PlasmaBridge-R4). The default circuit, copper, design rules and footprints are unchanged. See the [RFQ-HOLD review](PURCHASE.md) for the separate quote variant. The original sibling ZIP on GitHub predates this work. Use this branch's example folder for the new checks.
 
+## R4M project selection
+
+Open the [R4M directory](R4M/) with the parent libraries available. Its [configuration](R4M/.backplane.json) selects the main inhibited design. Open the [separate PCB-only witness](R4M/fit/R4M-Fit-Only-HOLD.kicad_pro) in KiCad for the ten-placement geometry study. Keep its paste checks separate from the main PCB. The [viewer](R4M/review/index.html) works offline after download.
+
 ## R4P project selection
 
 Select the [R4P directory](R4P/) for the latest open-output study. Its [project settings](R4P/.backplane.json), [native reports](R4P/review/summary.json), [PartFinder basket](R4P/review/R4P-partfinder-HOLD.csv) and [standalone review](R4P/review/index.html) are separate from the root R4 baseline below. Keep parent libraries available.

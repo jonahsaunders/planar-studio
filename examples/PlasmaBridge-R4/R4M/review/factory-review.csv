@@ -1,0 +1,13 @@
+subject,current,request,vendor,report_id,reviewer,status,release
+Route,"390 x 370 x 2 mm, 4 layers, ENIG",Request Standard single-PCB review including panel support and bow limits,,,,OPEN,HOLD
+Handling,390 x 380 mm conceptual including two 5 mm allowances,"No routing tabs defined. Obtain supplier drawing, carrier and tooling hole plan",,,,OPEN,HOLD
+Copper,0.16 mm minimum routed width,Confirm finished 70 um target on each layer and differential etch,,,,OPEN,HOLD
+Drilling,0.26 mm nominal minimum component ring,"Confirm tolerance, hole size, copper wall and land registration",,,,OPEN,HOLD
+U4,"60 perimeter pads, 0.20 mm width",Resolve general 0.25 mm land guidance. Do not blindly widen,,,,OPEN,HOLD
+U4 exposed pad,9 holes requested for selective fill and copper cap,"Require cap plan, coupon microsection and void criteria",,,,OPEN,HOLD
+Mask,56 U4 and 11 J3 unique 0.20 mm gaps,Confirm actual mask registration and four J3 shared copper pairs,,,,OPEN,HOLD
+Fixture,10 witness parts. 126 front openings. None on rear,Reject raw 913-opening FIT-HOLD export. Confirm X2 aperture match and orientation,,,,OPEN,HOLD
+Quality,Three global fiducials plus two local to U4,"Check optical recognition, lot marking, placement offsets and trace retention",,,,OPEN,HOLD
+Inhibits,Seven empty positions on R4M,"AOI and independent absence-of-link report for J7, R31 through R34, R201 and R211",,,,OPEN,HOLD
+Mechanics,15 cutouts and 8 mounts,"Review support, board strain, 220 g L1 retention, clearances and component height",,,,OPEN,HOLD
+Reliability,No qualified construction or lifetime data,"Supplier process capability, inspection sampling, yield and failure review remain open",,,,OPEN,HOLD
