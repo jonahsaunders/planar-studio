@@ -2,6 +2,12 @@
 
 **Decision on December 17, 2026 — engineering hold.** [GitHub issue #38](https://github.com/jonahsaunders/planar-studio/issues/38) tracks status. This file records the review baseline. Close each issue with traceable evidence against the actual board, BOM, controls and fixture revisions. Hardware approvals are separate from issue closure.
 
+## R4D decision
+
+[R4D](R4D/README.md) remains on engineering hold. Use the revision-specific [schematic](R4D/PlasmaBridge_R4D.kicad_sch), [placement checks](R4D/review/bank-inspection.csv) and [inquiry](R4D/review/vendor-response.csv). The two capacitor nodes now have separate bleed paths. At 300 V initial charge the capacitors contain 54.9 mJ compared with 198 mJ in R4S. The nominal matrix and 41,472 modeled endpoint cases settled within the limits. A [preloaded interruption](R4D/review/interruption.csv) still produces 402.32 W. [Independent ngspice checks](R4D/review/passive-spice.csv) agree on 16 over-limit states out of 108 with both inductors preloaded.
+
+Keep #39 open for preloaded energy, reversal and actual interruption. Confirm the load and fixture in #40. Retain the #41 monitoring and restart work, #42 magnetic qualification and #43 controller verification. In #44 require new through-hole component and pulse review, lead fit, capacitor misload controls, stack and CAM approval. No build is authorized. The remaining sections describe earlier candidates.
+
 ## R4S decision
 
 Keep [R4S](R4S/README.md) on engineering hold. Use its own Backplane folder and [quote scope](R4S/review/vendor-response.csv). R4S adds a local filter on each overvoltage input. The [replay](R4S/review/sense-summary.csv) has no nominal pin excursions, but direct coupling and component failures can still exceed a rail. The [contact study](R4S/review/contact-demands.csv) records 13 residual command conditions and five unobserved pilot outcomes.

@@ -5,7 +5,13 @@
 > [!CAUTION]
 > **Engineering hold. Do not order, assemble, program or energize.** The converter is unbuilt and inhibited. The schematic has no approved reactor connection, independent interruption system or live controller firmware. Keep J7, R31–R34, R201 and R211 unpopulated. Never connect mains to this card.
 
-## Latest full-board candidate · R4S
+## Latest full-board candidate · R4D
+
+**[Read the R4D review](R4D/README.md)** · [KiCad project](R4D/PlasmaBridge_R4D.kicad_pro) · [Board](R4D/PlasmaBridge_R4D.kicad_pcb) · [Schematic](R4D/PlasmaBridge_R4D.kicad_sch) · [Offline comparison](R4D/review/index.html) · [Five-board inquiry](R4D/review/vendor-response.csv)
+
+Open R4D in Backplane with this directory intact. The revised output splits the capacitor bank and gives each node its own bleed chain. All 648 modeled nominal transfers settled, with a peak cycle average of 269.21 W. The preloaded shutdown study still exceeds 300 W in 16 of 108 distinct cases. Failures under delayed interruption, component faults and sensor coupling keep the design on hold. The older R4 prices and placement files below do not apply to R4D.
+
+## Previous full-board candidate · R4S
 
 **[Read the R4S design review](R4S/README.md)** · [KiCad project](R4S/PlasmaBridge_R4S.kicad_pro) · [Board](R4S/PlasmaBridge_R4S.kicad_pcb) · [Schematic](R4S/PlasmaBridge_R4S.kicad_sch) · [Offline report](R4S/review/index.html) · [Five-board inquiry](R4S/review/vendor-response.csv)
 

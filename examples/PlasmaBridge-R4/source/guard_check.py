@@ -167,7 +167,7 @@ def ipc(board,text,out):
                 single_site=sum(r['land_centers']==1 for r in sites))
 
 
-def ledger(work,out,pcb=PCB,sheet=SCH,added=None,moved=None,fields=None,extra=None,rev='R4G'):
+def ledger(work,out,pcb=PCB,sheet=SCH,added=None,moved=None,fields=None,extra=None,rev='R4G',retired=()):
     changes={**NEW,**(added or {})}
     subs={**SUBS,**(fields or {})}
     extra=extra or {}
@@ -178,6 +178,7 @@ def ledger(work,out,pcb=PCB,sheet=SCH,added=None,moved=None,fields=None,extra=No
         pop[r]={**pop[src],'Reference':r,'X mm':str(x),'Y mm':str(370-y)}
     for r,(x,y) in (moved or {}).items():
         pop[r].update({'X mm':str(x),'Y mm':str(370-y)})
+    smt_added=sum(pop[r]['Process']=='SMT' for r in (added or {}))
     cfg={'pcb':str(pcb),'schematic':str(sheet)}
     active,pins=purchase.native(cfg,work,pop,promoted={'R367','D1','D2'})
     actual=index(rows(work/'bombase.csv'))
@@ -195,6 +196,9 @@ def ledger(work,out,pcb=PCB,sheet=SCH,added=None,moved=None,fields=None,extra=No
     def natural(name):
         return re.match('[A-Z]+',name)[0],int(re.search(r'\d+',name)[0])
     archive=index(rows(ROOT/'review/purchase/quote-bom-HOLD.csv'),'MPN')
+    for old in retired:
+        require(old in archive and all(v['MPN']!=old for v in active.values()),'Active retired part '+old)
+        del archive[old]
     sources={'RT0805BRD0768KL':'https://www.digikey.com/en/products/detail/yageo/RT0805BRD0768KL/1076014',
              'RT0805BRD0714K7L':'https://www.digikey.com/en/products/detail/yageo/RT0805BRD0714K7L/1075606'}
     for pn,(maker,code,link,review) in extra.items():
@@ -218,7 +222,7 @@ def ledger(work,out,pcb=PCB,sheet=SCH,added=None,moved=None,fields=None,extra=No
                     abs(math.remainder(float(c['Rotation'])-float(p['Angle deg']),360))<1e-5,ref+' position')
             placement.append(dict(Ref=ref,MPN=q['MPN'],Footprint=q['Footprint'],X_mm=c['Mid X'],
                     Y_from_bottom_mm=c['Mid Y'],angle=c['Rotation'],layer=c['Layer'],status=rev+' RFQ ONLY - HOLD'))
-    require(len(placement)==301+count and len(active)==328+count,rev+' fit count')
+    require(len(placement)==301+smt_added and len(active)==328+count,rev+' fit count')
     save(out/f'{rev}-placement-review.csv',placement)
     basket=[]
     forms=[]
@@ -247,12 +251,12 @@ def ledger(work,out,pcb=PCB,sheet=SCH,added=None,moved=None,fields=None,extra=No
                                    Review=note,Source=link,Status='HOLD'))
         basket.append(dict(Reference=','.join(refs),MPN=part,**{'LCSC Part #':code},Maker=maker,
                 Qty=qty,Need_five=qty*5,Process=process,Source=link,Review=check,Status='RFQ ONLY - HOLD'))
-    require(len(index(basket,'MPN'))==96+len(extra) and sum(r['Need_five'] for r in basket)==1665+count*5,'Recheck order scope')
+    require(len(index(basket,'MPN'))==96+len(extra)-len(retired) and sum(r['Need_five'] for r in basket)==1665+count*5,'Recheck order scope')
     save(out/f'{rev}-partfinder-HOLD.csv',basket)
     save(out/'priority-queries.csv',for_review)
     for service in rows(ROOT/'review/purchase/vendor-response.csv')[95:]:
         forms.append({**service,'ID':label+service['ID']})
-    require(len(index(forms,'ID'))==107+len(extra),'Missing service or inquiry')
+    require(len(index(forms,'ID'))==107+len(extra)-len(retired),'Missing service or inquiry')
     save(out/'vendor-response.csv',forms)
     save(out/'change-list.csv',[dict(Reference=r,Source=changes[r][0] if r in changes else 'Field change',
             Value=actual[r]['Value'],MPN=actual[r]['MPN'],Listing=actual[r]['LCSC'],Status='HOLD')

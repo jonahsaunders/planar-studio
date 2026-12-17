@@ -1,12 +1,14 @@
-// Verify five-board R4S quantities against the saved R4 observations. No live providers.
+// Verify five-board R4S and R4D quantities against the saved R4 observations. No live providers.
 import {parseBom, rows, normalize} from './partfinder/bom.js';
 import {check} from './partfinder/check.js';
 import {readFileSync, writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
-const root = new URL('../R4S/review/',import.meta.url);
+const damped=process.argv.includes('--r4d');
+const rev=damped?'R4D':'R4S';
+const root=new URL('../'+rev+'/review/',import.meta.url);
 const read = path => readFileSync(new URL(path,root),'utf8');
-const raw = read('R4S-partfinder-HOLD.csv');
+const raw = read(rev+'-partfinder-HOLD.csv');
 const parts = parseBom(raw);
 function records(text) {
   const [head, ...body] = rows(text);
@@ -17,15 +19,15 @@ const archive = records(read('../../review/purchase/quote-bom-HOLD.csv'));
 const quote = records(read('vendor-response.csv'));
 const priority = new Set(records(read('priority-queries.csv')).map(r=>normalize(r.MPN)));
 const offers = {jlcpcb:new Map(),digikey:new Map(),mouser:new Map()};
-assert.equal(parts.length,98);
-assert.equal(quote.length,109);
-assert.equal(priority.size,16);
+assert.equal(parts.length,damped?101:98);
+assert.equal(quote.length,damped?112:109);
+assert.equal(priority.size,damped?19:16);
 const lookup = new Map(archive.map(r=>[normalize(r.MPN),r]));
 const refs = new Set();
 for(const [i,part] of parts.entries()) {
   const r=plan[i];
   const form=quote[i];
-  assert.equal(form.ID,'S-'+part.refs[0]);
+  assert.equal(form.ID,rev.at(-1)+'-'+part.refs[0]);
   assert.equal(form.Description,r.Maker+' '+r.MPN);
   assert.equal(+form.Need,part.qty*5);
   assert.equal(form.Status,'HOLD');
@@ -48,13 +50,13 @@ for(const [i,part] of parts.entries()) {
   offers[via].set(key,{mpn:old.Observed_MPN,sku:old.Observed_SKU,stock:+old.Observed_stock,
     min:+old.Known_minimum||1});
 }
-assert.equal(refs.size,332);
+assert.equal(refs.size,damped?336:332);
 const providers=Object.fromEntries(Object.entries(offers).map(([name,map])=>[name,{
   via:'R4 archive',lookup:async q=>({offers:map.has(q)?[map.get(q)]:[]})
 }]));
 const report=await check(parts,{boards:5,extra:0,providers});
 const total=report.lines.reduce((n,p)=>n+p.need,0);
-assert.equal(total,1685);
+assert.equal(total,damped?1705:1685);
 const lines=report.lines.map(p=>{
   const offer=p.offers.find(o=>o.status==='ready') ?? p.offers.find(o=>o.status==='short');
   const coverage=offer?.status==='ready'?'covered':offer?'short':'unknown';
@@ -66,6 +68,6 @@ const count=k=>lines.filter(l=>l.coverage===k).length;
 const tally={covered:count('covered'),short:count('short'),unknown:count('unknown'),priority:priority.size};
 const output=JSON.stringify({date:'2026-12-17',status:'HOLD',scope:'Historical observations only',
   units:total,boards:5,tally,lines},null,2)+'\n';
-if(process.argv[2]==='--write') writeFileSync(new URL('coverage.json',root),output);
+if(process.argv.includes('--write')) writeFileSync(new URL('coverage.json',root),output);
 else assert.equal(read('coverage.json'),output);
-console.log('R4S archived supply evidence. HOLD.',tally);
+console.log(rev,'archived supply evidence. HOLD.',tally);

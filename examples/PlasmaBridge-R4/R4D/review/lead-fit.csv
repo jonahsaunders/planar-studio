@@ -1,0 +1,13 @@
+ref,pin,x,y,net,hole_mm,max_lead_mm,radial_gap_mm,assumed_pitch_error_mm,remaining_radial_mm,review
+C35,1,345.45,215.5,/BANK_D,1.5,0.85,0.325,0.4,0.125,Before drill and registration errors
+C35,2,345.45,230.5,/SEC_GND,1.5,0.85,0.325,0.4,0.125,Before drill and registration errors
+C36,1,363.5,199.5,/OUT_P,1.5,0.85,0.325,0.4,0.125,Before drill and registration errors
+C36,2,363.5,214.5,/SEC_GND,1.5,0.85,0.325,0.4,0.125,Before drill and registration errors
+D206,1,354.6,214.74,/BANK_D,1.85,1.32,0.265,0,0.265,Forming unverified
+D206,2,354.6,199.5,/OUT_P,1.85,1.32,0.265,0,0.265,Forming unverified
+R156,1,342.75,199.5,/OUT_P,1.05,0.63,0.21,0,0.21,Forming unverified
+R156,2,342.75,211.5,/BANK_D,1.05,0.63,0.21,0,0.21,Forming unverified
+R157,1,346.25,199.5,/OUT_P,1.05,0.63,0.21,0,0.21,Forming unverified
+R157,2,346.25,211.5,/BANK_D,1.05,0.63,0.21,0,0.21,Forming unverified
+R158,1,349.75,199.5,/OUT_P,1.05,0.63,0.21,0,0.21,Forming unverified
+R158,2,349.75,211.5,/BANK_D,1.05,0.63,0.21,0,0.21,Forming unverified

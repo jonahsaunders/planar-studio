@@ -1,0 +1,9 @@
+scenario,sharing,peak_each_W,integrated_each_mJ,mean_over_4ms_each_W,peak_each_V,average_step_D206_A,average_step_D8_A,C35_slew_V_us,C36_slew_V_us,result
+R4D,3,77.61871,6.45464,1.61366,130.675611,1.967599,0.0,1.988053,3.744,Unqualified pulse and temperature
+off,3,77.61871,9.174993,2.29375,130.675611,0.006915,0.780451,1.78194,2.8443,Unqualified pulse and temperature
+four cycles after detection,3,248.63435,17.720502,4.43013,233.879365,4.869221,1.836197,4.889675,9.2638,Unqualified pulse and temperature
+D206 open,3,77.6187,6.454635,1.61366,130.675603,0.0,0.0,1.78194,4.0552,Unqualified pulse and temperature
+one R open,2,137.09948,11.60359,2.9009,173.671775,1.973251,0.0,1.986887,4.5575,Unqualified pulse and temperature
+two R open,1,285.49081,40.329879,10.08247,250.615202,1.977868,0.520804,1.984686,6.1467,Unqualified pulse and temperature
+L1 preloaded off,3,92.62823,10.727335,2.68183,142.752273,2.426559,0.855207,2.447014,10.1266,Unqualified pulse and temperature
+both preloaded off,3,157.05648,11.907272,2.97682,185.882829,1.79337,1.290091,2.534766,10.0519,Unqualified pulse and temperature

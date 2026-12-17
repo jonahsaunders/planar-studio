@@ -1,0 +1,41 @@
+slot,revision,reference,expected_MPN,origin_X_mm,origin_Y_from_top_mm,angle_deg,inspection,board_serial,lot,observed_part,photo,reviewer,result,release
+1,R4D,C35,B32672P6105J000,345.45,215.5,-90,"Larger 11 mm envelope, 1u mark. Reject a 220 nF part or former 2.2 uF bank part.",,,,,,OPEN,HOLD
+1,R4D,C36,B32672P6224J000,363.5,199.5,-90,"Smaller 6 mm envelope, 220n mark. Reject a 1 uF part or former 2.2 uF bank part.",,,,,,OPEN,HOLD
+1,R4D,R156,PR01000102200FA100,342.75,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+1,R4D,R157,PR01000102200FA100,346.25,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+1,R4D,R158,PR01000102200FA100,349.75,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+1,R4D,D206,UF5408-E3/54,354.6,214.74,90,Cathode band at K and square pad 1. Opposite direction to D8. Verify lead formation.,,,,,,OPEN,HOLD
+1,R4D,D8,30KPA350A,373,197,-90,Relocated 2 mm. Check band at upper K and body clearance to C36.,,,,,,OPEN,HOLD
+1,R4D,R44,HVC4020V3303FET,323.7,204.3125,-90,Pad 1 now on BANK_D. Verify the second bleed chain against revision-specific net data.,,,,,,OPEN,HOLD
+2,R4D,C35,B32672P6105J000,345.45,215.5,-90,"Larger 11 mm envelope, 1u mark. Reject a 220 nF part or former 2.2 uF bank part.",,,,,,OPEN,HOLD
+2,R4D,C36,B32672P6224J000,363.5,199.5,-90,"Smaller 6 mm envelope, 220n mark. Reject a 1 uF part or former 2.2 uF bank part.",,,,,,OPEN,HOLD
+2,R4D,R156,PR01000102200FA100,342.75,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+2,R4D,R157,PR01000102200FA100,346.25,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+2,R4D,R158,PR01000102200FA100,349.75,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+2,R4D,D206,UF5408-E3/54,354.6,214.74,90,Cathode band at K and square pad 1. Opposite direction to D8. Verify lead formation.,,,,,,OPEN,HOLD
+2,R4D,D8,30KPA350A,373,197,-90,Relocated 2 mm. Check band at upper K and body clearance to C36.,,,,,,OPEN,HOLD
+2,R4D,R44,HVC4020V3303FET,323.7,204.3125,-90,Pad 1 now on BANK_D. Verify the second bleed chain against revision-specific net data.,,,,,,OPEN,HOLD
+3,R4D,C35,B32672P6105J000,345.45,215.5,-90,"Larger 11 mm envelope, 1u mark. Reject a 220 nF part or former 2.2 uF bank part.",,,,,,OPEN,HOLD
+3,R4D,C36,B32672P6224J000,363.5,199.5,-90,"Smaller 6 mm envelope, 220n mark. Reject a 1 uF part or former 2.2 uF bank part.",,,,,,OPEN,HOLD
+3,R4D,R156,PR01000102200FA100,342.75,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+3,R4D,R157,PR01000102200FA100,346.25,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+3,R4D,R158,PR01000102200FA100,349.75,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+3,R4D,D206,UF5408-E3/54,354.6,214.74,90,Cathode band at K and square pad 1. Opposite direction to D8. Verify lead formation.,,,,,,OPEN,HOLD
+3,R4D,D8,30KPA350A,373,197,-90,Relocated 2 mm. Check band at upper K and body clearance to C36.,,,,,,OPEN,HOLD
+3,R4D,R44,HVC4020V3303FET,323.7,204.3125,-90,Pad 1 now on BANK_D. Verify the second bleed chain against revision-specific net data.,,,,,,OPEN,HOLD
+4,R4D,C35,B32672P6105J000,345.45,215.5,-90,"Larger 11 mm envelope, 1u mark. Reject a 220 nF part or former 2.2 uF bank part.",,,,,,OPEN,HOLD
+4,R4D,C36,B32672P6224J000,363.5,199.5,-90,"Smaller 6 mm envelope, 220n mark. Reject a 1 uF part or former 2.2 uF bank part.",,,,,,OPEN,HOLD
+4,R4D,R156,PR01000102200FA100,342.75,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+4,R4D,R157,PR01000102200FA100,346.25,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+4,R4D,R158,PR01000102200FA100,349.75,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+4,R4D,D206,UF5408-E3/54,354.6,214.74,90,Cathode band at K and square pad 1. Opposite direction to D8. Verify lead formation.,,,,,,OPEN,HOLD
+4,R4D,D8,30KPA350A,373,197,-90,Relocated 2 mm. Check band at upper K and body clearance to C36.,,,,,,OPEN,HOLD
+4,R4D,R44,HVC4020V3303FET,323.7,204.3125,-90,Pad 1 now on BANK_D. Verify the second bleed chain against revision-specific net data.,,,,,,OPEN,HOLD
+5,R4D,C35,B32672P6105J000,345.45,215.5,-90,"Larger 11 mm envelope, 1u mark. Reject a 220 nF part or former 2.2 uF bank part.",,,,,,OPEN,HOLD
+5,R4D,C36,B32672P6224J000,363.5,199.5,-90,"Smaller 6 mm envelope, 220n mark. Reject a 1 uF part or former 2.2 uF bank part.",,,,,,OPEN,HOLD
+5,R4D,R156,PR01000102200FA100,342.75,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+5,R4D,R157,PR01000102200FA100,346.25,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+5,R4D,R158,PR01000102200FA100,349.75,199.5,-90,"220 ohm PR01. Check lead bends, coating and spacing between bodies.",,,,,,OPEN,HOLD
+5,R4D,D206,UF5408-E3/54,354.6,214.74,90,Cathode band at K and square pad 1. Opposite direction to D8. Verify lead formation.,,,,,,OPEN,HOLD
+5,R4D,D8,30KPA350A,373,197,-90,Relocated 2 mm. Check band at upper K and body clearance to C36.,,,,,,OPEN,HOLD
+5,R4D,R44,HVC4020V3303FET,323.7,204.3125,-90,Pad 1 now on BANK_D. Verify the second bleed chain against revision-specific net data.,,,,,,OPEN,HOLD

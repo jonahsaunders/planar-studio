@@ -1,0 +1,22 @@
+{
+  "control": {
+    "maximum_first_peak_error_W": 2.1250247698390012e-05,
+    "rows": 648,
+    "above_300": 108
+  },
+  "hold": true,
+  "nominal_cases": 41472,
+  "over_300": 0,
+  "rolling_over_300": 0,
+  "above_325": 0,
+  "negative": 0,
+  "trips": 0,
+  "settled": 41472,
+  "peak_W": 281.81557,
+  "rolling_W": 281.817348,
+  "bus_max_V": 309.591746,
+  "bus_min_V": 3.680095,
+  "D206_A": 2.049774,
+  "damping_mJ": 21.92582,
+  "residual_uJ": 0.0
+}

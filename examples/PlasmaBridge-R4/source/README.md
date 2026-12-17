@@ -107,3 +107,28 @@ python3 -B source/quote_check.py --r4s R4S/review/vendor-response.csv
 The last check should return 1 on the empty template. Check a supplier response against the untouched R4S template. The 109 inquiry rows and archived coverage carry no purchasing authorization. The HTML report is self-contained. Review the [limitations and next steps](../R4S/README.md).
 
 The shared-library adapter and reference CSV in sense_bench are from [PA300ONE-S4 simulation at e54d764](https://github.com/jonahsaunders/planar-studio/tree/e54d764e3225f4bc330bc036e5938b7d9d2eed74/examples/PA300ONE-S4/simulation). The transient template parameterizes that project's shot model for the retained monitor comparisons. See the [repository license](../LICENSE). The stock replay uses the [vendored GitHubPartFinder modules](partfinder/LICENSE) and the archived quote observations only. KiStack's [position converter](kistack/convert_position.py) checks the quote positions.
+
+## R4D output bank
+
+Use a writable checkout, KiCad 10.0.8, its pcbnew Python environment, NumPy, a C++17 compiler named g++, the ngspice 44.2 shared library, FreeCAD Part and Node. Run from PlasmaBridge-R4. The scripts create only offline numerical or CAD evidence. They preserve all previous projects.
+
+```sh
+python3 -B source/damped_board.py
+PYTHONPATH=/usr/lib/freecad/lib python3 -B source/damped_fit.py
+python3 -B source/damped_check.py
+node source/sense_stock.mjs --r4d
+python3 -B source/damped_study.py
+python3 -B source/damped_spice.py
+python3 -B source/damped_stress.py
+python3 -B source/test_damped.py
+python3 -B source/damped_report.py
+```
+
+The fit command uses the Linux FreeCAD path. The board generator compares a complete KiCad rebuild. The fit script checks STEP solids after export and compares their geometry with the saved envelopes. The checker creates temporary Gerbers, IPC and drill files. The numerical driver compiles a transient shared library in its temporary directory. Save intentional revisions by adding --write to each generator and the stock command in the order shown. The unit tests take no generation option. Before updating the report, regenerate its image from the checked layout.
+
+```sh
+kicad-cli pcb render --rotate '-20,0,8' --zoom 6.7 --pivot '15.9,-2.6,0' --width 1590 --height 1170 --quality high --use-board-stackup-colors -o R4D/review/bank.png R4D/PlasmaBridge_R4D.kicad_pcb
+python3 -B source/quote_check.py --r4d R4D/review/vendor-response.csv
+```
+
+The quote command returns 1 with all 112 lines open on the original form. Use a separate response file when supplier evidence is available. The self-contained R4D report includes a local selector for all 648 starting cases. See [model exclusions and inspection records](../R4D/README.md) before evaluating the results.
