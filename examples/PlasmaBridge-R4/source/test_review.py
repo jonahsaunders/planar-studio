@@ -16,8 +16,8 @@ OUT = ROOT/'review/backplane'
 class ReviewTests(unittest.TestCase):
     def test_demand(self):
         parts, held = demand(population())
-        self.assertEqual({r['Reference'] for r in held},{'D202','R367'})
-        self.assertEqual(sum(r['Qty'] for r in parts),320)
+        self.assertEqual({r['Reference'] for r in held},{'D1,D2','D202','R367'})
+        self.assertEqual(sum(r['Qty'] for r in parts),318)
         self.assertEqual({p['MPN']:p['Qty'] for p in parts if p['Reference'].startswith('T')},
                          {'B66297G0000X187':4,'B66291G0000X187':6})
         self.assertEqual(next(p['Qty'] for p in parts if p['Reference']=='L1'),1)

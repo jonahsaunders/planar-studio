@@ -4,7 +4,7 @@
 
 [Open the offline report after download](review/backplane/index.html?raw=true) · [Inputs and results](review/backplane/summary.json) · [Open evidence](READINESS.md) · [Tracker](https://github.com/jonahsaunders/planar-studio/issues/38)
 
-This review extends [the R4 baseline](https://github.com/jonahsaunders/planar-studio/tree/d00c94cb01d44d85cca80a300d0a72400fec5f08/examples/PlasmaBridge-R4). The native board, circuits, copper, design rules, local footprints and assembly selections are unchanged. The original sibling ZIP on GitHub predates this work. Use this branch's example folder for the new checks.
+This review extends [the R4 baseline](https://github.com/jonahsaunders/planar-studio/tree/d00c94cb01d44d85cca80a300d0a72400fec5f08/examples/PlasmaBridge-R4). The default circuit, copper, design rules and footprints are unchanged. See the [RFQ-HOLD review](PURCHASE.md) for the separate quote variant. The original sibling ZIP on GitHub predates this work. Use this branch's example folder for the new checks.
 
 ## Inspect in Backplane
 
@@ -46,9 +46,9 @@ The KiStack position converter processes a temporary full position export with D
 
 [GitHubPartFinder input](review/backplane/partfinder-HOLD.csv) · [Unresolved identifiers](review/backplane/unresolved.csv) · [Inventory results](review/backplane/stock.json) · [Six RFQs](BOM/unquoted-HOLD.csv)
 
-For five boards with zero extras, 93 groups represent 1,600 units. The 320 per board include 309 conventional parts, one finished L1 and ten ferrite halves. D202 needs a manufacturer decision. R367 still has a specification in place of an MPN. Neither enters a lookup. DNPs, interface lands, tooling, RFQs and services are excluded. The original design still contains 311 conventional placements.
+For five boards with zero extras, 92 groups represent 1,590 units. The 318 per board include 307 conventional parts, one finished L1 and ten ferrite halves. D202 needs a manufacturer decision. R367 still has a specification in place of an MPN. The D1/D2 listing has a maker conflict. None of the three groups enters a lookup. DNPs, interface lands, tooling, RFQs and services are excluded. The original design still contains 311 conventional placements.
 
-The replay uses a [dated extract](source/stock-2026-12-17.csv) of the [project's December 17 JLCPCB observations](https://github.com/jonahsaunders/planar-studio/blob/d00c94cb01d44d85cca80a300d0a72400fec5f08/examples/plasmabridge-sourcing/PlasmaBridge-R4-JLCPCB.csv). It checks exact R4 code/MPN pairs with observed quantities and minimums. 69 groups had coverage and three were short. The other 21 submitted groups remain unknown, including preorders and unavailable listings. No candidates from the separate cost review are substituted. Stock, approval, commercial terms and the historical budget are separate decisions.
+The replay uses a [dated extract](source/stock-2026-12-17.csv) of the [project's December 17 JLCPCB observations](https://github.com/jonahsaunders/planar-studio/blob/d00c94cb01d44d85cca80a300d0a72400fec5f08/examples/plasmabridge-sourcing/PlasmaBridge-R4-JLCPCB.csv). It checks exact R4 code/MPN pairs with observed quantities and minimums. 68 groups had coverage and three were short. The other 21 submitted groups remain unknown, including preorders and unavailable listings. The old 69-group count included a TDD listing for D1/D2 where the drawing specifies Taiwan Semiconductor. Both the replay and the live lookup exclude that group. No candidates from the separate cost review are substituted. Stock, approval, commercial terms and the historical budget are separate decisions.
 
 ## Reproduce
 

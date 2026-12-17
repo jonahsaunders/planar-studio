@@ -9,15 +9,16 @@ import {providers} from './partfinder/providers.js';
 import {html, csv} from './partfinder/report.js';
 
 const folder = fileURLToPath(new URL('../review/backplane/',import.meta.url));
-const warning = 'PlasmaBridge R4 · ENGINEERING HOLD · Stock only. D202, R367 and six RFQs excluded. No purchase or build authorized.';
+const warning = 'PlasmaBridge R4 · ENGINEERING HOLD · Stock only. D1/D2, D202, R367 and six RFQs excluded. No purchase or build authorized.';
 
 export function basket() {
   const parts = parseBom(readFileSync(join(folder,'partfinder-HOLD.csv'),'utf8'));
   const saved = JSON.parse(readFileSync(join(folder,'stock.json'),'utf8'));
-  assert.equal(parts.length,93);
+  assert.equal(parts.length,92);
   assert.deepEqual(parts,saved.lines.map(({mpn,lcsc,qty,refs})=>({mpn,lcsc,qty,refs})));
   const refs = new Set(parts.flatMap(p=>p.refs));
   for (const ref of ['J7','R31','R32','R33','R34','R201','R211','D202','R367']) assert.ok(!refs.has(ref));
+  assert.ok(!parts.some(p=>p.lcsc==='C19190519'));
   return parts;
 }
 

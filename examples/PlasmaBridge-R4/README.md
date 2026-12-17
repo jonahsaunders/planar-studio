@@ -5,6 +5,12 @@
 > [!CAUTION]
 > **Engineering hold. Do not order, assemble, program or energize.** The converter is unbuilt and inhibited. The schematic has no approved reactor connection, independent interruption system or live controller firmware. Keep J7, R31–R34, R201 and R211 unpopulated. Never connect mains to this card.
 
+## Five-board quote package
+
+**[Purchase review](PURCHASE.md)** · [Interactive quote report](review/purchase/index.html?raw=true) · [Supplier brief](RFQ.md) · [Quote BOM](review/purchase/quote-bom-HOLD.csv) · [Response form](review/purchase/vendor-response.csv)
+
+Select **RFQ-HOLD** in KiCad 10 to inspect the proposed parts. The default circuit remains inhibited. The separate quote basket covers 95 groups. Archived observations cover 84, identify three listing shortages and leave eight without a matching quantity. No quote, substitution or purchase has been approved. The historical budget below predates these proposals.
+
 ## Backplane review
 
 Open this folder in [Backplane](https://github.com/BackplaneWorks/Backplane) to inspect the saved board, schematic and native ERC and DRC results. Download the [offline report](review/backplane/index.html?raw=true) and open it in a browser for cycle plots, a guard fault matrix, a placement map and a searchable five-board inventory replay.

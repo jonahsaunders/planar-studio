@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>PlasmaBridge R4 · Quote review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193939;background:#f2f5f1;font:15px/1.5 system-ui,sans-serif}header{background:#123438;color:white}
+.wrap{max-width:1300px;margin:auto;padding:24px 32px}.line,.bar,.numbers{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.line{justify-content:space-between}.numbers{display:grid;grid-template-columns:repeat(4,1fr)}
+small,th{font:600 11px/1.45 ui-monospace,monospace;letter-spacing:.5px;text-transform:uppercase}
+header small{color:#a1daca}h1,h2,p{margin:6px 0}h1{font-size:clamp(27px,4vw,39px);line-height:1.15;letter-spacing:-1px}h1 span{font-weight:400;color:#a1daca}h2{font-size:20px}header p{color:#d3e6df}
+.tag{background:#793823;color:#ffe6d9;font:bold 12px ui-monospace,monospace;padding:8px 12px;border-radius:4px}
+.numbers div,article{background:white;border:1px solid #d2ddd6;border-radius:7px;padding:16px 20px;min-width:0}
+.numbers b{display:block;font-size:28px;font-variant-numeric:tabular-nums}.numbers small{color:#526665}
+article{margin-top:16px}.bar{margin:16px 0 12px}p{max-width:1000px}.muted{color:#496565;font-size:14px}
+button,select,input{font:inherit;color:inherit;padding:8px 10px;border:1px solid #a6bab5;background:white;border-radius:5px;max-width:100%}
+button,select{cursor:pointer}button{background:#126a60;color:white;border:1px solid #126a60;font-weight:600}button:hover{background:#12534c}input[type=search]{width:284px}
+input:focus,select:focus,button:focus{outline:2px solid #c2741d;outline-offset:2px}
+.scroller{max-height:61vh;overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.45}
+td,th{text-align:left;vertical-align:top;padding:11px 9px;border-bottom:1px solid #e3e9e6}th{position:sticky;top:0;z-index:1;background:#eaf2ee;white-space:nowrap}
+td:first-child{max-width:190px;overflow-wrap:anywhere}td:nth-child(2){min-width:165px}td:nth-child(5){min-width:210px;max-width:350px}
+td:nth-child(3),td:nth-child(4){min-width:96px;font-variant-numeric:tabular-nums}tr:hover{background:#f6f9f8}
+.badge{display:inline-block;border-radius:4px;padding:2px 7px;background:#e9f4ef;color:#085e4d;white-space:nowrap}
+.warn{color:#8e2f14;background:#fbe4d8}.open{color:#765312;background:#fcf0cf}
+.mono,output{font:13px/1.5 ui-monospace,monospace}a{color:#126a60}.rule{border-left:3px solid #ad4a29;padding:1px 14px;margin-top:12px;color:#7c321e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}summary{cursor:pointer;font-weight:600}
+li{margin-bottom:7px}footer{margin:16px 0;font-size:13px;color:#496565}
+@media(max-width:800px){.wrap{padding:18px 14px}.grid{display:block}.numbers{grid-template-columns:repeat(2,1fr);gap:8px}.numbers div,article{padding:12px}.numbers b{font-size:24px}.bar{gap:8px}}
+</style>
+<header><div class="wrap"><div class="line"><small>Planar Studio &nbsp; / &nbsp; RFQ-HOLD &nbsp; / &nbsp; 5 boards</small><span class="tag">ENGINEERING HOLD</span></div>
+<h1>PlasmaBridge R4 <span>Quote review</span></h1>
+<p>For supplier estimates only. Do not order, fabricate, assemble, program or energize.</p></div></header>
+<main class="wrap">
+<div class="numbers"><div><small>Part groups</small><b>95</b></div><div><small>Archived coverage</small><b>84</b></div><div><small>Listed short</small><b>3</b></div><div><small>No match</small><b>8</b></div></div>
+<article>
+<div class="line"><h2>Supplier follow-up</h2><button id="form">Download response form</button></div>
+<p class="muted">The initial view shows 11 supply gaps. The 17 December 2026 replay includes proposed parts, with 1,610 units across five boards before losses. Quantities are historical and unreserved. Unit prices and lead times require new quotes.</p>
+<div class="bar"><select id="view" aria-label="Scope"><option value="gap">Supply gaps · 11</option><option value="all">All parts · 95</option><option value="variant">Changed groups · 7</option><option value="special">Special work &amp; fees · 11</option></select>
+<input id="q" type="search" placeholder="Reference, part number or supplier" aria-label="Search">
+<button id="bom">Download quote BOM</button><output id="count"></output></div>
+<div class="scroller"><table><thead><tr><th>References</th><th>Item</th><th>Need for 5</th><th>Archive</th><th>Action</th><th>Evidence</th></tr></thead><tbody id="lines"></tbody></table></div>
+<noscript>Open the included CSV files for the full quote list. JavaScript is required for filtering and downloads.</noscript>
+</article>
+<article><h2>Before a purchase decision</h2><div class="grid">
+<div><h3>Variant changes</h3>
+<ul><li>R367 uses a proposed 22.0 kΩ, 0.1% resistor. The static 512-case screen stayed inside the earlier calculated voltage range. Regulation and protection still need review.</li>
+<li>Q321, Q341 and Q361 use an active STP9N60M2 quote candidate. Confirm formed leads, tab insulation, switching and thermal margins.</li>
+<li>Check the Jingdao TVS at D202 and J122’s alternate listing. Confirm capacitor sizes and polarity. D1 and D2 require Taiwan Semiconductor.</li></ul></div>
+<div><h3>Board and assembly</h3>
+<ul><li>390 × 370 mm finished, 2.0 mm FR-4, four nominal 70 µm copper layers, green mask, ENIG. Confirm handling rails separately.</li>
+<li>Review 67 distinct front-mask gaps at 0.20 mm. Specify the nine U4 bores by coordinate. There are also 176 ordinary vias of that diameter.</li>
+<li>All 290 top placements have paste. Keep J7, R31–R34, R201 and R211 unpopulated. The default schematic and the quote configuration share the same copper.</li></ul></div>
+</div><p class="rule">Independent interruption is unproven. Stored energy alone exceeds 300 W in 108 of the 324 high-bank cases. Neither availability nor a complete quote releases the board.</p></article>
+<article><details><summary>How to collect comparable pricing</summary><p>The response CSV includes 95 part groups, six special work lines and five service or logistics lines. Use one consolidated copy. Enter supplier, quote reference, quantity including minimums, unit USD, one-time USD, lead days and expiry date. Enter a zero for a confirmed waived setup fee. Keep scope changes and proposed substitutes outside that file.</p><p>Use the included quote checker for partial totals and outstanding rows. The old $2,317.71 estimate uses different assumptions. Do not add it to the new quote.</p></details></article>
+<footer>Offline report · RFQ-HOLD · Archived counts are evidence for sourcing review only.</footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function render(){
+ const mode=$('view').value, search=$('q').value.toLowerCase().trim();
+ const source=mode==='special'?data.extra:data.parts;
+ const selected=source.filter(item=>(mode!=='gap'||item.observation!=='covered')&&(mode!=='variant'||item.changed)
+   && [item.ref,item.description,item.code,item.note,item.vendor].join(' ').toLowerCase().includes(search));
+ $('count').textContent=selected.length+' rows';
+ $('lines').innerHTML=selected.map(i=>{
+   const css=i.observation==='covered'?'':i.observation==='listed short'?'warn':'open';
+   const link=i.url.startsWith('https://')?'<a href="'+esc(i.url)+'" target="_blank" rel="noopener noreferrer">Listing</a>':'';
+   return '<tr><td class="mono">'+esc(i.ref.replaceAll(',',', '))+'</td><td><strong>'+esc(i.description)+'</strong><br>'+esc(i.code)+'</td><td>'+esc(i.need)+'</td><td><span class="badge '+css+'">'+esc(i.observation)+'</span><br>'+esc(i.qty)+'</td><td>'+esc(i.note)+'</td><td>'+esc(i.vendor)+'<br>'+link+'</td></tr>';
+ }).join('') || '<tr><td colspan="6">No matching rows in this view.</td></tr>';
+}
+function download(name){
+ const blob=new Blob([data.files[name]],{type:'text/csv;charset=utf-8'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+$('view').onchange=$('q').oninput=render;
+$('bom').onclick=()=>download('quote-bom-HOLD.csv');
+$('form').onclick=()=>download('vendor-response.csv');
+render();
+</script>
+</html>

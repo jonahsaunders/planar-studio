@@ -1,0 +1,129 @@
+{
+  "status": "HOLD",
+  "variant": "RFQ-HOLD",
+  "inputs": {
+    "PlasmaBridge_R4.kicad_pro": "77e90c76b66d53c940d92383c529ecf79cbb73765e3aaec6e2e92f4bf2000311",
+    "PlasmaBridge_R4.kicad_pcb": "6f63d2ecbb69f2d5e2545e8eca47b008c457c2a0568467c7265d4d71ca896e52",
+    "PlasmaBridge_R4.kicad_sch": "0bd45a626c110c4127309dc01c20af0aa74bfa0c65fa4b1bd6fd833376a26b35",
+    "source/quote-sources.csv": "45049acc00989ce2a840390bb8761781c6e95a6f0a934afe188bb037776b7ca1",
+    "BOM/Renco-population.csv": "2e20982673f403a9f2e1f324810ae536afe5d2d18eaae131089cb9f063e55d2f",
+    "BOM/unquoted-HOLD.csv": "4dd32a2f781e43d4cee6e6aa42f7e1b0b27df01416ab70f0e44a0842afadaf00",
+    "magnetics/planars.json": "1edaab6c24587aa27c4c1e65fd4407eb0e56f3c09aaa719ee089f97b354c8a02"
+  },
+  "active_refs": 317,
+  "matched_net_nodes": 1004,
+  "overrides": [
+    "C321",
+    "C324",
+    "C325",
+    "C341",
+    "C344",
+    "C345",
+    "C361",
+    "C364",
+    "C365",
+    "D1",
+    "D2",
+    "D202",
+    "J122",
+    "Q321",
+    "Q341",
+    "Q361",
+    "R367"
+  ],
+  "parts": 95,
+  "units_for_five": 1610,
+  "archived_supply": {
+    "covered": 84,
+    "listed_short": 3,
+    "no_match": 8
+  },
+  "rail": {
+    "combinations": 512,
+    "inherited_subset": 128,
+    "default_V": [
+      11.341265,
+      12.465833
+    ],
+    "candidate_V": [
+      11.381683,
+      12.3342
+    ],
+    "nominal_default_V": 11.999795,
+    "nominal_candidate_V": 11.956818,
+    "startup_proxy_uA": [
+      367.363942,
+      407.795273
+    ],
+    "candidate_proxy_W": [
+      23.152809,
+      32.331152
+    ],
+    "outside_old_voltage_range": 0
+  },
+  "cam": {
+    "normalized_layer_sha256": {
+      "F.Cu": "38023395394d5cea53effadac8cd6783504063dc4730c0e1ffc9e8f016695d47",
+      "In1.Cu": "f58ab4d5ada23abed623311e6f1f26e66ba7c1b71f429c535c42f9bc2d37bd1e",
+      "In2.Cu": "b75d6334cb4706cc67aefcb5deb300fc4a2bf811b3bae8c7e345dc3e1a1d0f51",
+      "B.Cu": "61c5db2e6a5b4b5607e59fedeb75acb84915fb1dea560f71fc573d280770e8b4",
+      "F.Mask": "019070b68c3a4d6ff5b4fe90f9149d3d66b83356df5417b03fa83d221ed2dd1e",
+      "B.Mask": "040e62060e75e7fcf0758aac873bd39d5571f0f68c6adc979128dba8a2c1f4cc",
+      "F.Paste": "fb8d50c4efc8990006e225d62c57a3bc1cedf4ec6a9906ed9865493f513ff05e",
+      "B.Paste": "0b0cb23553fffff1dad5d401d6a0dbc19d989e63d23919f6562070988a7ee2ce",
+      "Edge.Cuts": "7910d56e7186c65ed1da3336a9dc3dfc24a8ccbff758ef185b898b0a506bd7fe",
+      "F.Silkscreen": "3fc02c530f7b9929d6ba9dca322139470756f7b5c499875c337603b1ce11f2a1",
+      "B.Silkscreen": "22a6bbd725d42c38f4464ff79778b0cbfc210f137d05bf355378d0a52ddbd863"
+    },
+    "cutouts": 15,
+    "job_extents_mm": {
+      "X": 390.1,
+      "Y": 370.1
+    },
+    "flashes": {
+      "F.Paste": 865,
+      "B.Paste": 0,
+      "F.Mask": 997,
+      "B.Mask": 98
+    },
+    "windings": {
+      "T1": 2,
+      "T2": 36,
+      "T321": 198,
+      "T341": 207,
+      "T361": 225
+    },
+    "holes": {
+      "PTH": 826,
+      "NPTH": 3,
+      "vias": 690,
+      "ordinary_030_vias": 176,
+      "U4_fill_review": 9,
+      "min_component_ring_mm": 0.26
+    },
+    "front_mask": {
+      "shared_J3": [
+        [
+          "A1",
+          "B12"
+        ],
+        [
+          "A12",
+          "B1"
+        ],
+        [
+          "A4",
+          "B9"
+        ],
+        [
+          "A9",
+          "B4"
+        ]
+      ],
+      "at_020": {
+        "U4": 56,
+        "J3": 11
+      }
+    }
+  }
+}

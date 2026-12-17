@@ -1,0 +1,107 @@
+ID,Description,Need,Unit,Review,Supplier,Quote_ID,Quoted_quantity,Unit_USD,One_time_USD,Lead_days,Valid_until,Status
+D3,Wolfspeed C6D10170H,30,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+Q201,Infineon Technologies IPW65R019C7,5,piece,Verify ordering suffix before merging stock. / archive listed short,,,,,,,,HOLD
+T1,TDK B66297G0000X187,20,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C324,Panasonic EEH-ZU1E471P,30,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U107,Texas Instruments ISO7840FDWWR,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+Q1,Infineon IRFP4868PBF,20,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+Q321,STMicroelectronics STP9N60M2,15,piece,"Quote only. Verify lead forming, tab, gate drive, loss, clamp and thermal margins. / archive covered",,,,,,,,HOLD
+D8,Littelfuse 30KPA350A,5,piece,Hold exact 30KPA350A. No family substitution. / archive no match,,,,,,,,HOLD
+U1,TI UCC27714DR,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U3,TI ISO6740FDWR,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U101,Texas Instruments TLV3201AIDBVR,20,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+D202,Jingdao SMDJ150A,5,piece,"Jingdao candidate. Qualify pulse, clamp and polarity. / archive covered",,,,,,,,HOLD
+SW1,Wurth Elektronik 434133025816,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U321,Texas Instruments UCC28704DBVR-1,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R101,Vishay Intertech TNPW120643K0BEEA,60,piece,Exact supply evidence required. Do not use an alternate. / archive no match,,,,,,,,HOLD
+D9,Kingbright APT1608LSECK/J3-PRV,30,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C201,TDK B32654A4335J000,5,piece,Exact supply evidence required. Do not use an alternate. / archive no match,,,,,,,,HOLD
+U105,Texas Instruments TPS3809I50DBVR,15,piece,Alternate reel excluded until assembly review. / archive listed short,,,,,,,,HOLD
+C4,TDK B32652A3105J000,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U108,Texas Instruments SN74HC21DR,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+J122,JST B8B-PH-SM4-TB(LF)(SN),5,piece,"Confirm alternative code, reel and mating connector. / archive covered",,,,,,,,HOLD
+U5,Diodes Incorporated AP2112K-3.3TRG1,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C210,TDK C4532C0G2J103K160KA,5,piece,Exact supply evidence required. Do not use an alternate. / archive no match,,,,,,,,HOLD
+C321,Nichicon UUX2D100MNL1GS,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R324,UNI-ROYAL CS121WF430LT4E,15,piece,Exact supply evidence required. Do not use an alternate. / archive no match,,,,,,,,HOLD
+U8,TI SN74LVC1G17DBVR,20,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U115,Vishay Intertech VO617A-3X016,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C31,Murata GRM1885C1H221JA01D,30,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R27,Yageo RC0402FR-0727RL,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R107,Vishay Intertech TNPW08052K00BEEA,25,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U103,Texas Instruments REF3125AIDBZR,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U6,Winbond W25Q32JVSSIQ,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+J3,GCT USB4110-GF-A,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R212,Vishay Intertech CRCW25122R20FKEGHP,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U4,Raspberry Pi RP2350A,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+D324,MDD SK1010C,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C322,PANASONIC EEE-FK1V220R,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U109,Texas Instruments SN74AHC74DR,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+D322,BORN SMCJ110A,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+J118,JST B6B-PH-SM4-TB(LF)(SN),5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+Y1,Abracon ABM8-272-T3,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+L2,Abracon AOTA-B201610S3R3-101-T,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U7,Texas Instruments SN74LVC125ADR,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C11,Murata GRM21BR71C105KA01L,30,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+Q101,Alpha & Omega Semicon AO3400A,20,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U205,Texas Instruments UCC27517DBVR,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C1,Samsung CL31B105KBHNNNE,30,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+J120,JST B4B-PH-SM4-TB(LF)(SN),5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+J121,DEALON L396VH-03PS,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C9,Samsung CL21B104KBCNNNC,150,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C2,Samsung CL31B106KAHNNNE,20,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+J8,JST B3B-PH-SM4-TB(LF)(SN),5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+U110,Texas Instruments SN74LVC1G08DBVR,20,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+D10,STMicroelectronics USBLC6-2SC6,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+D101,Vishay Intertech SS14-E3/5AT,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+D203,Diodes Incorporated BAT54WS-7-F,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R1,UNI-ROYAL 25121WJ047JT4E,20,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+D204,"Nexperia BAS70-04,215",10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R3,UNI-ROYAL 0805W8F1002T5E,190,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R18,UNI-ROYAL 25121WJ022JT4E,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R321,UNI-ROYAL 25121WF3303T4E,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R118,Vishay CRCW0805100RFKEAHP,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C101,KEMET C0805C220J5GACTU,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+D321,MDD ES1J,30,piece,"Confirm identity, packing and lead time / archive listed short",,,,,,,,HOLD
+R202,YAGEO RC2512FK-0710KL,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C204,KEMET C0805C102J5GACTU,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C16,Murata GRM155R60J475ME47D,20,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+D1,Taiwan Semiconductor ES2J,10,piece,Taiwan Semiconductor only. TDD code removed. / archive no match,,,,,,,,HOLD
+C38,Murata Electronics GRM1885C1H102JA01D,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C12,Murata GRM155R71C104KA88D,50,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R17,UNI-ROYAL 0805W8F1001T5E,55,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R124,YAGEO RC0805FR-074R7L,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R35,Yageo RC0603FR-074K7L,25,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C13,Murata GRM1555C1H150JA01D,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R322,UNI-ROYAL 0805W8F100JT5E,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R323,UNI-ROYAL 0805W8F4702T5E,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R40,Yageo RC0603FR-071KL,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R326,UNI-ROYAL 0805W8F6802T5E,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R325,UNI-ROYAL 0805W8F1500T5E,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R117,YAGEO RC1206FR-07330RL,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R136,YAGEO RC0805FR-07560RL,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R119,YAGEO RC0805FR-07680RL,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R55,YAGEO RC0603FR-07100KL,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R22,Yageo RC0402FR-071KL,15,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R51,Yageo RC0603FR-075K1L,10,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R347,YAGEO RC0805FR-0716K5L,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R327,UNI-ROYAL 0805W8F1502T5E,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R25,Yageo RC0402FR-0733RL,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R30,Yageo RC0402JR-070RL,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R21,Yageo RC0402FR-0710KL,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+C35,TDK B32774P6225J000,10,piece,Request exact TDK lot and lead tolerance. / archive no match,,,,,,,,HOLD
+L1,Renco RL-1256-6-2200,5,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+R367,YAGEO RT0805BRD0722KL,5,piece,22k candidate. Verify FX3 limits and dynamics. / archive covered,,,,,,,,HOLD
+R41,Ohmite HVC4020V3303FET,40,piece,"Request exact 4020 cut quantity, no 2512. / archive no match",,,,,,,,HOLD
+T321,TDK B66291G0000X187,30,piece,"Confirm identity, packing and lead time / archive covered",,,,,,,,HOLD
+S100,"0.100 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",10,piece,No prior quote,,,,,,,,HOLD
+S130,"0.130 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",5,piece,No prior quote,,,,,,,,HOLD
+S175,"1.75 mm nonmagnetic separator, 37.5 x 102 mm",5,piece,No prior quote,,,,,,,,HOLD
+T2-SEC,"External secondary, insulation, termination, winding and test, excluding ferrite",5,piece,No prior quote,,,,,,,,HOLD
+MOUNT,"Retention, insulating hardware and fitting per assembly. L1 includes a support or insulated fastener as applicable.",30,piece,No prior quote,,,,,,,,HOLD
+TEST,"Magnetic acceptance and HV insulation qualification, per lot",1,lot,No prior quote,,,,,,,,HOLD
+FAB,"Bare panel including rails, ENIG, fill, cap and test",5,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+SMT,"Front assembly labor, feeders, stencil, U4 inspection",5,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+THT,Through-hole assembly labor excluding magnetics,5,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+QA,Unpowered inspection and QA documentation only,5,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+FREIGHT,"Freight, duties and tax itemization",1,lot,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD

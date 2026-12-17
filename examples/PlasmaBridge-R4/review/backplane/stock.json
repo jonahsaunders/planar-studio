@@ -4,7 +4,7 @@
   "boards": 5,
   "extra": 0,
   "source": "Archived JLCPCB observations only",
-  "ready": 69,
+  "ready": 68,
   "short": 3,
   "unknown": 21,
   "lines": [
@@ -1260,21 +1260,6 @@
       "stock": 105255,
       "minimum": 1,
       "required": 20
-    },
-    {
-      "refs": [
-        "D1",
-        "D2"
-      ],
-      "mpn": "ES2J",
-      "lcsc": "C19190519",
-      "qty": 2,
-      "need": 10,
-      "status": "ready",
-      "archived": "In stock",
-      "stock": 784,
-      "minimum": 1,
-      "required": 10
     },
     {
       "refs": [

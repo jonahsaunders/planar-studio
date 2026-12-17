@@ -1,0 +1,1181 @@
+{
+  "date": "2026-12-17",
+  "scope": "Archived exact identifier checks • RFQ-HOLD • No procurement approval",
+  "covered": 84,
+  "listed_short": 3,
+  "no_match": 8,
+  "lines": [
+    {
+      "refs": [
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D201"
+      ],
+      "mpn": "C6D10170H",
+      "need": 30,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "Q201"
+      ],
+      "mpn": "IPW65R019C7",
+      "need": 5,
+      "status": "unknown",
+      "source": null,
+      "observation": "listed short"
+    },
+    {
+      "refs": [
+        "T1",
+        "T2"
+      ],
+      "mpn": "B66297G0000X187",
+      "need": 20,
+      "status": "ready",
+      "source": "mouser",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C324",
+        "C325",
+        "C344",
+        "C345",
+        "C364",
+        "C365"
+      ],
+      "mpn": "EEH-ZU1E471P",
+      "need": 30,
+      "status": "ready",
+      "source": "digikey",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U107"
+      ],
+      "mpn": "ISO7840FDWWR",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "mpn": "IRFP4868PBF",
+      "need": 20,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "Q321",
+        "Q341",
+        "Q361"
+      ],
+      "mpn": "STP9N60M2",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "D8"
+      ],
+      "mpn": "30KPA350A",
+      "need": 5,
+      "status": "unknown",
+      "source": null,
+      "observation": "no match"
+    },
+    {
+      "refs": [
+        "U1",
+        "U2"
+      ],
+      "mpn": "UCC27714DR",
+      "need": 10,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U3",
+        "U201"
+      ],
+      "mpn": "ISO6740FDWR",
+      "need": 10,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U101",
+        "U102",
+        "U116",
+        "U117"
+      ],
+      "mpn": "TLV3201AIDBVR",
+      "need": 20,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "D202"
+      ],
+      "mpn": "SMDJ150A",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "SW1",
+        "SW2",
+        "SW3"
+      ],
+      "mpn": "434133025816",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U321",
+        "U341",
+        "U361"
+      ],
+      "mpn": "UCC28704DBVR-1",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R101",
+        "R102",
+        "R103",
+        "R104",
+        "R105",
+        "R106",
+        "R108",
+        "R109",
+        "R110",
+        "R111",
+        "R112",
+        "R113"
+      ],
+      "mpn": "TNPW120643K0BEEA",
+      "need": 60,
+      "status": "unknown",
+      "source": null,
+      "observation": "no match"
+    },
+    {
+      "refs": [
+        "D9",
+        "D102",
+        "D401",
+        "D402",
+        "D403",
+        "D404"
+      ],
+      "mpn": "APT1608LSECK/J3-PRV",
+      "need": 30,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C201"
+      ],
+      "mpn": "B32654A4335J000",
+      "need": 5,
+      "status": "unknown",
+      "source": null,
+      "observation": "no match"
+    },
+    {
+      "refs": [
+        "U105",
+        "U112",
+        "U114"
+      ],
+      "mpn": "TPS3809I50DBVR",
+      "need": 15,
+      "status": "unknown",
+      "source": null,
+      "observation": "listed short"
+    },
+    {
+      "refs": [
+        "C4",
+        "C8"
+      ],
+      "mpn": "B32652A3105J000",
+      "need": 10,
+      "status": "ready",
+      "source": "mouser",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U108"
+      ],
+      "mpn": "SN74HC21DR",
+      "need": 5,
+      "status": "ready",
+      "source": "digikey",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "J122"
+      ],
+      "mpn": "B8B-PH-SM4-TB(LF)(SN)",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U5"
+      ],
+      "mpn": "AP2112K-3.3TRG1",
+      "need": 5,
+      "status": "ready",
+      "source": "digikey",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C210"
+      ],
+      "mpn": "C4532C0G2J103K160KA",
+      "need": 5,
+      "status": "unknown",
+      "source": null,
+      "observation": "no match"
+    },
+    {
+      "refs": [
+        "C321",
+        "C341",
+        "C361"
+      ],
+      "mpn": "UUX2D100MNL1GS",
+      "need": 15,
+      "status": "ready",
+      "source": "digikey",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R324",
+        "R344",
+        "R364"
+      ],
+      "mpn": "CS121WF430LT4E",
+      "need": 15,
+      "status": "unknown",
+      "source": null,
+      "observation": "no match"
+    },
+    {
+      "refs": [
+        "U8",
+        "U106",
+        "U113",
+        "U202"
+      ],
+      "mpn": "SN74LVC1G17DBVR",
+      "need": 20,
+      "status": "ready",
+      "source": "mouser",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U115"
+      ],
+      "mpn": "VO617A-3X016",
+      "need": 5,
+      "status": "ready",
+      "source": "digikey",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C31",
+        "C32",
+        "C33",
+        "C34",
+        "C211",
+        "C212"
+      ],
+      "mpn": "GRM1885C1H221JA01D",
+      "need": 30,
+      "status": "ready",
+      "source": "mouser",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R27",
+        "R28"
+      ],
+      "mpn": "RC0402FR-0727RL",
+      "need": 10,
+      "status": "ready",
+      "source": "mouser",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R107",
+        "R114",
+        "R140",
+        "R141",
+        "R143"
+      ],
+      "mpn": "TNPW08052K00BEEA",
+      "need": 25,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U103",
+        "U104"
+      ],
+      "mpn": "REF3125AIDBZR",
+      "need": 10,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U6"
+      ],
+      "mpn": "W25Q32JVSSIQ",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "J3"
+      ],
+      "mpn": "USB4110-GF-A",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R212"
+      ],
+      "mpn": "CRCW25122R20FKEGHP",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U4"
+      ],
+      "mpn": "RP2350A",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "D324",
+        "D344",
+        "D364"
+      ],
+      "mpn": "SK1010C",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C322",
+        "C342",
+        "C362"
+      ],
+      "mpn": "EEE-FK1V220R",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U109"
+      ],
+      "mpn": "SN74AHC74DR",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "D322",
+        "D342",
+        "D362"
+      ],
+      "mpn": "SMCJ110A",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "J118"
+      ],
+      "mpn": "B6B-PH-SM4-TB(LF)(SN)",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "Y1"
+      ],
+      "mpn": "ABM8-272-T3",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "L2"
+      ],
+      "mpn": "AOTA-B201610S3R3-101-T",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U7"
+      ],
+      "mpn": "SN74LVC125ADR",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C11",
+        "C15",
+        "C107",
+        "C108",
+        "C109",
+        "C121"
+      ],
+      "mpn": "GRM21BR71C105KA01L",
+      "need": 30,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "Q101",
+        "Q102",
+        "Q103",
+        "Q104"
+      ],
+      "mpn": "AO3400A",
+      "need": 20,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U205"
+      ],
+      "mpn": "UCC27517DBVR",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C1",
+        "C5",
+        "C51",
+        "C52",
+        "C53",
+        "C209"
+      ],
+      "mpn": "CL31B105KBHNNNE",
+      "need": 30,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "J120"
+      ],
+      "mpn": "B4B-PH-SM4-TB(LF)(SN)",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "J121"
+      ],
+      "mpn": "L396VH-03PS",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C9",
+        "C10",
+        "C30",
+        "C37",
+        "C103",
+        "C104",
+        "C105",
+        "C106",
+        "C110",
+        "C112",
+        "C113",
+        "C114",
+        "C115",
+        "C116",
+        "C117",
+        "C118",
+        "C119",
+        "C120",
+        "C122",
+        "C123",
+        "C124",
+        "C202",
+        "C203",
+        "C205",
+        "C206",
+        "C207",
+        "C208",
+        "C323",
+        "C343",
+        "C363"
+      ],
+      "mpn": "CL21B104KBCNNNC",
+      "need": 150,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C2",
+        "C3",
+        "C6",
+        "C7"
+      ],
+      "mpn": "CL31B106KAHNNNE",
+      "need": 20,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "J8"
+      ],
+      "mpn": "B3B-PH-SM4-TB(LF)(SN)",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "U110",
+        "U111",
+        "U203",
+        "U204"
+      ],
+      "mpn": "SN74LVC1G08DBVR",
+      "need": 20,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "D10"
+      ],
+      "mpn": "USBLC6-2SC6",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "D101"
+      ],
+      "mpn": "SS14-E3/5AT",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "D203"
+      ],
+      "mpn": "BAT54WS-7-F",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R1",
+        "R2",
+        "R5",
+        "R6"
+      ],
+      "mpn": "25121WJ047JT4E",
+      "need": 20,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "D204",
+        "D205"
+      ],
+      "mpn": "BAS70-04,215",
+      "need": 10,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R3",
+        "R4",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R115",
+        "R116",
+        "R120",
+        "R121",
+        "R122",
+        "R123",
+        "R126",
+        "R127",
+        "R128",
+        "R129",
+        "R130",
+        "R131",
+        "R132",
+        "R133",
+        "R135",
+        "R137",
+        "R142",
+        "R144",
+        "R145",
+        "R146",
+        "R205",
+        "R207",
+        "R209",
+        "R210",
+        "R403",
+        "R404"
+      ],
+      "mpn": "0805W8F1002T5E",
+      "need": 190,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R18",
+        "R19"
+      ],
+      "mpn": "25121WJ022JT4E",
+      "need": 10,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R321",
+        "R341",
+        "R361"
+      ],
+      "mpn": "25121WF3303T4E",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R118",
+        "R208"
+      ],
+      "mpn": "CRCW0805100RFKEAHP",
+      "need": 10,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C101",
+        "C102",
+        "C111"
+      ],
+      "mpn": "C0805C220J5GACTU",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "D321",
+        "D323",
+        "D341",
+        "D343",
+        "D361",
+        "D363"
+      ],
+      "mpn": "ES1J",
+      "need": 30,
+      "status": "unknown",
+      "source": null,
+      "observation": "listed short"
+    },
+    {
+      "refs": [
+        "R202"
+      ],
+      "mpn": "RC2512FK-0710KL",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C204"
+      ],
+      "mpn": "C0805C102J5GACTU",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C16",
+        "C17",
+        "C19",
+        "C20"
+      ],
+      "mpn": "GRM155R60J475ME47D",
+      "need": 20,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "D1",
+        "D2"
+      ],
+      "mpn": "ES2J",
+      "need": 10,
+      "status": "unknown",
+      "source": null,
+      "observation": "no match"
+    },
+    {
+      "refs": [
+        "C38",
+        "C39"
+      ],
+      "mpn": "GRM1885C1H102JA01D",
+      "need": 10,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C12",
+        "C18",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28"
+      ],
+      "mpn": "GRM155R71C104KA88D",
+      "need": 50,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R17",
+        "R47",
+        "R48",
+        "R49",
+        "R50",
+        "R134",
+        "R138",
+        "R139",
+        "R206",
+        "R401",
+        "R402"
+      ],
+      "mpn": "0805W8F1001T5E",
+      "need": 55,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R124",
+        "R125"
+      ],
+      "mpn": "RC0805FR-074R7L",
+      "need": 10,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R35",
+        "R36",
+        "R37",
+        "R38",
+        "R39"
+      ],
+      "mpn": "RC0603FR-074K7L",
+      "need": 25,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C13",
+        "C14"
+      ],
+      "mpn": "GRM1555C1H150JA01D",
+      "need": 10,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R322",
+        "R342",
+        "R362"
+      ],
+      "mpn": "0805W8F100JT5E",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R323",
+        "R343",
+        "R363"
+      ],
+      "mpn": "0805W8F4702T5E",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R40",
+        "R53",
+        "R54"
+      ],
+      "mpn": "RC0603FR-071KL",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R326",
+        "R346",
+        "R366"
+      ],
+      "mpn": "0805W8F6802T5E",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R325",
+        "R345",
+        "R365"
+      ],
+      "mpn": "0805W8F1500T5E",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R117"
+      ],
+      "mpn": "RC1206FR-07330RL",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R136"
+      ],
+      "mpn": "RC0805FR-07560RL",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R119"
+      ],
+      "mpn": "RC0805FR-07680RL",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R55",
+        "R56"
+      ],
+      "mpn": "RC0603FR-07100KL",
+      "need": 10,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R22",
+        "R24",
+        "R26"
+      ],
+      "mpn": "RC0402FR-071KL",
+      "need": 15,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R51",
+        "R52"
+      ],
+      "mpn": "RC0603FR-075K1L",
+      "need": 10,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R347"
+      ],
+      "mpn": "RC0805FR-0716K5L",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R327"
+      ],
+      "mpn": "0805W8F1502T5E",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R25"
+      ],
+      "mpn": "RC0402FR-0733RL",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R30"
+      ],
+      "mpn": "RC0402JR-070RL",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R21"
+      ],
+      "mpn": "RC0402FR-0710KL",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "C35",
+        "C36"
+      ],
+      "mpn": "B32774P6225J000",
+      "need": 10,
+      "status": "unknown",
+      "source": null,
+      "observation": "no match"
+    },
+    {
+      "refs": [
+        "L1"
+      ],
+      "mpn": "RL-1256-6-2200",
+      "need": 5,
+      "status": "ready",
+      "source": "digikey",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R367"
+      ],
+      "mpn": "RT0805BRD0722KL",
+      "need": 5,
+      "status": "ready",
+      "source": "jlcpcb",
+      "observation": "covered"
+    },
+    {
+      "refs": [
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45",
+        "R46",
+        "R203",
+        "R204"
+      ],
+      "mpn": "HVC4020V3303FET",
+      "need": 40,
+      "status": "unknown",
+      "source": null,
+      "observation": "no match"
+    },
+    {
+      "refs": [
+        "T321",
+        "T341",
+        "T361"
+      ],
+      "mpn": "B66291G0000X187",
+      "need": 30,
+      "status": "ready",
+      "source": "mouser",
+      "observation": "covered"
+    }
+  ]
+}

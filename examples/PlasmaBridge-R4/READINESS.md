@@ -36,6 +36,10 @@ At 128 samples per cycle, 108 of the 112 nominal failures remain when drive is s
 
 The [Backplane review](BACKPLANE.md) reconciles the six classification changes, closes the passive energy ledger numerically and preserves all 648 rows in each sensitivity case. It also records the shared READY dependency, enumerates connector faults and verifies the U4 placement against the full KiCad export. [View the report](review/backplane/index.html?raw=true). The converter, approved operating envelope and physical evidence are unchanged. No issue is closed by these checks.
 
+### Five-board quote preparation
+
+The [RFQ-HOLD review](PURCHASE.md) adds a separate native variant, resolves a supplier-code conflict for quoting, and checks the stencil, mask, drill, outline and winding plots offline. The 17 changed references need engineering disposition. Written fabrication acceptance, complete pricing, safety evidence and release remain open.
+
 ## What the evidence covers
 
 | Area | Evidence | Missing proof |

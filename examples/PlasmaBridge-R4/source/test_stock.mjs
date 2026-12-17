@@ -8,7 +8,8 @@ import {parseBom} from './partfinder/bom.js';
 
 test('exact five-board demand, no example substitutes or unapproved positions',()=>{
   const p=basket();
-  assert.equal(p.reduce((n,r)=>n+r.qty*5,0),1600);
+  assert.equal(p.reduce((n,r)=>n+r.qty*5,0),1590);
+  assert.ok(!p.some(x=>x.mpn==='ES2J'));
   assert.equal(p.find(r=>r.mpn==='RL-1256-6-2200').qty,1);
   assert.equal(p.find(r=>r.mpn==='B66297G0000X187').qty,4);
   assert.throws(()=>parseBom('MPN,LCSC\nX,C1\nY,C1'),/Conflicting/);

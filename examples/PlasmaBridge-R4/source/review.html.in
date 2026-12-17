@@ -65,8 +65,8 @@
 </section>
 <section id="parts" hidden>
 <h2>Five-board inventory replay</h2>
-<p class="sub">GitHubPartFinder · archived JLCPCB observations from 17 December 2026 · no spares. This snapshot cannot establish current stock or authorize a purchase.</p>
-<div class="stats"><div><small>Stock covered</small><b class="green">69</b></div><div><small>Short</small><b class="red">3</b></div><div><small>Unknown</small><b>21</b></div><div><small>Held separately</small><b>2</b></div></div>
+<p class="sub">Default design · GitHubPartFinder · archived JLCPCB observations from 17 December 2026 · no spares. D1/D2 have a manufacturer conflict. This snapshot cannot establish current stock or authorize a purchase.</p>
+<div class="stats"><div><small>Stock covered</small><b class="green">68</b></div><div><small>Short</small><b class="red">3</b></div><div><small>Unknown</small><b>21</b></div><div><small>Held separately</small><b>3</b></div></div>
 <article><div class="space"><input id="query" type="search" placeholder="Reference, MPN or code" aria-label="Search parts"><select id="status" aria-label="Filter status"><option value="">All 95 groups</option><option value="short">Short</option><option value="unknown">Unknown</option><option value="blocked">Held separately</option><option value="ready">Covered</option></select></div>
 <output id="matches"></output><div class="scroller"><table id="stock"></table></div>
 </article>
@@ -140,7 +140,7 @@ function mapBoard(){
   table('pins',['Pin','Net','X · mm','Y · mm'],pins.map(c=>[c.pin,c.net,c.x_mm,c.y_mm]));
 }
 $('ref').onchange=mapBoard; mapBoard();
-const stock=[...data.stock.lines,...data.unresolved.map(r=>({refs:[r.Reference],mpn:r.MPN,archived:r.Reason,need:5*+r.Qty,status:'blocked'}))];
+const stock=[...data.stock.lines,...data.unresolved.map(r=>({refs:r.Reference.split(','),mpn:r.MPN,archived:r.Reason,need:5*+r.Qty,status:'blocked'}))];
 const priority=['blocked','short','unknown','ready'];
 stock.sort((a,b)=>priority.indexOf(a.status)-priority.indexOf(b.status));
 function filterStock(){

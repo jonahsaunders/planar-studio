@@ -13,13 +13,14 @@ const catalog = data.map(row => Object.fromEntries(head.map((h,i)=>[h,row[i]])))
 const key = refs => [...refs].sort().join(' ');
 const byRefs = new Map(catalog.map(r => [key(r.References.split(' ')),r]));
 assert.equal(byRefs.size,95);
-assert.equal(parts.length,93);
+assert.equal(parts.length,92);
 const offers = new Map();
 for (const part of parts) {
   const r = byRefs.get(key(part.refs));
   assert.ok(r && normalize(r.MPN) === part.mpn && Number(r.Need_5) === part.qty*5, part.mpn);
   assert.ok(!part.lcsc || part.lcsc === r.JLCPCB, part.mpn);
   // Preserve preorder and unavailable as unknown. A catalog price is not available stock.
+  assert.notEqual(part.lcsc,'C19190519');
   if (!['In stock','Short'].includes(r.Status)) continue;
   assert.equal(r.Match,'R4 code');
   assert.match(r.Stock,/^\d+$/);
@@ -33,8 +34,8 @@ const result = lines.map(({refs,mpn,lcsc,qty,need,status,offers}) => {
   return {refs,mpn,lcsc,qty,need,status,archived:r.Status,stock:offers[0].stock ?? null,
     minimum:offers[0].min ?? null,required:offers[0].order ?? null};
 });
-assert.equal(result.reduce((n,r)=>n+r.need,0),1600);
-assert.deepEqual([summary.ready,summary.short,summary.unknown],[69,3,21]);
+assert.equal(result.reduce((n,r)=>n+r.need,0),1590);
+assert.deepEqual([summary.ready,summary.short,summary.unknown],[68,3,21]);
 const snapshot = {date:'2026-12-17',release:'HOLD',boards:5,extra:0,
   source:'Archived JLCPCB observations only',ready:summary.ready,short:summary.short,
   unknown:summary.unknown,lines:result};

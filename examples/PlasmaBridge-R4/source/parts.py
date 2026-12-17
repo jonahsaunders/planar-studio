@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BOM = ROOT / 'BOM'
 DNP = set('J7 R31 R32 R33 R34 R201 R211'.split())
-OPEN = {'R367': '21.9 kΩ specification only', 'D202': 'Manufacturer not selected'}
+OPEN = {'D1,D2': 'C19190519 lists TDD instead of Taiwan Semiconductor', 'R367': '21.9 kΩ specification only', 'D202': 'Manufacturer not selected'}
 PROCESSES = {'SMT': 290, 'THT': 21, 'Finished choke': 1, 'Magnetic subassembly': 5,
              'DNP': 7, 'Interface land': 28, 'Tooling / chassis / test': 29}
 
@@ -76,13 +76,13 @@ def demand(pop):
                 f'Quantity mismatch for {refs}')
         item = {'Reference': ','.join(refs), 'MPN': row['MPN_or_ID'],
                 'LCSC Part #': row['Candidate_code'], 'Qty': qty, 'Status': 'HOLD'}
-        if row['Refs'] in OPEN:
-            held.append(dict(item, Reason=OPEN[row['Refs']]))
+        if item['Reference'] in OPEN:
+            held.append(dict(item, Reason=OPEN[item['Reference']]))
         else:
             require(item['MPN'] and not item['MPN'].upper().startswith(('HOLD', 'TBD', 'PENDING')),
                     f'Missing MPN at {refs}')
             parts.append(item)
-    require(found == expected and len(parts) == 93 and {r['Reference'] for r in held} == OPEN.keys(),
+    require(found == expected and len(parts) == 92 and {r['Reference'] for r in held} == OPEN.keys(),
             'R4 identifier coverage changed')
     return parts, held
 

@@ -1,3 +1,4 @@
 Reference,MPN,LCSC Part #,Qty,Status,Reason
 D202,SMDJ150A,,1,HOLD,Manufacturer not selected
 R367,HOLD-spec,,1,HOLD,21.9 kΩ specification only
+"D1,D2",ES2J,C19190519,2,HOLD,C19190519 lists TDD instead of Taiwan Semiconductor

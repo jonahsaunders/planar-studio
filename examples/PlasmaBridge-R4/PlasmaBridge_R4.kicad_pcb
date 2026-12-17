@@ -161,6 +161,7 @@
 			(outputdirectory "")
 		)
 	)
+	(variants (variant (name "RFQ-HOLD") (description "Quote candidates only. Engineering hold. No order or assembly.")))
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "00954abe-30da-4534-a4e0-7cf19e2233d1")
@@ -2313,6 +2314,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "fd7c68bc-d0a5-597f-8f99-938e0dddb41f")(effects(font(size 1 1))))
+		(property "LCSC" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "b5e8cd71-72f6-533e-b765-b3df25b79150")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/8f111883-6317-5316-8bb3-9296b2409405")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -2517,6 +2520,7 @@
 			(pintype "passive")
 			(uuid "5ccdc146-a51e-4f16-82c7-7ca34d27715a")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Jingdao"))(field (name "LCSC") (value "C438180")))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMC.step"
 			(offset
@@ -10949,6 +10953,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "2f3921ee-8148-5c53-8c5f-b1a6807f322b")(effects(font(size 1 1))))
+		(property "LCSC" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "12993d3b-4f88-5bf2-a9c8-8c675bb26424")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/f3d47dd9-a136-5d9e-8140-3b8cb7870d78")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -11314,6 +11320,7 @@
 			(pintype "passive")
 			(uuid "bd8cba4a-0db5-42a5-b19f-0680962bb19d")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset
@@ -43730,6 +43737,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "94c49a9f-6273-593c-8431-165ba622c0ca")(effects(font(size 1 1))))
+		(property "LCSC" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "f4dc4b9c-a136-592c-aa03-d88ba0da06b3")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/1729c0ac-7317-565e-80d1-be36a77b951f")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -44095,6 +44104,7 @@
 			(pintype "passive")
 			(uuid "3d51bfb1-24a5-45e0-a075-a3718e0635d1")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset
@@ -48665,6 +48675,7 @@
 			(pintype "passive")
 			(uuid "eeb01e5f-1522-4872-a953-6ea667071a11")
 		)
+		(variant (name "RFQ-HOLD")(field (name "LCSC") (value "C495548")))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/PH8-envelope.wrl"
 			(offset
@@ -51555,6 +51566,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "27fe8038-063a-5c4a-b1bb-74460020c507")(effects(font(size 1 1))))
+		(property "LCSC" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "45e6f013-9e75-5aa6-b518-cf0781062c2c")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/9a9f9695-3e25-57fd-a325-f8872baa9615")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -51920,6 +51933,7 @@
 			(pintype "passive")
 			(uuid "0ab55328-fe32-4014-bd95-be9ddb28b8ba")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset
@@ -52008,6 +52022,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "9330c1a2-4f36-5135-b5da-ada88505289c")(effects(font(size 1 1))))
+		(property "LCSC" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "665073bf-7302-5c06-bd80-075cb2f00e06")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/b5bc8e7f-0996-5627-9380-4e423a05d52c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -52373,6 +52389,7 @@
 			(pintype "passive")
 			(uuid "77af8144-e1b9-4c5c-8b70-3851a1d62855")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Nichicon"))(field (name "LCSC") (value "C2164696")))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x10.step"
 			(offset
@@ -52772,6 +52789,7 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "4fe28e15-6fc0-5ee9-b40c-2b84699114a7")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/d040de5f-5bb7-57eb-8338-fe239da7130f")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -52840,6 +52858,7 @@
 			(pintype "passive")
 			(uuid "77de09f7-9b7d-45a6-81b4-f756584d5d11")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "STMicroelectronics"))(field (name "MPN") (value "STP9N60M2"))(field (name "LCSC") (value "C3280392")))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-TO220_form.wrl"
 			(offset
@@ -56217,6 +56236,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "6f201a4e-8097-5b3c-b05b-5020d7a25e10")(effects(font(size 1 1))))
+		(property "LCSC" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "576ff510-b00e-52b9-a3b9-98e081c43f4e")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/459936ac-eaa8-5765-8670-d0a046de1ee9")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -56582,6 +56603,7 @@
 			(pintype "passive")
 			(uuid "ae354c60-4775-46d7-b1b7-cb98f7d2e2a5")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Nichicon"))(field (name "LCSC") (value "C2164696")))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x10.step"
 			(offset
@@ -56829,6 +56851,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "605aac8a-0fc7-57a2-9e8f-0e926eab685a")(effects(font(size 1 1))))
+		(property "LCSC" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "e8dc3b12-c327-5dcb-9cf8-b0e66e8a9347")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/bbdedbb1-0656-5291-a24b-0f5b01802245")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -57194,6 +57218,7 @@
 			(pintype "passive")
 			(uuid "75f6fb35-7f55-464e-8cb5-09850bc866cb")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Nichicon"))(field (name "LCSC") (value "C2164696")))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x10.step"
 			(offset
@@ -63372,6 +63397,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "404a73fc-765e-51f2-b8eb-88f053dcb883")(effects(font(size 1 1))))
+		(property "LCSC" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "99b64a5b-3ff5-5656-a8dc-7b16221090de")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/0bf4ba27-7309-5c2b-9dae-57c6e33f2574")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -63415,6 +63442,7 @@
 			(pintype "passive")
 			(uuid "b1930ab7-a777-47e9-baff-ecaa26d56d62")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Value") (value "22k"))(field (name "MPN") (value "RT0805BRD0722KL"))(field (name "Manufacturer") (value "YAGEO"))(field (name "LCSC") (value "C865312")))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-RC0805.wrl"
 			(offset
@@ -70334,6 +70362,7 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "e4043957-715d-5962-a344-38bbdf5c7ac0")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/6cf8d0fc-2f13-550a-8954-17497496064e")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -70402,6 +70431,7 @@
 			(pintype "passive")
 			(uuid "ec551284-fb7e-4093-9c1a-f536ae9ce41e")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "STMicroelectronics"))(field (name "MPN") (value "STP9N60M2"))(field (name "LCSC") (value "C3280392")))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-TO220_form.wrl"
 			(offset
@@ -71625,6 +71655,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "7a19fa78-8f4b-5869-861a-b3753fa38444")(effects(font(size 1 1))))
+		(property "LCSC" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "a06bcaf0-2087-5dd3-8a79-58d5d3bcbdeb")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/ef9783a7-83e4-5ba1-b550-1ff7491cd38b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -71990,6 +72022,7 @@
 			(pintype "passive")
 			(uuid "5bfcf4fa-d970-4c3b-a03c-294be3f5ceb4")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset
@@ -81194,6 +81227,7 @@
 			(net "/BOOT_A")
 			(uuid "40ae41a6-b6ba-421b-bc8b-3b4f7d5a3f8f")
 		)
+		(variant (name "RFQ-HOLD")(field (name "LCSC") (value "")))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/ES2J.step"
 			(offset
@@ -85445,6 +85479,7 @@
 			(net "/BOOT_B")
 			(uuid "14d9c5bf-f9a4-4564-be80-42fad9d9e22e")
 		)
+		(variant (name "RFQ-HOLD")(field (name "LCSC") (value "")))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/ES2J.step"
 			(offset
@@ -86200,6 +86235,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "76080135-e647-5db3-a141-50e56d823d7b")(effects(font(size 1 1))))
+		(property "LCSC" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "50ae849d-5408-5c99-b97e-75caacef9c22")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/c6a0f579-d471-5084-b2c0-c4ccdd63c08c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -86565,6 +86602,7 @@
 			(pintype "passive")
 			(uuid "d689ce26-fb7e-4395-b686-1bff0f24dac4")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset
@@ -87475,6 +87513,7 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "31d2444d-de6b-5a4c-8dbe-4e7bfa838f09")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/a845528d-bc73-531d-9305-68cd9f693ded")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -87543,6 +87582,7 @@
 			(pintype "passive")
 			(uuid "a83d90c6-d8a2-4167-a405-4491810dd451")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "STMicroelectronics"))(field (name "MPN") (value "STP9N60M2"))(field (name "LCSC") (value "C3280392")))
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/models/Aux-TO220_form.wrl"
 			(offset
@@ -89739,6 +89779,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "67f826d9-4cb8-5999-b4dd-e1f3f1f22db4")(effects(font(size 1 1))))
+		(property "LCSC" "" (at 0 0 0)(layer "F.SilkS")(hide yes)(uuid "262afdde-4aa6-5da5-aa90-28b6be668e76")(effects(font(size 1 1))))
 		(path "/33f61d2f-1d38-5e1d-93f3-fb4059e67918/42cf9f76-bd38-520c-b729-c1be01d4b42c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -90104,6 +90146,7 @@
 			(pintype "passive")
 			(uuid "6f2635e2-ea7b-474d-ace9-0624c8fcd683")
 		)
+		(variant (name "RFQ-HOLD")(field (name "Manufacturer") (value "Panasonic"))(field (name "LCSC") (value "C6547406")))
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_10x12.5.step"
 			(offset
