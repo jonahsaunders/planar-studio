@@ -1,0 +1,14 @@
+** Drc report for PlasmaBridge_R4.kicad_pcb **
+** Created on 2026-12-17T07:24:31 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - None
+
+** End of Report **

@@ -1,0 +1,38 @@
+{
+  "currency": "USD",
+  "date": "2026-12-17",
+  "quantity": 5,
+  "status": "HOLD. Separate alternatives. Prices exclude open lines, tax, freight, tariffs and design changes.",
+  "R2_fitted_L1_allowance": "261.95",
+  "R3_L1_partial": "191.08",
+  "common_partial": "2191.46",
+  "hand": {
+    "L1_USD_five": "119.75",
+    "L1_USD_each": "23.95",
+    "subtotal_USD_five": "2311.21",
+    "subtotal_USD_each": "462.24",
+    "open_lines": [
+      "HAND",
+      "S100",
+      "S130",
+      "S175",
+      "T2-SEC",
+      "MOUNT",
+      "TEST"
+    ]
+  },
+  "Renco": {
+    "L1_USD_five": "126.25",
+    "L1_USD_each": "25.25",
+    "subtotal_USD_five": "2317.71",
+    "subtotal_USD_each": "463.54",
+    "open_lines": [
+      "S100",
+      "S130",
+      "S175",
+      "T2-SEC",
+      "MOUNT",
+      "TEST"
+    ]
+  }
+}

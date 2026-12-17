@@ -1,0 +1,8 @@
+Applicability,Category,Refs,Part_or_service,MPN_or_ID,Candidate_code,Qty_per_board,Need_five,Budget_buy,Unit_USD,Lot_USD,Extra_reserve_USD,Price_basis,Source,Release
+Both options,RFQ,T321 T341,"0.100 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",S100,,2,10,,,,,"Supplier quote required, blank cost is unknown",../README.md,HOLD
+Both options,RFQ,T361,"0.130 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",S130,,1,5,,,,,"Supplier quote required, blank cost is unknown",../README.md,HOLD
+Both options,RFQ,T2,"1.75 mm nonmagnetic separator, 37.5 x 102 mm",S175,,1,5,,,,,"Supplier quote required, blank cost is unknown",../README.md,HOLD
+Both options,RFQ,T2,"External secondary, insulation, termination, winding and test, excluding ferrite",T2-SEC,,1,5,,,,,"Supplier quote required, blank cost is unknown",../README.md,HOLD
+Both options,RFQ,L1 T1 T2 T321 T341 T361,"Retention, insulating hardware and fitting per assembly. L1 includes a support or insulated fastener as applicable.",MOUNT,,6,30,,,,,"Supplier quote required, blank cost is unknown",../README.md,HOLD
+Both options,RFQ,L1 T1 T2 T321 T341 T361,"Magnetic acceptance and HV insulation qualification, per lot",TEST,,,1,,,,,"Supplier quote required, blank cost is unknown",../README.md,HOLD
+Hand only,RFQ,L1,"Hand winding time, sleeving, layer insulation and end terminations",HAND,,1,5,,,,,"Unknown, including personal time if applicable",../L1/README.md,HOLD

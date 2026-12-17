@@ -1,0 +1,179 @@
+{
+  "status": "R4 engineering hold, estimated parameters only",
+  "magnetics": {
+    "L1": {
+      "core": "B66335Q0250K187",
+      "model": "models/L1_hand.wrl",
+      "center_from_top_left_mm": [
+        338.0,
+        167.0
+      ],
+      "envelope_clear_of_other_footprints": true,
+      "original_pad_pitch_mm": 46,
+      "Renco_pitch_mm": 35.56,
+      "Renco_model": "models/L1_Renco.wrl",
+      "Renco_mH": 2.2,
+      "Renco_max_DCR": 0.27,
+      "retention_hole_mm": 4.8,
+      "turns": 94,
+      "turns_by_layer": [
+        24,
+        24,
+        23,
+        23
+      ],
+      "L_mH": 2.209,
+      "L_range_mH": [
+        1.9881,
+        2.4299
+      ],
+      "length_m": 10.922,
+      "Rdc_20_ohm": 0.228816,
+      "B_linear_at_4A_high_AL": 0.2946,
+      "dc_W_at_4A": 3.661,
+      "turns_layer_width_mm": 26.88
+    },
+    "T1": {
+      "core": "B66297G0000X187",
+      "model": "models/E102_T1.wrl",
+      "center_from_top_left_mm": [
+        224.0,
+        80.0
+      ],
+      "envelope_clear_of_other_footprints": true,
+      "slot_edges_mm": [
+        -53.5,
+        -41.0,
+        -8.5,
+        8.5,
+        41.0,
+        53.5
+      ],
+      "conservative_nominal_profile_margin_mm": 0.25,
+      "turns": 4,
+      "interleaf_mm": 0,
+      "AL_nH_T2": 8200.0,
+      "target_uH": null,
+      "primary_estimate_uH": 131.2,
+      "sensitivity_uH": [
+        98.4,
+        164.0
+      ]
+    },
+    "T2": {
+      "core": "B66297G0000X187",
+      "model": "models/E102_T2.wrl",
+      "center_from_top_left_mm": [
+        58.0,
+        290.0
+      ],
+      "envelope_clear_of_other_footprints": true,
+      "slot_edges_mm": [
+        -53.25,
+        -40.75,
+        -8.5,
+        8.5,
+        40.75,
+        53.25
+      ],
+      "conservative_nominal_profile_margin_mm": 0.25,
+      "turns": 4,
+      "interleaf_mm": 1.75,
+      "AL_nH_T2": 198.75,
+      "target_uH": 3.2,
+      "primary_estimate_uH": 3.18,
+      "sensitivity_uH": [
+        2.876,
+        3.543
+      ]
+    },
+    "T321": {
+      "core": "B66291G0000X187",
+      "model": "models/E43_16.wrl",
+      "center_from_top_left_mm": [
+        254.0,
+        280.0
+      ],
+      "envelope_clear_of_other_footprints": true,
+      "slot_edges_mm": [
+        -22.75,
+        -16.55,
+        -5.2,
+        5.2,
+        16.55,
+        22.75
+      ],
+      "conservative_nominal_profile_margin_mm": 0.6,
+      "turns": 16,
+      "interleaf_mm": 0.1,
+      "AL_nH_T2": 1167.766,
+      "target_uH": 300,
+      "primary_estimate_uH": 298.948,
+      "sensitivity_uH": [
+        262.852,
+        338.175
+      ]
+    },
+    "T341": {
+      "core": "B66291G0000X187",
+      "model": "models/E43_16.wrl",
+      "center_from_top_left_mm": [
+        46.0,
+        168.0
+      ],
+      "envelope_clear_of_other_footprints": true,
+      "slot_edges_mm": [
+        -22.75,
+        -16.55,
+        -5.2,
+        5.2,
+        16.55,
+        22.75
+      ],
+      "conservative_nominal_profile_margin_mm": 0.6,
+      "turns": 16,
+      "interleaf_mm": 0.1,
+      "AL_nH_T2": 1167.766,
+      "target_uH": 300,
+      "primary_estimate_uH": 298.948,
+      "sensitivity_uH": [
+        262.852,
+        338.175
+      ]
+    },
+    "T361": {
+      "core": "B66291G0000X187",
+      "model": "models/E43_18.wrl",
+      "center_from_top_left_mm": [
+        344.0,
+        280.0
+      ],
+      "envelope_clear_of_other_footprints": true,
+      "slot_edges_mm": [
+        -22.75,
+        -16.55,
+        -5.2,
+        5.2,
+        16.55,
+        22.75
+      ],
+      "conservative_nominal_profile_margin_mm": 0.6,
+      "turns": 18,
+      "interleaf_mm": 0.13,
+      "AL_nH_T2": 932.714,
+      "target_uH": 300,
+      "primary_estimate_uH": 302.199,
+      "sensitivity_uH": [
+        267.477,
+        340.612
+      ]
+    }
+  },
+  "footprints": 381,
+  "track_items": 2474,
+  "original_track_items": 2470,
+  "pads": 1044,
+  "new_pads": 3,
+  "same_transformer_copper_items": 668,
+  "same_zone_outlines": 63
+}

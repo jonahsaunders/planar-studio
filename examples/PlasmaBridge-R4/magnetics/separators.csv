@@ -1,0 +1,4 @@
+ID,Ref,X_mm,Y_mm,Thickness_mm,Qty_per_board,Qty_five,Profile,Status
+S100,T321 T341,27.9,43.2,0.100,2,10,S100.dxf,HOLD - nominal envelope for pricing only
+S130,T361,27.9,43.2,0.130,1,5,S130.dxf,HOLD - nominal envelope for pricing only
+S175,T2,37.5,102,1.750,1,5,S175.dxf,HOLD - nominal envelope for pricing only
