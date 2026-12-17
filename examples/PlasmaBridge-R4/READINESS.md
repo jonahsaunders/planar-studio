@@ -1,6 +1,10 @@
-# PlasmaBridge R4M readiness
+# PlasmaBridge R4N readiness
 
 **17 December 2026 · engineering hold.** [Tracker #38](https://github.com/jonahsaunders/planar-studio/issues/38) and all seven work items below remain open. No purchasing, fabrication, assembly, programming, USB or mains connection, powered work or flight use is approved. This includes the separate mechanical project.
+
+## R4N decision
+
+[R4N](R4N/README.md) adds D209 and moves five resistors. Either diode surviving clears the modeled single-open overvoltage. A 4 µs load break still exceeds 300 W in 144 of 648 full-preload cases. The faster break, load-side absorber and switched dissipation exist only in simulation. [Terminal tests](R4N/review/tail.csv) show why bank discharge alone cannot establish a safe state. Issues 39–41 remain open.
 
 ## R4M decision
 

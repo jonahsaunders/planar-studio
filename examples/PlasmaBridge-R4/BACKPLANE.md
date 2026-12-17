@@ -1,6 +1,10 @@
 # PlasmaBridge in KiStack Backplane
 
-**R4M · engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. See the [open evidence](READINESS.md) before reviewing the board.
+**R4N · engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. See the [open evidence](READINESS.md) before reviewing the board.
+
+## R4N project selection
+
+Select [R4N](R4N/) for the latest charge-path revision. Keep its parent libraries available. The [Backplane configuration](R4N/.backplane.json) selects the board, schematic, project and saved reports. Compare [native checks](R4N/review/summary.json), [placement conversion](R4N/review/R4N-placement-review.csv) and [load transitions](R4N/README.md). The offline review uses KiStack's position converter and native KiCad 10 checks. Live hub behavior is unverified.
 
 ## R4M project selection
 

@@ -1,11 +1,13 @@
-# PlasmaBridge R4 · R4M engineering review
+# PlasmaBridge R4 · R4N engineering review
 
-**[Start with R4M](R4M/README.md)** · [Open work](READINESS.md) · [Tracker #38](https://github.com/jonahsaunders/planar-studio/issues/38) · [Backplane](BACKPLANE.md) · [Reproduce checks](source/README.md)
+**[Start with R4N](R4N/README.md)** · [Open work](READINESS.md) · [Tracker #38](https://github.com/jonahsaunders/planar-studio/issues/38) · [Backplane](BACKPLANE.md) · [Reproduce checks](source/README.md)
 
 > [!CAUTION]
 > **Engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. Leave J7, R31–R34, R201 and R211 empty. Keep J123 and J124 unterminated. The fit boards are also on hold.
 
-R4M is the current 390 × 370 mm converter study. It adds two local fiducials near U4, a lot marking area, connector markings and inspection aids to the R4P design. The four copper layers, five planar transformer positions and finished Renco choke remain. There is no validated protection system, approved load or measured hardware performance.
+R4N adds D209 to the output network. Review [the board change](R4N/README.md) and [offline load transitions](R4N/review/index.html?raw=true) for issues 39–41. The assembly image, fit study and quote history below cover the previous R4M.
+
+R4M is the preceding 390 × 370 mm converter study. It adds two local fiducials near U4, a lot marking area, connector markings and inspection aids to the R4P design. The four copper layers, five planar transformer positions and finished Renco choke remain. There is no validated protection system, approved load or measured hardware performance.
 
 [![PlasmaBridge R4M with five planar transformers, the Renco choke and the split capacitor bank](R4M/review/assembly.png)](R4M/README.md#3d-view)
 
@@ -16,22 +18,22 @@ R4M is the current 390 × 370 mm converter study. It adds two local fiducials ne
 Keep this entire directory together. For a small checkout from the repository, run the following in a new working directory.
 
 ```sh
-git clone --depth 1 --filter=blob:none --sparse https://github.com/jonahsaunders/planar-studio.git
+git clone --depth 1 --filter=blob:none --sparse --branch plasma-r4m-protection-review https://github.com/jonahsaunders/planar-studio.git
 cd planar-studio
 git sparse-checkout set examples/PlasmaBridge-R4
 ```
 
-In KiCad 10 open `examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_pro`. In KiStack Backplane select the **R4M subdirectory**. Opening the parent selects the original R4. Keep parent libraries available. A full checkout is needed to regenerate the earlier studies.
+In KiCad 10 open `examples/PlasmaBridge-R4/R4N/PlasmaBridge_R4N.kicad_pro`. In KiStack Backplane select the **R4N subdirectory**. Opening the parent selects the original R4. Keep parent libraries available. A full checkout is needed to regenerate the earlier studies.
 
 | Task | Start here |
 | --- | --- |
-| Inspect the inhibited converter | [Project](R4M/PlasmaBridge_R4M.kicad_pro) · [Schematic](R4M/PlasmaBridge_R4M.kicad_sch) · [PCB](R4M/PlasmaBridge_R4M.kicad_pcb) · [Native results](R4M/review/summary.json) |
+| Inspect the inhibited converter | [Project](R4N/PlasmaBridge_R4N.kicad_pro) · [Schematic](R4N/PlasmaBridge_R4N.kicad_sch) · [PCB](R4N/PlasmaBridge_R4N.kicad_pcb) · [Native results](R4N/review/summary.json) |
 | Understand the OSCAR reference | [Ground use and data format](R4M/oscar/README.md) · [Offline HTML](R4M/review/index.html?raw=true) · [Synthetic CSV](R4M/oscar/synthetic.csv) |
 | Compare mechanical fit | [Separate ten-position board](R4M/fit/README.md) · [Inspection record](R4M/review/fit-trace.csv) |
-| Review sourcing and cost | [Purchasing scope](PURCHASE.md) · [Supplier brief](RFQ.md) · [PartFinder input](R4M/review/R4M-partfinder-HOLD.csv) |
+| Review R4M sourcing and cost | [Purchasing scope](PURCHASE.md) · [Supplier brief](RFQ.md) · [PartFinder input](R4M/review/R4M-partfinder-HOLD.csv) |
 | Check release blockers | [Readiness](READINESS.md) · [Engineering evidence](R4P/review/evidence.csv) · [Interface questions](R4M/oscar/interface-review.csv) · [Factory questions](R4M/review/factory-review.csv) |
 
-## Latest full-board candidate · R4M
+## Previous full-board candidate · R4M
 
 R4M preserves the R4P electrical design. The positive path stops at J123 on `OUT_P`. J124 and J5 share the separate `LOAD_P` node. J6 shares the return, so the gap provides no galvanic isolation. The comparison that brought all 108 simulated cases below 300 W assumed external intervention within 4 µs. That equipment is absent. The modeled sense input alone can take 4.80 µs in a separate test. See [what the studies establish](READINESS.md#r4m-decision).
 
@@ -41,18 +43,19 @@ The NASA OSCAR reference supports review of recorded ground data. The viewer can
 
 Use the [R4M fit-only project](R4M/fit/R4M-Fit-Only-HOLD.kicad_pro) for current mechanical review. It has 126 front paste openings and none on the rear. Reject the full converter's native FIT-HOLD paste export, which retains 913 front openings. See [fit comparisons](PROTOTYPE.md).
 
-## Five-board quote package
+## R4M five-board quote package
 
 Five boards are the smallest of four independent inquiry sizes. The [volume inquiry](R4M/review/tier-inquiry.csv) covers 5, 25, 100 and 1,000 boards. Each tier has 102 component groups and 11 additional charges. No tier has a confirmed price. The [five-board form](R4M/review/vendor-response.csv) is an alternative for a single scenario.
 
 ## Backplane review
 
-Open [R4M](R4M/) and confirm the [configuration](R4M/.backplane.json) points to `PlasmaBridge_R4M`. Compare the [saved ERC](R4M/review/erc.json), [DRC](R4M/review/drc.json) and [refill with parity](R4M/review/drc-refill.json). For the interactive report, open the downloaded HTML locally.
+Open [R4N](R4N/) and confirm the [configuration](R4N/.backplane.json) points to `PlasmaBridge_R4N`. Compare the [saved ERC](R4N/review/erc.json), [DRC](R4N/review/drc.json) and [refill with parity](R4N/review/drc-refill.json). For the interactive report, open the downloaded HTML locally.
 
 ## Revision guide
 
 | Project | What changed | Main evidence |
 | --- | --- | --- |
+| [R4N](R4N/README.md) | Second charging diode and independent fault comparisons | [Terminal stop cases](R4N/review/tail.csv) |
 | [R4M](R4M/README.md) | Registration and inspection, separate full-size fit study, offline OSCAR review and lot comparisons | [Factory questions](R4M/review/factory-review.csv) |
 | [R4P](R4P/README.md) | Split positive path, return diodes and sensing changes | [Interruption comparison](R4P/review/shutdown-cases.csv) |
 | [R4D](R4D/README.md) | Damped capacitor bank with separate bleed paths | [Preloaded interruption](R4D/review/interruption.csv) |

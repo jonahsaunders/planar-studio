@@ -1,8 +1,24 @@
 # Reproduce the PlasmaBridge reviews
 
-[Current R4M project](../R4M/README.md) · [Backplane project selection](../BACKPLANE.md) · [Release blockers](../READINESS.md) · [Revision guide](../README.md#revision-guide)
+[Current R4N project](../R4N/README.md) · [Backplane project selection](../BACKPLANE.md) · [Release blockers](../READINESS.md) · [Revision guide](../README.md#revision-guide)
 
 **Engineering hold.** Run these checks offline. They verify files and simulated cases. No check grants hardware approval.
+
+## R4N checks
+
+Use the KiCad 10.0.8 Python environment with NumPy, C++17 and libngspice 44.2. Run from the PlasmaBridge-R4 directory. The default commands compare saved artifacts. For a deliberate rebuild in a disposable copy, append `--write` to each R4N generator. Keep the reviewed image in place for the HTML report. See the [study limits](../R4N/README.md).
+
+```sh
+/usr/bin/python3 -B source/r4n_board.py
+/usr/bin/python3 -B source/r4n_check.py
+/usr/bin/python3 -B source/r4n_study.py
+/usr/bin/python3 -B source/r4n_spice.py
+/usr/bin/python3 -B source/r4n_fixture.py
+/usr/bin/python3 -B source/r4n_tail.py
+/usr/bin/python3 -B source/r4n_report.py
+/usr/bin/python3 -B source/r4m_protocol.py --revision R4N
+/usr/bin/python3 -B source/test_r4n.py
+```
 
 ## R4M reproduction
 

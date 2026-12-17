@@ -26,7 +26,7 @@ def assess(meta,trace,*,revision='R4P'):
         require(type(v) in (int,float) and 0<v<1e18 and isfinite(v),'No approved bound for '+key)
     for key in ('period_samples','max_dt_ns','post_flash_ns','sustain_ns'):
         require(type(meta[key]) is int,'Integer required for '+key)
-    require(revision in ('R4P','R4M'),'Unknown record revision')
+    require(revision in ('R4P','R4M','R4N'),'Unknown record revision')
     board=OUT.parents[1]/revision
     require(meta['pcb_sha256']==sha256((board/('PlasmaBridge_'+revision+'.kicad_pcb')).read_bytes()).hexdigest(),'PCB identity')
     require(meta['bom_sha256']==sha256((board/'review'/(revision+'-partfinder-HOLD.csv')).read_bytes()).hexdigest(),'BOM identity')

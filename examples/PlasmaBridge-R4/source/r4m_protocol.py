@@ -28,11 +28,12 @@ PARAMS=('trials','negative_controls','min_persistent','power_uncertainty_W','vol
         'bank_max_V','shutdown_report_count')
 
 
-def template():
+def template(*,revision='R4M'):
+    require(revision in ('R4M','R4N'),'Unknown fixture revision')
     data={k:dict.fromkeys(v,'') for k,v in SECTIONS.items()}
     meta=dict(EMPTY)
     for name,path in FILES.items():
-        meta[name]=sha256((BOARD/path).read_bytes()).hexdigest()
+        meta[name]=sha256((ROOT/revision/path.replace('R4M',revision)).read_bytes()).hexdigest()
     meta.pop('raw_sha256')  # supplied separately for each attempt
     return dict(status='HOLD',**data,criteria=dict.fromkeys(PARAMS,None),record=meta,attempts=[])
 
@@ -42,8 +43,8 @@ def words(value):
         '','tbd','pending','na','n/a','unknown','none','open','hold','untested')
 
 
-def review(data,blobs):
-    blank=template()
+def review(data,blobs,*,revision='R4M'):
+    blank=template(revision=revision)
     require(set(data)==set(blank) and data['status']=='HOLD','Unexpected submission or release')
     for key,items in SECTIONS.items():
         require(set(data[key])==set(items) and all(words(v) for v in data[key].values()),key)
@@ -103,7 +104,7 @@ def review(data,blobs):
                 float(x[3])<meta['optical_min'] and x[7]=='0' for x in raw[-tail:]),
                 'Missing quiet optical and current tail')
         if kind=='persistent':
-            assess(dict(meta,raw_sha256=row['raw_sha256']),blob,revision='R4M')
+            assess(dict(meta,raw_sha256=row['raw_sha256']),blob,revision=revision)
         else:
             # Failed strikes and controls remain in the denominator. Require conservative
             # bounds for these records too. Misses require manual disposition.
@@ -137,12 +138,13 @@ def review(data,blobs):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--revision',choices=('R4M','R4N'),default='R4M')
     parser.add_argument('protocol',nargs='?',type=Path)
     parser.add_argument('traces',nargs='*',type=Path)
     args=parser.parse_args()
     if args.protocol:
         result=review(json.loads(args.protocol.read_text(),object_pairs_hook=unique),
-                      [p.read_bytes() for p in args.traces])
+                      [p.read_bytes() for p in args.traces],revision=args.revision)
     else:
-        result=template()
+        result=template(revision=args.revision)
     print(json.dumps(result,indent=2))
