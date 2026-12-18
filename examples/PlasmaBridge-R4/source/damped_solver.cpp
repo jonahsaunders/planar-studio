@@ -11,7 +11,7 @@ constexpr int count=520;
 
 // Only the guarded entry point attaches the external, independently sensed model.
 // Retain the historical fixed-time solver and its ABI as the control.
-template<bool guarded>
+template<bool guarded, bool transfer=false>
 static int simulate(const double *input, const double *p, int samples, double *out, double *trace){
     if(samples<8 || samples>512) return 1;
     const double vin=input[0], load=input[1], lh=input[2]*1e-3*p[4]/3.2;
@@ -45,6 +45,8 @@ static int simulate(const double *input, const double *p, int samples, double *o
     double loop=0,tail=0,worstError=0,ibank=0,ic35=0,ic36=0,crest=0;
     int first=-1,idx=0;
     std::array<double,512> history{};
+    double leadLoss=0, bleedLoss=0, maxSeries=0, mixed=p[9], runningDelta=0;
+    int bypassed=-1;
     for(int t=0;t<count;t++){
         if(first<0 && (b>threshold || i>4 || j>3.2 || j*j*load>300 || b<0)) first=t;
         const bool active=t>=delay && first<0;
@@ -92,22 +94,65 @@ static int simulate(const double *input, const double *p, int samples, double *o
             const bool cut=n>=open;
             const double shunt=n>=divert?dump:0, total=g+shunt;
             const double inputV=n>=stop?0:drive;
-            const double base=ca+q*(total+(cut?0:k));
+            double base=ca+q*(total+(cut?0:k));
             const double I=i+f*(2*inputV-b-2*rf*i);
             const double J=cut?0:j+k*(b-2*r*j);
-            const double rhs=(ca-q*total)*b+q*(i-(cut?0:j)-J)+dt*bias;
+            double rhs=(ca-q*total)*b+q*(i-(cut?0:j)-J)+dt*bias;
             const double a0=h*(b-(1+decay)*c), a1=-ce*(decay*c+vf);
             // Start with L1 conducting and D206 off. Solve once for each
             // diode state and check the filter constraint on both branches.
-            double B=(rhs+q*I-a0)/(base+q*f+h);
-            if(I-f*B<0) B=(rhs-a0)/(base+h);
-            if(cb>0 && ce*B+a1>h*B+a0){
-                B=(rhs+q*I-a1)/(base+q*f+ce);
-                if(I-f*B<0) B=(rhs-a1)/(base+ce);
+            auto bank=[&](){
+                double v=(rhs+q*I-a0)/(base+q*f+h);
+                if(I-f*v<0) v=(rhs-a0)/(base+h);
+                if(cb>0 && ce*v+a1>h*v+a0){
+                    v=(rhs+q*I-a1)/(base+q*f+ce);
+                    if(I-f*v<0) v=(rhs-a1)/(base+ce);
+                }
+                return max(-clamp,v);
+            };
+            double B, nextJ;
+            if constexpr(transfer){
+                // Optional external adapter. Wait for a qualified untripped
+                // interval before permitting the low-resistance path.
+                // Do not assume instantaneous reinsertion after a fault in
+                // normal operation. Leave a closed bypass on until isolation.
+                const bool permit=(n>=ticks(p[31]) && detected<0) ||
+                                  (bypassed>=0 && !cut);
+                if(permit && bypassed<0) bypassed=n;
+                const double ballast=permit?p[30]:p[29], series=ballast+.02;
+                const double feed=cut?0.:1./series, bleed=3./330000.;
+                const double jt=j*(1-k*r);
+                // Midpoint near-node KCL. The series inductor draws jt+k*u.
+                // Eliminate u for each possible freewheel state.
+                auto land=[&](double diode_g){
+                    const double inv=1./(feed+bleed+k+diode_g);
+                    const double slope=feed*(bleed+k+diode_g)*inv;
+                    const double intercept=feed*(jt+diode_g*fly)*inv;
+                    base=ca+q*(total+slope);
+                    rhs=(ca-q*(total+slope))*b+q*i-dt*intercept+dt*bias;
+                    B=bank();
+                    return (feed*.5*(b+B)-jt-diode_g*fly)*inv;
+                };
+                double u=land(0.);
+                if(u < -fly) u=land(1./.02);
+                const double line=feed*(.5*(b+B)-u);
+                const double fw=max(0.,(-u-fly)/.02);
+                const double jm=jt+k*u;
+                if(std::abs(line+fw-bleed*u-jm)>1e-7) return 4;
+                nextJ=2*jm-j;
+                if(n==open) breakI=j;
+                if(cut) breakV=max(b-u,breakV);
+                flyPeak=max(flyPeak,fw);
+                freeLoss+=dt*fw*(-u);
+                leadLoss+=dt*series*sq(line);
+                bleedLoss+=dt*bleed*sq(u);
+                maxSeries=max(maxSeries,ballast*sq(line));
+            } else {
+                B=bank();
+                nextJ=cut?max(0.,j-2*k*(r*j+fly)):J+k*B;
             }
-            B=max(-clamp,B);
-            const double nextI=max(0.,I-f*B), nextJ=cut?max(0.,j-2*k*(r*j+fly)):J+k*B;
-            if(cut){
+            const double nextI=max(0.,I-f*B);
+            if(cut && !transfer){
                 if(n==open) breakI=j;
                 breakV=max(b+(j>0?fly:0),breakV);
                 flyPeak=max(flyPeak,j);
@@ -132,6 +177,10 @@ static int simulate(const double *input, const double *p, int samples, double *o
             }
             dumpPeak=max(dumpPeak,shunt*sq(midB));
             const double watt=load*sq(midJ);
+            if constexpr(transfer){
+                runningDelta+=(watt-(t?history[a]:p[9]))/samples;
+                mixed=max(mixed,p[9]+runningDelta);
+            }
             cycle+=watt/samples;
             moving+=(watt-history[a])/samples;
             history[a]=watt;
@@ -158,7 +207,7 @@ static int simulate(const double *input, const double *p, int samples, double *o
         }
         if(cycle>peak){peak=cycle;idx=t+1;}
         if(t>=455) tail+=cycle/65;
-        const double residual=initial+source-energy()-device-other-clipped-returned-damping-dumped-freeLoss-localLoss;
+        const double residual=initial+source-energy()-device-other-clipped-returned-damping-dumped-freeLoss-localLoss-leadLoss-bleedLoss;
         worstError=max(worstError,std::abs(residual));
         if(trace){
             double row[]={double(t+1),(t+1)*1e6/hz,b,c,i,j,cycle,source*1000,device*1000,
@@ -181,6 +230,13 @@ static int simulate(const double *input, const double *p, int samples, double *o
         out[44]=localPeak;
         out[45]=us(bankAction);
         out[46]=i;
+        if constexpr(transfer){
+            out[47]=mixed;
+            out[48]=us(bypassed);
+            out[49]=leadLoss*1000;
+            out[50]=bleedLoss*1000;
+            out[51]=maxSeries;
+        }
     }
     return 0;
 }
@@ -190,4 +246,7 @@ extern "C" int solve(const double *in,const double *p,int samples,double *out,do
 }
 extern "C" int guarded_solve(const double *in,const double *p,int samples,double *out,double *trace){
     return simulate<true>(in,p,samples,out,trace);
+}
+extern "C" int transfer_solve(const double *in,const double *p,int samples,double *out,double *trace){
+    return simulate<true,true>(in,p,samples,out,trace);
 }

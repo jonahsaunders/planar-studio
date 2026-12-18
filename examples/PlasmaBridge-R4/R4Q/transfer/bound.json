@@ -1,0 +1,11 @@
+{
+  "initial_W": 300.0,
+  "stored_limit_V": 325.0,
+  "one_section_min_ohm": 90.0,
+  "resistance_boundary_ohm": 88.0208333,
+  "max_feed_to_series_W": 293.4027778,
+  "rising_before": 216,
+  "delayed_rise": 18,
+  "largest_boundary_slope_A_per_s": -597.594958,
+  "status": "Transfer only. No component or hardware qualification."
+}

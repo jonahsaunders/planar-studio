@@ -5,7 +5,7 @@
 > [!CAUTION]
 > **Engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. Leave J7, R31–R34, R201 and R211 empty. Keep J123 and J124 unterminated. The fit boards are also on hold.
 
-R4Q adds three passive discharge paths on the board side of the external load. The [updated study](R4Q/README.md) found six remaining short-circuit shutdown failures and an over-limit power window when pre-fault history is included. The controller monitor is non-actuating.
+R4Q adds three passive discharge paths on the board side of the external load. The [updated study](R4Q/README.md) found six remaining short-circuit shutdown failures and an over-limit power window when pre-fault history is included. A [separate simulated transfer limiter](R4Q/transfer/README.md) eliminates the 234 power violations under its stated conditions. The PCB remains inhibited.
 
 R4N adds D209 to the output network. Review [the board change](R4N/README.md) and [offline load transitions](R4N/review/index.html?raw=true) for issues 39–41. The assembly image, fit study and quote history below cover the previous R4M.
 

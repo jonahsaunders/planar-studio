@@ -1,0 +1,4 @@
+stuck_cycle,rows,detector_W,break_delay_us,detected,max_rolling_W,max_instantaneous_W,over_300
+none,648,275,4,0,253.0565659,253.0709816,0
+10,648,275,4,648,285.3619113,296.7217473,0
+240,648,275,4,648,276.3448426,284.3399884,0

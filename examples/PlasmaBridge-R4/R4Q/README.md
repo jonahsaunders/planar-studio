@@ -16,6 +16,8 @@ The [Ohmite HVC series](https://www.ohmite.com/hvc-series/) is the same family a
 
 ### #39 · Power and interruption
 
+**[Transfer limiter experiment](transfer/README.md).** With an external limiter already inserted, all 234 prior power violations clear at both break delays in simulation, including with one bypass stuck conducting. If both conduct, all 234 return. The hardware is absent. The table below preserves the original comparison.
+
 The [ngspice comparison](review/power-summary.csv) retains [every original row](review/power-window.csv). A stuck command from the first sample removes dependence on the requested command delay. The solver evaluates 216 unique electrical states per condition and maps them back to the 648 source identities. It samples the first seven cycles of a 60 µs transient. Both time assumptions for the break are measured from the model detector. The source cutoff and bank shunts have a 4 µs modeled delay.
 
 | Preload | Load break | Over 300 W in complete post-fault windows | Over 300 W including prehistory | Worst including prehistory |

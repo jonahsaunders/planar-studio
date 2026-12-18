@@ -4,6 +4,20 @@
 
 **Engineering hold.** Run these checks offline. They verify files and simulated cases. No check grants hardware approval.
 
+## Transfer limiter
+
+From the PlasmaBridge-R4 directory, run the following comparisons with NumPy, g++ and libngspice 44.2. The [results and model limits](../R4Q/transfer/README.md) apply only to the external circuit experiment. The original archived rows remain the control.
+
+```sh
+/usr/bin/python3 -B source/r4q_window.py
+/usr/bin/python3 -B source/r4q_transfer.py
+/usr/bin/python3 -B source/r4q_transfer_check.py
+/usr/bin/python3 -B source/r4q_transfer_validation.py
+/usr/bin/python3 -B source/test_r4q_transfer.py
+```
+
+The generators compare against saved results by default. Use the listed order for a deliberate rebuild in a scratch copy, appending `--write` to the three transfer generators only. The matrix preserves every original case ID. The verification step also checks that bypass failure and loss of delivery remain visible.
+
 ## R4Q checks
 
 Use KiCad 10.0.8 with its Python bindings and libraries, NumPy, gcc, g++, Node and libngspice 44.2. Run from PlasmaBridge-R4. The default commands compare saved outputs. The generator programs accept `--write` for a rebuild in a disposable copy. The release status remains HOLD.

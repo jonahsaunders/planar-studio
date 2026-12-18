@@ -23,6 +23,7 @@ EVENTS=('detect_us trigger break_us stop_us divert_us after_detect_mJ after_brea
         'store_dump_mJ store_peak_W store_action_us final_L1_A').split()
 TRACE='cycle time_us bus_V C35_V L1_A load_A cycle_W source_mJ load_mJ damping_mJ D8_mJ D206_mJ remaining_mJ other_mJ residual_uJ'.split()
 MODES=['normal','off','lost','stuck','late']
+TRANSFER='history_W bypass_us path_mJ land_bleed_mJ limiter_peak_W'.split()
 
 
 @dataclass(frozen=True)
@@ -61,8 +62,11 @@ class Solver:
         self.fn.restype=ctypes.c_int
         self.guarded.argtypes=self.fn.argtypes
         self.guarded.restype=self.fn.restype
+        self.transfer=dll.transfer_solve
+        self.transfer.argtypes=self.fn.argtypes
+        self.transfer.restype=self.fn.restype
 
-    def run(self,c,samples,inputs=INPUT,trace=None,port=None,detector=None,*,store_dump=None,stuck_cycle=None):
+    def run(self,c,samples,inputs=INPUT,trace=None,port=None,detector=None,*,store_dump=None,stuck_cycle=None,transfer=None):
         params=np.array([c.direct,c.damped,c.parallel,c.lf,c.primary,c.diode,MODES.index(c.mode),
                 c.delay,c.initial,c.preload,c.conductance,c.injection,c.trip,c.d8,c.bleed,*(port or (5000,5000,5000,0,1.5))],dtype=float)
         require(params.shape==(20,) and np.isfinite(params).all() and (params[15:]>=0).all()
@@ -83,13 +87,20 @@ class Solver:
             params=np.concatenate([params,d,dump,[-1 if stuck_cycle is None else stuck_cycle]])
             fn=self.guarded
             columns=columns+EVENTS
+        if transfer is not None:
+            extra=np.asarray(transfer,dtype=float)
+            require(detector is not None and extra.shape==(3,) and np.isfinite(extra).all()
+                    and min(extra)>=0 and extra[2]<=5000,'Invalid transfer adapter')
+            params=np.concatenate([params,extra])
+            fn=self.transfer
+            columns=columns+TRANSFER
         inputs=np.ascontiguousarray(inputs,dtype=float)
         require(inputs.shape[1:]==(5,) and len(inputs)>0 and samples in range(8,513)
                 and np.isfinite(inputs).all(),'Bad input grid')
         if trace is not None:
             require(trace.shape==(520,17 if detector is not None else 15) and trace.flags.c_contiguous and trace.dtype==np.float64 and
                     len(inputs)==1,'Trace format')
-        out=np.empty((len(inputs),len(COLS+PORT)+(len(EVENTS) if detector is not None else 0)))
+        out=np.empty((len(inputs),max(len(COLS+PORT),len(columns))))
         for row,dest in zip(inputs,out):
             code=fn(row.ctypes.data,params.ctypes.data,samples,dest.ctypes.data,
                          trace.ctypes.data if trace is not None else None)
