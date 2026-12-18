@@ -21,6 +21,7 @@ For a first design, open **Starter projects → Square impedance coupon**. Follo
 
 | Project | Where to start | Scope |
 | --- | --- | --- |
+| [PlasmaBridge 600 W research](../examples/PlasmaBridge-600W/README.md) | [Perreault papers and applications](../examples/PlasmaBridge-600W/README.md#what-david-j-perreault-and-colleagues-established) · [Calculation checks](../examples/PlasmaBridge-600W/screen.py) | Proposed DC sustain architecture, winding losses and the cost of one prototype. No hardware release. |
 | [PlasmaBridge R4M](../examples/PlasmaBridge-R4/README.md) | [KiStack Backplane](../examples/PlasmaBridge-R4/BACKPLANE.md) · [Open work](../examples/PlasmaBridge-R4/READINESS.md) | Inhibited converter. Select the R4M subdirectory. The parent project is the earlier R4. |
 | [R4M mechanical witness](../examples/PlasmaBridge-R4/R4M/fit/README.md) | [Fit comparison](../examples/PlasmaBridge-R4/PROTOTYPE.md) · [Factory review](../examples/PlasmaBridge-R4/R4M/review/factory-review.csv) | Separate unconnected board. Its 126 front paste openings differ from the converter's FIT-HOLD export. |
 | [OSCAR ground reference](../examples/PlasmaBridge-R4/R4M/oscar/README.md) | [Synthetic input](../examples/PlasmaBridge-R4/R4M/oscar/synthetic.csv) · [Open interfaces](../examples/PlasmaBridge-R4/R4M/oscar/interface-review.csv) | Offline comparison of recorded signals. No heater control, direct NASA interface or flight qualification. |

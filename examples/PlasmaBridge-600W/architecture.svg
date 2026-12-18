@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="456" viewBox="0 0 1120 456" role="img" aria-labelledby="title desc">
+  <title id="title">PlasmaBridge 600 W concept. Proposed DC sustain path and its independent protection boundary.</title>
+  <desc id="desc">A commercial isolated 48 V supply feeds two parallel planar boost phases, a 280 V link and a current regulator. The protected DC port is separate from ignition. No component is qualified.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#67ded0"/>
+    </marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif; fill:#f1f7fa}
+      .micro {font-weight:700;font-size:15px;letter-spacing:1.65px;fill:#8fc0ce}
+      .head {font-size:29px;font-weight:700}
+      .step {font-size:22px;font-weight:700}
+      .small {font-size:17px;fill:#c6dae3}
+      .num {font-size:21px;font-weight:700;fill:#78e4d3}
+      .panel {fill:#193243;stroke:#345569;stroke-width:1.5}
+      .boost {fill:#123e43;stroke:#39968d;stroke-width:1.5}
+      .arrow {fill:none;stroke:#67ded0;stroke-width:2.8;stroke-linejoin:round;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="456" rx="16" fill="#0d202d"/>
+  <text x="36" y="39" class="micro">PLASMABRIDGE   /   600 W STUDY</text>
+  <text x="1084" y="39" text-anchor="end" style="fill:#ffca8f" class="micro">CONCEPT ONLY</text>
+  <text x="36" y="83" class="head">One isolated supply, two planar boost phases</text>
+  <path d="M36 106H1084" stroke="#36505c"/>
+  <text x="36" y="137" class="micro">COMMERCIAL</text>
+  <text x="306" y="137" class="micro">CUSTOM CONVERTER</text>
+  <path d="M266 124V351" stroke="#507483" stroke-dasharray="5 6"/>
+  <g text-anchor="middle">
+    <rect x="36" y="178" width="194" height="140" rx="10" class="panel"/>
+    <text x="133" y="209" class="small">120 V AC input</text>
+    <text x="133" y="243" class="step">AC/DC + PFC</text>
+    <text x="133" y="271" class="num">48 V DC</text>
+    <text x="133" y="297" class="small">14.1 A estimated</text>
+    <rect x="306" y="154" width="196" height="81" rx="10" class="boost"/>
+    <rect x="306" y="261" width="196" height="81" rx="10" class="boost"/>
+    <text x="404" y="186" class="step">Phase A</text><text x="404" y="214" class="small">6.93 A average</text>
+    <text x="404" y="293" class="step">Phase B</text><text x="404" y="321" class="small">180° offset</text>
+    <path class="arrow" d="M230 248H266V194H298"/><path class="arrow" d="M266 248V301H298"/>
+    <circle cx="266" cy="248" r="4.5" fill="#67ded0"/>
+    <path d="M502 194H539V301H502" fill="none" stroke="#67ded0" stroke-width="2.8"/>
+    <circle cx="539" cy="248" r="4.5" fill="#67ded0"/>
+    <path class="arrow" d="M539 248H570"/>
+    <rect x="578" y="189" width="129" height="118" rx="10" class="panel"/>
+    <text x="642" y="222" class="step">DC link</text><text x="642" y="252" class="num">280 V</text>
+    <text x="642" y="281" class="small">Monitored</text>
+    <path d="M707 248H733" class="arrow"/>
+    <rect x="741" y="189" width="149" height="118" rx="10" class="panel"/>
+    <text x="815" y="222" class="step">Buck</text><text x="815" y="252" class="small">Current loop</text><text x="815" y="281" class="small">Power limit</text>
+    <path d="M890 248H916" class="arrow"/>
+    <rect x="924" y="178" width="160" height="140" rx="10" class="panel"/>
+    <text x="1004" y="207" class="small">Protected port</text>
+    <text x="1004" y="241" class="num">240 V DC</text><text x="1004" y="269" class="num">2.50 A</text>
+    <text x="1004" y="296" class="small">After ignition</text>
+  </g>
+  <rect x="36" y="368" width="1048" height="62" rx="9" fill="#2d3540"/>
+  <text x="56" y="394" font-size="18" font-weight="700" style="fill:#ffca8f">Independent shutdown required</text>
+  <text x="56" y="416" class="small">Block unverified starts, interrupt energy flow and verify discharge. The DC stages share a return.</text>
+</svg>
