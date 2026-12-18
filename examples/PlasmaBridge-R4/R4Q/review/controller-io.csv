@@ -1,0 +1,9 @@
+ref,pad,gpio,net,domain,fixture,on_error,mode
+U4,4,2,P_AH,DGND,quiet low,LATCHED,observe only
+U4,5,3,P_AL,DGND,quiet low,LATCHED,observe only
+U4,7,4,P_BH,DGND,quiet low,LATCHED,observe only
+U4,8,5,P_BL,DGND,quiet low,LATCHED,observe only
+U4,27,16,SHOT_REQ,DGND,quiet low,LATCHED,observe only
+U4,9,6,TEST_N,DGND,high only,LATCHED,observe only
+U4,40,26,ADC_V,DGND,calibrated zero required,LATCHED,observe only
+U4,43,29,ADC_I,DGND,calibrated zero required,LATCHED,observe only

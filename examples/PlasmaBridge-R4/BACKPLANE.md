@@ -1,10 +1,14 @@
 # PlasmaBridge in KiStack Backplane
 
-**R4N · engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. See the [open evidence](READINESS.md) before reviewing the board.
+**R4Q · engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. See the [open evidence](READINESS.md) before reviewing the board.
+
+## R4Q project selection
+
+Open [R4Q](R4Q/) with its parent libraries available. Verify the [selected files](R4Q/.backplane.json) and [board hashes](R4Q/review/summary.json). Check J123 and J124 remain separate. R159–R161 run from LOAD_P to the shared SEC_GND. Compare the [three new placements](R4Q/review/R4Q-placement-review.csv) and the [isolated fit study](R4Q/fit/summary.json). Offline conversion and native checks do not verify live hub operation.
 
 ## R4N project selection
 
-Select [R4N](R4N/) for the latest charge-path revision. Keep its parent libraries available. The [Backplane configuration](R4N/.backplane.json) selects the board, schematic, project and saved reports. Compare [native checks](R4N/review/summary.json), [placement conversion](R4N/review/R4N-placement-review.csv) and [load transitions](R4N/README.md). The offline review uses KiStack's position converter and native KiCad 10 checks. Live hub behavior is unverified.
+Select [R4N](R4N/) for the prior charge-path revision. Keep its parent libraries available. The [Backplane configuration](R4N/.backplane.json) selects the board, schematic, project and saved reports. Compare [native checks](R4N/review/summary.json), [placement conversion](R4N/review/R4N-placement-review.csv) and [load transitions](R4N/README.md). The offline review uses KiStack's position converter and native KiCad 10 checks. Live hub behavior is unverified.
 
 ## R4M project selection
 

@@ -27,7 +27,7 @@ def project(folder):
     source=k.LoadBoard(str(PCB))
     text=PCB.read_text()
     prefix=text[:text.index('\n\t(variants\n')]
-    prefix=re.sub(r'\(title "[^"]+"\)','(title "R4M isolated footprint witness only - HOLD")',prefix)
+    prefix=re.sub(r'\(title "[^"]+"\)',f'(title "{DEST.name} isolated footprint witness only - HOLD")',prefix)
     chunks=[]
     for obj in re.findall(r'\n\t\(footprint ".*?\n\t\)',text,re.S):
         ref=re.search(r'\(property "Reference" "([^"]+)"',obj)[1]
@@ -49,7 +49,7 @@ def project(folder):
     for x,y,u,v,w in sorted(segments):
         chunks.append(f'(gr_line(start {x} {y})(end {u} {v})(stroke(width {w})(type default))(layer "Edge.Cuts")(uuid "{uid(("fit",x,y,u,v))}"))')
     for label,x,y,h in [
-            ('R4M    /    ISOLATED FIT ONLY',117,45,4),
+            (DEST.name+'    /    ISOLATED FIT ONLY',117,45,4),
             ('NO POWER    /    NO USB    /    HOLD',117,59,2.6),
             ('10 PLACEMENTS    +    5 TARGETS    /    NO CONVERTER',197,340,2.2),
             ('J3',4,50,1),('J8',19,21,1),('U4',24,35,1),('SW1',6,65,1),('SW2',32,25,1),
@@ -128,7 +128,12 @@ def audit(folder,work):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--write',action='store_true')
+    cli.add_argument('--r4q',action='store_true')
     args=cli.parse_args()
+    if args.r4q:
+        from r4q_board import PCB,DEST,OUT
+        HERE=DEST/'fit'
+        BASE='R4Q-Fit-Only-HOLD'
     with TemporaryDirectory(dir=DEST) as temp, TemporaryDirectory() as d:
         folder=Path(temp)
         audit(folder,Path(d))

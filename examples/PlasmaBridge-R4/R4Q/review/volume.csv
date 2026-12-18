@@ -1,0 +1,5 @@
+boards,exact_units,SMT_placements,other_units,covered,short,unknown,observed_gap,fit_units,trial_buffered_need,status
+5,1735,1540,195,83,3,16,24,50,2267,HOLD
+25,8675,7700,975,79,7,16,298,250,9290,HOLD
+100,34700,30800,3900,74,12,16,2728,1000,35751,HOLD
+1000,347000,308000,39000,62,24,16,59244,10000,353595,HOLD

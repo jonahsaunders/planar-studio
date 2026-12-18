@@ -1,8 +1,35 @@
 # Reproduce the PlasmaBridge reviews
 
-[Current R4N project](../R4N/README.md) · [Backplane project selection](../BACKPLANE.md) · [Release blockers](../READINESS.md) · [Revision guide](../README.md#revision-guide)
+[Current R4Q project](../R4Q/README.md) · [Backplane project selection](../BACKPLANE.md) · [Release blockers](../READINESS.md) · [Revision guide](../README.md#revision-guide)
 
 **Engineering hold.** Run these checks offline. They verify files and simulated cases. No check grants hardware approval.
+
+## R4Q checks
+
+Use KiCad 10.0.8 with its Python bindings and libraries, NumPy, gcc, g++, Node and libngspice 44.2. Run from PlasmaBridge-R4. The default commands compare saved outputs. The generator programs accept `--write` for a rebuild in a disposable copy. The release status remains HOLD.
+
+```sh
+/usr/bin/python3 -B source/r4q_board.py
+/usr/bin/python3 -B source/r4q_check.py
+node source/sense_stock.mjs --r4q
+node source/mfg_volume.mjs --r4q
+/usr/bin/python3 -B source/mfg_fit.py --r4q
+/usr/bin/python3 -B source/mfg_gate.py --r4q
+/usr/bin/python3 -B source/r4q_control.py
+/usr/bin/python3 -B source/r4q_magnetics.py
+/usr/bin/python3 -B source/r4q_load.py
+/usr/bin/python3 -B source/r4q_window.py
+/usr/bin/python3 -B source/r4m_protocol.py --revision R4Q
+/usr/bin/python3 -B source/test_r4q.py
+```
+
+For a future authorized lab record, supply one `--shutdown file.csv` argument for each optical and electrical trace in the same order. Each attempt object includes id, outcome, raw_sha256, shutdown_id, shutdown_sha256, bank_peak_V and disposition. Fill the criteria only from a signed protocol. Use the original [signal schema](protect_records.py) and the additional [shutdown schema](r4q_shutdown.py). Both captures must cover the same sampling instants. Times are nanoseconds, voltages in volts and currents in amperes. The checker uses positive power for the rolling limit so reverse energy cannot cancel a forward overload.
+
+```sh
+/usr/bin/python3 -B source/r4m_protocol.py --revision R4Q protocol.json a.csv b.csv control.csv --shutdown stop-a.csv --shutdown stop-b.csv --shutdown stop-control.csv
+```
+
+The C monitor has no target peripheral access. The 23 signed 32-bit replay words are indexed in [the C source](r4q_inhibit.c). Clocks use microseconds. The two sources each supply four millivolt readings and one milliamp reading. [The replay](r4q_control.py) generates a known baseline and indexed fault patches. The 29 diagnostic inputs require external verification. This software cannot replace an independent trip path.
 
 ## R4N checks
 

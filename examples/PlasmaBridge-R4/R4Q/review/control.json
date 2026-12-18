@@ -1,0 +1,13 @@
+{
+  "status": "HOLD",
+  "actuation": false,
+  "source_sha256": "a21ef7846a7cf29f6b2860e2f02dd2ce2403b3a8ab2b60565e4fbfe58d685203",
+  "builds": [
+    "gcc -std=c11 -ffreestanding -O0",
+    "gcc -std=c11 -ffreestanding -O2"
+  ],
+  "vectors": 577,
+  "pins": 44,
+  "lockouts": 139,
+  "wiring": 73
+}

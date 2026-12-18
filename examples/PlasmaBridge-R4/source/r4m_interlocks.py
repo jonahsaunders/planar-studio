@@ -35,33 +35,38 @@ LOOPS={
  'J122':'Independent head temperature and flow instruments with line supervision'}
 
 
-def audit(out,work):
-    config=json.loads((BOARD/'.backplane.json').read_text())
-    require(config==dict(project='PlasmaBridge_R4M.kicad_pro',schematic='PlasmaBridge_R4M.kicad_sch',
-            pcb='PlasmaBridge_R4M.kicad_pcb',drc='review/drc.json',erc='review/erc.json'),'Project changed')
-    hashes=json.loads((BOARD/'review/summary.json').read_text())['sha256']
+def audit(out,work,board=BOARD):
+    revision=board.name
+    require(revision in ('R4M','R4Q'),'Unsupported project')
+    q=revision=='R4Q'
+    basename='PlasmaBridge_'+revision+'.kicad_'
+    config=json.loads((board/'.backplane.json').read_text())
+    require(config==dict(project=basename+'pro',schematic=basename+'sch',
+            pcb=basename+'pcb',drc='review/drc.json',erc='review/erc.json'),'Project changed')
+    hashes=json.loads((board/'review/summary.json').read_text())['sha256']
     for k in ('project','schematic','pcb'):
         p=config[k]
-        require(sha256((BOARD/p).read_bytes()).hexdigest()==hashes[p],p)
+        require(sha256((board/p).read_bytes()).hexdigest()==hashes[p],p)
     net=work/'net.xml'
     subprocess.run(['kicad-cli','sch','export','netlist','--format','kicadxml','-o',net,
-                    BOARD/config['schematic']],check=True)
+                    board/config['schematic']],check=True)
     xml=ET.parse(net)
     nodes={(p.get('ref'),p.get('pin')):n.get('name') for n in xml.findall('nets/net') for p in n}
-    require(len(nodes)==1066 and {c.get('ref') for c in xml.findall('components/comp')
+    require(len(nodes)==(1074 if q else 1066) and {c.get('ref') for c in xml.findall('components/comp')
          if c.find('property[@name="dnp"]') is not None}==DNP,'Electrical configuration')
     require({k for k,v in nodes.items() if v=='/LOAD_P'}==
-            {('J124','1'),('J5','1'),('D207','1'),('D208','1')},'Load boundary changed')
+            {('J124','1'),('J5','1'),('D207','1'),('D208','1')}|
+            ({('R159','1'),('R160','1'),('R161','1')} if q else set()),'Load boundary changed')
     raw=work/'all.csv'
     subprocess.run(['kicad-cli','pcb','export','pos','--units','mm','--format','csv','--use-drill-file-origin',
-          '--exclude-dnp','--variant','RFQ-HOLD','-o',raw,BOARD/config['pcb']],check=True)
+          '--exclude-dnp','--variant','RFQ-HOLD','-o',raw,board/config['pcb']],check=True)
     default=ROOT/'source/kistack/convert_position.py'
     tool=Path(os.environ.get('KISTACK_CONVERTER',default)).resolve()
     require(tool.read_bytes()==default.read_bytes(),'Unreviewed converter revision')
     subprocess.run([sys.executable,'-B',tool,raw,work/'parts.csv'],check=True)
     positions=index(rows(work/'parts.csv'),'Designator')
-    smt=index(rows(BOARD/'review/R4M-placement-review.csv'),'Ref')
-    require(len(smt)==305 and not (DNP & positions.keys()),'Placement scope')
+    smt=index(rows(board/'review'/(revision+'-placement-review.csv')),'Ref')
+    require(len(smt)==(308 if q else 305) and not (DNP & positions.keys()),'Placement scope')
     for ref,x in smt.items():
         v=positions[ref]
         require(x['layer']==v['Layer'] and all(float(x[a])==float(v[b]) for a,b in

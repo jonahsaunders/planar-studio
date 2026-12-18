@@ -1,6 +1,10 @@
-# PlasmaBridge R4N readiness
+# PlasmaBridge R4Q readiness
 
 **17 December 2026 · engineering hold.** [Tracker #38](https://github.com/jonahsaunders/planar-studio/issues/38) and all seven work items below remain open. No purchasing, fabrication, assembly, programming, USB or mains connection, powered work or flight use is approved. This includes the separate mechanical project.
+
+## R4Q decision
+
+[R4Q](R4Q/README.md) preserves all inhibits and adds downstream bleed paths. Six short cases still fail [shutdown](R4Q/review/stop-summary.csv). A [power window](R4Q/review/power-summary.csv) that includes constant 300 W prehistory exceeds the limit in 234 of 648 modeled cases even with an assumed 1 µs break. The static [5.2 V rail study](R4Q/review/aux-summary.csv) also misses the comparison band in half the T321 corners. There is no physical test evidence or independent release.
 
 ## R4N decision
 

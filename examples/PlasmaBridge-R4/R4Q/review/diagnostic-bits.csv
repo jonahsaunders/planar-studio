@@ -1,0 +1,30 @@
+bit,signal,path
+0,main,J1 J2
+1,shot,J201 J202
+2,aux1,J9
+3,aux2,J10
+4,aux3,J11
+5,aux_return,J12
+6,measurement_power,J104
+7,control_feedback,J8
+8,heartbeat,controller timeout
+9,communications,lost link
+10,pilot,J106 J107
+11,source_feedback,J110
+12,current,J118.2/3
+13,cooling,J118.4/5
+14,module,J118.6
+15,stop,J120.2
+16,coil_release,J121 D101
+17,temperature,J122.4/5
+18,flow,J122.6/7
+19,head_return,J122.2
+20,contact_a,weld A
+21,contact_b,weld B
+22,dump_a,open A
+23,dump_b,open B
+24,door,enclosure
+25,common_supply,both observers
+26,common_return,both references
+27,independent_a,A self-test
+28,independent_b,B self-test

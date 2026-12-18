@@ -91,7 +91,7 @@ def layout(board,nets,out,d=d,parent=parent,pcb=PCB,port=False):
                 unchanged_locations=len(fps)-len(d.AT),new_positions=4,relocated=1 if port else 3)
 
 
-def ledger(work,out,port=None,*,relocated=None):
+def ledger(work,out,port=None,*,relocated=None,bleeds=None):
     added={**ADD,**{ref:('C35',d.AT[ref][:2],None,None) for ref in d.DATA if ref not in ['C35','C36']}}
     moved={**MOVE,**{ref:d.AT[ref][:2] for ref in ('C35','C36','D8')}}
     values={r:t[2] for r,t in ADD.items()}|{r:FILTER for r in MOVE}
@@ -110,6 +110,8 @@ def ledger(work,out,port=None,*,relocated=None):
         extra=EXTRA|{port.SENSE[1]:('Murata Electronics',port.SENSE[2],
            'https://www.lcsc.com/product-detail/Others_Murata-Electronics-GRM1885C1H152JA01D_C162204.html',
            '1.5 nF 5% C0G 50 V 0603. Check exact reel, effective value and bias. C38/C39 remain 1 nF.')}
+    for ref,point in (bleeds or {}).items():
+        added[ref]=('R41',point,None,None)
     moved.update(relocated or {})
     pop,stats=g.ledger(work,out,pcb,sch,added,moved,fields,extra,rev,retired=('B32774P6225J000',))
     for filename,key in [('priority-queries.csv','MPN'),('vendor-response.csv','Description')]:
@@ -132,6 +134,8 @@ def ledger(work,out,port=None,*,relocated=None):
             r['Source']='Second bank charge diode' if r['Reference']=='D209' else 'New return diode'
         if port and r['Reference'] in port.FILTERS:
             r['Source']='Changed input filter'
+        if r['Reference'] in (bleeds or {}):
+            r['Source']='Load-side passive bleed'
     save(out/'change-list.csv',change)
     if port:
         expected=[{**r,'status':rev+' RFQ ONLY - HOLD',
@@ -141,7 +145,11 @@ def ledger(work,out,port=None,*,relocated=None):
             if r['Ref'] in (relocated or {}):
                 x,y=relocated[r['Ref']]
                 r.update(X_mm=f'{x:.6f}',Y_from_bottom_mm=f'{370-y:.6f}')
-        require(rows(out/(rev+'-placement-review.csv'))==expected,rev+' placement drift')
+        for ref,(x,y) in (bleeds or {}).items():
+            base=next(r for r in expected if r['Ref']=='R41')
+            expected.append(dict(base,Ref=ref,X_mm=f'{x:.6f}',Y_from_bottom_mm=f'{370-y:.6f}'))
+        actual=rows(out/(rev+'-placement-review.csv'))
+        require(sorted(actual,key=lambda r:r['Ref'])==sorted(expected,key=lambda r:r['Ref']),rev+' placement drift')
         return pop,stats
     require(rows(out/'R4D-placement-review.csv')==[{**r,'status':'R4D RFQ ONLY - HOLD'}
             for r in rows(parent.OUT/'R4S-placement-review.csv')],'Existing SMT drift')

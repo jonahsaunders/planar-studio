@@ -1,0 +1,128 @@
+{
+  "status": "ENGINEERING HOLD",
+  "layout": {
+    "footprints": 410,
+    "added": [
+      "R159",
+      "R160",
+      "R161"
+    ],
+    "relocated": [
+      "D207",
+      "D208"
+    ],
+    "removed_tracks": 6,
+    "added_tracks": 12,
+    "unchanged_existing_pins": 1068
+  },
+  "converter_sha256": "4da6e6ae5f238a55ddb162019cce986e4028366faabb363bd601af267401b8c1",
+  "sha256": {
+    ".backplane.json": "53cfe817f8af6144e1038405db038292dbe0667605716bdce388e495cdeee460",
+    "Bank.pretty/C_MKP_P15_W11.kicad_mod": "b4ce08b14e4a3b1cd2d0bfc85894492673472d1b52fbe24ae2902d228b8d9b65",
+    "Bank.pretty/C_MKP_P15_W6.kicad_mod": "4a3b561d0150827396b1f4ee7aea3f20a834992b6c644d8b215d6909973f6609",
+    "Bank.pretty/D_UF5408_P15.24.kicad_mod": "28ffc3a8a0e4fb2ac61d9c11e9a2ac980693c563b91358f57e7d55efaa05e02f",
+    "Bank.pretty/D_UF5408_P20.32.kicad_mod": "537c24c79083acca7bda55fa86a744d17e050894eae703ae9932022a429acf68",
+    "Bank.pretty/Local_1mm_Mask3mm.kicad_mod": "d941efff08df847881a34b5af58c82da4e3db7e55aa7c2ef73c75c6bebd30666",
+    "Bank.pretty/R_PR01_P12.kicad_mod": "4b43adbf4eb1666404be92411cd84bf25a34e2640b7e6d3ff209a7ed046bb07a",
+    "PlasmaBridge_R4Q.kicad_dru": "624627a72ba7cf79a38e035b9e679f04ae8825b6c0b16d60b15fd281afcedfc4",
+    "PlasmaBridge_R4Q.kicad_pcb": "29881ec57b166d4176ef510c21bab94f9e23a7bc444645766f39a45093676388",
+    "PlasmaBridge_R4Q.kicad_pro": "bc5c3125630784f7d5ed359aad3b7aea2a35b3328f43623a4d5856dfb9823538",
+    "PlasmaBridge_R4Q.kicad_sch": "9a4404e8965685f0a81e6dbc5dfb27d7247ddcb05ebbf01c021bb8dd665e31a6",
+    "fp-lib-table": "95b03900477601c8a4888da944a49deb21b96377ac7d36a29d313e2676029875",
+    "models/C_MKP_P15_W11.step": "09055d84e15e5b105b220116bee6cacef714dbc52bfc8b8bb5bc9f768432ae5e",
+    "models/C_MKP_P15_W6.step": "924d494fd0e9eea9d7e53a418b7747ed7fd7e991d89b4159188c823f7efb69ca",
+    "models/D_UF5408_P15.24.step": "ec7be871d0b6e947aafa0620c31372aa3bf91004b839a702698494e4b2b44761",
+    "models/D_UF5408_P20.32.step": "320d8f9d0c8b1957378e046b5c80381b227b07379f252d6888f9a2b33c8092d6",
+    "models/R_PR01_P12.step": "b6f93d045ae08520ccb8219bf68607054201c3e090b5e806e10ac3fec235e831",
+    "sym-lib-table": "cdfa11a42cd55a977a152c71b85a7b11adc1faa7b406ab128277d9387dec53ef"
+  },
+  "population": {
+    "placements": 308,
+    "active": 342,
+    "nodes": 1074,
+    "RFQ_groups": 102,
+    "priority_queries": 20,
+    "five_units": 1735,
+    "groups_without_code": 9
+  },
+  "ipc": {
+    "matched_records": 1834,
+    "named_nets": 203,
+    "single_site": 0
+  },
+  "cam": {
+    "normalized_layer_sha256": {
+      "F.Cu": "d567db52515003d1e66bd6f190061ed410f07903496f0987f51ff191a02bbae3",
+      "In1.Cu": "e596a433ef11abc55f6cb69e14ae7e07208af6219a251948253fdd90915ccac7",
+      "In2.Cu": "33a8af965ece7dd09d06f659bfd41078e63ad8b6ec925108935b9dda19edcf48",
+      "B.Cu": "6464c8ba4dea10928142589c55be8851593f939772685c11efd2dd8d33c654b7",
+      "F.Mask": "000f615c47e42f335c8c401c6bfb0a04647487627badac6b73516ed825ba9a5b",
+      "B.Mask": "9b6b453e46ce72d8921e964e40dbde5db1d075a31126c87840128b0945d4862c",
+      "F.Paste": "34ca7c2da2ac028d5d47f9af7d6954ea65902c7af3ee4a04b1920f306492eed7",
+      "B.Paste": "88aea5548c0921b5a376704b29b8003cdf49925c157275e6c5ce3f2caae10172",
+      "Edge.Cuts": "581fcabed9635bc9724386b8bb675b4651c9e3418788502bee85bd77bfbbb44d",
+      "F.Silkscreen": "c4ab3ffe4849faa6ea82dd6ba1c4a3a5f8d81b65d3348048b1fc07cd2dfef582",
+      "B.Silkscreen": "fec7d494fb67565486e31a2fe8fd7628dad0a359d090933227ee894f54fa48f2"
+    },
+    "cutouts": 15,
+    "job_extents_mm": {
+      "X": 390.1,
+      "Y": 370.1
+    },
+    "flashes": {
+      "F.Paste": 919,
+      "B.Paste": 0,
+      "F.Mask": 1069,
+      "B.Mask": 114
+    },
+    "windings": {
+      "T1": 2,
+      "T2": 36,
+      "T321": 198,
+      "T341": 207,
+      "T361": 225
+    },
+    "holes": {
+      "PTH": 876,
+      "NPTH": 3,
+      "vias": 724,
+      "ordinary_030_vias": 174,
+      "U4_fill_review": 9,
+      "min_component_ring_mm": 0.26
+    },
+    "front_mask": {
+      "shared_J3": [
+        [
+          "A1",
+          "B12"
+        ],
+        [
+          "A12",
+          "B1"
+        ],
+        [
+          "A4",
+          "B9"
+        ],
+        [
+          "A9",
+          "B4"
+        ]
+      ],
+      "at_020": {
+        "U4": 56,
+        "J3": 11
+      }
+    }
+  },
+  "fit_paste": {
+    "native": 919,
+    "native_decision": "REJECT FOR FIT",
+    "retained": 126,
+    "removed": 793,
+    "full_hash": "bacea501003790ddc59922f6edd507515e6670570f0ddaf09dba7b9df1b384c3",
+    "fit_hash": "30753a20fb0df9414ff5a8de39e63343378246334e6a6623b0d7082513b5a0aa",
+    "rear": 0,
+    "status": "HOLD"
+  }
+}

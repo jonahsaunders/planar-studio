@@ -1,0 +1,8 @@
+mode,rows,land_over,remote_over,current_over,tail_fail,late_land_V,late_terminal_V,late_load_A,channel_cycle_W
+R4N control,36,36,34,6,36,308.35404415,308.35404439,0.41093645,256.557963
+three branches,36,6,4,6,6,1.50821868,0.41094821,0.41094748,256.417571
+one open,36,6,4,6,6,1.50821805,0.41091186,0.41091168,256.464356
+only one left,36,21,19,6,21,1.50821911,0.90117824,0.41095983,256.511153
+external damping,36,0,0,0,0,8.47e-06,8.47e-06,0.0,256.382955
+full external,36,0,0,0,0,0.0,0.0,0.0,256.382923
+full external one open,36,0,0,0,0,0.0,0.0,0.0,256.429702

@@ -3,6 +3,7 @@ import argparse
 import csv
 from hashlib import sha256
 import json
+import r4q_shutdown
 from math import isfinite
 from pathlib import Path
 from parts import ROOT,require
@@ -29,13 +30,14 @@ PARAMS=('trials','negative_controls','min_persistent','power_uncertainty_W','vol
 
 
 def template(*,revision='R4M'):
-    require(revision in ('R4M','R4N'),'Unknown fixture revision')
+    require(revision in ('R4M','R4N','R4Q'),'Unknown fixture revision')
     data={k:dict.fromkeys(v,'') for k,v in SECTIONS.items()}
     meta=dict(EMPTY)
     for name,path in FILES.items():
         meta[name]=sha256((ROOT/revision/path.replace('R4M',revision)).read_bytes()).hexdigest()
     meta.pop('raw_sha256')  # supplied separately for each attempt
-    return dict(status='HOLD',**data,criteria=dict.fromkeys(PARAMS,None),record=meta,attempts=[])
+    keys=PARAMS+(r4q_shutdown.TERMS if revision=='R4Q' else ())
+    return dict(status='HOLD',**data,criteria=dict.fromkeys(keys,None),record=meta,attempts=[])
 
 
 def words(value):
@@ -43,13 +45,13 @@ def words(value):
         '','tbd','pending','na','n/a','unknown','none','open','hold','untested')
 
 
-def review(data,blobs,*,revision='R4M'):
+def review(data,blobs,*,revision='R4M',stops=None):
     blank=template(revision=revision)
     require(set(data)==set(blank) and data['status']=='HOLD','Unexpected submission or release')
     for key,items in SECTIONS.items():
         require(set(data[key])==set(items) and all(words(v) for v in data[key].values()),key)
     c=data['criteria']
-    require(set(c)==set(PARAMS) and all(type(v) in (int,float) and isfinite(v) and v>0 for v in c.values()),
+    require(set(c)==set(blank['criteria']) and all(type(v) in (int,float) and isfinite(v) and v>0 for v in c.values()),
             'Unspecified criteria')
     require(all(type(c[key]) is int for key in ('trials','negative_controls','min_persistent','shutdown_report_count','quiet_tail_ns'))
             and 2<=c['min_persistent']<=c['trials'],'Repeatability')
@@ -65,6 +67,13 @@ def review(data,blobs,*,revision='R4M'):
     require(type(meta['window_max_W']) in (int,float) and
             meta['window_max_W']+c['power_uncertainty_W']<=300,'Declared power margin')
     attempts=data['attempts']
+    q=revision=='R4Q'
+    if q:
+        r4q_shutdown.parameters(c)
+        require(stops and len(stops)==len(attempts),'One shutdown capture per attempt')
+    else:
+        require(not stops,'Unexpected shutdown files')
+    shutdowns=set()
     require(len(attempts)==len(blobs)==c['trials']+c['negative_controls']==c['shutdown_report_count'],
             'Missing attempts or shutdown records')
     require(len({sha256(b).digest() for b in blobs})==len(blobs),'Reused raw capture')
@@ -72,8 +81,11 @@ def review(data,blobs,*,revision='R4M'):
     reports=set()
     samples=set()
     totals={'persistent':0,'miss':0,'control':0}
-    for row,blob in zip(attempts,blobs):
-        require(set(row)=={'id','outcome','raw_sha256','shutdown_id','bank_peak_V','disposition'}
+    for ix,(row,blob) in enumerate(zip(attempts,blobs)):
+        fields={'id','outcome','raw_sha256','shutdown_id','bank_peak_V','disposition'}
+        if q:
+            fields.add('shutdown_sha256')
+        require(set(row)==fields
                 and words(row['id']) and row['id'] not in seen and words(row['shutdown_id'])
                 and row['shutdown_id'] not in reports and words(row['disposition']),'Incomplete attempt')
         seen.add(row['id'])
@@ -89,6 +101,10 @@ def review(data,blobs,*,revision='R4M'):
         dt=int(raw[2][0])-int(raw[1][0])
         require(dt>0 and dt<=meta['max_dt_ns'] and abs(dt*meta['period_samples']-1e9/130000)<=dt/2,
                 'Power averaging interval')
+        if q:
+            fingerprint=r4q_shutdown.assess(stops[ix],raw[1:],row,c,meta['period_samples'],dt)
+            require(fingerprint not in shutdowns,'Repeated shutdown trace')
+            shutdowns.add(fingerprint)
         # Different encodings or renamed files must not inflate the repeat count.
         canonical=sha256()
         for fields in raw[1:]:
@@ -138,13 +154,15 @@ def review(data,blobs,*,revision='R4M'):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--revision',choices=('R4M','R4N'),default='R4M')
+    parser.add_argument('--revision',choices=('R4M','R4N','R4Q'),default='R4M')
+    parser.add_argument('--shutdown',type=Path,action='append',help='R4Q only. Supply once per attempt in trace order')
     parser.add_argument('protocol',nargs='?',type=Path)
     parser.add_argument('traces',nargs='*',type=Path)
     args=parser.parse_args()
     if args.protocol:
         result=review(json.loads(args.protocol.read_text(),object_pairs_hook=unique),
-                      [p.read_bytes() for p in args.traces],revision=args.revision)
+                      [p.read_bytes() for p in args.traces],revision=args.revision,
+                      stops=[p.read_bytes() for p in args.shutdown or []])
     else:
         result=template(revision=args.revision)
     print(json.dumps(result,indent=2))

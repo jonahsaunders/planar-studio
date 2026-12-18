@@ -1,0 +1,140 @@
+fault,mode,result,held,premature,reset,release,hardware
+J1 J2,main=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J1 J2,main=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J1 J2,main=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J201 J202,shot=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J201 J202,shot=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J201 J202,shot=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J9,aux1=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J9,aux1=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J9,aux1=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J10,aux2=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J10,aux2=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J10,aux2=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J11,aux3=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J11,aux3=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J11,aux3=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J12,aux_return=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J12,aux_return=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J12,aux_return=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J104,measurement_power=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J104,measurement_power=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J104,measurement_power=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J8,control_feedback=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J8,control_feedback=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J8,control_feedback=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+controller timeout,heartbeat=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+controller timeout,heartbeat=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+controller timeout,heartbeat=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+lost link,communications=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+lost link,communications=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+lost link,communications=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J106 J107,pilot=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J106 J107,pilot=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J106 J107,pilot=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J110,source_feedback=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J110,source_feedback=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J110,source_feedback=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J118.2/3,current=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J118.2/3,current=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J118.2/3,current=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J118.4/5,cooling=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J118.4/5,cooling=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J118.4/5,cooling=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J118.6,module=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J118.6,module=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J118.6,module=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J120.2,stop=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J120.2,stop=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J120.2,stop=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J121 D101,coil_release=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J121 D101,coil_release=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J121 D101,coil_release=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J122.4/5,temperature=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J122.4/5,temperature=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J122.4/5,temperature=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J122.6/7,flow=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J122.6/7,flow=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J122.6/7,flow=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J122.2,head_return=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J122.2,head_return=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+J122.2,head_return=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+weld A,contact_a=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+weld A,contact_a=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+weld A,contact_a=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+weld B,contact_b=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+weld B,contact_b=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+weld B,contact_b=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+open A,dump_a=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+open A,dump_a=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+open A,dump_a=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+open B,dump_b=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+open B,dump_b=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+open B,dump_b=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+enclosure,door=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+enclosure,door=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+enclosure,door=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+both observers,common_supply=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+both observers,common_supply=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+both observers,common_supply=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+both references,common_return=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+both references,common_return=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+both references,common_return=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+A self-test,independent_a=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+A self-test,independent_a=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+A self-test,independent_a=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+B self-test,independent_b=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+B self-test,independent_b=False,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+B self-test,independent_b=1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,out=310,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,out=-1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,out=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,out=nan,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,out=inf,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,store=310,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,store=-1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,store=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,store=nan,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,store=inf,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,downstream=310,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,downstream=-1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,downstream=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,downstream=nan,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,downstream=inf,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,amps=310,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,amps=-1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,amps=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,amps=nan,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,amps=inf,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,valid,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,isolated,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,discharged,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter a,"stuck zero, peer charged",LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,out=310,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,out=-1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,out=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,out=nan,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,out=inf,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,store=310,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,store=-1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,store=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,store=nan,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,store=inf,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,downstream=310,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,downstream=-1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,downstream=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,downstream=nan,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,downstream=inf,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,amps=310,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,amps=-1,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,amps=None,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,amps=nan,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,amps=inf,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,valid,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,isolated,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,discharged,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+meter b,"stuck zero, peer charged",LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+reset,arm coincident,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+reset,malformed,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+watchdog,replayed tick,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection
+telemetry,missing flags,LATCHED,LATCHED,LATCHED,ACKNOWLEDGED,INHIBITED,No actuation. Requires independent fault detection

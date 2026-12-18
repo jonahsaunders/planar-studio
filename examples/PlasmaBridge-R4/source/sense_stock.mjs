@@ -4,10 +4,11 @@ import {check} from './partfinder/check.js';
 import {readFileSync, writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
-const mfg=process.argv.includes('--r4m');
+const r4q=process.argv.includes('--r4q');
+const mfg=r4q || process.argv.includes('--r4m');
 const port=mfg || process.argv.includes('--r4p');
 const damped=process.argv.includes('--r4d');
-const rev=mfg?'R4M':port?'R4P':damped?'R4D':'R4S';
+const rev=r4q?'R4Q':mfg?'R4M':port?'R4P':damped?'R4D':'R4S';
 const root=new URL('../'+rev+'/review/',import.meta.url);
 const read = path => readFileSync(new URL(path,root),'utf8');
 const raw = read(rev+'-partfinder-HOLD.csv');
@@ -52,13 +53,13 @@ for(const [i,part] of parts.entries()) {
   offers[via].set(key,{mpn:old.Observed_MPN,sku:old.Observed_SKU,stock:+old.Observed_stock,
     min:+old.Known_minimum||1});
 }
-assert.equal(refs.size,port?338:damped?336:332);
+assert.equal(refs.size,r4q?342:port?338:damped?336:332);
 const providers=Object.fromEntries(Object.entries(offers).map(([name,map])=>[name,{
   via:'R4 archive',lookup:async q=>({offers:map.has(q)?[map.get(q)]:[]})
 }]));
 const report=await check(parts,{boards:5,extra:0,providers});
 const total=report.lines.reduce((n,p)=>n+p.need,0);
-assert.equal(total,port?1715:damped?1705:1685);
+assert.equal(total,r4q?1735:port?1715:damped?1705:1685);
 const lines=report.lines.map(p=>{
   const offer=p.offers.find(o=>o.status==='ready') ?? p.offers.find(o=>o.status==='short');
   const coverage=offer?.status==='ready'?'covered':offer?'short':'unknown';

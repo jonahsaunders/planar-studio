@@ -1,0 +1,11 @@
+ref,mpn,x_mm,y_top_mm,angle,scope,status,front_apertures
+J118,B6B-PH-SM4-TB(LF)(SN),177.75,218.5,180.0,Unpowered fit only,HOLD,8
+J120,B4B-PH-SM4-TB(LF)(SN),215.0,158.5,180.0,Unpowered fit only,HOLD,6
+J121,L396VH-03PS,161.54,192.0,180.0,Unpowered fit only,HOLD,5
+J122,B8B-PH-SM4-TB(LF)(SN),129.0,162.0,0.0,Unpowered fit only,HOLD,10
+J3,USB4110-GF-A,3.675,40.15,-90.0,Unpowered fit only,HOLD,16
+J8,B3B-PH-SM4-TB(LF)(SN),19.1,28.05,0.0,Unpowered fit only,HOLD,5
+SW1,434133025816,5.4,60.0,0.0,Unpowered fit only,HOLD,4
+SW2,434133025816,31.475,32.2,-90.0,Unpowered fit only,HOLD,4
+SW3,434133025816,31.0,62.0,0.0,Unpowered fit only,HOLD,4
+U4,RP2350A,24.0,44.0,90.0,Unpowered fit only,HOLD,64

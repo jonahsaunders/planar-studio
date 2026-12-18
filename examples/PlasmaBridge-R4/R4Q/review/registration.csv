@@ -1,0 +1,6 @@
+ref,type,x_mm,y_top_mm,y_from_bottom_mm,copper_mm,opening_mm
+FID1,global,18.0,14.0,356.0,1,3
+FID2,global,372.0,14.0,356.0,1,3
+FID3,global,18.0,356.0,14.0,1,3
+FID4,local U4,14.5,37.25,332.75,1,3
+FID5,local U4,33.5,51.75,318.25,1,3
