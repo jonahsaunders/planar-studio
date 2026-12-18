@@ -1,0 +1,45 @@
+PLASMABRIDGE  /  R4Q    |    PRELIMINARY COST REVIEW ONLY
+
+Please return a budgetary estimate for five R4Q converter assemblies,
+using vendor-response.csv. This is a design snapshot. A revised converter
+and protection system are still in development. There is no authorization
+to purchase, reserve parts, start tooling, manufacture, program or test.
+
+Scope
+- Five 390 x 370 x 2 mm four-layer boards. Nominal 70 um finished copper
+  per layer, green mask, ENIG, no edge plating, 15 cutouts and eight mounts.
+  Include tooling, selective fill, assembly setup, support and inspection.
+- Per board, allow 308 front SMT placements. Quote the Renco choke once
+  as a finished unit. The ferrite quantities are individual halves.
+  Separators, the isolated T2 secondary and retention need separate costs.
+  Quote these as provisional items and identify the drawing data still
+  needed to close them. Do not assume commodity substitutes.
+- Seven positions are explicitly empty. Leave J7, R31 through R34, R201
+  and R211 unpopulated. J123 and J124 remain separate, unterminated lands.
+  No programming or functional test. No CAM is supplied for this estimate.
+- Excluded from the 113 lines are C01 process coupons, isolated fit boards,
+  the R4R limiter, independent protection, external instrumentation, wiring,
+  enclosure, reactor, laboratory time and product certification. Identify
+  engineering and requalification costs separately if you can offer them.
+
+Return
+1. Preserve all IDs, item descriptions, units, quantities and HOLD fields.
+   Supply the seven blank fields for each priced line in USD. Quoted units
+   must cover need including your minimum buy. Unit_USD and One_time_USD
+   are separate. Use whole lead days and an expiry date in YYYY-MM-DD.
+   Use one consistent quotation ID per offer. Report shortages, taping and
+   attrition allowances. Leave unknowns blank. Explain bundled pricing
+   separately so charges can be allocated once.
+2. Return factory-review.csv with your capability, exceptions and evidence.
+   Confirm 0.20 mm wide U4 lands on 0.40 mm pitch and 0.20 mm mask gaps.
+   Show the proposed fill and cap method for nine U4 holes, distinguished
+   from 174 other 0.30 mm vias. Report maximum single-board size, carrier,
+   edge support, sag control and placement access. A single oversized
+   board needs a specific handling review.
+3. Review all manufacturer identifiers, including priority-queries.csv.
+   The sourcing information is historical. Please verify current stock,
+   lot, date code, lifecycle, pricing and origin independently. Return
+   requested engineering changes separately. No substitutions authorized.
+4. Separate freight, duties and taxes. State shipping assumptions and any
+   missing information needed to make a firm quote. Requotation against
+   approved drawings will be necessary before any commitment.

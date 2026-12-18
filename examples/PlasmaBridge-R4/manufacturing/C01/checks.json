@@ -1,0 +1,82 @@
+{
+  "status": "QUOTE ONLY - NOT RELEASED",
+  "source_sha256": "29881ec57b166d4176ef510c21bab94f9e23a7bc444645766f39a45093676388",
+  "pcb_sha256": "7129ed10899c9c46ada50e02670ee7d2890c8e243ba713a266db2406948c4dfd",
+  "size_mm": [
+    80,
+    80
+  ],
+  "stack": "4 x 70 um nominal, 2 mm FR4, green, ENIG",
+  "isolated_bars_per_copper_layer": 20,
+  "tracks": 0,
+  "zones": 0,
+  "front_paste": 80,
+  "back_paste": 0,
+  "holes": {
+    "PTH": 9,
+    "NPTH": 2,
+    "vias": 0,
+    "ordinary_030_vias": 0,
+    "U4_fill_review": 9,
+    "min_component_ring_mm": 0.26
+  },
+  "mask": {
+    "shared_J3": [
+      [
+        "A1",
+        "B12"
+      ],
+      [
+        "A12",
+        "B1"
+      ],
+      [
+        "A4",
+        "B9"
+      ],
+      [
+        "A9",
+        "B4"
+      ]
+    ],
+    "at_020": {
+      "U4": 56,
+      "J3": 11
+    }
+  },
+  "targets": {
+    "FID1": [
+      6,
+      6
+    ],
+    "FID2": [
+      74,
+      6
+    ],
+    "FID3": [
+      6,
+      74
+    ],
+    "FID4": [
+      14.5,
+      37.25
+    ],
+    "FID5": [
+      33.5,
+      51.75
+    ]
+  },
+  "normalized_cam_sha256": {
+    "F.Cu": "f51dcb3b4be895b91832ff02b7001b6246631e925636d847047a0bf1a1c65eb1",
+    "In1.Cu": "ad3aff57569b8ac1b2f2b234038a5536b02a81a62dc1b15891910a2841b5a3fe",
+    "In2.Cu": "8fd71301a3bed51c8bbd9f25141cc0986bdb6508d58ff912285569357642dbae",
+    "B.Cu": "04d7a5345c4ad4d391dc142cacfdbce7b07ba3de74b46b500685c80e3921ba9e",
+    "F.Mask": "cb1fb308a352371eab6591f97d5f877baa30da47ae27706b366695b91aca414d",
+    "B.Mask": "09652e1f327097fe87ecec571adfc6bafca8f2f9df7d0c15e6c6e31fb3822ba4",
+    "F.Paste": "31b30303aa59c3b06c85e862848fd6056175a0a5ea31c76797c3589a00dd6803",
+    "B.Paste": "ff09aa59273f726d208cfd6e5a14550e96459c8094d80d223f4ec99548969d07",
+    "Edge.Cuts": "b5e1ecf88b9c0d0a967b32289bc78eadc00e96848e5be8f84c30f2080f3566eb",
+    "F.Silkscreen": "a012efac82d31d7501df529ce65a358983a6137433dd99a54500ec56e551f0e1",
+    "B.Silkscreen": "9d782a1c145403ef153c995fcadc5a774e9b7118983e173b5eb383ee3cb89b43"
+  }
+}

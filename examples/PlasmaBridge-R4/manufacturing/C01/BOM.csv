@@ -1,0 +1,3 @@
+Designator,Manufacturer,MPN,Footprint,Qty_per_assembled,Qty_for_three,Listing_to_recheck,Status
+J3,GCT,USB4110-GF-A,USB_C_Receptacle_GCT_USB4110,1,3,C5143397,RFQ ONLY
+U4,Raspberry Pi,RP2350A,RP2350-QFN-60-1EP_7x7_P0.4mm_EP3.4x3.4mm_ThermalVias,1,3,C42411118,RFQ ONLY

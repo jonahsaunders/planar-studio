@@ -1,0 +1,8 @@
+ID,Description,Need,Unit,Review,Supplier,Quote_ID,Quoted_quantity,Unit_USD,One_time_USD,Lead_days,Valid_until,Status
+C01-01,Bare C01 including selective fill and caps,5,board,Include stack ENIG and panel tooling,,,,,,,,HOLD
+C01-02,Raspberry Pi RP2350A,3,piece,Report stepping and actual buy quantity,,,,,,,,HOLD
+C01-03,GCT USB4110-GF-A,3,piece,Confirm connector and reel orientation,,,,,,,,HOLD
+C01-04,Front SMT and stencil,3,board,One J3 and one U4 on each of three only,,,,,,,,HOLD
+C01-05,Section and dimensional report,1,lot,Use one of the two bare boards for destructive sectioning,,,,,,,,HOLD
+C01-06,Assembly inspection and trace report,1,lot,Include hidden joint evidence and lot records,,,,,,,,HOLD
+C01-07,Freight and taxes,1,lot,Identify shipping terms and assumptions,,,,,,,,HOLD

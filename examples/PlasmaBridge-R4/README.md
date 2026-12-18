@@ -1,5 +1,7 @@
 # PlasmaBridge R4 · R4Q converter and R4R limiter review
 
+**[Manufacturing path](manufacturing/README.md)** · Start with a written feasibility decision on the isolated [C01 process coupon](manufacturing/C01/checks.json) and a separate [five-converter budget request](manufacturing/BUDGET-REQUEST.txt). Both are quotation studies. No production board has been released.
+
 **[Start with R4Q](R4Q/README.md)** · [Open work](READINESS.md) · [Tracker #38](https://github.com/jonahsaunders/planar-studio/issues/38) · [Backplane](BACKPLANE.md) · [Reproduce checks](source/README.md)
 
 > [!CAUTION]

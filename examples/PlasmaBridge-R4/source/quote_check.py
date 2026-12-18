@@ -49,14 +49,18 @@ if __name__=='__main__':
     parser.add_argument('response',type=Path)
     parser.add_argument('--as-of',type=date.fromisoformat,default=date.today())
     revision=parser.add_mutually_exclusive_group()
+    revision.add_argument('--r4q',action='store_true',help='Check the five-board R4Q baseline')
+    revision.add_argument('--c01',action='store_true',help='Check only the C01 coupon quote')
     revision.add_argument('--r4m',action='store_true',help='Check the R4M form')
     revision.add_argument('--r4p',action='store_true',help='Check the R4P form')
     revision.add_argument('--r4d',action='store_true',help='Check the R4D form')
     revision.add_argument('--r4s',action='store_true',help='Check the R4S form')
     revision.add_argument('--r4g',action='store_true',help='Check the R4G form instead of R4')
     args=parser.parse_args()
-    folder=next((rev for rev in ('R4M','R4P','R4D','R4S','R4G') if getattr(args,rev.lower())),None)
+    folder=next((rev for rev in ('R4Q','R4M','R4P','R4D','R4S','R4G') if getattr(args,rev.lower())),None)
     template=ROOT/folder/'review/vendor-response.csv' if folder else FORM
+    if args.c01:
+        template=ROOT/'manufacturing/supplier/pricing.csv'
     count,cost,open_items=evaluate(rows(args.response),args.as_of,template)
     print('ENGINEERING HOLD. Quote completeness only.')
     print(f'{count} priced rows, {len(open_items)} open. Valid-row subtotal USD {cost}.')

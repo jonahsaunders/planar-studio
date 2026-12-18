@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C01 | Process coupon review</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;color:#182f40;background:#eff3f5;margin:0}
+main{max-width:980px;margin:auto;background:white;padding:4%}header{display:flex;flex-wrap:wrap;justify-content:space-between;color:#13665f;font-weight:700;letter-spacing:.08em}
+strong{color:#a13e23}h1,h2,p{margin:0 0 10px}h1{font-size:2.05em;letter-spacing:-.04em;margin-top:12px}
+h2{font-size:1.2em}article{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;margin:24px 0}section{border-top:2px solid #21545d;padding-top:12px}
+figure{margin:0}figcaption,footer{font-size:.85em;color:#4a606e}img{width:100%;display:block;background:#142333;margin-bottom:7px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14px}
+th,td{padding:6px;text-align:left;border-bottom:1px solid #cbd6da}th{background:#eef3f4}footer{border-top:1px solid #ccd7db;margin-top:16px;padding-top:10px}
+@media(max-width:650px){article{display:block}section{margin-top:16px}table{font-size:12px}}@media print{body{font-size:10pt}main{padding:0}article{display:grid}*{print-color-adjust:exact}img{background:#142333}}
+</style><main>
+<header><span>PLASMABRIDGE &nbsp; / &nbsp; C01</span><strong>QUOTE ONLY &nbsp; · &nbsp; HOLD</strong></header>
+<h1>Process coupon &nbsp;·&nbsp; Front assembly</h1>
+<p>Five bare boards. Retain one, section one and fit two components on each of three. No circuitry, cables, programming or power.</p>
+<article><figure><img src="data:image/svg+xml;base64,%%ART%%" alt="Native KiCad view of C01 with the connector at the left edge, U4 at left center and etch strips at right"><figcaption>Front copper and legend. Diagram for orientation only. Dimensions are in millimetres. Use the profile centerline.</figcaption></figure>
+<div><section><h2>Construction</h2>
+<p>80 × 80 × 2.00 FR-4 · Four copper layers at 70 µm nominal each. Green mask, ENIG and an unplated edge. Confirm finished tolerances.</p>
+<p>Twenty separate 0.16-wide lines on every layer, with 0.16 gaps and a 20.00 centerline length. Retain inner artwork.</p></section>
+<section><h2>U4 &nbsp; / &nbsp; RP2350A</h2>
+<p>60 lands at 0.40 pitch and 0.20 width. Selectively fill and copper-cap nine plated holes of 0.30 diameter at pad 61. Report proposed flatness and void limits.</p></section>
+<section><h2>J3 &nbsp; / &nbsp; USB4110-GF-A</h2>
+<p>Keep the two 0.65 nonplated holes open. Preserve the four common lands A1/B12, A4/B9, A9/B4 and A12/B1. Mouth faces the left edge.</p></section></div></article>
+<section><h2>Placement and stencil cross-check</h2>
+<table><thead><tr><th>Top</th><th>X left</th><th>Y down</th><th>CPL Y up</th><th>KiCad</th><th>Paste</th></tr></thead><tbody>
+<tr><td>J3</td><td>3.675</td><td>40.150</td><td>39.850</td><td>−90°</td><td>16</td></tr>
+<tr><td>U4</td><td>24.000</td><td>44.000</td><td>36.000</td><td>90°</td><td>64</td></tr></tbody></table>
+<p>Top-left datum for the dimensions below. The two small legend dots indicate the side of pin 1 on U4 and A1 on J3. Confirm feeder orientation independently.</p>
+<p><b>Global targets</b> &nbsp; (6, 6) · (74, 6) · (6, 74) &nbsp; &nbsp; <b>Local targets</b> &nbsp; (14.50, 37.25) · (33.50, 51.75)</p>
+<p><b>Selective fill</b> &nbsp; X = 22.75, 24.00, 25.25 &nbsp; × &nbsp; Y = 42.75, 44.00, 45.25. All nine intersections.</p></section>
+<footer>C01 &nbsp; / &nbsp; Proposed process only &nbsp; · &nbsp; No material purchase or tooling authorized &nbsp; · &nbsp; Return pricing and exceptions with the quote reference.</footer></main></html>

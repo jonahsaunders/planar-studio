@@ -6,6 +6,8 @@
 
 ## R4R transfer checks
 
+For the independent manufacturing process coupon and budget inquiry, see [the C01 checks and separate quotation packages](../manufacturing/README.md#reproduce-and-compare).
+
 Run from the PlasmaBridge-R4 directory with KiCad 10.0.8 and its Python bindings, NumPy, g++ and libngspice 44.2. Keep the R4Q evidence in place. No network, hardware or live Backplane session is used.
 
 ```sh
