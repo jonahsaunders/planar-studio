@@ -1,0 +1,89 @@
+Charge network on / on with external protection - behavioral review only
+* Synthetic values. No PCB net ties, device specifications, or enabling outputs.
+.options method=gear maxord=2 reltol=5e-6 abstol=1n
+R156 out store 220
+R157 out store 220
+R158 out store 220
+RbleedA out 0 990k
+RbleedB store 0 990k
+C36 out 0 220n ic=100.0
+C35 store 0 1u ic=100.0
+B206 out store I=max(0,v(out,store)-1.5)/.02
+B209 out store I=max(0,v(out,store)-1.5)/.02
+Rsense out 0 129987.0298313878
+Ibias 0 out 4.989024146876872e-07
+Vfull bus 0 380.625
+* Control signal acts independently of the modeled converter command.
+Bdrive supply 0 V=v(bus)*(1-min(1,max(0,v(action))))
+Rleak src 0 100meg
+Bfree supply src I=max(0,v(supply,src))/.02
+L1 src f 2.2m ic=3
+R1 f out .27
+* EXTERNAL TRANSFER MODEL. Behavioral study, no physical part ratings.
+CdsA out mid 3320p ic=0
+R301 out A1 100.0
+R302 A1 mid 100.0
+R303 out A2 100.0
+R304 A2 mid 100.0
+CdsB mid protect 3320p ic=0
+R305 mid B1 90.0
+R306 B1 protect 90.0
+R307 mid B2 90.0
+R308 B2 protect 90.0
+.model bypass sw (Ron=.019 Roff=1e10 Vt=.5 Vh=.01)
+VvalidA validA 0 1
+BsenseA rawA 0 V=max(0,v(y)*i(Vmeter))
+RsenseA rawA senseA 1k
+CsenseA senseA 0 100p ic=0
+BtripA 0 latchA I=(1-v(latchA))*0.5*(1+tanh(max(v(senseA)-259.5,0.5-v(validA))/.005))
+ClatchA latchA 0 5n ic=0
+RkeepA latchA 0 1e10
+RqualA validA qualA 88781.2332855
+CqualA qualA 0 1n ic=0
+VstuckA gateA 0 1
+SbypassA out mid gateA 0 bypass
+VvalidB validB 0 1
+BsenseB rawB 0 V=max(0,v(y)*i(Vmeter))
+RsenseB rawB senseB 1k
+CsenseB senseB 0 100p ic=0
+BtripB 0 latchB I=(1-v(latchB))*0.5*(1+tanh(max(v(senseB)-259.5,0.5-v(validB))/.005))
+ClatchB latchB 0 5n ic=0
+RkeepB latchB 0 1e10
+RqualB validB qualB 88781.2332855
+CqualB qualB 0 1n ic=0
+BpermitB gateB 0 V=(v(qualB)>.5)*(v(latchB)<.5)*(v(validB)>.5)*(v(memory)<.5)
+SbypassB mid protect gateB 0 bypass
+* Prior cycle was already over the trip point. Both contacts start inhibited.
+VblockA lockA 0 1
+VblockB lockB 0 1
+SblockA protect isol 0 lockA series
+SblockB isol load 0 lockB series
+.model series sw (Ron=.02 Roff=1e9 Vt=-.5 Vh=.01)
+Sdump out resistor action 0 drain
+.model drain sw (Ron=.02 Roff=1e9 Vt=.5 Vh=.01)
+Rdump resistor 0 82
+Slocal store branch action 0 drain
+Rlocal branch 0 82
+R159 load 0 330000
+R160 load 0 330000
+R161 load 0 330000
+Bfly 0 load I=max(0,-v(load)-1.5)/.02
+Lload load z 0.009162215999999997 ic=2.970442628930023
+Rlead z y .8
+Rload y shunt 34.0
+Vmeter shunt 0 0
+B8 0 out I=max(0,-v(out)-1)/.02
+* Continuous signed terminal power and independent bank/current monitors.
+* The latch charges once. A matched delay line models the combined propagation.
+Bpower watts 0 V=v(y)*i(Vmeter)
+Bmargin demand 0 V=max(max(v(watts)-259.5,max(v(out),v(store))-311),max(max(i(L1)-3.05,abs(i(Vmeter))-3.0),max(16.0-v(out),.5-min(v(valida),v(validb)))))
+Vone one 0 1
+Bset one memory I=v(one,memory)*.5*(1+tanh(v(demand)/.001))
+Cmemory memory 0 3n ic=0
+Rhold memory 0 1e9
+Bbuf input 0 V=v(memory)
+Tdelay input 0 action 0 Z0=50 TD=4.0u IC=0,0,0,0
+Rmatch action 0 50
+.ic v(store)=100.0 v(out)=100.0 v(y)=100.99504938362078 v(memory)=0
+.tran 1n 60u 0 1n uic
+.end

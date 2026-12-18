@@ -1,0 +1,19 @@
+scenario,control,blocked_before_start,first_permit_us,time_to_block_us,permitted_at_end
+normal,0,0,61.546837,,1
+preload,0,1,,,0
+no history,0,1,,,0
+bad reset,0,1,,,0
+no drop proof,0,1,,,0
+feedback loss,0,0,61.546837,4.012,0
+aux loss,0,0,61.546837,4.012,0
+overpower,0,0,61.546837,4.013283,0
+short pulse,0,0,61.546837,4.012,0
+A stale,0,0,61.546837,4.013283,0
+B stale,0,0,61.546837,4.013283,0
+A welded,0,0,61.546837,4.013283,0
+B welded,0,0,61.546837,4.013283,0
+A stuck at start,0,1,,,0
+B stuck at start,0,1,,,0
+both stale,1,0,61.546837,,1
+both welded,1,0,0.0001,,1
+late,1,0,61.546837,5.013283,0

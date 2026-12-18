@@ -1,6 +1,10 @@
-# PlasmaBridge R4Q readiness
+# PlasmaBridge R4Q and R4R readiness
 
 **17 December 2026 · engineering hold.** [Tracker #38](https://github.com/jonahsaunders/planar-studio/issues/38) and all seven work items below remain open. No purchasing, fabrication, assembly, programming, USB or mains connection, powered work or flight use is approved. This includes the separate mechanical project.
+
+## R4R decision on issue 39
+
+[The external limiter](R4R/README.md) now has a review schematic and routed layout. A forced 300 W cold entry still fails in 216 of 648 cases with switch capacitance. A separate earlier trip and startup lockout pass the stated model checks. [The budget](R4R/review/budget.json) requires independent evidence of the true power threshold, input validity, voltage and inductance bounds and total interruption time. No sensor, contact, permit or load has been qualified. The converter is unchanged.
 
 ## R4Q decision
 

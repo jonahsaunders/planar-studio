@@ -1,6 +1,10 @@
 # PlasmaBridge in KiStack Backplane
 
-**R4Q · engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. See the [open evidence](READINESS.md) before reviewing the board.
+**R4Q and R4R · engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. See the [open evidence](READINESS.md) before reviewing the board.
+
+## R4R project selection
+
+Select [R4R](R4R/) to review the issue 39 limiter separately. The [project configuration](R4R/.backplane.json) points to the local schematic, PCB and native reports. The [offline converter review](R4R/review/placement-review.csv) preserves the 16 component positions in native coordinates. Six bare lands are excluded. [Pin order](R4R/review/pinmap.csv) is checked against the KiCad export. There is no live hub result or assembly release.
 
 ## R4Q project selection
 

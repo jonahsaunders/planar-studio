@@ -1,11 +1,11 @@
-# PlasmaBridge R4 · R4Q engineering review
+# PlasmaBridge R4 · R4Q converter and R4R limiter review
 
 **[Start with R4Q](R4Q/README.md)** · [Open work](READINESS.md) · [Tracker #38](https://github.com/jonahsaunders/planar-studio/issues/38) · [Backplane](BACKPLANE.md) · [Reproduce checks](source/README.md)
 
 > [!CAUTION]
 > **Engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. Leave J7, R31–R34, R201 and R211 empty. Keep J123 and J124 unterminated. The fit boards are also on hold.
 
-R4Q adds three passive discharge paths on the board side of the external load. The [updated study](R4Q/README.md) found six remaining short-circuit shutdown failures and an over-limit power window when pre-fault history is included. A [separate simulated transfer limiter](R4Q/transfer/README.md) eliminates the 234 power violations under its stated conditions. The PCB remains inhibited.
+**[Issue 39 · R4R limiter](R4R/README.md)** adds a separate KiCad board and tests the [previous ideal result](R4Q/transfer/README.md) with switch capacitance. The forced cold transfer still exceeds 300 W in 216 of 648 cases. The [new protection study](R4R/review/summary.csv) blocks a full-preload start and tests an earlier trip. Independent sensing and interruption remain external assumptions. R4Q retains the three load-side discharge paths, all inhibits and six unresolved short-circuit cases.
 
 R4N adds D209 to the output network. Review [the board change](R4N/README.md) and [offline load transitions](R4N/review/index.html?raw=true) for issues 39–41. The assembly image, fit study and quote history below cover the previous R4M.
 
@@ -25,7 +25,7 @@ cd planar-studio
 git sparse-checkout set examples/PlasmaBridge-R4
 ```
 
-In KiCad 10 open `examples/PlasmaBridge-R4/R4Q/PlasmaBridge_R4Q.kicad_pro`. In KiStack Backplane select the **R4Q subdirectory**. Opening the parent selects the original R4. Keep parent libraries available. A full checkout is needed to regenerate the earlier studies.
+Select the **R4Q subdirectory** for the converter or **R4R** for the issue 39 limiter in KiStack Backplane. Each contains its own KiCad 10 project. Opening the parent selects the original R4. Keep parent libraries available. A full checkout is needed to regenerate the earlier studies.
 
 | Task | Start here |
 | --- | --- |
@@ -57,6 +57,7 @@ Open [R4Q](R4Q/) and confirm the [configuration](R4Q/.backplane.json) points to 
 
 | Project | What changed | Main evidence |
 | --- | --- | --- |
+| [R4R](R4R/README.md) | Separate transfer limiter, cold entry and independent trip budget | [Circuit](R4R/review/limiter.pdf) · [Cases](R4R/review/summary.csv) |
 | [R4Q](R4Q/README.md) | Load-side bleed, pre-fault power, synchronized shutdown and isolated fit | [Power](R4Q/review/power-summary.csv) · [Stop tests](R4Q/review/stop-summary.csv) |
 | [R4N](R4N/README.md) | Second charging diode and independent fault comparisons | [Terminal stop cases](R4N/review/tail.csv) |
 | [R4M](R4M/README.md) | Registration and inspection, separate full-size fit study, offline OSCAR review and lot comparisons | [Factory questions](R4M/review/factory-review.csv) |

@@ -4,6 +4,20 @@
 
 **Engineering hold.** Run these checks offline. They verify files and simulated cases. No check grants hardware approval.
 
+## R4R transfer checks
+
+Run from the PlasmaBridge-R4 directory with KiCad 10.0.8 and its Python bindings, NumPy, g++ and libngspice 44.2. Keep the R4Q evidence in place. No network, hardware or live Backplane session is used.
+
+```sh
+/usr/bin/python3 -B source/r4r_check.py
+/usr/bin/python3 -B source/r4r_budget.py
+/usr/bin/python3 -B source/r4r_lock.py
+/usr/bin/python3 -B source/r4r_spice.py
+/usr/bin/python3 -B source/test_r4r.py
+```
+
+The first four commands compare temporary outputs to the tracked evidence. Pass `--write` to one of them only to regenerate that evidence. The KiCad comparison ignores report dates. Floating-point byte comparisons assume the same solver and toolchain. The SPICE matrix solves 216 distinct stuck-drive states per profile in four processes. The final test samples live transients and checks exclusions, the energy ledger, the netlist and every recorded case. See [the hold decision](../R4R/README.md).
+
 ## Transfer limiter
 
 From the PlasmaBridge-R4 directory, run the following comparisons with NumPy, g++ and libngspice 44.2. The [results and model limits](../R4Q/transfer/README.md) apply only to the external circuit experiment. The original archived rows remain the control.
