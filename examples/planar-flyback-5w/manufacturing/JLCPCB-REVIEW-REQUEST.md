@@ -1,21 +1,31 @@
-> Historical A9 request. Use the [A11 review package](START-HERE.md) for current part counts, placement and construction.
+# Review request for JLCPCB: PS-FLYBACK-5W A11
 
-# Feasibility-request template — not sent
+Draft order note. It has not been sent. Complete the [order checklist](ORDER-CHECKLIST.md) first.
 
-Reference only. The following is a reusable draft; it has not been sent by this workflow and does not itself authorize purchase or fabrication.
+Please review the attached PS-FLYBACK-5W **A11** files for five fully assembled engineering prototypes. This is an 18–36 V DC input, isolated 5 V / 1 A converter. Its transformer windings are part of the six-layer PCB. **Please do not start fabrication until we approve the points below.**
 
-Please review the attached PS-FLYBACK-5W A9 package for five fully assembled engineering prototypes. It is an 18–36 V DC input, isolated 5 V / 1 A flyback converter with the transformer windings built into a six-layer PCB.
+## Board
 
-Please source and assemble every board-mounted electronic component, including both through-hole connectors. The planar ferrite cores may be procured separately from DigiKey and are outside this electronic PCBA sourcing request. After PCBA/depanelization, install two B66285G0050X187 factory-gapped halves and two B66286A2000X000 clips. No machining or adhesive is specified. Verify the clip envelope and measured 11.0–14.6 uH primary inductance per CORE-ASSEMBLY.md.
+- 44 × 94 mm, six layers, 1.6 mm, 1 oz outer and 1 oz inner copper, OSP, green mask, white legend
+- Specify Stackup: No. No impedance control. Please tell us the actual layer thicknesses
+- Fill with nonconductive epoxy and cap the 66 holes in `via-fill.csv`. Leave the four connector holes and four mounting holes open
+- Three routed, unplated core slots. Please confirm ±0.20 mm per wall
+- Do not change the winding copper or merge nearby copper on the same net. The narrow gaps between turns are intentional
 
-F1 is now Bourns SF-1206F100-2 / C3164649. Please confirm a compatible component-temperature profile: Bourns recommends a 245–250 C peak for 5 seconds and at least 230 C for 30 +/-10 seconds. Include the Panasonic SVPF capacitor limits and Bourns CRM2512 recommendation in the same component-level profile review.
+## Assembly
 
-Please use your ordinary six-layer 1.6 mm construction with 1 oz inner and 1 oz outer copper, OSP finish, Specify Stackup: No, and no impedance control. No named-stack upgrade is requested. The reference model uses the October 8 No requirement table (1.609 mm copper/dielectric sum); please provide the actual standard construction for our winding review rather than imposing these exact internal dimensions. Confirm the ±0.20 mm internal-slot routing allowance, filled/capped vias, through-hole connector assembly, and any component sourcing exceptions. The KiCad project, Gerbers/drills, electronic BOM/CPL, separate core BOM, via schedule and proposed test plan are included.
+- Assemble all 28 parts in `BOM-JLCPCB.csv`, including both through-hole connectors
+- Please do not substitute parts without approval. U1 must not be an LT8302-3. R1 is 620 kΩ, C23219
+- Please confirm one reflow profile that suits F1, R8, C3 and C8. The fuse maker recommends a 245–250 °C peak for 5 seconds and at least 230 °C for 30 ±10 seconds. The Panasonic SVPF capacitors allow 250 °C at most
+- Do not source or fit the ferrite cores. We install them after assembly
 
-Please use the current corrected CPL-JLCPCB.csv and return a fresh orientation preview against PLACEMENT-REVIEW.md and placement-review.svg. Check U1 pin 1, diode/capacitor polarity, and outward-facing J1/J2 openings. The raw KiCad export does not contain the catalog-frame corrections.
+## Panel
 
-Please return feasibility, sourcing exceptions, proposed assembly method, lead time, tooling/NRE and quotation. This is a design-for-manufacture review only; do not start fabrication or purchase materials. The A9 design still requires first-article electrical, thermal and magnetic validation.
+Please prepare the panel from the single-board files, with suitable rails, tooling holes and fiducials. Keep tabs away from the core slots. Apply the same transform to the part positions and the via fill list. Five means finished boards, not panels. [Panel notes](PANEL.md)
 
-Please prepare the assembly panel yourselves from the supplied 44 × 94 mm single-board Gerbers, BOM, CPL and selective fill/cap schedule. The earlier customer-designed panel is withdrawn. Add suitable rails, tooling and fiducials, and propose tab locations and separation that preserve the core openings, mounting features and component clearances. Transform the placement and via-fill coordinates consistently. Return the proposed panel drawing and assembly orientation preview for review; do not alter the board outline, copper or internal slots without approval. See PANEL.md for the handoff requirements.
+## Please send back
 
-The requested quantity is five finished converter boards, not five panels; state the proposed panel count, boards per panel and any quantity adjustment in the quotation. All 20 electronic MPNs had orderable catalog stock on their individual snapshot dates: September 30, except R6 on October 9 and R1/R7 on October 16. A9 retains R1 as UNI-ROYAL 0603WAF6493T5E / C25821 at the same 649 kΩ ±1% value and 0603 package. Please confirm allocation and attrition, and the replacement's centered placement in the fresh preview.
+1. The assembly preview. Both LED cathodes (D5, D6) must be on the left pad with J1 at the top. We will also check U1 pin 1, the diodes, C3, C7, C8 and the connector openings
+2. The panel drawing
+3. Any sourcing problems, especially for U1
+4. Quotation, tooling charges and lead time
