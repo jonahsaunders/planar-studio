@@ -49,7 +49,7 @@ release notes and writes `dist/planar-studio-<version>.zip`. It validates the
 archive's Plugin and Content Manager layout before finishing. Install that ZIP
 using the [README instructions](../README.md#install).
 
-For the 2.0.0 preview the default filename is `dist/planar-studio-2.0.0.zip`. Use `--output` to select a different archive path. The Python builder includes the full `docs/` directory. The shell alternative, `npm run build` or `./build.sh`, needs Python 3 and `zip` and copies a subset of the documentation. The hardware examples live in the source repository. Building a local installer does not publish a release.
+For the 2.0.1 preview the default filename is `dist/planar-studio-2.0.1.zip`. Use `--output` to select a different archive path. The Python builder includes the full `docs/` directory. The shell alternative, `npm run build` or `./build.sh`, needs Python 3 and `zip` and copies a subset of the documentation. The hardware examples live in the source repository. Building a local installer does not publish a release.
 
 ## Checks
 
@@ -80,7 +80,7 @@ npm run test:filter:browser
 
 ### Continuous integration
 
-The [test workflow](../.github/workflows/tests.yml) runs on pushes to `main` and pull requests targeting it. The [merged R4M snapshot](https://github.com/jonahsaunders/planar-studio/actions/runs/50134824977) passed all 11 jobs. Check the [workflow history](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml) for the revision you are reviewing.
+The [test workflow](../.github/workflows/tests.yml) runs on pushes to `main` and `experimental` and pull requests targeting them. The [merged R4M snapshot](https://github.com/jonahsaunders/planar-studio/actions/runs/50134824977) passed all 11 jobs. Check the [workflow history](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml) for the revision you are reviewing.
 
 | Jobs | Coverage |
 | --- | --- |
@@ -90,7 +90,7 @@ The [test workflow](../.github/workflows/tests.yml) runs on pushes to `main` and
 | Two live KiCad jobs | KiCad 9 and 10, disposable boards, replacement, Undo, Redo, exported board opening and selected DRC tests. Installers are attached as `planar-studio-kicad-<major>-<SHA>`. |
 | openEMS | A generated 2.45 GHz patch solved with an external FDTD engine |
 
-To repeat the live plugin check, install KiCad, build the ZIP and run `python tests/live-kicad.py dist/planar-studio-2.0.0.zip --major 10`. Use `--major 9` for KiCad 9. Adjust the archive path to match your build. Use `--pcbnew` if PCB Editor is outside the executable search path.
+To repeat the live plugin check, install KiCad, build the ZIP and run `python tests/live-kicad.py dist/planar-studio-2.0.1.zip --major 10`. Use `--major 9` for KiCad 9. Adjust the archive path to match your build. Use `--pcbnew` if PCB Editor is outside the executable search path.
 
 These jobs cover selected software paths. Check each destination board independently. Run the [PlasmaBridge checks](../examples/PlasmaBridge-R4/source/README.md) separately for the hardware examples.
 

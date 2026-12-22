@@ -7,7 +7,7 @@
 Design PCB coils, motors, sensors and RF circuits inside KiCad. Compare layouts
 using your board’s layer stack, then place the copper in one undoable edit.
 
-**[Download v2.0.0 preview](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip)** · [Install](#install) · [Offline demo](#offline-demo) · [Documentation](docs/README.md) · [Screenshots](docs/gallery.md) · [Examples and 3D models](#hardware-examples)
+**[Download v2.0.1 preview](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.1/planar-studio-2.0.1.zip)** · [Install](#install) · [Offline demo](#offline-demo) · [Documentation](docs/README.md) · [Screenshots](docs/gallery.md) · [Examples and 3D models](#hardware-examples)
 
 <!-- Refresh the overview and all ten previews with `node scripts/render-workspace-gallery.mjs`. -->
 [![One hexagonal inductor in four views. Copper layout, separated layers, magnetic field and temperature rise.](docs/workspaces/overview.svg)](docs/studio.md#interpreting-views)
@@ -90,10 +90,10 @@ drag the outer handle to see how size changes inductance.
 
 ## Install
 
-The **2.0.0 development preview** targets KiCad **9.0.1+** on Windows, macOS and Linux.
+The **2.0.1 development preview** targets KiCad **9.0.1+** on Windows, macOS and Linux.
 Back up your projects and settings before upgrading.
 
-1. [Download the installer ZIP](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.0/planar-studio-2.0.0.zip) and leave it zipped.
+1. [Download the installer ZIP](https://github.com/jonahsaunders/planar-studio/releases/download/v2.0.1/planar-studio-2.0.1.zip) and leave it zipped.
 2. In KiCad’s Project Manager, choose **Plugin and Content Manager → Install from File**.
 3. Select the ZIP, apply changes and restart KiCad. Open **Planar Studio** in PCB Editor.
 4. Choose a workspace from the tabs or open **More designs** for wireless power, sensors, transmission lines and heaters.

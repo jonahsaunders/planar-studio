@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.0.1 — Development preview
+
+[Published preview and installer](https://github.com/jonahsaunders/planar-studio/releases/tag/v2.0.1)
 
 ### Fixed: windings
 
@@ -35,7 +37,7 @@ KiCad does not check spacing between items on one net, so none of these showed u
 - Add the PlasmaBridge [R4G through R4M studies](examples/PlasmaBridge-R4/README.md#revision-guide), including an open positive output path, a separate full-size fit board and checks for assembly and sourcing.
 - Document the [OSCAR offline data format](examples/PlasmaBridge-R4/R4M/oscar/README.md), [four-volume inquiry](examples/PlasmaBridge-R4/PURCHASE.md) and [open engineering work](examples/PlasmaBridge-R4/READINESS.md). All hardware remains on hold.
 - Recheck the [5 W planar flyback A11](examples/planar-flyback-5w/manufacturing/ORDER-CHECKLIST.md) from its Gerbers and add an order checklist. Correct the order note and parts table, which described earlier revisions. The board files are unchanged.
-- Run the tests on every push to `main`.
+- Run the tests on every push to `main` and `experimental`.
 - Add a [documentation index](docs/README.md) and refresh installer, build, test and contributor instructions.
 
 ## 2.0.0 — Development preview

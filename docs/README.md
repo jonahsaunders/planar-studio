@@ -1,6 +1,6 @@
 # Planar Studio documentation
 
-[Install the 2.0.0 preview](../README.md#install) · [Try the offline demo](../README.md#offline-demo) · [Feature gallery](gallery.md) · [Hardware examples](../examples/README.md) · [Changelog](../CHANGELOG.md)
+[Install the 2.0.1 preview](../README.md#install) · [Try the offline demo](../README.md#offline-demo) · [Feature gallery](gallery.md) · [Hardware examples](../examples/README.md) · [Changelog](../CHANGELOG.md)
 
 For a first design, open **Starter projects → Square impedance coupon**. Follow the [desktop walkthrough](studio.md) to save a revision, then [check the model against a prototype](verification.md#compare-with-a-prototype). The KiCad plugin targets 9.0.1 and later. The board examples below use KiCad 10 and are distributed in the repository separately from the installer.
 
