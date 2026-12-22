@@ -1,6 +1,6 @@
 # PA300 circuit explorer
 
-[Download PA300-explorer.html](https://github.com/jonahsaunders/planar-studio/raw/refs/heads/experimental/examples/pa300-review/PA300-explorer.html) and open it locally in a current browser. The file includes both KiCad drawings and both PCB views. It works offline.
+[Download PA300-explorer.html](https://github.com/jonahsaunders/planar-studio/raw/refs/heads/main/examples/pa300-review/PA300-explorer.html) and open it locally in a current browser. The file includes both KiCad drawings and both PCB views. It works offline.
 
 **Engineering hold. Do not order, assemble, program or energize either design.** The G1 circuit can request a stop. It has no independent power interrupt path.
 

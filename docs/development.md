@@ -80,7 +80,7 @@ npm run test:filter:browser
 
 ### Continuous integration
 
-The [test workflow](../.github/workflows/tests.yml) runs on pushes to `experimental` and pull requests targeting `main` or `experimental`. The [merged R4M snapshot](https://github.com/jonahsaunders/planar-studio/actions/runs/50134824977) passed all 11 jobs. Check the [workflow history](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml) for the revision you are reviewing.
+The [test workflow](../.github/workflows/tests.yml) runs on pushes to `main` and pull requests targeting it. The [merged R4M snapshot](https://github.com/jonahsaunders/planar-studio/actions/runs/50134824977) passed all 11 jobs. Check the [workflow history](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml) for the revision you are reviewing.
 
 | Jobs | Coverage |
 | --- | --- |

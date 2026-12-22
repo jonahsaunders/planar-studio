@@ -2,7 +2,7 @@ name: PA300 offline circuit explorer
 
 on:
   push:
-    branches: [experimental]
+    branches: [main]
     paths:
       - 'examples/pa300-review/**'
       - 'examples/pa300-c3-dfm3/hardware/**'

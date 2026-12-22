@@ -2,9 +2,9 @@ name: Test Planar Studio
 
 on:
   push:
-    branches: [experimental]
+    branches: [main]
   pull_request:
-    branches: [main, experimental]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -139,16 +139,16 @@ jobs:
         env:
           KICAD_MAJOR: ${{ matrix.major }}
         run: |
-          python3 scripts/build_package.py --output dist/planar-studio-experimental.zip
+          python3 scripts/build_package.py --output dist/planar-studio-test.zip
           "$RUNNER_TEMP/planar-python/bin/python" -m unittest discover -s tests -p test_drc.py
-          xvfb-run -a "$RUNNER_TEMP/planar-python/bin/python" tests/live-kicad.py dist/planar-studio-experimental.zip --major "$KICAD_MAJOR"
+          xvfb-run -a "$RUNNER_TEMP/planar-python/bin/python" tests/live-kicad.py dist/planar-studio-test.zip --major "$KICAD_MAJOR"
           node tests/instrument-drc.mjs
           cp examples/inductor-coupons/inductor-coupons.kicad_pcb "$RUNNER_TEMP/"
           kicad-cli pcb drc --severity-error --exit-code-violations --output "$RUNNER_TEMP/coupon-drc.rpt" "$RUNNER_TEMP/inductor-coupons.kicad_pcb" || { cat "$RUNNER_TEMP/coupon-drc.rpt"; exit 1; }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: planar-studio-kicad-${{ matrix.major }}-${{ github.sha }}
-          path: dist/planar-studio-experimental.zip
+          path: dist/planar-studio-test.zip
           if-no-files-found: error
   openems:
     name: Real openEMS patch benchmark

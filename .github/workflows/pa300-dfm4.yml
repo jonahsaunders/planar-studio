@@ -2,7 +2,7 @@ name: PA300 DFM4C USB-C and power checks
 
 on:
   push:
-    branches: [experimental]
+    branches: [main]
     paths:
       - 'examples/pa300-dfm4/**'
       - 'examples/pa300-review/**'

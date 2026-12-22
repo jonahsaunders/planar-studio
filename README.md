@@ -107,7 +107,7 @@ Close Planar Studio and PCB Editor. Remove the older version in **Plugin and Con
 
 ### Offline demo
 
-Sign in to GitHub and open a [successful experimental test run](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml?query=branch%3Aexperimental+is%3Asuccess).
+Sign in to GitHub and open a [successful test run](https://github.com/jonahsaunders/planar-studio/actions/workflows/tests.yml?query=branch%3Amain+is%3Asuccess).
 Under **Artifacts**, download `planar-studio-demo-<commit SHA>`. Extract it and open `planar-studio-demo.html` in a browser. Live board edits and local solver jobs require the plugin.
 
 ## Hardware examples

@@ -2,7 +2,7 @@ name: PA300 G1 engineering hold
 
 on:
   push:
-    branches: [experimental]
+    branches: [main]
     paths:
       - 'examples/pa300-guard/**'
       - 'examples/pa300-c3-dfm3/scripts/**'

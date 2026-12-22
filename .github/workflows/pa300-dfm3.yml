@@ -2,7 +2,7 @@ name: PA300 DFM3B engineering review
 
 on:
   push:
-    branches: [experimental]
+    branches: [main]
     paths:
       - 'examples/pa300-c3-dfm3/**'
       - '.github/workflows/pa300-dfm3.yml'

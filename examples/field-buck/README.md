@@ -35,7 +35,7 @@ The solver divides each closed guard into seven coupled strips and solves for co
 
 ## Reproduce the results
 
-Use a checkout of the experimental branch so the scripts can import the Planar Studio engine. From this example directory, use Node.js and Python with NumPy. Tested with Node 24, Python 3.11 and NumPy 2.4. The scripts write results to the current working directory.
+Use a checkout of the repository so the scripts can import the Planar Studio engine. From this example directory, use Node.js and Python with NumPy. Tested with Node 24, Python 3.11 and NumPy 2.4. The scripts write results to the current working directory.
 
 ```sh
 mkdir results

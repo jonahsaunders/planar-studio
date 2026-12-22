@@ -22,7 +22,7 @@ R4M is the preceding 390 × 370 mm converter study. It adds two local fiducials 
 Keep this entire directory together. For a small checkout from the repository, run the following in a new working directory.
 
 ```sh
-git clone --depth 1 --filter=blob:none --sparse --branch plasma-r4m-protection-review https://github.com/jonahsaunders/planar-studio.git
+git clone --depth 1 --filter=blob:none --sparse https://github.com/jonahsaunders/planar-studio.git
 cd planar-studio
 git sparse-checkout set examples/PlasmaBridge-R4
 ```

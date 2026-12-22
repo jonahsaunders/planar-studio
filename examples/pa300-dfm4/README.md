@@ -3,7 +3,7 @@
 > [!CAUTION]
 > **ENGINEERING HOLD** · Do not order, assemble, program or energize. Keep J7 and R31–R34 open. The 300 W target remains unproven. The output bank can still deliver energy after shutdown.
 
-[**Circuit explorer**](https://github.com/jonahsaunders/planar-studio/raw/refs/heads/experimental/examples/pa300-dfm4/PA300-DFM4.html) · [Schematic](evidence/PA300-DFM4.pdf) · [Fabrication drawing](evidence/PA300-DFM4-FAB.pdf) · [KiCad project](hardware/PA300.kicad_pro) · [PCB](hardware/PA300.kicad_pcb)
+[**Circuit explorer**](https://github.com/jonahsaunders/planar-studio/raw/refs/heads/main/examples/pa300-dfm4/PA300-DFM4.html) · [Schematic](evidence/PA300-DFM4.pdf) · [Fabrication drawing](evidence/PA300-DFM4-FAB.pdf) · [KiCad project](hardware/PA300.kicad_pro) · [PCB](hardware/PA300.kicad_pcb)
 
 | USB-C · J3 and D10 | Local enable receiver · U8 |
 | --- | --- |
