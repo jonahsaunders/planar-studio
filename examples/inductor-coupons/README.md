@@ -8,7 +8,13 @@ design review and fabrication. Its impedance has yet to be measured.
 | Coupon | Use | Turns | Trace width / gap | Predicted inductance | Predicted resonance |
 | --- | --- | ---: | ---: | ---: | ---: |
 | A | Model development | 6 | 0.75 / 0.70 mm | 0.883 µH | 103.59 MHz |
-| B | Held-out evaluation | 9 | 0.40 / 0.45 mm | 2.338 µH | 61.14 MHz |
+| B | Held-out evaluation | 9 | 0.40 / 0.45 mm | 2.337 µH | 61.15 MHz |
+
+> **Revised December 22, 2026.** In the first revision (board SHA-256 `91519936…`),
+> the inner probe pad of coupon B overlapped the neighbouring turn and shorted it.
+> KiCad DRC does not report this because both belong to one net. Do not use coupon B
+> from that revision. The pad now clears that turn. Coupon A has the same
+> design and predictions, but its measurements must name the board they came from.
 
 [KiCad board](inductor-coupons.kicad_pcb) · [Geometry inputs](coupons.json) ·
 [Predictions frozen before measurement](predictions.json)

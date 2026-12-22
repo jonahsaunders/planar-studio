@@ -138,12 +138,12 @@ export function rail(panel, app) {
     open: false,
     fields: [
       {
-        key: 'ppt', type: 'range', label: 'Points per turn', min: 24, max: 512, step: 8,
+        key: 'ppt', type: 'range', label: 'Points per turn', min: 24, max: 512, hardMin: 24, hardMax: 1024, step: 8,
         hint: 'Sampling density of the generated path. Higher is smoother and heavier.',
       },
       {
         key: 'tolerance', type: 'range', label: 'Export tolerance', unit: 'mm',
-        min: 0, max: 0.05, step: 0.001, decimals: 3,
+        min: 0, max: 0.05, hardMax: 0.05, step: 0.001, decimals: 3,
         hint: 'No copper edge moves further than this when the path is simplified for export.',
       },
     ],
@@ -163,6 +163,9 @@ export function compute(cfg, env, opt = {}) {
     net: env.net || 'COIL',
     label: `${env.name || 'L1'}  ${cfg.layers}L`,
   });
+  if (!(cfg.viaPad > cfg.viaDrill && cfg.viaDrill > 0 && cfg.padSize > cfg.padDrill)) {
+    art.meta.routingError ||= 'Make the via and terminal pads larger than their drills before placing or exporting in KiCad.';
+  }
   art.outline = outlineFor(cfg, coil, 2, art);
 
   const result = {
@@ -331,8 +334,10 @@ export function notes(cfg, res) {
   if (c.enclosed) {
     out.push({
       level: 'warn',
-      text: 'An odd layer count leaves the far terminal enclosed by its own turns. It needs a jumper, '
-        + 'or an even layer count, which brings the chain back to where it started.',
+      text: cfg.connection === 'parallel' && cfg.layers > 1
+        ? 'Parallel layers all end at the center, so the far terminal is enclosed by its own turns. It needs a jumper.'
+        : 'An odd layer count leaves the far terminal enclosed by its own turns. It needs a jumper, '
+          + 'or an even layer count, which brings the chain back to where it started.',
     });
   }
   if (c.obstacleRegions) out.push({level:'info',text:`Winding center: ${num(c.obstacleSeed[0],2)}, ${num(c.obstacleSeed[1],2)} mm. One connected pocket is used; this bounded search does not guarantee maximum area utilization.`});
@@ -343,7 +348,7 @@ export function notes(cfg, res) {
     out.push({
       level: 'error',
       text: `Minimum clearance is ${a.drc.minClearance.toFixed(3)} mm against a ${cfg.traceS} mm rule. `
-        + 'A logarithmic spiral is tightest at its inner end.',
+        + (cfg.shape === 'log' ? 'A logarithmic spiral is tightest at its inner end.' : 'Increase the diameter or reduce turns.'),
     });
   }
   if (a.srf < cfg.freq * 3) {

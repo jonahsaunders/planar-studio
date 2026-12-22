@@ -25,7 +25,7 @@ export function makeMeasurementRecord(kind, configuration, data, conditions, bas
     signature: config ? fingerprint(config) : null, baseline: baseline ? clone(baseline) : null };
 }
 
-export const COUPON_BOARD_SHA = '91519936c748e795dc0844d2524060a7ee0703b903bb9f9057e16fc1df8bcabf';
+export const COUPON_BOARD_SHA = 'c853e2865f8f4042c242c0d2f8beab12a5d755fcda3ea3eb0682246217a687be';
 export const COUPONS = {
   boardThicknessMm: 1.6, relativePermittivity: 4.4, copperOunces: 1,
   coupons: {

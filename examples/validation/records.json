@@ -147,7 +147,7 @@
       "id": "coupon-A",
       "status": "awaiting hardware",
       "geometryFile": "../inductor-coupons/coupons.json",
-      "boardSHA256": "91519936c748e795dc0844d2524060a7ee0703b903bb9f9057e16fc1df8bcabf",
+      "boardSHA256": "c853e2865f8f4042c242c0d2f8beab12a5d755fcda3ea3eb0682246217a687be",
       "predictions": {
         "role": "development",
         "turns": 6,
@@ -172,7 +172,7 @@
       "id": "coupon-B",
       "status": "awaiting hardware",
       "geometryFile": "../inductor-coupons/coupons.json",
-      "boardSHA256": "91519936c748e795dc0844d2524060a7ee0703b903bb9f9057e16fc1df8bcabf",
+      "boardSHA256": "c853e2865f8f4042c242c0d2f8beab12a5d755fcda3ea3eb0682246217a687be",
       "predictions": {
         "role": "held-out",
         "turns": 9,
@@ -182,14 +182,14 @@
             23.025
           ],
           [
-            79.697,
+            79.283,
             22
           ]
         ],
-        "inductance_H": 0.000002337578212,
-        "resistanceAt1MHz_ohm": 0.8925472749,
-        "reactanceAt1MHz_ohm": 14.69135334,
-        "selfResonance_Hz": 61135356.84
+        "inductance_H": 0.000002337227336,
+        "resistanceAt1MHz_ohm": 0.8922841769,
+        "reactanceAt1MHz_ohm": 14.68914639,
+        "selfResonance_Hz": 61148979.26
       },
       "measurements": null
     },

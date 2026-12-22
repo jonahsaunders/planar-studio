@@ -11,11 +11,11 @@ import {planes} from './stack.js';
    ========================================================================= */
 
 import { integral } from './acceleration.js';
-import { buildObstacleCoil, offsetContours } from './obstacles.js';
+import { buildObstacleCoil, offsetContours, pointSegment } from './obstacles.js';
 import { windingPhasors } from './winding-design.js';
 import { ellipticRatio } from './microstrip.js';
 import { windingVoltageFromBus } from './motor-envelope.js';
-import { hasNonlocalContact, routeSeriesLayers } from './series-routing.js';
+import { hasNonlocalContact, routeSeriesLayers, turnSpacing } from './series-routing.js';
 
 export const MU0      = 4e-7 * Math.PI;      // H/m
 export const EPS0     = 8.8541878128e-12;    // F/m
@@ -165,21 +165,48 @@ export const ALGORITHMS = {
   custom:    { name: 'Custom contour spiral',  note: 'Successive insets follow the supplied contour with checked turn clearance.' },
 };
 
+/* Sample a contour that shrinks by one pitch per turn. Uniform samples alone
+   cut each corner by a different amount on neighboring turns, which eats into
+   the clearance between them, so every corner also gets its own vertices.
+   breaks(d) lists the corner positions as ascending perimeter fractions. */
+function contourPath(steps, ppt, pitch, point, breaks) {
+  const path = [];
+  let whole = 0;
+  for (let i = 0; i <= steps; i++) {
+    const p = point(pitch * i / ppt, (i % ppt) / ppt);
+    if (!p) break;
+    path.push(p);
+    whole = i;
+    if (i === steps) break;
+    const turn = Math.floor(i / ppt), from = (i % ppt) / ppt, to = from + 1 / ppt;
+    for (const [k, u] of breaks(pitch * (i + 0.5) / ppt).entries()) {
+      if (u <= from + 1e-9 || u >= to - 1e-9) continue;
+      const d = pitch * (turn + u), exact = point(d, breaks(d)[k]);
+      if (exact) path.push(exact);
+    }
+  }
+  return { path, whole };
+}
+
 /* All generators return { path:[[x,y],..] outer→inner, base:[[x,y],..] contour,
    turnsUsed, maxTurns, minClearance }                                        */
 
 function genCircle(g) {
-  const { turns, pitch, rOuter, ppt } = g;
+  const { pitch, rOuter, ppt } = g;
+  const maxTurns = (rOuter - pitch * 0.5) / pitch;
+  // Beyond the limit r turns negative and the path would come back out through
+  // the center, across its own turns. Stop at the last whole turn instead.
+  const turns = g.turns <= maxTurns ? g.turns : maxTurns >= 1 ? Math.floor(maxTurns) : Math.max(0, maxTurns);
   const N = Math.max(8, Math.round(turns * ppt));
   const path = new Array(N + 1);
   for (let i = 0; i <= N; i++) {
-    const t = i / ppt;                       // turns elapsed
+    const t = turns * i / N;                 // turns elapsed
     const th = TAU * t, r = rOuter - pitch * t;
     path[i] = [r * Math.cos(th), r * Math.sin(th)];
   }
   const base = [];
   for (let i = 0; i < 256; i++) base.push([rOuter * Math.cos(TAU * i / 256), rOuter * Math.sin(TAU * i / 256)]);
-  return { path, base, maxTurns: (rOuter - pitch * 0.5) / pitch, minClearance: pitch, turnsUsed: turns };
+  return { path, base, maxTurns, minClearance: pitch, turnsUsed: turns };
 }
 
 function genLog(g) {
@@ -215,7 +242,18 @@ function genPolygon(g) {
     const th = TAU * k / n;
     V.push([R * Math.cos(th), R * Math.sin(th)]);
   }
-  const path = filletPolyline(V, fillet, Math.max(4, Math.round(ppt / n)));
+  const arcSteps = Math.max(4, Math.round(ppt / n));
+  let path = filletPolyline(V, fillet, arcSteps);
+  // The path stops on a corner. A sharp one would reach out toward the rounded
+  // corner of the turn outside it, so round that end off as well.
+  const outside = V.length > n + 1 && fillet > 1e-6
+    ? filletPolyline([V.at(-2 - n), V.at(-1 - n), V.at(-n)], fillet, 2 * arcSteps)[arcSteps + 1] : null;
+  if (outside && Math.hypot(...outside) - Math.hypot(...V.at(-1)) < g.traceW + 0.9 * g.traceS) {
+    const ap = apOuter - pitch * V.length / n, th = TAU * V.length / n;
+    const beyond = [ap / cosr * Math.cos(th), ap / cosr * Math.sin(th)];
+    const tail = filletPolyline([V.at(-2), V.at(-1), beyond], fillet, 2 * arcSteps).slice(1, -1);
+    path = [...path.slice(0, -1), ...tail.slice(0, arcSteps + 1)];
+  }
   const base = [];
   for (let k = 0; k < n; k++) {
     const th = TAU * k / n;
@@ -273,22 +311,32 @@ function genRacetrack(g) {
   const { turns, pitch, rOuter, aspect, cornerR, ppt } = g;
   const W0 = 2 * rOuter, H0 = 2 * rOuter * clamp(aspect, 0.1, 1);
   const N = Math.max(16, Math.round(turns * ppt));
-  const path = new Array(N + 1);
-  for (let i = 0; i <= N; i++) {
-    const t = i / ppt;
-    const d = pitch * t;
+  const reserve = pitch * 0.25;
+  const inset = d => {
     const w = W0 / 2 - d, h = H0 / 2 - d;
-    if (w <= pitch * 0.25 || h <= pitch * 0.25) { path.length = i; break; }
-    const rc = Math.max(0, Math.min(cornerR - d, w, h));    // offsetting shrinks the corner radius by d
-    path[i] = roundRectPoint(w, h, rc, (i % ppt) / ppt);
-  }
+    return { w, h, rc: Math.max(0, Math.min(cornerR - d, w, h)) };   // offsetting shrinks the corner radius by d
+  };
+  const pieces = Math.min(60, Math.ceil(Math.PI / 4 / Math.acos(1 - Math.min(0.5, 0.004 / Math.max(cornerR, 0.01)))));
+  const { path, whole } = contourPath(N, ppt, pitch, (d, u) => {
+    const { w, h, rc } = inset(d);
+    return w <= reserve || h <= reserve ? null : roundRectPoint(w, h, rc, u);
+  }, d => {
+    const { w, h, rc } = inset(d), sx = 2 * (w - rc), sy = 2 * (h - rc), arc = Math.PI * rc / 2;
+    const P = 2 * sx + 2 * sy + 4 * arc, out = [];
+    let at = sy / 2;
+    for (const flat of [sx, sy, sx, 0]) {
+      for (let k = 0; k <= pieces; k++) out.push((at + arc * k / pieces) / P);
+      at += arc + flat;
+    }
+    return out;
+  });
   const base = [];
   for (let i = 0; i < 256; i++) base.push(roundRectPoint(W0 / 2, H0 / 2, Math.min(cornerR, W0 / 2, H0 / 2), i / 256));
   return {
     path, base,
     maxTurns: Math.min(W0 / 2, H0 / 2) / pitch,
     minClearance: pitch,
-    turnsUsed: (path.length - 1) / ppt,
+    turnsUsed: whole / ppt,
   };
 }
 
@@ -330,16 +378,21 @@ function genWedge(g) {
   const sh = Math.sin(clamp(alpha / 2, 0, Math.PI / 2 - 1e-4));
   const dRadial = (rOuter - rInner) / 2;
   const dTangential = sh < 0.999 ? rInner * sh / (1 - sh) : dRadial;
-  const dMax = Math.max(0, Math.min(dRadial, dTangential) - pitch * 0.35);
+  // Opposite flanks of the innermost turn end up twice the reserve apart, so
+  // wide copper needs more of it or that turn closes on itself.
+  const reserve = clamp((g.traceW + Math.min(g.traceS, 0.1)) / (2 * pitch), 0.35, 0.5);
+  const dMax = Math.max(0, Math.min(dRadial, dTangential) - pitch * reserve);
   const maxTurns = dMax / pitch;
   const useTurns = Math.max(1, Math.min(Math.round(turns), Math.floor(maxTurns)));
   const N = Math.max(24, Math.round(useTurns * ppt));
-  const path = new Array(N + 1);
-  const contour = (d, u) => {
+  const sector = (d) => {
     const ro = rOuter - d, ri = rInner + d;
-    if (ro <= ri + 1e-6) return null;
     const half = (r) => Math.max(1e-4, alpha / 2 - Math.asin(clamp(d / Math.max(r, 1e-6), -0.999, 0.999)));
-    const lo = ro * 2 * half(ro), li = ri * 2 * half(ri), side = ro - ri;
+    return { ro, ri, half, lo: ro * 2 * half(ro), li: ri * 2 * half(ri), side: ro - ri };
+  };
+  const contour = (d, u) => {
+    const { ro, ri, half, lo, li, side } = sector(d);
+    if (ro <= ri + 1e-6) return null;
     const P = lo + li + 2 * side;
     // starts at the mid-point of the outer arc, on the coil's symmetry axis
     let s = u * P;
@@ -365,14 +418,10 @@ function genWedge(g) {
     s -= side;
     { const ha = half(ro), a = ha - (s / (lo / 2)) * ha; return [ro * Math.cos(a), ro * Math.sin(a)]; }
   };
-  let used = 0;
-  for (let i = 0; i <= N; i++) {
-    const t = i / ppt;
-    const p = contour(pitch * t, (i % ppt) / ppt);
-    if (!p) break;
-    path[i] = p; used = i;
-  }
-  path.length = used + 1;
+  const { path } = contourPath(N, ppt, pitch, contour, d => {
+    const { lo, li, side } = sector(d), P = lo + li + 2 * side;
+    return [lo / 2, lo / 2 + side, lo / 2 + side + li, lo / 2 + 2 * side + li].map(v => v / P);
+  });
   const base = [];
   for (let i = 0; i < 256; i++) { const p = contour(0, i / 256); if (p) base.push(p); }
   return { path, base, maxTurns, minClearance: pitch, turnsUsed: useTurns };
@@ -515,6 +564,8 @@ export function startOnPlusX(pts) {
 export function generateSpiral(g) {
   /** @type {ReturnType<typeof genCircle> & {algorithm?:string,exactPaths?:boolean,routingError?:string}} */
   let r;
+  if (!(g.pitch > 0 && g.rOuter > 0 && g.turns > 0 && g.ppt > 0)) throw new Error('Use a positive diameter, turn count, track width and clearance.');
+  if (g.turns * g.ppt > 100000) throw new Error('This winding has too many points. Reduce the turns or points per turn.');
   switch (g.shape) {
     case 'circle':    r = genCircle(g); break;
     case 'log':       r = genLog(g); break;
@@ -524,6 +575,9 @@ export function generateSpiral(g) {
     case 'super':     r = genOffsetSpiral(superContour(g), g); break;
     case 'custom':    r = genOffsetSpiral(g.customPoly && g.customPoly.length > 2 ? g.customPoly : superContour(g), g); break;
     default:          r = genCircle(g);
+  }
+  if (r.path.length < 3 || !r.path.every(p => Number.isFinite(p[0]) && Number.isFinite(p[1]))) {
+    throw new Error('No winding fits these dimensions. Increase the diameter, or reduce the bore, track width and clearance.');
   }
   r.turnsUsed = r.turnsUsed != null ? r.turnsUsed : Math.min(g.turns, r.maxTurns);
   r.algorithm = ALGORITHMS[g.shape] || ALGORITHMS.circle;
@@ -556,6 +610,7 @@ export function buildCoil(cfg) {
   const g = {
     shape: cfg.shape, turns: cfg.turns, pitch,
     rOuter: cfg.dOuter / 2, rInner: cfg.dInner / 2,
+    traceW: cfg.traceW, traceS: cfg.traceS,
     ppt: cfg.ppt, sides: cfg.sides, fillet: cfg.fillet,
     aspect: cfg.aspect, cornerR: cfg.cornerR,
     spanDeg: cfg.spanDeg, filletW: 0,
@@ -563,6 +618,19 @@ export function buildCoil(cfg) {
     customPoly: cfg.customPoly, dir: 1,
   };
   const spiral = generateSpiral(g);
+  // Generators work in center-to-center spacing. Report the actual copper gap,
+  // measured on the path wherever corners can bring turns closer together.
+  spiral.minClearance = Math.max(0, spiral.minClearance - cfg.traceW);
+  if (!spiral.routingError && ['polygon', 'racetrack', 'wedge'].includes(cfg.shape)) {
+    const measured = turnSpacing(spiral.path, pitch) - cfg.traceW;
+    // Sampling and the wedge's tapered flanks cost a few percent. Report more.
+    if (measured < cfg.traceS * 0.9) spiral.minClearance = Math.max(0, measured);
+  }
+  if (!spiral.routingError && spiral.turnsUsed > spiral.maxTurns + 1e-6) {
+    spiral.routingError = 'No complete turn fits this winding. Increase the diameter, or reduce the bore, track width and clearance.';
+  } else if (!spiral.routingError && spiral.minClearance < fabricationGap(cfg) - 1e-9) {
+    spiral.routingError = `Winding turns are only ${spiral.minClearance.toFixed(3)} mm apart. Increase the diameter or reduce turns before placing or exporting in KiCad.`;
+  }
   // Legacy transitions use a mirror seam. Keep checked paths intact.
   if (!spiral.exactPaths) {
     const P = spiral.path, last = P.length - 1;
@@ -650,7 +718,7 @@ export function buildCoil(cfg) {
 
   // shape-aware outer / inner dimensions. Regular polygons are quoted across
   // the flats, which is the convention the closed-form expressions assume.
-  const rMax = Math.max(...spiral.path.map(p => Math.hypot(p[0], p[1])));
+  const rMax = spiral.path.reduce((r, p) => Math.max(r, Math.hypot(p[0], p[1])), 0);
   const rMin = innerRadiusOf(spiral.path);
   let dOutFlat = 2 * rMax, dInFlat = 2 * rMin;
   if (cfg.shape === 'polygon') {
@@ -673,7 +741,9 @@ export function buildCoil(cfg) {
     outerR: Math.max(rMax, leadR), innerR: rMin, dOutFlat, dInFlat,
     exactPaths: spiral.exactPaths, routingError: spiral.routingError,
   };
-  if ((spiral.exactPaths || series && nL > 2) && !coil.routingError) {
+  const obstructed = nodesTouchTurns(coil, cfg);
+  if (obstructed && series && nL === 2 && !spiral.exactPaths && moveInnerVia(coil, cfg)) return coil;
+  if ((spiral.exactPaths || series && nL > 2 || obstructed) && !coil.routingError) {
     const routingConfig = !series && nL > 1 && !cfg.padDrill
       ? { ...cfg, padSize: Math.max(cfg.padSize, cfg.viaPad) } : cfg;
     const routing = routeSeriesLayers(series ? layers : layers.slice(0, 1), routingConfig);
@@ -698,11 +768,84 @@ export function buildCoil(cfg) {
       coil.outerR = layers.reduce((r, layer) => layer.pts.reduce((r, [x, y]) => Math.max(r, Math.hypot(x, y)), r), rMax);
       coil.exactPaths = true;
     } else {
-      const design = series && nL > 2 ? 'this series stack' : 'this contour winding';
+      const design = series && nL > 2 ? 'this series stack' : spiral.exactPaths ? 'this contour winding' : 'this winding without touching other turns';
       coil.routingError = `No clear breakout fits ${design}. Increase the winding opening or diameter, reduce turns or layer count, or use smaller pads and vias.`;
     }
   }
   return coil;
+}
+
+/* Smallest copper gap treated as buildable inside one winding. KiCad does not
+   check spacing between items on the same net, so a pad that bridges two turns
+   passes DRC and still shorts them. */
+const fabricationGap = cfg => Math.min(cfg.traceS, 0.1);
+
+export const narrowGapNote = coil => coil.narrowGap ? [{ level: 'warn',
+  text: `The inner via is about ${coil.narrowGap.toFixed(3)} mm from the next turn. KiCad does not check spacing within one net. Use a smaller via or a larger coil, or confirm this gap with your fabricator.` }] : [];
+
+/* A two-layer winding has open board inside it. Run both layers a little
+   further in and put their via there, leaving the exterior leads alone. */
+function moveInnerVia(coil, cfg) {
+  const [front, back] = coil.layers, link = coil.links[0], via = coil.vias[0];
+  const center = cfg.shape === 'wedge' ? (cfg.dOuter + cfg.dInner) / 4 : 0;
+  const before = { front: front.pts, back: back.pts, link: link?.pts, x: via.x, y: via.y };
+  const inward = (p, by) => {
+    const dx = p[0] - center, r = Math.hypot(dx, p[1]);
+    return [center + dx * (1 - by / r), p[1] * (1 - by / r)];
+  };
+  const a = before.front.at(-1), b = before.back[0];
+  const room = Math.hypot(a[0] - center, a[1]) - cfg.viaPad / 2;
+  const step = cfg.viaPad / 8;
+  // Keep the full clearance where there is room for it, else the widest gap
+  // that is left. Below the usual fabrication limit that comes with a warning.
+  const minimum = fabricationGap(cfg);
+  for (const gap of new Set([cfg.traceS, minimum, minimum / 2, minimum / 4])) for (let by = 0; by <= Math.max(0, room); by += step) {
+    const pa = inward(a, by), pb = inward(b, by);
+    front.pts = by ? [...before.front, pa] : before.front;
+    back.pts = by ? [pb, ...before.back] : before.back;
+    if (link) link.pts = radialArc(pa, pb);
+    [via.x, via.y] = pa;
+    if (nodesTouchTurns(coil, cfg, gap)) continue;
+    if (gap < minimum) coil.narrowGap = gap;
+    coil.linkLen = link ? polyLength(link.pts, false) : 0;
+    coil.lenPerLayer = polyLength(front.pts, false);
+    coil.lenTotal = 2 * coil.lenPerLayer + coil.linkLen + coil.leadLen;
+    return true;
+  }
+  front.pts = before.front;
+  back.pts = before.back;
+  if (link) link.pts = before.link;
+  [via.x, via.y] = [before.x, before.y];
+  return false;
+}
+
+/* Does a terminal or via reach a turn that it is not the end of? Follow each
+   conductor away from the node: once it has cleared the copper, coming back
+   within the gap means a different turn. Callers that place their own terminals
+   set externalTerminals. */
+function nodesTouchTurns(coil, cfg, required = fabricationGap(cfg)) {
+  const drilled = cfg.padDrill > 0, last = coil.layers.length - 1;
+  const nodes = [
+    ...coil.vias.map(v => ({ at: [v.x, v.y], radius: cfg.viaPad / 2, layer: null })),
+    ...(cfg.externalTerminals ? [] : coil.terminals).map((at, i) => ({ at, radius: cfg.padSize / 2,
+      layer: drilled ? null : i && cfg.connection === 'series' ? last : 0 })),
+  ].filter(node => node.radius > 0);
+  const gap = required - 1e-6;
+  return coil.layers.some((layer, k) => {
+    const link = coil.links.find(l => l.layer === k);
+    const lead = terminal => coil.leads.find(l => l.layer === k && l.terminal === terminal);
+    const path = [...(lead(0)?.pts.slice().reverse() || []), ...(link?.pts || []), ...layer.pts, ...(lead(1)?.pts || [])];
+    return nodes.some(({ at, radius, layer: only }) => {
+      if (only !== null && only !== k) return false;
+      const keepout = radius + cfg.traceW / 2 + gap;
+      const near = path.slice(1).map((b, i) => pointSegment(at, path[i], b) < keepout);
+      const attached = p => Math.hypot(p[0] - at[0], p[1] - at[1]) < radius;
+      let from = 0, to = near.length;
+      if (attached(path[0])) while (from < to && near[from]) from++;
+      if (attached(path.at(-1))) while (to > from && near[to - 1]) to--;
+      return near.slice(from, to).some(Boolean);
+    });
+  });
 }
 
 /* Fit a conventional spiral into one stator slot before rotating instances.

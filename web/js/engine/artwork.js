@@ -242,13 +242,14 @@ export function decimate(pts, tol) {
     const [i0, i1] = stack.pop();
     if (i1 <= i0 + 1) continue;
     const a = pts[i0], b = pts[i1];
-    let ex = b[0] - a[0], ey = b[1] - a[1];
-    const L = Math.hypot(ex, ey) || 1e-12;
-    ex /= L; ey /= L;
+    const ex = b[0] - a[0], ey = b[1] - a[1], L2 = ex * ex + ey * ey;
     let best = -1, bd = tol;
     for (let i = i0 + 1; i < i1; i++) {
+      // Measure to the segment that will remain, not to its infinite line. A
+      // closed loop has no line at all and would otherwise vanish entirely.
       const px = pts[i][0] - a[0], py = pts[i][1] - a[1];
-      const d = Math.abs(px * ey - py * ex);
+      const f = L2 > 0 ? Math.max(0, Math.min(1, (px * ex + py * ey) / L2)) : 0;
+      const d = Math.hypot(px - f * ex, py - f * ey);
       if (d > bd) { bd = d; best = i; }
     }
     if (best > 0) { keep[best] = 1; stack.push([i0, best], [best, i1]); }

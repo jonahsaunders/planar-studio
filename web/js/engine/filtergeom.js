@@ -25,7 +25,7 @@ import {
   artwork, track, via, pad, label, run, fillRect, uBend,
   merge, transform, defaultNet, boundsCopper,
 } from './artwork.js';
-import { buildCoil, analyse, solveCoilForL } from './coil.js';
+import { buildCoil, analyse, solveCoilForL, narrowGapNote } from './coil.js';
 import { interdigitalCap, interdigitalFingersFor, plateAreaFor, microstrip } from './microstrip.js';
 import { hairpinTap } from './hairpin-model.js';
 
@@ -486,17 +486,25 @@ export function coilGeom(ctx, targetL, opt = {}) {
     sfM: 4, sfN1: 1, sfN2: 1, sfN3: 1,
     boardT: ctx.boardT, epsR: ctx.er, copperOz: ctx.copperOz,
     viaDrill: ctx.viaDrill, viaPad: ctx.viaPad,
-    padSize: ctx.padSize, padDrill: ctx.padDrill,
+    padSize: ctx.padSize, padDrill: ctx.padDrill, externalTerminals: true,
     freq: opt.freq || 1e8, current: 0.5, tempC: 25, cExtra: 0,
     layerNames: (opt.layers || ctx.coilLayers) <= ctx.layers.length ? ctx.layers.slice(0, opt.layers || ctx.coilLayers) : null,
   };
 
-  const sol = solveCoilForL(base, targetL, {
+  const solve = maxTurns => solveCoilForL(base, targetL, {
     dMax: dOuter,
     dMin: opt.minDiameter || dOuter * 0.3,
-    maxTurns: opt.maxTurns,
+    maxTurns,
     segmentCap: 1200,
   });
+  let sol = solve(opt.maxTurns);
+  // A winding packed to its center has no room for the via that connects its
+  // layers. Give up inner turns, which add the least inductance, until it fits.
+  while ((sol.coil?.routingError || sol.coil?.narrowGap) && sol.coil.spiral.turnsUsed >= 2) {
+    const fewer = solve(Math.ceil(sol.coil.spiral.turnsUsed) - 1);
+    if (!fewer.coil || fewer.coil.spiral.turnsUsed >= sol.coil.spiral.turnsUsed) break;
+    sol = fewer;
+  }
   const cfg = sol.cfg || base;
   const coil = sol.coil || buildCoil(cfg);
   const a = sol.a || analyse(cfg, coil, { segmentCap: 1200 });
@@ -504,6 +512,7 @@ export function coilGeom(ctx, targetL, opt = {}) {
   // Quarter turn clockwise brings the terminal pair to the bottom.
   const A = artwork({ name: 'spiral', kind: 'component' });
   if (coil.exactPaths) A.meta.exactPaths = true;
+  A.notes.push(...narrowGapNote(coil));
   const ang = -Math.PI / 2;
   const rot = (p) => [p[0] * Math.cos(ang) - p[1] * Math.sin(ang), p[0] * Math.sin(ang) + p[1] * Math.cos(ang)];
 

@@ -34,6 +34,29 @@ export function hasNonlocalContact(path, gap) {
   return false;
 }
 
+/* Smallest center distance between separate parts of one path, up to `pitch`.
+   Anything farther apart than that does not matter to a clearance check. Two
+   pitches along the path is where the sides of a 60 degree corner clear. */
+export function turnSpacing(path, pitch) {
+  const all = segments(path), length = all.at(-1)?.end || 0;
+  const cell = Math.max(2 * pitch, 1.5 * length / Math.max(1, all.length)), grid = new Map();
+  let least = pitch;
+  all.forEach((s, i) => {
+    const low = k => Math.floor((Math.min(s.a[k], s.b[k]) - pitch) / cell);
+    const high = k => Math.floor((Math.max(s.a[k], s.b[k]) + pitch) / cell);
+    for (let x = low(0); x <= high(0); x++) for (let y = low(1); y <= high(1); y++) {
+      const key = `${x},${y}`, nearby = grid.get(key);
+      if (!nearby) { grid.set(key, [i]); continue; }
+      for (const j of nearby) {
+        const o = all[j];
+        if (s.start - o.end > 2.1 * pitch && near(s.a, s.b, o.a, o.b, least)) least = segmentDistance(s.a, s.b, o.a, o.b);
+      }
+      nearby.push(i);
+    }
+  });
+  return least;
+}
+
 // Each layer has just one connection at either end. Through barrels on
 // other layers are obstacles even though all sections carry the same net.
 function breakout(end, node, allNodes, cfg, enterFrom) {

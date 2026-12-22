@@ -319,7 +319,7 @@ export function rail(panel, app) {
       { key: 'qC', type: 'range', label: 'Capacitor Q', min: 20, max: 2000, step: 10 },
       { key: 'spanDecades', type: 'range', label: 'Sweep span', unit: 'dec', min: 0.4, max: 3.5, step: 0.1, decimals: 1 },
       { key: 'points', type: 'range', label: 'Sweep points', min: 101, max: 2001, step: 50 },
-      { key: 'tolerance', type: 'range', label: 'Export tolerance', unit: 'mm', min: 0, max: 0.05, step: 0.001, decimals: 3 },
+      { key: 'tolerance', type: 'range', label: 'Export tolerance', unit: 'mm', min: 0, max: 0.05, hardMax: 0.05, step: 0.001, decimals: 3 },
     ],
   });
 }

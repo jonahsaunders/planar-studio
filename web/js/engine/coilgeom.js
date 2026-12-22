@@ -9,7 +9,7 @@
 import {
   artwork, track, via, pad, label, arcPts, merge, transform, bounds, TAU,
 } from './artwork.js';
-import { layerNames } from './coil.js';
+import { layerNames, narrowGapNote } from './coil.js';
 import { starBus, scheduledBus, phaseNet } from './motorbus.js';
 import { windingSchedule } from './winding-design.js';
 
@@ -127,6 +127,10 @@ export function buildArtwork(cfg, coil, opt = {}) {
     A.notes.push({ level: 'info', text: `Obstacle-aware winding: ${coil.spiral.turnsUsed} turns per layer in one connected pocket; ${cfg.areaClearance} mm clearance to the marked regions and board boundary. Constraints reserve space; they do not create mounting drills or connector footprints. Export simplification is disabled to preserve checked clearance.` });
     A.notes.push({ level: 'info', text: 'Inductance and DC resistance use the generated paths. Capacitance, AC loss and thermal readouts remain approximate; nearby obstacle materials are not modeled.' });
   }
+  if (arrayed && cfg.spanDeg * inst.length > 360 + 1e-6) {
+    A.meta.routingError ||= `Neighboring coils overlap at a ${cfg.spanDeg}° span. Reduce the coil span to ${(360 / inst.length).toFixed(2)}° or less before placing or exporting in KiCad.`;
+  }
+  A.notes.push(...narrowGapNote(coil));
   A.meta.instances = inst.length;
   A.meta.phases = arrayed ? cfg.phases : 1;
   return A;
