@@ -1,0 +1,16 @@
+{
+  "S6": {
+    "fault_cases": 108,
+    "held_arm_inhibited": true,
+    "no_automatic_retry": true,
+    "manual_reset_qualified": true,
+    "charge_timeout": true,
+    "transfer_loss_latched": true,
+    "run_loss_latched": true,
+    "actuation": "host only"
+  },
+  "R4Q_faults": 144,
+  "actuation": false,
+  "status": "HOLD",
+  "fixture": "synthetic, no target"
+}

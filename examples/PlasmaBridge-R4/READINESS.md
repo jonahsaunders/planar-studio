@@ -1,8 +1,26 @@
-# PlasmaBridge R4M readiness
+# PlasmaBridge R4Q and R4R readiness
 
 **17 December 2026 · engineering hold.** [Tracker #38](https://github.com/jonahsaunders/planar-studio/issues/38) and all seven work items below remain open. No purchasing, fabrication, assembly, programming, USB or mains connection, powered work or flight use is approved. This includes the separate mechanical project.
 
+## R4R decision on issue 39
+
+[The external limiter](R4R/README.md) now has a review schematic and routed layout. A forced 300 W cold entry still fails in 216 of 648 cases with switch capacitance. A separate earlier trip and startup lockout pass the stated model checks. [The budget](R4R/review/budget.json) requires independent evidence of the true power threshold, input validity, voltage and inductance bounds and total interruption time. No sensor, contact, permit or load has been qualified. The converter is unchanged.
+
+## R4Q decision
+
+The [external transfer limiter experiment](R4Q/transfer/README.md) clears all 234 power violations in both modeled timing cases when at least one section is inserted. Both bypasses conducting restores the failures. The following baseline and production hold still apply to the unmodified board.
+
+[R4Q](R4Q/README.md) preserves all inhibits and adds downstream bleed paths. Six short cases still fail [shutdown](R4Q/review/stop-summary.csv). A [power window](R4Q/review/power-summary.csv) that includes constant 300 W prehistory exceeds the limit in 234 of 648 modeled cases even with an assumed 1 µs break. The static [5.2 V rail study](R4Q/review/aux-summary.csv) also misses the comparison band in half the T321 corners. There is no physical test evidence or independent release.
+
+## R4N decision
+
+[R4N](R4N/README.md) adds D209 and moves five resistors. Either diode surviving clears the modeled single-open overvoltage. A 4 µs load break still exceeds 300 W in 144 of 648 full-preload cases. The faster break, load-side absorber and switched dissipation exist only in simulation. [Terminal tests](R4N/review/tail.csv) show why bank discharge alone cannot establish a safe state. Issues 39–41 remain open.
+
 ## R4M decision
+
+**[Second storage node and home optical exercise](R4M/protection/dual/README.md).** The proposed local discharge cleared 108 trapped-charge simulations. The 4 µs full-preload challenge still fails 24 of 108 cases. The physical circuit is absent. An intact self-powered plasma globe can exercise optical software only. Leave the converter disconnected and unpowered.
+
+**Follow-up for [#39–41](R4M/protection/README.md).** A separate detector and external interruption model kept moving cycle power below 300 W in the selected 0.75 µs comparisons. At a 1.5 µs delay, three of 108 full-preload stress cases exceeded 300 W. The fast detector and cutoffs are absent. The [reactor interface and protocol](R4M/protection/interface.md) still need owner data and qualified review. Keep all holds and the evidence register open.
 
 [The R4M review](R4M/README.md) found no reported violations in the saved and refilled checks. It matched 1,066 exported pin assignments to R4P. The manufacturing changes improve identification and inspection. They leave the electrical limits and open hazards in place.
 

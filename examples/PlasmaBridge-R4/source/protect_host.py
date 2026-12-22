@@ -122,14 +122,14 @@ PORTS={
  'J6':('SEC_GND','secondary','Shared return prevents galvanic separation')}
 
 
-def trial(out,work):
+def trial(out,work,*,sheet=SCH):
     require(sys.flags.optimize==0,'S6 replay needs Python assertions enabled')
     history=exercise()
     require(history==dict(fault_cases=108,held_arm_inhibited=True,no_automatic_retry=True,
           manual_reset_qualified=True,charge_timeout=True,transfer_loss_latched=True,run_loss_latched=True,
           actuation='host only'),'Legacy S6 regression')
     xml=work/'pins.xml'
-    subprocess.run(['kicad-cli','sch','export','netlist','--format','kicadxml','-o',xml,SCH],check=True)
+    subprocess.run(['kicad-cli','sch','export','netlist','--format','kicadxml','-o',xml,sheet],check=True)
     nodes={(p.get('ref'),p.get('pin')):n.get('name') for n in ET.parse(xml).findall('nets/net') for p in n}
     mapping=[]
     for ref,(names,domain,risk) in PORTS.items():
@@ -173,8 +173,8 @@ def trial(out,work):
         logs.append(dict(fault=name,cause=first,held_reset=after[1],early_edge=after[3],
                          qualified_edge=after[6],held=after[7],release=after[8]))
     save(out/'fault-replay.csv',logs)
-    (out/'host.json').write_text(json.dumps(dict(S6=history,R4P_faults=len(logs),actuation=False,
-          status='HOLD',fixture='synthetic, no target'),indent=2)+'\n')
+    (out/'host.json').write_text(json.dumps({'S6':history,sheet.parent.name+'_faults':len(logs),'actuation':False,
+          'status':'HOLD','fixture':'synthetic, no target'},indent=2)+'\n')
     print('108 S6 cases and',len(logs),'inhibited replay cases')
 
 

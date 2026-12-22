@@ -1,8 +1,22 @@
 # PlasmaBridge in KiStack Backplane
 
-**R4M · engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. See the [open evidence](READINESS.md) before reviewing the board.
+**R4Q and R4R · engineering hold.** No order, fabrication, assembly, USB or mains connection, programming or power. See the [open evidence](READINESS.md) before reviewing the board.
+
+## R4R project selection
+
+Select [R4R](R4R/) to review the issue 39 limiter separately. The [project configuration](R4R/.backplane.json) points to the local schematic, PCB and native reports. The [offline converter review](R4R/review/placement-review.csv) preserves the 16 component positions in native coordinates. Six bare lands are excluded. [Pin order](R4R/review/pinmap.csv) is checked against the KiCad export. There is no live hub result or assembly release.
+
+## R4Q project selection
+
+Open [R4Q](R4Q/) with its parent libraries available. Verify the [selected files](R4Q/.backplane.json) and [board hashes](R4Q/review/summary.json). Check J123 and J124 remain separate. R159–R161 run from LOAD_P to the shared SEC_GND. Compare the [three new placements](R4Q/review/R4Q-placement-review.csv) and the [isolated fit study](R4Q/fit/summary.json). Offline conversion and native checks do not verify live hub operation.
+
+## R4N project selection
+
+Select [R4N](R4N/) for the prior charge-path revision. Keep its parent libraries available. The [Backplane configuration](R4N/.backplane.json) selects the board, schematic, project and saved reports. Compare [native checks](R4N/review/summary.json), [placement conversion](R4N/review/R4N-placement-review.csv) and [load transitions](R4N/README.md). The offline review uses KiStack's position converter and native KiCad 10 checks. Live hub behavior is unverified.
 
 ## R4M project selection
+
+For issues 39–41, use the same R4M selection and the [independent protection review](R4M/protection/README.md). The [offline checks](source/README.md#r4m-protection-regression) verify the project hashes, KiStack placement conversion, netlist and open load boundary. The additional SPICE model represents missing external equipment and makes no change to the PCB.
 
 1. [Get the project](README.md#get-the-project) and keep all local libraries with it. Select `examples/PlasmaBridge-R4/R4M` as the project directory in [Backplane](https://github.com/BackplaneWorks/Backplane).
 2. Verify [the configuration](R4M/.backplane.json) selects the R4M [project](R4M/PlasmaBridge_R4M.kicad_pro), [schematic](R4M/PlasmaBridge_R4M.kicad_sch) and [board](R4M/PlasmaBridge_R4M.kicad_pcb). The parent directory selects the original R4.

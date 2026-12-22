@@ -1,0 +1,17 @@
+{
+  "status": "ISOLATED WITNESS ONLY - HOLD",
+  "sha256": "2e1436804076e383bfa374ccf88fc05dcf1ab000fad3726295501090c4fc67f4",
+  "placement_count": 10,
+  "matching_apertures": 126,
+  "fit_hash": "30753a20fb0df9414ff5a8de39e63343378246334e6a6623b0d7082513b5a0aa",
+  "tracks": 0,
+  "zones": 0,
+  "board_mm": [
+    390,
+    370
+  ],
+  "cutouts": 15,
+  "mounting_holes": 8,
+  "local_fiducials": 2,
+  "global_fiducials": 3
+}

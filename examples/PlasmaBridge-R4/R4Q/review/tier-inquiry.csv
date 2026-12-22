@@ -1,0 +1,453 @@
+ID,Description,Need,Unit,Review,Supplier,Quote_ID,Quoted_quantity,Unit_USD,One_time_USD,Lead_days,Valid_until,Status
+5-Q-C1,Samsung CL31B105KBHNNNE,30,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C2,Samsung CL31B106KAHNNNE,20,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C4,TDK B32652A3105J000,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C9,Samsung CL21B104KBCNNNC,165,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C11,Murata GRM21BR71C105KA01L,30,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C12,Murata GRM155R71C104KA88D,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C13,Murata GRM1555C1H150JA01D,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C16,Murata GRM155R60J475ME47D,20,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C31,Murata GRM1885C1H221JA01D,20,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C35,TDK B32672P6105J000,5,piece,"1 uF 630 V, 15 mm pitch, larger body. Confirm temperature, ripple spectrum and lot.",,,,,,,,HOLD
+5-Q-C36,TDK B32672P6224J000,5,piece,"220 nF 630 V, 15 mm pitch. Confirm rating and footprint. Do not exchange with C35.",,,,,,,,HOLD
+5-Q-C38,Murata Electronics GRM1885C1H102JA01D,10,piece,C38 and C39 only. 1 nF 5% 50 V 0603. Keep separate from C211/C212.,,,,,,,,HOLD
+5-Q-C101,KEMET C0805C220J5GACTU,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C201,TDK B32654A4335J000,5,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+5-Q-C204,KEMET C0805C102J5GACTU,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C210,TDK C4532C0G2J103K160KA,5,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+5-Q-C211,Murata Electronics GRM1885C1H152JA01D,10,piece,"1.5 nF 5% C0G 50 V 0603. Check exact reel, effective value and bias. C38/C39 remain 1 nF.",,,,,,,,HOLD
+5-Q-C321,Nichicon UUX2D100MNL1GS,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C322,PANASONIC EEE-FK1V220R,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-C324,Panasonic EEH-ZU1E471P,30,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-D1,Taiwan Semiconductor ES2J,10,piece,Taiwan Semiconductor only. TDD code removed.,,,,,,,,HOLD
+5-Q-D3,Wolfspeed C6D10170H,30,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-D8,Littelfuse 30KPA350A,5,piece,Hold exact 30KPA350A. No family substitution.,,,,,,,,HOLD
+5-Q-D9,Kingbright APT1608LSECK/J3-PRV,30,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-D10,STMicroelectronics USBLC6-2SC6,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-D101,Vishay Intertech SS14-E3/5AT,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-D202,Jingdao SMDJ150A,5,piece,"Jingdao candidate. Qualify pulse, clamp and polarity.",,,,,,,,HOLD
+5-Q-D203,Diodes Incorporated BAT54WS-7-F,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-D204,"Nexperia BAS70-04,215",10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-D206,Vishay UF5408-E3/54,20,piece,"D206 and D209 pitch 15.24 mm. D207 and D208 pitch 20.32 mm. Verify separate lead forming, cathode mark and transient duty.",,,,,,,,HOLD
+5-Q-D321,MDD ES1J,30,piece,MDD only. C19184 archive short by 10. Reconfirm all 30 and feeder allowance on the same SMA tape.,,,,,,,,HOLD
+5-Q-D322,BORN SMCJ110A,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-D324,MDD SK1010C,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-J3,GCT USB4110-GF-A,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-J8,JST B3B-PH-SM4-TB(LF)(SN),5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-J118,JST B6B-PH-SM4-TB(LF)(SN),5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-J120,JST B4B-PH-SM4-TB(LF)(SN),5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-J121,DEALON L396VH-03PS,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-J122,JST B8B-PH-SM4-TB(LF)(SN),5,piece,"Confirm alternative code, reel and mating connector.",,,,,,,,HOLD
+5-Q-L1,Renco RL-1256-6-2200,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-L2,Abracon AOTA-B201610S3R3-101-T,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-Q1,Infineon IRFP4868PBF,20,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-Q101,Alpha & Omega Semicon AO3400A,20,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-Q201,Infineon Technologies IPW65R019C7,5,piece,"Quote Infineon OPN IPW65R019C7FKSA1, PG-TO247-3, tube cut quantity. Confirm marking and traceability. Keep C537484 separate.",,,,,,,,HOLD
+5-Q-Q321,STMicroelectronics STP9N60M2,15,piece,"Quote only. Verify lead forming, tab, gate drive, loss, clamp and thermal margins.",,,,,,,,HOLD
+5-Q-R1,UNI-ROYAL 25121WJ047JT4E,20,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R3,UNI-ROYAL 0805W8F1002T5E,210,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R17,UNI-ROYAL 0805W8F1001T5E,60,piece,Includes the revised R205. Recheck drive current and startup low,,,,,,,,HOLD
+5-Q-R18,UNI-ROYAL 25121WJ022JT4E,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R21,Yageo RC0402FR-0710KL,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R22,Yageo RC0402FR-071KL,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R25,Yageo RC0402FR-0733RL,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R27,Yageo RC0402FR-0727RL,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R30,Yageo RC0402JR-070RL,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R35,Yageo RC0603FR-074K7L,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R40,Yageo RC0603FR-071KL,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R41,Ohmite HVC4020V3303FET,55,piece,"Request exact 4020 cut quantity, no 2512.",,,,,,,,HOLD
+5-Q-R51,Yageo RC0603FR-075K1L,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R55,YAGEO RC0603FR-07100KL,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R101,Vishay Intertech TNPW120643K0BEEA,60,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+5-Q-R107,Vishay Intertech TNPW08052K00BEEA,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R117,YAGEO RC1206FR-07330RL,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R118,Vishay CRCW0805100RFKEAHP,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R119,YAGEO RC0805FR-07680RL,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R124,YAGEO RC0805FR-074R7L,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R136,YAGEO RC0805FR-07560RL,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R152,Yageo RC0603FR-072K2L,10,piece,"Confirm 2.2 kΩ, 1%, 0603 and temperature coefficient",,,,,,,,HOLD
+5-Q-R154,Yageo RC0603FR-07150KL,10,piece,"Confirm 150 kΩ, 1%, 0603 and temperature coefficient",,,,,,,,HOLD
+5-Q-R156,Vishay PR01000102200FA100,15,piece,"Three 220 ohm 1% PR01 per unit. Confirm straight tape form, pulse and mounted thermal ratings.",,,,,,,,HOLD
+5-Q-R202,YAGEO RC2512FK-0710KL,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R212,Vishay Intertech CRCW25122R20FKEGHP,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R321,UNI-ROYAL 25121WF3303T4E,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R322,UNI-ROYAL 0805W8F100JT5E,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R323,UNI-ROYAL 0805W8F4702T5E,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R324,UNI-ROYAL CS121WF430LT4E,15,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+5-Q-R325,UNI-ROYAL 0805W8F1500T5E,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R326,YAGEO RT0805BRD0768KL,10,piece,Direct quote for 0.1% 25 ppm/K divider. No alternate assigned,,,,,,,,HOLD
+5-Q-R327,YAGEO RT0805BRD0714K7L,5,piece,Direct quote for 0.1% 25 ppm/K divider. No alternate assigned,,,,,,,,HOLD
+5-Q-R346,UNI-ROYAL 0805W8F6802T5E,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R347,YAGEO RC0805FR-0716K5L,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-R367,YAGEO RT0805BRD0722KL,5,piece,Verify T361 behavior before approving 22k in R4Q,,,,,,,,HOLD
+5-Q-SW1,Wurth Elektronik 434133025816,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-T1,TDK B66297G0000X187,20,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-T321,TDK B66291G0000X187,30,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U1,TI UCC27714DR,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U3,TI ISO6740FDWR,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U4,Raspberry Pi RP2350A,5,piece,Confirm A4 stepping or submit errata disposition and lot evidence. No substitution,,,,,,,,HOLD
+5-Q-U5,Diodes Incorporated AP2112K-3.3TRG1,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U6,Winbond W25Q32JVSSIQ,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U7,Texas Instruments SN74LVC125ADR,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U8,TI SN74LVC1G17DBVR,20,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U101,Texas Instruments TLV3201AIDBVR,20,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U103,Texas Instruments REF3125AIDBZR,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U105,Texas Instruments TPS3809I50DBVR,15,piece,DBVR large reel code only. Quote cut tape for 15 plus separate setup allowance. Confirm lot. Exclude DBVT.,,,,,,,,HOLD
+5-Q-U107,Texas Instruments ISO7840FDWWR,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U108,Texas Instruments SN74HC21DR,10,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U109,Texas Instruments SN74AHC74DR,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U110,Texas Instruments SN74LVC1G08DBVR,30,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U115,Vishay Intertech VO617A-3X016,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U205,Texas Instruments UCC27517DBVR,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-U321,Texas Instruments UCC28704DBVR-1,15,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-Y1,Abracon ABM8-272-T3,5,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+5-Q-S100,"0.100 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",10,piece,No prior quote,,,,,,,,HOLD
+5-Q-S130,"0.130 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",5,piece,No prior quote,,,,,,,,HOLD
+5-Q-S175,"1.75 mm nonmagnetic separator, 37.5 x 102 mm",5,piece,No prior quote,,,,,,,,HOLD
+5-Q-T2-SEC,"External secondary, insulation, termination, winding and test, excluding ferrite",5,piece,No prior quote,,,,,,,,HOLD
+5-Q-MOUNT,"Retention, insulating hardware and fitting per assembly. L1 includes a support or insulated fastener as applicable.",30,piece,No prior quote,,,,,,,,HOLD
+5-Q-TEST,"Magnetic acceptance and HV insulation qualification, per lot",1,lot,No prior quote,,,,,,,,HOLD
+5-Q-FAB,"Bare panel including rails, ENIG, fill, cap and test",5,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+5-Q-SMT,"Front assembly labor, feeders, stencil, U4 inspection",5,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+5-Q-THT,Through-hole assembly labor excluding magnetics,5,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+5-Q-QA,Unpowered inspection and QA documentation only,5,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+5-Q-FREIGHT,"Freight, duties and tax itemization",1,lot,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+25-Q-C1,Samsung CL31B105KBHNNNE,150,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C2,Samsung CL31B106KAHNNNE,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C4,TDK B32652A3105J000,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C9,Samsung CL21B104KBCNNNC,825,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C11,Murata GRM21BR71C105KA01L,150,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C12,Murata GRM155R71C104KA88D,250,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C13,Murata GRM1555C1H150JA01D,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C16,Murata GRM155R60J475ME47D,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C31,Murata GRM1885C1H221JA01D,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C35,TDK B32672P6105J000,25,piece,"1 uF 630 V, 15 mm pitch, larger body. Confirm temperature, ripple spectrum and lot.",,,,,,,,HOLD
+25-Q-C36,TDK B32672P6224J000,25,piece,"220 nF 630 V, 15 mm pitch. Confirm rating and footprint. Do not exchange with C35.",,,,,,,,HOLD
+25-Q-C38,Murata Electronics GRM1885C1H102JA01D,50,piece,C38 and C39 only. 1 nF 5% 50 V 0603. Keep separate from C211/C212.,,,,,,,,HOLD
+25-Q-C101,KEMET C0805C220J5GACTU,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C201,TDK B32654A4335J000,25,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+25-Q-C204,KEMET C0805C102J5GACTU,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C210,TDK C4532C0G2J103K160KA,25,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+25-Q-C211,Murata Electronics GRM1885C1H152JA01D,50,piece,"1.5 nF 5% C0G 50 V 0603. Check exact reel, effective value and bias. C38/C39 remain 1 nF.",,,,,,,,HOLD
+25-Q-C321,Nichicon UUX2D100MNL1GS,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C322,PANASONIC EEE-FK1V220R,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-C324,Panasonic EEH-ZU1E471P,150,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-D1,Taiwan Semiconductor ES2J,50,piece,Taiwan Semiconductor only. TDD code removed.,,,,,,,,HOLD
+25-Q-D3,Wolfspeed C6D10170H,150,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-D8,Littelfuse 30KPA350A,25,piece,Hold exact 30KPA350A. No family substitution.,,,,,,,,HOLD
+25-Q-D9,Kingbright APT1608LSECK/J3-PRV,150,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-D10,STMicroelectronics USBLC6-2SC6,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-D101,Vishay Intertech SS14-E3/5AT,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-D202,Jingdao SMDJ150A,25,piece,"Jingdao candidate. Qualify pulse, clamp and polarity.",,,,,,,,HOLD
+25-Q-D203,Diodes Incorporated BAT54WS-7-F,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-D204,"Nexperia BAS70-04,215",50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-D206,Vishay UF5408-E3/54,100,piece,"D206 and D209 pitch 15.24 mm. D207 and D208 pitch 20.32 mm. Verify separate lead forming, cathode mark and transient duty.",,,,,,,,HOLD
+25-Q-D321,MDD ES1J,150,piece,MDD only. C19184 archive short by 10. Reconfirm all 30 and feeder allowance on the same SMA tape.,,,,,,,,HOLD
+25-Q-D322,BORN SMCJ110A,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-D324,MDD SK1010C,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-J3,GCT USB4110-GF-A,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-J8,JST B3B-PH-SM4-TB(LF)(SN),25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-J118,JST B6B-PH-SM4-TB(LF)(SN),25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-J120,JST B4B-PH-SM4-TB(LF)(SN),25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-J121,DEALON L396VH-03PS,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-J122,JST B8B-PH-SM4-TB(LF)(SN),25,piece,"Confirm alternative code, reel and mating connector.",,,,,,,,HOLD
+25-Q-L1,Renco RL-1256-6-2200,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-L2,Abracon AOTA-B201610S3R3-101-T,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-Q1,Infineon IRFP4868PBF,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-Q101,Alpha & Omega Semicon AO3400A,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-Q201,Infineon Technologies IPW65R019C7,25,piece,"Quote Infineon OPN IPW65R019C7FKSA1, PG-TO247-3, tube cut quantity. Confirm marking and traceability. Keep C537484 separate.",,,,,,,,HOLD
+25-Q-Q321,STMicroelectronics STP9N60M2,75,piece,"Quote only. Verify lead forming, tab, gate drive, loss, clamp and thermal margins.",,,,,,,,HOLD
+25-Q-R1,UNI-ROYAL 25121WJ047JT4E,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R3,UNI-ROYAL 0805W8F1002T5E,1050,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R17,UNI-ROYAL 0805W8F1001T5E,300,piece,Includes the revised R205. Recheck drive current and startup low,,,,,,,,HOLD
+25-Q-R18,UNI-ROYAL 25121WJ022JT4E,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R21,Yageo RC0402FR-0710KL,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R22,Yageo RC0402FR-071KL,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R25,Yageo RC0402FR-0733RL,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R27,Yageo RC0402FR-0727RL,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R30,Yageo RC0402JR-070RL,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R35,Yageo RC0603FR-074K7L,125,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R40,Yageo RC0603FR-071KL,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R41,Ohmite HVC4020V3303FET,275,piece,"Request exact 4020 cut quantity, no 2512.",,,,,,,,HOLD
+25-Q-R51,Yageo RC0603FR-075K1L,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R55,YAGEO RC0603FR-07100KL,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R101,Vishay Intertech TNPW120643K0BEEA,300,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+25-Q-R107,Vishay Intertech TNPW08052K00BEEA,125,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R117,YAGEO RC1206FR-07330RL,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R118,Vishay CRCW0805100RFKEAHP,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R119,YAGEO RC0805FR-07680RL,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R124,YAGEO RC0805FR-074R7L,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R136,YAGEO RC0805FR-07560RL,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R152,Yageo RC0603FR-072K2L,50,piece,"Confirm 2.2 kΩ, 1%, 0603 and temperature coefficient",,,,,,,,HOLD
+25-Q-R154,Yageo RC0603FR-07150KL,50,piece,"Confirm 150 kΩ, 1%, 0603 and temperature coefficient",,,,,,,,HOLD
+25-Q-R156,Vishay PR01000102200FA100,75,piece,"Three 220 ohm 1% PR01 per unit. Confirm straight tape form, pulse and mounted thermal ratings.",,,,,,,,HOLD
+25-Q-R202,YAGEO RC2512FK-0710KL,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R212,Vishay Intertech CRCW25122R20FKEGHP,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R321,UNI-ROYAL 25121WF3303T4E,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R322,UNI-ROYAL 0805W8F100JT5E,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R323,UNI-ROYAL 0805W8F4702T5E,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R324,UNI-ROYAL CS121WF430LT4E,75,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+25-Q-R325,UNI-ROYAL 0805W8F1500T5E,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R326,YAGEO RT0805BRD0768KL,50,piece,Direct quote for 0.1% 25 ppm/K divider. No alternate assigned,,,,,,,,HOLD
+25-Q-R327,YAGEO RT0805BRD0714K7L,25,piece,Direct quote for 0.1% 25 ppm/K divider. No alternate assigned,,,,,,,,HOLD
+25-Q-R346,UNI-ROYAL 0805W8F6802T5E,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R347,YAGEO RC0805FR-0716K5L,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-R367,YAGEO RT0805BRD0722KL,25,piece,Verify T361 behavior before approving 22k in R4Q,,,,,,,,HOLD
+25-Q-SW1,Wurth Elektronik 434133025816,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-T1,TDK B66297G0000X187,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-T321,TDK B66291G0000X187,150,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U1,TI UCC27714DR,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U3,TI ISO6740FDWR,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U4,Raspberry Pi RP2350A,25,piece,Confirm A4 stepping or submit errata disposition and lot evidence. No substitution,,,,,,,,HOLD
+25-Q-U5,Diodes Incorporated AP2112K-3.3TRG1,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U6,Winbond W25Q32JVSSIQ,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U7,Texas Instruments SN74LVC125ADR,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U8,TI SN74LVC1G17DBVR,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U101,Texas Instruments TLV3201AIDBVR,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U103,Texas Instruments REF3125AIDBZR,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U105,Texas Instruments TPS3809I50DBVR,75,piece,DBVR large reel code only. Quote cut tape for 15 plus separate setup allowance. Confirm lot. Exclude DBVT.,,,,,,,,HOLD
+25-Q-U107,Texas Instruments ISO7840FDWWR,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U108,Texas Instruments SN74HC21DR,50,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U109,Texas Instruments SN74AHC74DR,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U110,Texas Instruments SN74LVC1G08DBVR,150,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U115,Vishay Intertech VO617A-3X016,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U205,Texas Instruments UCC27517DBVR,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-U321,Texas Instruments UCC28704DBVR-1,75,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-Y1,Abracon ABM8-272-T3,25,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+25-Q-S100,"0.100 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",50,piece,No prior quote,,,,,,,,HOLD
+25-Q-S130,"0.130 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",25,piece,No prior quote,,,,,,,,HOLD
+25-Q-S175,"1.75 mm nonmagnetic separator, 37.5 x 102 mm",25,piece,No prior quote,,,,,,,,HOLD
+25-Q-T2-SEC,"External secondary, insulation, termination, winding and test, excluding ferrite",25,piece,No prior quote,,,,,,,,HOLD
+25-Q-MOUNT,"Retention, insulating hardware and fitting per assembly. L1 includes a support or insulated fastener as applicable.",150,piece,No prior quote,,,,,,,,HOLD
+25-Q-TEST,"Magnetic acceptance and HV insulation qualification, per lot",1,lot,No prior quote,,,,,,,,HOLD
+25-Q-FAB,"Bare panel including rails, ENIG, fill, cap and test",25,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+25-Q-SMT,"Front assembly labor, feeders, stencil, U4 inspection",25,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+25-Q-THT,Through-hole assembly labor excluding magnetics,25,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+25-Q-QA,Unpowered inspection and QA documentation only,25,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+25-Q-FREIGHT,"Freight, duties and tax itemization",1,lot,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+100-Q-C1,Samsung CL31B105KBHNNNE,600,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C2,Samsung CL31B106KAHNNNE,400,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C4,TDK B32652A3105J000,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C9,Samsung CL21B104KBCNNNC,3300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C11,Murata GRM21BR71C105KA01L,600,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C12,Murata GRM155R71C104KA88D,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C13,Murata GRM1555C1H150JA01D,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C16,Murata GRM155R60J475ME47D,400,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C31,Murata GRM1885C1H221JA01D,400,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C35,TDK B32672P6105J000,100,piece,"1 uF 630 V, 15 mm pitch, larger body. Confirm temperature, ripple spectrum and lot.",,,,,,,,HOLD
+100-Q-C36,TDK B32672P6224J000,100,piece,"220 nF 630 V, 15 mm pitch. Confirm rating and footprint. Do not exchange with C35.",,,,,,,,HOLD
+100-Q-C38,Murata Electronics GRM1885C1H102JA01D,200,piece,C38 and C39 only. 1 nF 5% 50 V 0603. Keep separate from C211/C212.,,,,,,,,HOLD
+100-Q-C101,KEMET C0805C220J5GACTU,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C201,TDK B32654A4335J000,100,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+100-Q-C204,KEMET C0805C102J5GACTU,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C210,TDK C4532C0G2J103K160KA,100,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+100-Q-C211,Murata Electronics GRM1885C1H152JA01D,200,piece,"1.5 nF 5% C0G 50 V 0603. Check exact reel, effective value and bias. C38/C39 remain 1 nF.",,,,,,,,HOLD
+100-Q-C321,Nichicon UUX2D100MNL1GS,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C322,PANASONIC EEE-FK1V220R,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-C324,Panasonic EEH-ZU1E471P,600,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-D1,Taiwan Semiconductor ES2J,200,piece,Taiwan Semiconductor only. TDD code removed.,,,,,,,,HOLD
+100-Q-D3,Wolfspeed C6D10170H,600,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-D8,Littelfuse 30KPA350A,100,piece,Hold exact 30KPA350A. No family substitution.,,,,,,,,HOLD
+100-Q-D9,Kingbright APT1608LSECK/J3-PRV,600,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-D10,STMicroelectronics USBLC6-2SC6,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-D101,Vishay Intertech SS14-E3/5AT,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-D202,Jingdao SMDJ150A,100,piece,"Jingdao candidate. Qualify pulse, clamp and polarity.",,,,,,,,HOLD
+100-Q-D203,Diodes Incorporated BAT54WS-7-F,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-D204,"Nexperia BAS70-04,215",200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-D206,Vishay UF5408-E3/54,400,piece,"D206 and D209 pitch 15.24 mm. D207 and D208 pitch 20.32 mm. Verify separate lead forming, cathode mark and transient duty.",,,,,,,,HOLD
+100-Q-D321,MDD ES1J,600,piece,MDD only. C19184 archive short by 10. Reconfirm all 30 and feeder allowance on the same SMA tape.,,,,,,,,HOLD
+100-Q-D322,BORN SMCJ110A,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-D324,MDD SK1010C,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-J3,GCT USB4110-GF-A,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-J8,JST B3B-PH-SM4-TB(LF)(SN),100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-J118,JST B6B-PH-SM4-TB(LF)(SN),100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-J120,JST B4B-PH-SM4-TB(LF)(SN),100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-J121,DEALON L396VH-03PS,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-J122,JST B8B-PH-SM4-TB(LF)(SN),100,piece,"Confirm alternative code, reel and mating connector.",,,,,,,,HOLD
+100-Q-L1,Renco RL-1256-6-2200,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-L2,Abracon AOTA-B201610S3R3-101-T,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-Q1,Infineon IRFP4868PBF,400,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-Q101,Alpha & Omega Semicon AO3400A,400,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-Q201,Infineon Technologies IPW65R019C7,100,piece,"Quote Infineon OPN IPW65R019C7FKSA1, PG-TO247-3, tube cut quantity. Confirm marking and traceability. Keep C537484 separate.",,,,,,,,HOLD
+100-Q-Q321,STMicroelectronics STP9N60M2,300,piece,"Quote only. Verify lead forming, tab, gate drive, loss, clamp and thermal margins.",,,,,,,,HOLD
+100-Q-R1,UNI-ROYAL 25121WJ047JT4E,400,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R3,UNI-ROYAL 0805W8F1002T5E,4200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R17,UNI-ROYAL 0805W8F1001T5E,1200,piece,Includes the revised R205. Recheck drive current and startup low,,,,,,,,HOLD
+100-Q-R18,UNI-ROYAL 25121WJ022JT4E,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R21,Yageo RC0402FR-0710KL,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R22,Yageo RC0402FR-071KL,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R25,Yageo RC0402FR-0733RL,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R27,Yageo RC0402FR-0727RL,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R30,Yageo RC0402JR-070RL,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R35,Yageo RC0603FR-074K7L,500,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R40,Yageo RC0603FR-071KL,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R41,Ohmite HVC4020V3303FET,1100,piece,"Request exact 4020 cut quantity, no 2512.",,,,,,,,HOLD
+100-Q-R51,Yageo RC0603FR-075K1L,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R55,YAGEO RC0603FR-07100KL,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R101,Vishay Intertech TNPW120643K0BEEA,1200,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+100-Q-R107,Vishay Intertech TNPW08052K00BEEA,500,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R117,YAGEO RC1206FR-07330RL,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R118,Vishay CRCW0805100RFKEAHP,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R119,YAGEO RC0805FR-07680RL,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R124,YAGEO RC0805FR-074R7L,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R136,YAGEO RC0805FR-07560RL,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R152,Yageo RC0603FR-072K2L,200,piece,"Confirm 2.2 kΩ, 1%, 0603 and temperature coefficient",,,,,,,,HOLD
+100-Q-R154,Yageo RC0603FR-07150KL,200,piece,"Confirm 150 kΩ, 1%, 0603 and temperature coefficient",,,,,,,,HOLD
+100-Q-R156,Vishay PR01000102200FA100,300,piece,"Three 220 ohm 1% PR01 per unit. Confirm straight tape form, pulse and mounted thermal ratings.",,,,,,,,HOLD
+100-Q-R202,YAGEO RC2512FK-0710KL,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R212,Vishay Intertech CRCW25122R20FKEGHP,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R321,UNI-ROYAL 25121WF3303T4E,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R322,UNI-ROYAL 0805W8F100JT5E,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R323,UNI-ROYAL 0805W8F4702T5E,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R324,UNI-ROYAL CS121WF430LT4E,300,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+100-Q-R325,UNI-ROYAL 0805W8F1500T5E,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R326,YAGEO RT0805BRD0768KL,200,piece,Direct quote for 0.1% 25 ppm/K divider. No alternate assigned,,,,,,,,HOLD
+100-Q-R327,YAGEO RT0805BRD0714K7L,100,piece,Direct quote for 0.1% 25 ppm/K divider. No alternate assigned,,,,,,,,HOLD
+100-Q-R346,UNI-ROYAL 0805W8F6802T5E,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R347,YAGEO RC0805FR-0716K5L,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-R367,YAGEO RT0805BRD0722KL,100,piece,Verify T361 behavior before approving 22k in R4Q,,,,,,,,HOLD
+100-Q-SW1,Wurth Elektronik 434133025816,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-T1,TDK B66297G0000X187,400,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-T321,TDK B66291G0000X187,600,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U1,TI UCC27714DR,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U3,TI ISO6740FDWR,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U4,Raspberry Pi RP2350A,100,piece,Confirm A4 stepping or submit errata disposition and lot evidence. No substitution,,,,,,,,HOLD
+100-Q-U5,Diodes Incorporated AP2112K-3.3TRG1,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U6,Winbond W25Q32JVSSIQ,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U7,Texas Instruments SN74LVC125ADR,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U8,TI SN74LVC1G17DBVR,400,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U101,Texas Instruments TLV3201AIDBVR,400,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U103,Texas Instruments REF3125AIDBZR,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U105,Texas Instruments TPS3809I50DBVR,300,piece,DBVR large reel code only. Quote cut tape for 15 plus separate setup allowance. Confirm lot. Exclude DBVT.,,,,,,,,HOLD
+100-Q-U107,Texas Instruments ISO7840FDWWR,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U108,Texas Instruments SN74HC21DR,200,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U109,Texas Instruments SN74AHC74DR,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U110,Texas Instruments SN74LVC1G08DBVR,600,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U115,Vishay Intertech VO617A-3X016,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U205,Texas Instruments UCC27517DBVR,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-U321,Texas Instruments UCC28704DBVR-1,300,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-Y1,Abracon ABM8-272-T3,100,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+100-Q-S100,"0.100 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",200,piece,No prior quote,,,,,,,,HOLD
+100-Q-S130,"0.130 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",100,piece,No prior quote,,,,,,,,HOLD
+100-Q-S175,"1.75 mm nonmagnetic separator, 37.5 x 102 mm",100,piece,No prior quote,,,,,,,,HOLD
+100-Q-T2-SEC,"External secondary, insulation, termination, winding and test, excluding ferrite",100,piece,No prior quote,,,,,,,,HOLD
+100-Q-MOUNT,"Retention, insulating hardware and fitting per assembly. L1 includes a support or insulated fastener as applicable.",600,piece,No prior quote,,,,,,,,HOLD
+100-Q-TEST,"Magnetic acceptance and HV insulation qualification, per lot",1,lot,No prior quote,,,,,,,,HOLD
+100-Q-FAB,"Bare panel including rails, ENIG, fill, cap and test",100,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+100-Q-SMT,"Front assembly labor, feeders, stencil, U4 inspection",100,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+100-Q-THT,Through-hole assembly labor excluding magnetics,100,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+100-Q-QA,Unpowered inspection and QA documentation only,100,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+100-Q-FREIGHT,"Freight, duties and tax itemization",1,lot,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+1000-Q-C1,Samsung CL31B105KBHNNNE,6000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C2,Samsung CL31B106KAHNNNE,4000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C4,TDK B32652A3105J000,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C9,Samsung CL21B104KBCNNNC,33000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C11,Murata GRM21BR71C105KA01L,6000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C12,Murata GRM155R71C104KA88D,10000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C13,Murata GRM1555C1H150JA01D,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C16,Murata GRM155R60J475ME47D,4000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C31,Murata GRM1885C1H221JA01D,4000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C35,TDK B32672P6105J000,1000,piece,"1 uF 630 V, 15 mm pitch, larger body. Confirm temperature, ripple spectrum and lot.",,,,,,,,HOLD
+1000-Q-C36,TDK B32672P6224J000,1000,piece,"220 nF 630 V, 15 mm pitch. Confirm rating and footprint. Do not exchange with C35.",,,,,,,,HOLD
+1000-Q-C38,Murata Electronics GRM1885C1H102JA01D,2000,piece,C38 and C39 only. 1 nF 5% 50 V 0603. Keep separate from C211/C212.,,,,,,,,HOLD
+1000-Q-C101,KEMET C0805C220J5GACTU,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C201,TDK B32654A4335J000,1000,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+1000-Q-C204,KEMET C0805C102J5GACTU,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C210,TDK C4532C0G2J103K160KA,1000,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+1000-Q-C211,Murata Electronics GRM1885C1H152JA01D,2000,piece,"1.5 nF 5% C0G 50 V 0603. Check exact reel, effective value and bias. C38/C39 remain 1 nF.",,,,,,,,HOLD
+1000-Q-C321,Nichicon UUX2D100MNL1GS,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C322,PANASONIC EEE-FK1V220R,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-C324,Panasonic EEH-ZU1E471P,6000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-D1,Taiwan Semiconductor ES2J,2000,piece,Taiwan Semiconductor only. TDD code removed.,,,,,,,,HOLD
+1000-Q-D3,Wolfspeed C6D10170H,6000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-D8,Littelfuse 30KPA350A,1000,piece,Hold exact 30KPA350A. No family substitution.,,,,,,,,HOLD
+1000-Q-D9,Kingbright APT1608LSECK/J3-PRV,6000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-D10,STMicroelectronics USBLC6-2SC6,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-D101,Vishay Intertech SS14-E3/5AT,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-D202,Jingdao SMDJ150A,1000,piece,"Jingdao candidate. Qualify pulse, clamp and polarity.",,,,,,,,HOLD
+1000-Q-D203,Diodes Incorporated BAT54WS-7-F,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-D204,"Nexperia BAS70-04,215",2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-D206,Vishay UF5408-E3/54,4000,piece,"D206 and D209 pitch 15.24 mm. D207 and D208 pitch 20.32 mm. Verify separate lead forming, cathode mark and transient duty.",,,,,,,,HOLD
+1000-Q-D321,MDD ES1J,6000,piece,MDD only. C19184 archive short by 10. Reconfirm all 30 and feeder allowance on the same SMA tape.,,,,,,,,HOLD
+1000-Q-D322,BORN SMCJ110A,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-D324,MDD SK1010C,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-J3,GCT USB4110-GF-A,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-J8,JST B3B-PH-SM4-TB(LF)(SN),1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-J118,JST B6B-PH-SM4-TB(LF)(SN),1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-J120,JST B4B-PH-SM4-TB(LF)(SN),1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-J121,DEALON L396VH-03PS,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-J122,JST B8B-PH-SM4-TB(LF)(SN),1000,piece,"Confirm alternative code, reel and mating connector.",,,,,,,,HOLD
+1000-Q-L1,Renco RL-1256-6-2200,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-L2,Abracon AOTA-B201610S3R3-101-T,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-Q1,Infineon IRFP4868PBF,4000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-Q101,Alpha & Omega Semicon AO3400A,4000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-Q201,Infineon Technologies IPW65R019C7,1000,piece,"Quote Infineon OPN IPW65R019C7FKSA1, PG-TO247-3, tube cut quantity. Confirm marking and traceability. Keep C537484 separate.",,,,,,,,HOLD
+1000-Q-Q321,STMicroelectronics STP9N60M2,3000,piece,"Quote only. Verify lead forming, tab, gate drive, loss, clamp and thermal margins.",,,,,,,,HOLD
+1000-Q-R1,UNI-ROYAL 25121WJ047JT4E,4000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R3,UNI-ROYAL 0805W8F1002T5E,42000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R17,UNI-ROYAL 0805W8F1001T5E,12000,piece,Includes the revised R205. Recheck drive current and startup low,,,,,,,,HOLD
+1000-Q-R18,UNI-ROYAL 25121WJ022JT4E,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R21,Yageo RC0402FR-0710KL,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R22,Yageo RC0402FR-071KL,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R25,Yageo RC0402FR-0733RL,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R27,Yageo RC0402FR-0727RL,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R30,Yageo RC0402JR-070RL,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R35,Yageo RC0603FR-074K7L,5000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R40,Yageo RC0603FR-071KL,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R41,Ohmite HVC4020V3303FET,11000,piece,"Request exact 4020 cut quantity, no 2512.",,,,,,,,HOLD
+1000-Q-R51,Yageo RC0603FR-075K1L,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R55,YAGEO RC0603FR-07100KL,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R101,Vishay Intertech TNPW120643K0BEEA,12000,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+1000-Q-R107,Vishay Intertech TNPW08052K00BEEA,5000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R117,YAGEO RC1206FR-07330RL,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R118,Vishay CRCW0805100RFKEAHP,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R119,YAGEO RC0805FR-07680RL,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R124,YAGEO RC0805FR-074R7L,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R136,YAGEO RC0805FR-07560RL,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R152,Yageo RC0603FR-072K2L,2000,piece,"Confirm 2.2 kΩ, 1%, 0603 and temperature coefficient",,,,,,,,HOLD
+1000-Q-R154,Yageo RC0603FR-07150KL,2000,piece,"Confirm 150 kΩ, 1%, 0603 and temperature coefficient",,,,,,,,HOLD
+1000-Q-R156,Vishay PR01000102200FA100,3000,piece,"Three 220 ohm 1% PR01 per unit. Confirm straight tape form, pulse and mounted thermal ratings.",,,,,,,,HOLD
+1000-Q-R202,YAGEO RC2512FK-0710KL,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R212,Vishay Intertech CRCW25122R20FKEGHP,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R321,UNI-ROYAL 25121WF3303T4E,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R322,UNI-ROYAL 0805W8F100JT5E,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R323,UNI-ROYAL 0805W8F4702T5E,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R324,UNI-ROYAL CS121WF430LT4E,3000,piece,Exact supply evidence required. Do not use an alternate.,,,,,,,,HOLD
+1000-Q-R325,UNI-ROYAL 0805W8F1500T5E,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R326,YAGEO RT0805BRD0768KL,2000,piece,Direct quote for 0.1% 25 ppm/K divider. No alternate assigned,,,,,,,,HOLD
+1000-Q-R327,YAGEO RT0805BRD0714K7L,1000,piece,Direct quote for 0.1% 25 ppm/K divider. No alternate assigned,,,,,,,,HOLD
+1000-Q-R346,UNI-ROYAL 0805W8F6802T5E,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R347,YAGEO RC0805FR-0716K5L,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-R367,YAGEO RT0805BRD0722KL,1000,piece,Verify T361 behavior before approving 22k in R4Q,,,,,,,,HOLD
+1000-Q-SW1,Wurth Elektronik 434133025816,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-T1,TDK B66297G0000X187,4000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-T321,TDK B66291G0000X187,6000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U1,TI UCC27714DR,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U3,TI ISO6740FDWR,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U4,Raspberry Pi RP2350A,1000,piece,Confirm A4 stepping or submit errata disposition and lot evidence. No substitution,,,,,,,,HOLD
+1000-Q-U5,Diodes Incorporated AP2112K-3.3TRG1,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U6,Winbond W25Q32JVSSIQ,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U7,Texas Instruments SN74LVC125ADR,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U8,TI SN74LVC1G17DBVR,4000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U101,Texas Instruments TLV3201AIDBVR,4000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U103,Texas Instruments REF3125AIDBZR,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U105,Texas Instruments TPS3809I50DBVR,3000,piece,DBVR large reel code only. Quote cut tape for 15 plus separate setup allowance. Confirm lot. Exclude DBVT.,,,,,,,,HOLD
+1000-Q-U107,Texas Instruments ISO7840FDWWR,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U108,Texas Instruments SN74HC21DR,2000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U109,Texas Instruments SN74AHC74DR,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U110,Texas Instruments SN74LVC1G08DBVR,6000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U115,Vishay Intertech VO617A-3X016,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U205,Texas Instruments UCC27517DBVR,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-U321,Texas Instruments UCC28704DBVR-1,3000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-Y1,Abracon ABM8-272-T3,1000,piece,"Confirm manufacturer, grade, reel and latest stock",,,,,,,,HOLD
+1000-Q-S100,"0.100 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",2000,piece,No prior quote,,,,,,,,HOLD
+1000-Q-S130,"0.130 mm pre-cut nonmagnetic separator, 27.9 x 43.2 mm",1000,piece,No prior quote,,,,,,,,HOLD
+1000-Q-S175,"1.75 mm nonmagnetic separator, 37.5 x 102 mm",1000,piece,No prior quote,,,,,,,,HOLD
+1000-Q-T2-SEC,"External secondary, insulation, termination, winding and test, excluding ferrite",1000,piece,No prior quote,,,,,,,,HOLD
+1000-Q-MOUNT,"Retention, insulating hardware and fitting per assembly. L1 includes a support or insulated fastener as applicable.",6000,piece,No prior quote,,,,,,,,HOLD
+1000-Q-TEST,"Magnetic acceptance and HV insulation qualification, per lot",1,lot,No prior quote,,,,,,,,HOLD
+1000-Q-FAB,"Bare panel including rails, ENIG, fill, cap and test",1000,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+1000-Q-SMT,"Front assembly labor, feeders, stencil, U4 inspection",1000,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+1000-Q-THT,Through-hole assembly labor excluding magnetics,1000,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+1000-Q-QA,Unpowered inspection and QA documentation only,1000,board,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD
+1000-Q-FREIGHT,"Freight, duties and tax itemization",1,lot,No parts included here. Separate nonrecurring fees.,,,,,,,,HOLD

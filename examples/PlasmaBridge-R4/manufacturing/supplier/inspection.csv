@@ -1,0 +1,11 @@
+Sample,Stage,Characteristic,Requested record,Acceptance reference,Actual serial,Lot,Report or image,Findings,Reviewer,Disposition
+ALL,Preflight,Released drawing BOM and stencil revision,Panel and orientation overlay,Written review before tooling,,,,,,
+ALL,Bare,Board size thickness and edge position,Measurements against approved tolerances,Agreed drawing and stack,,,,,,
+ALL,Bare,Mask and land reproduction around U4 and J3,Optical report with measurements,No unintended merged openings or copper bridges,,,,,,
+ALL,Bare,Nine filled and capped holes and two open locating holes,Inspection report and coordinates,Approved cap and hole specification,,,,,,
+01,Bare,Retained witness,Front and rear photos with lot identity,Retain without component placement,,,,,,
+02,Destructive,Etch on all layers and U4 cap and fill sections,Calibrated cross-sections with measured values,Approved fabricator criteria and drawing,,,,,,
+03,Assembly,First article U4 and J3,Print inspection and orientation plus AOI and U4 X-ray,Review before continuing to 04 and 05,,,,,,
+04,Assembly,U4 and J3,Print inspection and orientation plus AOI and U4 X-ray,Agreed joint and void criteria,,,,,,
+05,Assembly,U4 and J3,Print inspection and orientation plus AOI and U4 X-ray,Agreed joint and void criteria,,,,,,
+ALL,Disposition,Exceptions and rework,Deviation list and reinspection evidence,Review before any wider pilot,,,,,,

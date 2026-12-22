@@ -14,6 +14,7 @@
 
 | Project | What to explore | Review files |
 | --- | --- | --- |
+| [PlasmaBridge 600 W study](PlasmaBridge-600W/README.md) | Compare two planar inductor geometries and check the DC reactor assumptions against the research. | [Power budget](PlasmaBridge-600W/power.csv) · [Winding cases](PlasmaBridge-600W/magnetics.csv) |
 | [Field Buck](field-buck/README.md) | Compare magnetic coupling across four buck stages. | [KiCad](field-buck/FieldBuck-review.zip?raw=true) · [Test](field-buck/TEST.md) |
 | [FieldBuck Crossover](field-buck-crossover/README.md) | Compare crossed, parallel and spiral windings. | [KiCad](field-buck-crossover/Crossover-review.zip?raw=true) · [3D model](field-buck-crossover/review/Crossover.glb?raw=true) · [Assembly](field-buck-crossover/ASSEMBLY.md) · [Test](field-buck-crossover/TEST.md) |
 | [PlasmaBridge R4M](PlasmaBridge-R4/README.md) | Review the inhibited converter, separate [fit witness](PlasmaBridge-R4/R4M/fit/README.md) and [offline OSCAR records](PlasmaBridge-R4/R4M/oscar/README.md). | [KiCad project](PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_pro) · [R4M 3D model](PlasmaBridge-R4/R4M/review/PlasmaBridge-R4M-3D-HOLD.zip?raw=true) · [Sourcing by volume](PlasmaBridge-R4/PURCHASE.md) · [Open work](PlasmaBridge-R4/READINESS.md) |

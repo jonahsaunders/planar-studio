@@ -1,0 +1,45 @@
+ref,pin,net,domain,risk,independent_check,status
+J118,1,VHOT,primary,Shared contacts may mask a failed monitor,"Separate current, cooling and monitor feedback",UNVERIFIED
+J118,2,I_OK,primary,Shared contacts may mask a failed monitor,"Separate current, cooling and monitor feedback",UNVERIFIED
+J118,3,I_OK,primary,Shared contacts may mask a failed monitor,"Separate current, cooling and monitor feedback",UNVERIFIED
+J118,4,COOL_OK,primary,Shared contacts may mask a failed monitor,"Separate current, cooling and monitor feedback",UNVERIFIED
+J118,5,COOL_OK,primary,Shared contacts may mask a failed monitor,"Separate current, cooling and monitor feedback",UNVERIFIED
+J118,6,MON_OK,primary,Shared contacts may mask a failed monitor,"Separate current, cooling and monitor feedback",UNVERIFIED
+J120,1,VHOT,primary,A short to the supply can mimic a closed contact,Supervised stop channels and edge-qualified arm distinct from reset,UNVERIFIED
+J120,2,STOP_OK,primary,A short to the supply can mimic a closed contact,Supervised stop channels and edge-qualified arm distinct from reset,UNVERIFIED
+J120,3,VHOT,primary,A short to the supply can mimic a closed contact,Supervised stop channels and edge-qualified arm distinct from reset,UNVERIFIED
+J120,4,ARM_IN,primary,A short to the supply can mimic a closed contact,Supervised stop channels and edge-qualified arm distinct from reset,UNVERIFIED
+J121,1,COIL_N,primary,Coil state cannot prove contact position,"Force-guided contact feedback and independent current decay, including D101",UNVERIFIED
+J121,2,P_12V,primary,Coil state cannot prove contact position,"Force-guided contact feedback and independent current decay, including D101",UNVERIFIED
+J121,3,PRI_GND,primary,Coil state cannot prove contact position,"Force-guided contact feedback and independent current decay, including D101",UNVERIFIED
+J122,1,H_5V,head,A cross-short may bypass more than one interlock,Independent head temperature and flow instruments with line supervision,UNVERIFIED
+J122,2,H_RET,head,A cross-short may bypass more than one interlock,Independent head temperature and flow instruments with line supervision,UNVERIFIED
+J122,3,H_SEND,head,A cross-short may bypass more than one interlock,Independent head temperature and flow instruments with line supervision,UNVERIFIED
+J122,4,H_TEMP,head,A cross-short may bypass more than one interlock,Independent head temperature and flow instruments with line supervision,UNVERIFIED
+J122,5,H_TEMP,head,A cross-short may bypass more than one interlock,Independent head temperature and flow instruments with line supervision,UNVERIFIED
+J122,6,H_FLOW,head,A cross-short may bypass more than one interlock,Independent head temperature and flow instruments with line supervision,UNVERIFIED
+J122,7,H_FLOW,head,A cross-short may bypass more than one interlock,Independent head temperature and flow instruments with line supervision,UNVERIFIED
+J122,8,H_SENSE,head,A cross-short may bypass more than one interlock,Independent head temperature and flow instruments with line supervision,UNVERIFIED
+J1,1,LINK_P,primary,Stored link energy after upstream loss,Separate feed status and terminal measurement,UNVERIFIED
+J2,1,PRI_GND,primary,Return potential and bonding unverified,Separate feed status and terminal measurement,UNVERIFIED
+J201,1,SHOT_BUS,primary,Off-board branch protection missing,Separate feed status and terminal measurement,UNVERIFIED
+J202,1,PRI_GND,primary,Shared return despite separate branch,Separate feed status and terminal measurement,UNVERIFIED
+J123,1,OUT_P,secondary,Both comparators observe upstream only,Separate feed status and terminal measurement,UNVERIFIED
+J124,1,LOAD_P,secondary,No proof of interruption or downstream voltage,Separate feed status and terminal measurement,UNVERIFIED
+J5,1,LOAD_P,secondary,Load stored energy or external backfeed,Separate feed status and terminal measurement,UNVERIFIED
+J6,1,SEC_GND,secondary,Shared return prevents galvanic separation,Separate feed status and terminal measurement,UNVERIFIED
+J9,1,AUX1,auxiliary,Loss of guard rail,Separate feed status and terminal measurement,UNVERIFIED
+J10,1,AUX2,auxiliary,Loss of isolated supply,Separate feed status and terminal measurement,UNVERIFIED
+J11,1,AUX3,auxiliary,Loss of coil supply,Separate feed status and terminal measurement,UNVERIFIED
+J12,1,AUX_RET,auxiliary,Shared auxiliary return failure,Separate feed status and terminal measurement,UNVERIFIED
+J8,1,FB_I,controller,Control feedback cannot supply independent protection,Separate feed status and terminal measurement,UNVERIFIED
+J8,2,DGND,controller,Control feedback cannot supply independent protection,Separate feed status and terminal measurement,UNVERIFIED
+J8,3,FB_V,controller,Control feedback cannot supply independent protection,Separate feed status and terminal measurement,UNVERIFIED
+J106,1,PILOT_SEND,primary,Short can mimic pilot continuity,Separate feed status and terminal measurement,UNVERIFIED
+J107,1,PILOT_IN,primary,Short can mimic pilot continuity,Separate feed status and terminal measurement,UNVERIFIED
+J110,1,SOURCE_OK,primary,Stuck contact can mask source loss,Separate feed status and terminal measurement,UNVERIFIED
+J101,1,OUT_P,secondary,Upstream measurement only,Separate feed status and terminal measurement,UNVERIFIED
+J102,1,OUT_P,secondary,Upstream measurement only,Separate feed status and terminal measurement,UNVERIFIED
+J103,1,SEC_GND,secondary,Shared reference,Separate feed status and terminal measurement,UNVERIFIED
+J104,1,S_5V,secondary,Common sensing supply,Separate feed status and terminal measurement,UNVERIFIED
+J105,1,SEC_GND,secondary,Common sensing return,Separate feed status and terminal measurement,UNVERIFIED

@@ -91,7 +91,7 @@ def layout(board,nets,out,d=d,parent=parent,pcb=PCB,port=False):
                 unchanged_locations=len(fps)-len(d.AT),new_positions=4,relocated=1 if port else 3)
 
 
-def ledger(work,out,port=None):
+def ledger(work,out,port=None,*,relocated=None,bleeds=None):
     added={**ADD,**{ref:('C35',d.AT[ref][:2],None,None) for ref in d.DATA if ref not in ['C35','C36']}}
     moved={**MOVE,**{ref:d.AT[ref][:2] for ref in ('C35','C36','D8')}}
     values={r:t[2] for r,t in ADD.items()}|{r:FILTER for r in MOVE}
@@ -110,6 +110,9 @@ def ledger(work,out,port=None):
         extra=EXTRA|{port.SENSE[1]:('Murata Electronics',port.SENSE[2],
            'https://www.lcsc.com/product-detail/Others_Murata-Electronics-GRM1885C1H152JA01D_C162204.html',
            '1.5 nF 5% C0G 50 V 0603. Check exact reel, effective value and bias. C38/C39 remain 1 nF.')}
+    for ref,point in (bleeds or {}).items():
+        added[ref]=('R41',point,None,None)
+    moved.update(relocated or {})
     pop,stats=g.ledger(work,out,pcb,sch,added,moved,fields,extra,rev,retired=('B32774P6225J000',))
     for filename,key in [('priority-queries.csv','MPN'),('vendor-response.csv','Description')]:
         previous={r[key]:r['Review'] for r in rows(parent.OUT/filename)}
@@ -120,21 +123,33 @@ def ledger(work,out,port=None):
             if port and 'GRM1885C1H102JA01D' in r[key]:
                 r['Review']='C38 and C39 only. 1 nF 5% 50 V 0603. Keep separate from C211/C212.'
             if port and 'UF5408-E3/54' in r[key]:
-                r['Review']='D206 pitch 15.24 mm. D207 and D208 pitch 20.32 mm. Verify separate lead forming, cathode mark and transient duty.'
+                group='D206 and D209' if 'D209' in port.DATA else 'D206'
+                r['Review']=group+' pitch 15.24 mm. D207 and D208 pitch 20.32 mm. Verify separate lead forming, cathode mark and transient duty.'
         save(out/filename,new)
     change=rows(out/'change-list.csv')
     for r in change:
         if r['Reference'] in d.DATA:
             r['Source']='New bank part' if r['Reference'] in added else 'New bank footprint'
         if port and r['Reference'] in port.DATA:
-            r['Source']='New return diode'
+            r['Source']='Second bank charge diode' if r['Reference']=='D209' else 'New return diode'
         if port and r['Reference'] in port.FILTERS:
             r['Source']='Changed input filter'
+        if r['Reference'] in (bleeds or {}):
+            r['Source']='Load-side passive bleed'
     save(out/'change-list.csv',change)
     if port:
-        require(rows(out/(rev+'-placement-review.csv'))==[{**r,'status':rev+' RFQ ONLY - HOLD',
+        expected=[{**r,'status':rev+' RFQ ONLY - HOLD',
              'MPN':port.SENSE[1] if r['Ref'] in port.FILTERS else port.PRECISION if r['Ref']=='R366' else r['MPN']}
-             for r in rows(OUT/'R4D-placement-review.csv')],rev+' placement drift')
+             for r in rows(OUT/'R4D-placement-review.csv')]
+        for r in expected:
+            if r['Ref'] in (relocated or {}):
+                x,y=relocated[r['Ref']]
+                r.update(X_mm=f'{x:.6f}',Y_from_bottom_mm=f'{370-y:.6f}')
+        for ref,(x,y) in (bleeds or {}).items():
+            base=next(r for r in expected if r['Ref']=='R41')
+            expected.append(dict(base,Ref=ref,X_mm=f'{x:.6f}',Y_from_bottom_mm=f'{370-y:.6f}'))
+        actual=rows(out/(rev+'-placement-review.csv'))
+        require(sorted(actual,key=lambda r:r['Ref'])==sorted(expected,key=lambda r:r['Ref']),rev+' placement drift')
         return pop,stats
     require(rows(out/'R4D-placement-review.csv')==[{**r,'status':'R4D RFQ ONLY - HOLD'}
             for r in rows(parent.OUT/'R4S-placement-review.csv')],'Existing SMT drift')

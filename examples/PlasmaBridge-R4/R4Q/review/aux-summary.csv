@@ -1,0 +1,4 @@
+ref,target_V,cases,outside,low_V,high_V,ideal_ratio_lower,ideal_ratio_upper,ratio_possible,status
+T321,5.2,1024,512,4.790445,5.430243,4.761194,4.668293,0,HOLD
+T341,15.0,1024,0,14.331783,15.666619,4.008292,4.235772,1,HOLD
+T361,12.0,1024,0,11.452734,12.261336,3.063018,3.211382,1,HOLD

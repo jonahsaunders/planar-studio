@@ -3,13 +3,15 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {parseBom,normalize,rows} from './partfinder/bom.js';
 import {check} from './partfinder/check.js';
-const root=new URL('../R4M/review/',import.meta.url);
+const r4q=process.argv.includes('--r4q');
+const rev=r4q?'R4Q':'R4M';
+const root=new URL('../'+rev+'/review/',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
 const table=t=>{
   const [h,...body]=rows(t);
   return body.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])));
 };
-const bomText=read('R4M-partfinder-HOLD.csv');
+const bomText=read(rev+'-partfinder-HOLD.csv');
 const bom=table(bomText);
 const parts=parseBom(bomText);
 const archive=JSON.parse(read('coverage.json'));
@@ -60,8 +62,8 @@ for(const n of production){
         archived_count:prior.archived,coverage,observed_gap:miss,illustrative_extra:allowance,
         illustrative_total:p.need+allowance,status:'HOLD'});
   }
-  assert.equal(sums.exact_units,n*343);
-  assert.equal(sums.SMT_placements,n*305);
+  assert.equal(sums.exact_units,n*(r4q?347:343));
+  assert.equal(sums.SMT_placements,n*(r4q?308:305));
   assert.equal(sums.covered+sums.short+sums.unknown,102);
   perLot.push(sums);
 }

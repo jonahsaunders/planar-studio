@@ -1,0 +1,33 @@
+mode,delay_us,metric,case,coarse,fine,change
+inserted,1,post_W,183,291.27541008,291.27541325,3.17e-06
+inserted,1,stored_peak_V,318,310.55785805,310.57201288,0.01415483
+inserted,1,limiter_peak_W,165,230.98278599,230.98978184,0.00699585
+inserted,1,including_history_W,1,300.0,300.0,0.0
+inserted,4,post_W,183,291.27673663,291.27673822,1.59e-06
+inserted,4,stored_peak_V,300,308.54615729,308.56432849,0.0181712
+inserted,4,limiter_peak_W,165,236.82868275,236.8361568,0.00747405
+inserted,4,including_history_W,1,300.0,300.0,0.0
+A bypass stuck,1,post_W,21,291.96905972,291.9682615,-0.00079822
+A bypass stuck,1,stored_peak_V,300,310.55358754,310.56804898,0.01446144
+A bypass stuck,1,limiter_peak_W,21,794.27500415,794.27562361,0.00061946
+A bypass stuck,1,including_history_W,1,300.0,300.0,0.0
+A bypass stuck,4,post_W,183,293.55182971,293.55592527,0.00409556
+A bypass stuck,4,stored_peak_V,309,308.44497568,308.44762703,0.00265135
+A bypass stuck,4,limiter_peak_W,21,794.27500415,794.27562361,0.00061946
+A bypass stuck,4,including_history_W,1,300.0,300.0,0.0
+B bypass stuck,1,post_W,21,291.96905972,291.9682615,-0.00079822
+B bypass stuck,1,stored_peak_V,300,310.55358754,310.56804898,0.01446144
+B bypass stuck,1,limiter_peak_W,21,794.27500415,794.27562361,0.00061946
+B bypass stuck,1,including_history_W,1,300.0,300.0,0.0
+B bypass stuck,4,post_W,183,293.55182971,293.55592527,0.00409556
+B bypass stuck,4,stored_peak_V,309,308.44497568,308.44762701,0.00265133
+B bypass stuck,4,limiter_peak_W,21,794.27500415,794.27562361,0.00061946
+B bypass stuck,4,including_history_W,1,300.0,300.0,0.0
+both bypasses stuck,1,post_W,21,297.38530135,297.35958398,-0.02571737
+both bypasses stuck,1,stored_peak_V,300,310.54371034,310.5625563,0.01884596
+both bypasses stuck,1,limiter_peak_W,3,9.03e-06,9.03e-06,0.0
+both bypasses stuck,1,including_history_W,3,301.22135582,301.20831633,-0.01303949
+both bypasses stuck,4,post_W,165,317.19503975,317.16243627,-0.03260348
+both bypasses stuck,4,stored_peak_V,309,308.37879327,308.38005969,0.00126642
+both bypasses stuck,4,limiter_peak_W,3,9.61e-06,9.61e-06,0.0
+both bypasses stuck,4,including_history_W,165,317.19503975,317.16243627,-0.03260348

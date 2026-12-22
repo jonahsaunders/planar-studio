@@ -65,7 +65,7 @@ def digest(fl):
     return sha256(json.dumps(sorted(fl.elements()),separators=(',',':')).encode()).hexdigest()
 
 
-def stencil(work,out):
+def stencil(work,out,*,PCB=PCB,SCH=SCH,total=913):
     board=k.LoadBoard(str(PCB))
     command('sch','export','bom','--fields','Reference,Value,MPN,LCSC,Footprint,DNP',
             '--exclude-dnp','--variant',FIT,'-o',work/'fitbom.csv',SCH)
@@ -74,11 +74,11 @@ def stencil(work,out):
     convert_positions(work/'fitpos.csv',work/'positionsfit.csv')
     fit=index(rows(work/'fitbom.csv'))
     pos=index(rows(work/'positionsfit.csv'),'Designator')
-    purchase={r:v for v in rows(out/'R4M-partfinder-HOLD.csv') for r in v['Reference'].split(',')}
+    purchase={r:v for v in rows(out/(PCB.parent.name+'-partfinder-HOLD.csv')) for r in v['Reference'].split(',')}
     require(fit.keys()==pos.keys()==KEEP,'FIT BOM or position leakage')
     original=plot(PCB,work/'fit-native',PASTE)
     full=flashes(original['F.Paste'])
-    require(full.total()==913 and not flashes(original['B.Paste']),'Review full stencil')
+    require(full.total()==total and not flashes(original['B.Paste']),'Review full stencil')
     expected=Counter()
     selected=[]
     for f in board.GetFootprints():

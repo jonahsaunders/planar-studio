@@ -1,0 +1,28 @@
+R4R independent exclusion model - signal domain only, 10 mV per W
+.options method=gear reltol=1e-6
+Vone one 0 1
+VpA pA 0 3
+VproofA okA 0 1
+BfaultA one memA I=v(one,memA)*.5*(1+tanh(max(v(pA)-2.595,.5-v(okA))/.0002))
+CmemA memA 0 3n ic=0
+RmemA memA 0 1e10
+BbufA srcA 0 V=v(memA)
+TpropA srcA 0 stopA 0 Z0=50 TD=4.0u IC=0,0,0,0
+RtermA stopA 0 50
+RqualA okA qA 88781.2332855
+CqualA qA 0 1n ic=0
+BpassA passA 0 V=(v(qA)>.5)*(v(stopA)<.5)
+VpB pB 0 3
+VproofB okB 0 1
+BfaultB one memB I=v(one,memB)*.5*(1+tanh(max(v(pB)-2.595,.5-v(okB))/.0002))
+CmemB memB 0 3n ic=0
+RmemB memB 0 1e10
+BbufB srcB 0 V=v(memB)
+TpropB srcB 0 stopB 0 Z0=50 TD=4.0u IC=0,0,0,0
+RtermB stopB 0 50
+RqualB okB qB 88781.2332855
+CqualB qB 0 1n ic=0
+BpassB passB 0 V=(v(qB)>.5)*(v(stopB)<.5)
+Bseries permit 0 V=v(passA)*v(passB)
+.tran 10n 90u 0 10n uic
+.end

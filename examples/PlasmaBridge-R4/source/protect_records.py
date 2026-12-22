@@ -16,7 +16,7 @@ HEADER='time_ns,voltage_V,current_A,optical,temp_C,valid,interlocks_ok,flash'
 EMPTY={**dict.fromkeys(IDENTITY,''),**dict.fromkeys(LIMITS,None)}
 
 
-def assess(meta,trace):
+def assess(meta,trace,*,revision='R4P'):
     require(set(meta)==set(EMPTY),'Unexpected or missing header field')
     for key in IDENTITY:
         v=meta[key]
@@ -26,8 +26,10 @@ def assess(meta,trace):
         require(type(v) in (int,float) and 0<v<1e18 and isfinite(v),'No approved bound for '+key)
     for key in ('period_samples','max_dt_ns','post_flash_ns','sustain_ns'):
         require(type(meta[key]) is int,'Integer required for '+key)
-    require(meta['pcb_sha256']==sha256(next(OUT.parent.glob('*.kicad_pcb')).read_bytes()).hexdigest(),'PCB identity')
-    require(meta['bom_sha256']==sha256((OUT/'R4P-partfinder-HOLD.csv').read_bytes()).hexdigest(),'BOM identity')
+    require(revision in ('R4P','R4M','R4N','R4Q'),'Unknown record revision')
+    board=OUT.parents[1]/revision
+    require(meta['pcb_sha256']==sha256((board/('PlasmaBridge_'+revision+'.kicad_pcb')).read_bytes()).hexdigest(),'PCB identity')
+    require(meta['bom_sha256']==sha256((board/'review'/(revision+'-partfinder-HOLD.csv')).read_bytes()).hexdigest(),'BOM identity')
     require(meta['raw_sha256']==sha256(trace).hexdigest(),'Trace identity')
     lines=list(csv.reader(trace.decode('utf-8-sig').splitlines(),strict=True))
     require(len(lines)>=5 and lines[0]==HEADER.split(',') and all(len(row)==8 for row in lines[1:]),'CSV schema')

@@ -1,0 +1,61 @@
+Charge network on / on with external protection - behavioral review only
+* Synthetic values. No PCB net ties, device specifications, or enabling outputs.
+.options method=gear maxord=2 reltol=5e-6 abstol=1n
+R156 out store 220
+R157 out store 220
+R158 out store 220
+RbleedA out 0 990k
+RbleedB store 0 990k
+C36 out 0 220n ic=300
+C35 store 0 1u ic=300
+B206 out store I=max(0,v(out,store)-1.5)/.02
+B209 out store I=max(0,v(out,store)-1.5)/.02
+Rsense out 0 129987.0298313878
+Ibias 0 out 4.989024146876872e-07
+Vfull bus 0 300
+* Control signal acts independently of the modeled converter command.
+Bdrive supply 0 V=v(bus)*(1-min(1,max(0,v(action))))
+Rleak src 0 100meg
+Bfree supply src I=max(0,v(supply,src))/.02
+L1 src f 2.2m ic=0
+R1 f out .27
+Spath out load 0 fast series
+Tfast input 0 fast 0 Z0=50 TD=1.0u IC=0,0,0,0
+Rfast fast 0 50
+.model series sw (Ron=.02 Roff=1e9 Vt=-.5 Vh=.01)
+Sdump out resistor action 0 drain
+.model drain sw (Ron=.02 Roff=1e9 Vt=.5 Vh=.01)
+Rdump resistor 0 82
+Slocal store branch action 0 drain
+Rlocal branch 0 82
+Bfly 0 load I=max(0,-v(load)-1.5)/.02
+Lload load z 0.006108144 ic=0
+Rlead z line .8
+Vwire line y 0
+Vstate state 0 PWL(0 0 2u 0 2.05u 1 12u 1 12.05u 0)
+Cstray y shunt 500p ic=300
+Rleakage y shunt 100meg
+Vprobe y terminal 0
+Bchannel terminal shunt I=v(state)*max(0,v(terminal,shunt)-70)/150
+Vmeter shunt 0 0
+Vabs y local 0
+Vdis y endpoint 0
+Send endpoint returnpath action 0 drain
+Rend returnpath shunt 1000
+Babs local shunt I=max(0,v(local,shunt)-315)/5
+B8 0 out I=max(0,-v(out)-1)/.02
+* Continuous signed terminal power and independent bank/current monitors.
+* The latch charges once. A matched delay line models the combined propagation.
+Bpower watts 0 V=v(y)*i(Vmeter)
+Bmargin demand 0 V=max(max(max(v(watts)-283,abs(v(y))-311),max(v(out),v(store))-311),max(max(i(L1)-3.05,abs(i(Vmeter))-3.0),3.5-v(out)))
+Vone one 0 1
+Vstop stop 0 PWL(0 0 80u 0 80.01u 1)
+Bset one memory I=v(one,memory)*.5*(1+tanh(max(v(demand),v(stop)-.5)/.001))
+Cmemory memory 0 3n ic=0
+Rhold memory 0 1e9
+Bbuf input 0 V=v(memory)
+Tdelay input 0 action 0 Z0=50 TD=4.0u IC=0,0,0,0
+Rmatch action 0 50
+.ic v(store)=300 v(out)=300 v(load)=300 v(y)=300 v(memory)=0
+.tran 50n 4m 0 50n uic
+.end

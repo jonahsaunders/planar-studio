@@ -1,8 +1,81 @@
 # Reproduce the PlasmaBridge reviews
 
-[Current R4M project](../R4M/README.md) · [Backplane project selection](../BACKPLANE.md) · [Release blockers](../READINESS.md) · [Revision guide](../README.md#revision-guide)
+[Current R4Q project](../R4Q/README.md) · [Backplane project selection](../BACKPLANE.md) · [Release blockers](../READINESS.md) · [Revision guide](../README.md#revision-guide)
 
 **Engineering hold.** Run these checks offline. They verify files and simulated cases. No check grants hardware approval.
+
+## R4R transfer checks
+
+For the independent manufacturing process coupon and budget inquiry, see [the C01 checks and separate quotation packages](../manufacturing/README.md#reproduce-and-compare).
+
+Run from the PlasmaBridge-R4 directory with KiCad 10.0.8 and its Python bindings, NumPy, g++ and libngspice 44.2. Keep the R4Q evidence in place. No network, hardware or live Backplane session is used.
+
+```sh
+/usr/bin/python3 -B source/r4r_check.py
+/usr/bin/python3 -B source/r4r_budget.py
+/usr/bin/python3 -B source/r4r_lock.py
+/usr/bin/python3 -B source/r4r_spice.py
+/usr/bin/python3 -B source/test_r4r.py
+```
+
+The first four commands compare temporary outputs to the tracked evidence. Pass `--write` to one of them only to regenerate that evidence. The KiCad comparison ignores report dates. Floating-point byte comparisons assume the same solver and toolchain. The SPICE matrix solves 216 distinct stuck-drive states per profile in four processes. The final test samples live transients and checks exclusions, the energy ledger, the netlist and every recorded case. See [the hold decision](../R4R/README.md).
+
+## Transfer limiter
+
+From the PlasmaBridge-R4 directory, run the following comparisons with NumPy, g++ and libngspice 44.2. The [results and model limits](../R4Q/transfer/README.md) apply only to the external circuit experiment. The original archived rows remain the control.
+
+```sh
+/usr/bin/python3 -B source/r4q_window.py
+/usr/bin/python3 -B source/r4q_transfer.py
+/usr/bin/python3 -B source/r4q_transfer_check.py
+/usr/bin/python3 -B source/r4q_transfer_validation.py
+/usr/bin/python3 -B source/test_r4q_transfer.py
+```
+
+The generators compare against saved results by default. Use the listed order for a deliberate rebuild in a scratch copy, appending `--write` to the three transfer generators only. The matrix preserves every original case ID. The verification step also checks that bypass failure and loss of delivery remain visible.
+
+## R4Q checks
+
+Use KiCad 10.0.8 with its Python bindings and libraries, NumPy, gcc, g++, Node and libngspice 44.2. Run from PlasmaBridge-R4. The default commands compare saved outputs. The generator programs accept `--write` for a rebuild in a disposable copy. The release status remains HOLD.
+
+```sh
+/usr/bin/python3 -B source/r4q_board.py
+/usr/bin/python3 -B source/r4q_check.py
+node source/sense_stock.mjs --r4q
+node source/mfg_volume.mjs --r4q
+/usr/bin/python3 -B source/mfg_fit.py --r4q
+/usr/bin/python3 -B source/mfg_gate.py --r4q
+/usr/bin/python3 -B source/r4q_control.py
+/usr/bin/python3 -B source/r4q_magnetics.py
+/usr/bin/python3 -B source/r4q_load.py
+/usr/bin/python3 -B source/r4q_window.py
+/usr/bin/python3 -B source/r4m_protocol.py --revision R4Q
+/usr/bin/python3 -B source/test_r4q.py
+```
+
+For a future authorized lab record, supply one `--shutdown file.csv` argument for each optical and electrical trace in the same order. Each attempt object includes id, outcome, raw_sha256, shutdown_id, shutdown_sha256, bank_peak_V and disposition. Fill the criteria only from a signed protocol. Use the original [signal schema](protect_records.py) and the additional [shutdown schema](r4q_shutdown.py). Both captures must cover the same sampling instants. Times are nanoseconds, voltages in volts and currents in amperes. The checker uses positive power for the rolling limit so reverse energy cannot cancel a forward overload.
+
+```sh
+/usr/bin/python3 -B source/r4m_protocol.py --revision R4Q protocol.json a.csv b.csv control.csv --shutdown stop-a.csv --shutdown stop-b.csv --shutdown stop-control.csv
+```
+
+The C monitor has no target peripheral access. The 23 signed 32-bit replay words are indexed in [the C source](r4q_inhibit.c). Clocks use microseconds. The two sources each supply four millivolt readings and one milliamp reading. [The replay](r4q_control.py) generates a known baseline and indexed fault patches. The 29 diagnostic inputs require external verification. This software cannot replace an independent trip path.
+
+## R4N checks
+
+Use the KiCad 10.0.8 Python environment with NumPy, C++17 and libngspice 44.2. Run from the PlasmaBridge-R4 directory. The default commands compare saved artifacts. For a deliberate rebuild in a disposable copy, append `--write` to each R4N generator. Keep the reviewed image in place for the HTML report. See the [study limits](../R4N/README.md).
+
+```sh
+/usr/bin/python3 -B source/r4n_board.py
+/usr/bin/python3 -B source/r4n_check.py
+/usr/bin/python3 -B source/r4n_study.py
+/usr/bin/python3 -B source/r4n_spice.py
+/usr/bin/python3 -B source/r4n_fixture.py
+/usr/bin/python3 -B source/r4n_tail.py
+/usr/bin/python3 -B source/r4n_report.py
+/usr/bin/python3 -B source/r4m_protocol.py --revision R4N
+/usr/bin/python3 -B source/test_r4n.py
+```
 
 ## R4M reproduction
 
@@ -53,13 +126,52 @@ The paste check compares KiCad-style X2 flash records with the stored geometry s
 
 Use the R4M copies of the forms. The earlier R4P log checker covers a different research question and different exposures. The OSCAR import has no actuator code. See [data contracts and sources](../R4M/oscar/README.md).
 
-## Offline regression suite
+## R4M protection regression
 
-From the same directory and Python environment, run all eight Python suites and the two Node test files. The R4M review passed 81 Python tests and nine Node tests. These are separate from the Planar Studio plugin workflow.
+Run from the PlasmaBridge-R4 directory. Use the existing KiCad 10 Python environment, NumPy, g++ with C++17 and libngspice 44.2. No network or target is needed. The hub simulation interface is not required. The offline converter in Backplane 0.17.2 (KiStack revision c42eda61158cc935b06098b94a542763be0ef804) matches the vendored copy. Optionally set `KISTACK_CONVERTER` to that release's `kistack/skills/export/scripts/convert_position.py` for a byte-checked external replay.
 
 ```sh
 set -e
-for suite in review purchase fit guard sense damped protect mfg
+export OPENBLAS_NUM_THREADS=1
+/usr/bin/python3 -B source/mfg_check.py
+/usr/bin/python3 -B source/r4m_interlocks.py
+/usr/bin/python3 -B source/r4m_energy.py
+/usr/bin/python3 -B source/r4m_sense.py
+/usr/bin/python3 -B source/r4m_spice.py
+/usr/bin/python3 -B source/test_r4m_protection.py
+```
+
+The first five scripts compare regenerated evidence. For intentional updates in a review copy, append `--write` separately to the affected generator. Run `/usr/bin/python3 -B source/r4m_plot.py` with Matplotlib to regenerate the delay plot. Read [the circuit assumptions](../R4M/protection/README.md) and [acceptance criteria](../R4M/protection/interface.md) before interpreting results. The negative controls deliberately fail their engineering screens.
+
+Run `/usr/bin/python3 -B source/r4m_protocol.py` without arguments to print the blank HOLD template. For authorized archived records, pass a completed protocol JSON path followed by the ordered attempt CSV paths. The checker has no actuation or release state.
+
+## Two-node discharge and home optical exercise
+
+From the same R4 directory, use the [review notes](../R4M/protection/dual/README.md) to distinguish the independent optical demonstration from the simulation and laboratory checks. Generate the self-contained offline HTML with Python 3 and the standard library. Choose a new output path.
+
+```sh
+python3 -B source/glow_bench.py ../../../GlowBench.html
+```
+
+To reproduce the engineering comparisons, run the commands below in the full KiCad environment described above. The two simulation commands compare results by default. Use `--write` only for intentional regeneration in a review copy. The slow coarse comparisons are preserved. No check authorizes hardware work.
+
+```sh
+set -e
+export OPENBLAS_NUM_THREADS=1
+/usr/bin/python3 -B source/r4m_dual.py
+/usr/bin/python3 -B source/r4m_dual_spice.py
+/usr/bin/python3 -B source/r4m_interlocks.py
+/usr/bin/python3 -B source/test_r4m_protection.py
+```
+
+## Offline regression suite
+
+From the same directory and Python environment, run all nine Python suites and the two Node test files. The two-node review passed 113 Python tests and nine Node tests. These are separate from the Planar Studio plugin workflow.
+
+```sh
+set -e
+export PYTHONPATH=/usr/lib/freecad/lib
+for suite in review purchase fit guard sense damped protect mfg r4m_protection
 do
   /usr/bin/python3 -B "source/test_$suite.py"
 done

@@ -1,0 +1,73 @@
+PLASMABRIDGE  /  C01     |     QUOTATION AND ENGINEERING REVIEW ONLY
+
+Please quote five identical bare C01 process coupons with front assembly on
+three of those five. Quote the exact design first. This request does not
+authorize buying material, opening tooling, manufacture, assembly, connection
+or power. Please return exceptions and proposed changes for written review.
+
+Deliverables requested with the quotation
+
+1. Return response.csv with a disposition and evidence for each question.
+   Include your proposed stack, compensated artwork review, stencil proposal,
+   inspection criteria and panel drawing. State any minimum order.
+2. Return pricing.csv in USD with manufacturer, option ID or quote number,
+   line quantities, one-time costs, lead days and expiry (YYYY-MM-DD).
+   Identify freight terms and destination assumptions. For bundled costs,
+   explain the allocation and avoid double counting. Leave unknown costs
+   empty. If your minimum is greater than requested, list the excess.
+3. Return a statement of feasibility for the larger board described below.
+   The C01 files describe only the small process coupon. No converter CAM,
+   design approval or production order is included.
+
+Proposed first article
+
+- Five 80 x 80 mm coupons. One retained bare reference, one sacrificed for
+  sectioning, and three fitted with U4 and J3 only. Confirm if matching
+  construction requires a larger panel or process minimum.
+- Nominal finished board thickness 2.00 mm. FR-4 with four 70 um copper
+  layers, green mask, white legend, ENIG and routed unplated outline.
+  Dielectric model 0.24 / 1.24 / 0.24 mm. Provide actual proposed materials,
+  final thickness and copper tolerances. No thinner copper by default.
+- Each layer has twenty isolated 0.16 mm lines with 0.16 mm separation.
+  Retain all strips including the inner ones. They are measurement features.
+  Send etch and cross-section evidence with any later first article.
+- U4 has sixty 0.20 mm wide perimeter lands on 0.40 mm pitch. Request
+  explicit written acceptance of their geometry and all mask openings.
+  Do not widen lands or merge separate openings without engineering review.
+- Selectively fill and copper-cap all nine 0.30 mm plated holes at U4 pad 61.
+  They appear as component drills. The separate C01/selective-fill.csv
+  governs this special process. Default tenting or plugging alone is
+  insufficient. Confirm the cap, flatness and void criteria in advance.
+  Keep the two 0.65 mm J3 locating holes nonplated and open.
+- J3 has four intentional shared-land pairs. The orientation dots mark
+  U4 pin 1 and J3 A1. Review C01/BOM.csv and C01/CPL.csv together with
+  drawing.html. Confirm the connector mouth faces the left routed edge.
+  List changes to feed rotation, paste or tooling before any work.
+- Send a proposed inspection plan using inspection.csv. No electrical
+  functional test, firmware, USB or power connection. Preserve unit identity.
+
+Coordinate and file control
+
+- The routed outline centerline defines 80 x 80 mm. KiCad job dimensions
+  of 80.1 mm include the 0.10 mm profile stroke. Do not scale.
+- X2 plots and separate PTH/NPTH Excellon files in C01/CAM use the same
+  absolute origin at the top left. Downward Y is negative in the CAM files.
+  The fill list measures positive Y down from the top. The placement list
+  measures positive Y up from the bottom. The front side is T.
+- The 80 front paste openings consist of 64 at U4 and 16 at J3. There is
+  no back paste. Request the supplier's reviewed stencil before release.
+- The artwork is unconnected by design, apart from local shared lands.
+  The intent is visual and dimensional inspection. Keep the coupon
+  physically separate from all other assemblies.
+
+Future capability question only
+
+Can this process also support a single 390 x 370 x 2 mm board with 15
+internal cutouts, eight mounting positions and front assembly of 308 SMT
+placements? The future board has five planar transformer sites and a
+separately mounted 220 g choke. Discuss carrier, handling, warpage, panel
+rails, inspection access and selective fill for nine holes in a field
+including 174 other 0.30 mm vias. No size, thermal or electrical approval
+for that larger board can be inferred from C01.
+
+Please flag any missing information. Do not process these files as an order.

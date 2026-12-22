@@ -1,0 +1,4 @@
+(version 1)
+(rule "Power domains" (constraint clearance (min 5.5mm)))
+(rule "Gate loop A" (condition "(A.NetName == '/LINK' || A.NetName == '/GA' || A.NetName == '/DRA') && (B.NetName == '/LINK' || B.NetName == '/GA' || B.NetName == '/DRA')") (constraint clearance (min 0.45mm)))
+(rule "Gate loop B" (condition "(A.NetName == '/EXIT' || A.NetName == '/GB' || A.NetName == '/DRB') && (B.NetName == '/EXIT' || B.NetName == '/GB' || B.NetName == '/DRB')") (constraint clearance (min 0.45mm)))

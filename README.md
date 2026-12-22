@@ -112,6 +112,8 @@ Under **Artifacts**, download `planar-studio-demo-<commit SHA>`. Extract it and 
 
 ## Hardware examples
 
+**[PlasmaBridge 600 W research](examples/PlasmaBridge-600W/README.md)** · A proposed DC supply for one lab prototype, with a planar winding comparison, a power budget and seven papers coauthored by David J. Perreault. Concept only.
+
 These KiCad 10 projects live in the repository, separately from the plugin installer.
 For PlasmaBridge, [get the complete project tree](examples/PlasmaBridge-R4/README.md#get-the-project) and select the **R4M** subdirectory in KiStack Backplane.
 

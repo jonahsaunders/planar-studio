@@ -1,0 +1,74 @@
+ref,first,second,nets,fault,effect,required,coverage
+J118,1,,VHOT,open,Loss or ambiguous feedback,"Separate current, cooling and monitor feedback",External proof required
+J118,2,,I_OK,open,Loss or ambiguous feedback,"Separate current, cooling and monitor feedback",External proof required
+J118,3,,I_OK,open,Loss or ambiguous feedback,"Separate current, cooling and monitor feedback",External proof required
+J118,4,,COOL_OK,open,Loss or ambiguous feedback,"Separate current, cooling and monitor feedback",External proof required
+J118,5,,COOL_OK,open,Loss or ambiguous feedback,"Separate current, cooling and monitor feedback",External proof required
+J118,6,,MON_OK,open,Loss or ambiguous feedback,"Separate current, cooling and monitor feedback",External proof required
+J118,1,2,VHOT / I_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,1,3,VHOT / I_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,1,4,VHOT / COOL_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,1,5,VHOT / COOL_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,1,6,VHOT / MON_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,2,3,I_OK / I_OK,short,"Same net, no electrical change","Separate current, cooling and monitor feedback",Same net
+J118,2,4,I_OK / COOL_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,2,5,I_OK / COOL_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,2,6,I_OK / MON_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,3,4,I_OK / COOL_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,3,5,I_OK / COOL_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,3,6,I_OK / MON_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,4,5,COOL_OK / COOL_OK,short,"Same net, no electrical change","Separate current, cooling and monitor feedback",Same net
+J118,4,6,COOL_OK / MON_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J118,5,6,COOL_OK / MON_OK,short,Bypass or cross-feed possible,"Separate current, cooling and monitor feedback",External proof required
+J120,1,,VHOT,open,Loss or ambiguous feedback,Supervised stop channels and edge-qualified arm distinct from reset,External proof required
+J120,2,,STOP_OK,open,Loss or ambiguous feedback,Supervised stop channels and edge-qualified arm distinct from reset,External proof required
+J120,3,,VHOT,open,Loss or ambiguous feedback,Supervised stop channels and edge-qualified arm distinct from reset,External proof required
+J120,4,,ARM_IN,open,Loss or ambiguous feedback,Supervised stop channels and edge-qualified arm distinct from reset,External proof required
+J120,1,2,VHOT / STOP_OK,short,Bypass or cross-feed possible,Supervised stop channels and edge-qualified arm distinct from reset,External proof required
+J120,1,3,VHOT / VHOT,short,"Same net, no electrical change",Supervised stop channels and edge-qualified arm distinct from reset,Same net
+J120,1,4,VHOT / ARM_IN,short,Bypass or cross-feed possible,Supervised stop channels and edge-qualified arm distinct from reset,External proof required
+J120,2,3,STOP_OK / VHOT,short,Bypass or cross-feed possible,Supervised stop channels and edge-qualified arm distinct from reset,External proof required
+J120,2,4,STOP_OK / ARM_IN,short,Bypass or cross-feed possible,Supervised stop channels and edge-qualified arm distinct from reset,External proof required
+J120,3,4,VHOT / ARM_IN,short,Bypass or cross-feed possible,Supervised stop channels and edge-qualified arm distinct from reset,External proof required
+J121,1,,COIL_N,open,Loss or ambiguous feedback,"Force-guided contact feedback and independent current decay, including D101",External proof required
+J121,2,,P_12V,open,Loss or ambiguous feedback,"Force-guided contact feedback and independent current decay, including D101",External proof required
+J121,3,,PRI_GND,open,Loss or ambiguous feedback,"Force-guided contact feedback and independent current decay, including D101",External proof required
+J121,1,2,COIL_N / P_12V,short,Bypass or cross-feed possible,"Force-guided contact feedback and independent current decay, including D101",External proof required
+J121,1,3,COIL_N / PRI_GND,short,Bypass or cross-feed possible,"Force-guided contact feedback and independent current decay, including D101",External proof required
+J121,2,3,P_12V / PRI_GND,short,Bypass or cross-feed possible,"Force-guided contact feedback and independent current decay, including D101",External proof required
+J122,1,,H_5V,open,Loss or ambiguous feedback,Independent head temperature and flow instruments with line supervision,External proof required
+J122,2,,H_RET,open,Loss or ambiguous feedback,Independent head temperature and flow instruments with line supervision,External proof required
+J122,3,,H_SEND,open,Loss or ambiguous feedback,Independent head temperature and flow instruments with line supervision,External proof required
+J122,4,,H_TEMP,open,Loss or ambiguous feedback,Independent head temperature and flow instruments with line supervision,External proof required
+J122,5,,H_TEMP,open,Loss or ambiguous feedback,Independent head temperature and flow instruments with line supervision,External proof required
+J122,6,,H_FLOW,open,Loss or ambiguous feedback,Independent head temperature and flow instruments with line supervision,External proof required
+J122,7,,H_FLOW,open,Loss or ambiguous feedback,Independent head temperature and flow instruments with line supervision,External proof required
+J122,8,,H_SENSE,open,Loss or ambiguous feedback,Independent head temperature and flow instruments with line supervision,External proof required
+J122,1,2,H_5V / H_RET,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,1,3,H_5V / H_SEND,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,1,4,H_5V / H_TEMP,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,1,5,H_5V / H_TEMP,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,1,6,H_5V / H_FLOW,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,1,7,H_5V / H_FLOW,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,1,8,H_5V / H_SENSE,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,2,3,H_RET / H_SEND,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,2,4,H_RET / H_TEMP,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,2,5,H_RET / H_TEMP,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,2,6,H_RET / H_FLOW,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,2,7,H_RET / H_FLOW,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,2,8,H_RET / H_SENSE,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,3,4,H_SEND / H_TEMP,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,3,5,H_SEND / H_TEMP,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,3,6,H_SEND / H_FLOW,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,3,7,H_SEND / H_FLOW,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,3,8,H_SEND / H_SENSE,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,4,5,H_TEMP / H_TEMP,short,"Same net, no electrical change",Independent head temperature and flow instruments with line supervision,Same net
+J122,4,6,H_TEMP / H_FLOW,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,4,7,H_TEMP / H_FLOW,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,4,8,H_TEMP / H_SENSE,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,5,6,H_TEMP / H_FLOW,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,5,7,H_TEMP / H_FLOW,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,5,8,H_TEMP / H_SENSE,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,6,7,H_FLOW / H_FLOW,short,"Same net, no electrical change",Independent head temperature and flow instruments with line supervision,Same net
+J122,6,8,H_FLOW / H_SENSE,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required
+J122,7,8,H_FLOW / H_SENSE,short,Bypass or cross-feed possible,Independent head temperature and flow instruments with line supervision,External proof required

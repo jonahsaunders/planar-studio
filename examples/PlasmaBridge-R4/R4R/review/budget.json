@@ -1,0 +1,15 @@
+{
+  "ceiling_W": 300.0,
+  "abs_land_max_V": 325.0,
+  "min_L_H": 0.006108144000000001,
+  "max_dP_W_per_us": 8.64624344154296,
+  "true_trip_floor_W": 256.0,
+  "true_trip_ceiling_W": 260.0,
+  "latency_budget_us": 4.5,
+  "peak_bound_W": 298.9080954869433,
+  "max_latency_us": 4.626286579881658,
+  "late_5us_bound_W": 303.2312172077148,
+  "cycle_us": 7.692307692307692,
+  "load_cycle_limit_mJ": 2.3076923076923075,
+  "status": "Conditional model only. No actual sensor or breaker timing is established."
+}

@@ -37,7 +37,7 @@ def lot_template():
     records=[]
     for slot in range(1,6):
         for row in rows(OUT/'fit-only.csv'):
-            records.append(dict(slot=slot,design='R4M isolated fit only',reference=row['ref'],mpn=row['mpn'],
+            records.append(dict(slot=slot,design=DEST.name+' isolated fit only',reference=row['ref'],mpn=row['mpn'],
                pcb_sha256=fit['sha256'],paste_sha256=fit['fit_hash'],serial='',assembly_lot='',reel_lot='',
                observed_mpn='',inspection_report='',disposition='',reviewer='',status='HOLD'))
     require(len(records)==50,'Fit record count')
@@ -132,9 +132,9 @@ def generate(out,work):
         ('U4','60 perimeter pads, 0.20 mm width','Resolve general 0.25 mm land guidance. Do not blindly widen'),
         ('U4 exposed pad','9 holes requested for selective fill and copper cap','Require cap plan, coupon microsection and void criteria'),
         ('Mask','56 U4 and 11 J3 unique 0.20 mm gaps','Confirm actual mask registration and four J3 shared copper pairs'),
-        ('Fixture','10 witness parts. 126 front openings. None on rear','Reject raw 913-opening FIT-HOLD export. Confirm X2 aperture match and orientation'),
+        ('Fixture','10 witness parts. 126 front openings. None on rear',f"Reject raw {spec['fit_paste']['native']}-opening FIT-HOLD export. Confirm X2 aperture match and orientation"),
         ('Quality','Three global fiducials plus two local to U4','Check optical recognition, lot marking, placement offsets and trace retention'),
-        ('Inhibits','Seven empty positions on R4M','AOI and independent absence-of-link report for J7, R31 through R34, R201 and R211'),
+        ('Inhibits','Seven empty positions on '+DEST.name,'AOI and independent absence-of-link report for J7, R31 through R34, R201 and R211'),
         ('Mechanics','15 cutouts and 8 mounts','Review support, board strain, 220 g L1 retention, clearances and component height'),
         ('Reliability','No qualified construction or lifetime data','Supplier process capability, inspection sampling, yield and failure review remain open')]
     save(out/'factory-review.csv',[dict(subject=subject,current=value,request=note,vendor='',report_id='',
@@ -144,6 +144,9 @@ def generate(out,work):
 
 if __name__=='__main__':
     import sys
+    if '--r4q' in sys.argv:
+        sys.argv.remove('--r4q')
+        from r4q_board import OUT,DEST,PCB
     if len(sys.argv)>1 and sys.argv[1] in ('prices','trace','paste'):
         mode=sys.argv[1]
         if mode=='prices':
