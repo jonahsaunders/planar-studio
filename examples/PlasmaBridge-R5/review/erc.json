@@ -1,0 +1,63 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T16:47:54",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.99.0",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/c80b6cf6-1864-54fb-b765-502c9a1b28dc",
+            "violations": []
+        },
+        {
+            "path": "/Input and bias/",
+            "uuid_path": "/c80b6cf6-1864-54fb-b765-502c9a1b28dc/81985c03-6e2a-59c4-a257-8d1c2b9e1bdb",
+            "violations": []
+        },
+        {
+            "path": "/Full bridge/",
+            "uuid_path": "/c80b6cf6-1864-54fb-b765-502c9a1b28dc/e28894d9-433c-5795-a45e-ff66ff0e9cb6",
+            "violations": []
+        },
+        {
+            "path": "/Transformer and rectifier/",
+            "uuid_path": "/c80b6cf6-1864-54fb-b765-502c9a1b28dc/f1cd295f-0b9e-5e32-922a-463c559c5abe",
+            "violations": []
+        },
+        {
+            "path": "/Strike and output/",
+            "uuid_path": "/c80b6cf6-1864-54fb-b765-502c9a1b28dc/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0",
+            "violations": []
+        },
+        {
+            "path": "/Current control/",
+            "uuid_path": "/c80b6cf6-1864-54fb-b765-502c9a1b28dc/7acc347f-b5dc-5c6f-a6fa-90e86367ede5",
+            "violations": []
+        },
+        {
+            "path": "/Supervisor and link/",
+            "uuid_path": "/c80b6cf6-1864-54fb-b765-502c9a1b28dc/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70",
+            "violations": []
+        }
+    ],
+    "source": "PlasmaBridge_R5.kicad_sch"
+}

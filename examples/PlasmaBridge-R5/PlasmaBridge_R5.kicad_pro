@@ -1,0 +1,678 @@
+{
+  "meta": {
+    "filename": "PlasmaBridge_R5.kicad_pro",
+    "version": 3
+  },
+  "erc": {
+    "rule_severities": {
+      "four_way_junction": "error"
+    }
+  },
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "rules": {
+        "min_clearance": 0.2,
+        "min_track_width": 0.2,
+        "min_via_diameter": 0.5,
+        "min_through_hole_diameter": 0.3,
+        "min_via_annular_width": 0.13,
+        "min_copper_edge_clearance": 0.5,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_text_height": 0.7,
+        "min_text_thickness": 0.08,
+        "solder_mask_to_copper_clearance": 0.0
+      },
+      "rule_severities": {
+        "lib_footprint_mismatch": "warning",
+        "starved_thermal": "warning"
+      }
+    }
+  },
+  "net_settings": {
+    "meta": {
+      "version": 4
+    },
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 2147483647
+      },
+      {
+        "name": "PRIMARY",
+        "clearance": 0.3,
+        "track_width": 0.5,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 0
+      },
+      {
+        "name": "HV_1K4",
+        "clearance": 0.8,
+        "track_width": 1.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 1
+      },
+      {
+        "name": "HV_STRIKE",
+        "clearance": 1.1,
+        "track_width": 1.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 2
+      },
+      {
+        "name": "RS422_ISO",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 3
+      }
+    ],
+    "net_colors": null,
+    "netclass_assignments": null,
+    "netclass_patterns": [
+      {
+        "netclass": "PRIMARY",
+        "pattern": "+120V"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "+12V_DRV"
+      },
+      {
+        "netclass": "RS422_ISO",
+        "pattern": "+5V_ISO"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R39-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R40-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R45-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R46-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R51-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R52-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R57-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R58-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R42-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R43-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R48-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R49-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R54-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R55-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R60-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R61-Pad2)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(D2-A)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(D3-A)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(D2-K)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(D3-K)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(Q1-G)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(Q3-G)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(Q2-G)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(Q4-G)"
+      },
+      {
+        "netclass": "RS422_ISO",
+        "pattern": "GND_ISO"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R63-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R72-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R73-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R74-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R75-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R76-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R77-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R78-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R79-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R80-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R81-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R64-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R82-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R83-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R84-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R85-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R65-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R66-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R67-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R68-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R69-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R70-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R71-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "/Strike and output/HV_OUT"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Input and bias/IN_P"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(C37-Pad1)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(C39-Pad1)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(C39-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(D14-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D18-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D22-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D26-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D30-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D34-K)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(D16-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D20-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D24-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D28-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D32-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D36-K)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(C37-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(L4-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(L5-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(L1-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(L2-Pad2)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Full bridge/LX1"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Full bridge/LX2"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(D4-K)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(D6-K)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(D8-K)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(D10-K)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(D12-K)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U1-OUTA)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U2-OUTA)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U1-OUTB)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U2-OUTB)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "PGND"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "/Transformer and rectifier/RECT_N"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "/Transformer and rectifier/RECT_P"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R29-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R30-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R31-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R32-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R33-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R34-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R35-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R36-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R37-Pad2)"
+      },
+      {
+        "netclass": "RS422_ISO",
+        "pattern": "/Supervisor and link/RS_A"
+      },
+      {
+        "netclass": "RS422_ISO",
+        "pattern": "/Supervisor and link/RS_B"
+      },
+      {
+        "netclass": "RS422_ISO",
+        "pattern": "/Supervisor and link/RS_Y"
+      },
+      {
+        "netclass": "RS422_ISO",
+        "pattern": "/Supervisor and link/RS_Z"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(D17-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D21-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D25-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D29-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D33-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D37-K)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "/Transformer and rectifier/SEC_A"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "/Transformer and rectifier/SEC_B"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(D15-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D19-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D23-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D27-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D31-K)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(D35-K)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R21-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R22-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R23-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R24-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R13-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R14-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R15-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R16-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "/Transformer and rectifier/VCLAMP"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(D1-K)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "/Transformer and rectifier/VX"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Full bridge/XF_P1"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(C32-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R18-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(R19-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(BR1-+)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(BR2-+)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(BR3-+)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(BR1-~-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(BR2-~-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(BR3-~-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(BR4-~-Pad2)"
+      }
+    ]
+  }
+}

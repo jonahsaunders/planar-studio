@@ -1,0 +1,15 @@
+# Simulation
+
+`pbsim.c` is a switching simulator written for this board: nodal analysis of the bridge, transformer, rectifier, clamp, chokes, ladder, blocking string and arc, with the UC3846 loop and its 300 ns delay. It is not SPICE. An ngspice deck of the whole circuit would not converge.
+
+```
+gcc -O3 -march=native -ffast-math pbsim.c -lm -o pbsim
+python3 run_steady.py      # regulation from 0.3 to 3 A
+python3 run_losses.py      # loss by part
+python3 run_steps.py       # load steps, shorts, open output
+python3 run_strike.py      # cold start through breakdown to arc
+python3 run_open.py        # unloaded strike voltage
+python3 run_arc_sweep.py   # 324 arc cases per line, about 5 minutes each
+```
+
+`final.py` holds the board values. `results.txt` holds the output for this revision. The arc model is a fixed cathode fall plus a current-dependent column with a time constant; `run_arc_sweep.py` varies all of them because the real gap is unknown.

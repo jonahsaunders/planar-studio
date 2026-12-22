@@ -1,0 +1,39 @@
+# regulation, 285 V and 100 V loads (run_steady.py)
+285 0.3 {'Vo': 283.9, 'Io': 0.298, 'Ipp': 0.573, 'Imin': 0.061, 'D': 0.311, 'Vrect_pk': 1056.0, 'Ipri_rms': 1.94, 'eff': 0.906}
+285 0.5 {'Vo': 284.7, 'Io': 0.498, 'Ipp': 0.634, 'Imin': 0.183, 'D': 0.445, 'Vrect_pk': 1194.0, 'Ipri_rms': 3.11, 'eff': 0.893}
+285 0.7 {'Vo': 284.8, 'Io': 0.698, 'Ipp': 0.634, 'Imin': 0.383, 'D': 0.449, 'Vrect_pk': 1191.0, 'Ipri_rms': 3.64, 'eff': 0.908}
+285 1.0 {'Vo': 284.8, 'Io': 0.998, 'Ipp': 0.655, 'Imin': 0.678, 'D': 0.453, 'Vrect_pk': 1186.0, 'Ipri_rms': 4.55, 'eff': 0.916}
+285 1.5 {'Vo': 284.9, 'Io': 1.498, 'Ipp': 0.701, 'Imin': 1.16, 'D': 0.46, 'Vrect_pk': 1179.0, 'Ipri_rms': 6.23, 'eff': 0.918}
+100 0.3 {'Vo': 99.53, 'Io': 0.298, 'Ipp': 0.772, 'Imin': 0.09, 'D': 0.144, 'Vrect_pk': 1165.0, 'Ipri_rms': 2.24, 'eff': 0.732}
+100 0.5 {'Vo': 101.2, 'Io': 0.505, 'Ipp': 0.813, 'Imin': 0.19, 'D': 0.167, 'Vrect_pk': 1177.0, 'Ipri_rms': 2.52, 'eff': 0.779}
+100 0.7 {'Vo': 99.85, 'Io': 0.697, 'Ipp': 0.705, 'Imin': 0.395, 'D': 0.165, 'Vrect_pk': 1174.0, 'Ipri_rms': 2.74, 'eff': 0.81}
+100 1.0 {'Vo': 99.69, 'Io': 0.995, 'Ipp': 0.707, 'Imin': 0.676, 'D': 0.166, 'Vrect_pk': 1169.0, 'Ipri_rms': 3.2, 'eff': 0.835}
+100 1.5 {'Vo': 99.8, 'Io': 1.495, 'Ipp': 0.882, 'Imin': 1.1, 'D': 0.172, 'Vrect_pk': 1162.0, 'Ipri_rms': 4.17, 'eff': 0.833}
+100 2 {'Vo': 99.99, 'Io': 1.998, 'Ipp': 0.482, 'Imin': 1.79, 'D': 0.177, 'Vrect_pk': 1154.0, 'Ipri_rms': 5.25, 'eff': 0.828}
+100 3 {'Vo': 99.97, 'Io': 2.997, 'Ipp': 0.789, 'Imin': 2.61, 'D': 0.184, 'Vrect_pk': 1138.0, 'Ipri_rms': 7.51, 'eff': 0.824}
+
+# losses in watts (run_losses.py)
+300W 285V 1.05A: Vo 284 I 1.048 pp 0.73 min 0.69 Pout 303.5 eff 0.9193 D 0.45 Vrpk 1211 Ipk 18 rms 4.92 Bpk 0.12| SiC 4.6 string 7.4 FET 1.9 BD 0.6 RP 2.4 RS 1.9 RCL 2.1 RX 0.8 RXB 0.2 LLK 1.7 DCL 0.0 RSNS 0.0 choke 0.070T xfmr 0.33W
+300W 100V 3A: Vo 100 I 2.997 pp 0.68 min 2.69 Pout 300.2 eff 0.8289 D 0.18 Vrpk 1165 Ipk 34 rms 7.55 Bpk 0.28| SiC 13.7 string 22.6 FET 4.5 BD 0.8 RP 5.7 RS 4.5 RCL 2.4 RX 0.0 RXB 0.0 LLK 1.7 DCL 0.0 RSNS 0.0 choke 0.042T xfmr 0.03W
+150W 285V .53A: Vo 282 I 0.519 pp 1.02 min -0.02 Pout 155.3 eff 0.8991 D 0.43 Vrpk 1215 Ipk 16 rms 3.45 Bpk 0.14| SiC 2.3 string 3.5 FET 0.9 BD 0.4 RP 1.2 RS 1.0 RCL 2.1 RX 2.5 RXB 0.2 LLK 1.4 DCL 0.0 RSNS 0.0 choke 0.104T xfmr 0.29W
+500W 285V 1.75A: Vo 285 I 1.749 pp 0.80 min 1.38 Pout 503.9 eff 0.9199 D 0.46 Vrpk 1202 Ipk 21 rms 7.22 Bpk 0.16| SiC 7.8 string 12.7 FET 4.2 BD 0.7 RP 5.2 RS 4.1 RCL 2.1 RX 0.5 RXB 0.2 LLK 1.7 DCL 0.0 RSNS 0.0 choke 0.066T xfmr 0.35W
+NASA 270R 1.05A 110Vin: Vo 285 I 1.049 pp 0.67 min 0.72 Pout 303.0 eff 0.9220 D 0.50 Vrpk 1114 Ipk 16 rms 4.96 Bpk 0.12| SiC 4.6 string 7.4 FET 2.0 BD 0.6 RP 2.5 RS 2.0 RCL 1.7 RX 0.7 RXB 0.2 LLK 1.4 DCL 0.0 RSNS 0.0 choke 0.063T xfmr 0.41W
+130Vin: Vo 285 I 1.050 pp 0.72 min 0.71 Pout 304.8 eff 0.9163 D 0.42 Vrpk 1309 Ipk 19 rms 4.91 Bpk 0.13| SiC 4.7 string 7.4 FET 1.9 BD 0.6 RP 2.4 RS 1.9 RCL 2.5 RX 0.9 RXB 0.2 LLK 1.9 DCL 0.0 RSNS 0.0 choke 0.069T xfmr 0.27W
+Csn22p: Vo 285 I 1.049 pp 0.70 min 0.70 Pout 303.9 eff 0.9158 D 0.45 Vrpk 1172 Ipk 18 rms 4.75 Bpk 0.13| SiC 4.5 string 7.4 FET 1.8 BD 0.6 RP 2.3 RS 1.8 RCL 1.9 RX 0.8 RXB 0.2 LLK 1.2 DCL 0.0 RSNS 3.0 choke 0.066T xfmr 0.33W
+
+# steps and shorts (run_steps.py)
+step_285_100 I before 1.048 choke pk 1.54 min 0.72 final 1.048 cable pk 2.29 Ipri pk 18.6 Vout max 212.0
+step_short I before 1.048 choke pk 2.78 min 0.6 final 1.048 cable pk 10.3 Ipri pk 24.8 Vout max 109.0
+step_short3A I before 2.998 choke pk 5.98 min 2.4 final 2.982 cable pk 12.5 Ipri pk 40.9 Vout max 115.0
+step_up I before 1.054 choke pk 1.42 min 0.47 final 1.049 cable pk 1.25 Ipri pk 18.2 Vout max 339.0
+open 3 ms: Vout 6021.5 Vx 1196.0 B 0.194 Vrect 1341.0
+
+# cold strike to arc (run_strike.py)
+370 {'Vo': 42.39, 'Io': 1.002, 'Vout_max': 6000.0, 'gap': 2.0, 'nbd': 1.0, 'next': 0.0, 'tbd_us': 2830.0, 'tarc_us': 2852.0, 'Vx_max': 1189.0, 'Ipri_pk': 96.3, 'Vrect_pk': 1341.0}
+460 {'Vo': 64.91, 'Io': 1.001, 'Vout_max': 6000.0, 'gap': 2.0, 'nbd': 1.0, 'next': 0.0, 'tbd_us': 2830.0, 'tarc_us': 2870.0, 'Vx_max': 1189.0, 'Ipri_pk': 96.3, 'Vrect_pk': 1341.0}
+
+# arc handoff: cases that held, by cathode fall in volts (run_arc_sweep.py)
+Vin120 1.0A {277: '108/108', 370: '108/108', 460: '99/108'} fail d: {0.05: 0, 0.1: 0, 0.2: 0, 0.3: 9}
+Vin120 1.5A {277: '108/108', 370: '108/108', 460: '99/108'} fail d: {0.05: 0, 0.1: 0, 0.2: 0, 0.3: 9}
+Vin110 1.5A {277: '108/108', 370: '104/108', 460: '82/108'} fail d: {0.05: 0, 0.1: 0, 0.2: 9, 0.3: 21}
+Vin120 0.5A {277: '76/108', 370: '63/108', 460: '30/108'} fail d: {0.05: 33, 0.1: 32, 0.2: 42, 0.3: 48}
