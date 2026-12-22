@@ -2,6 +2,33 @@
 
 ## Unreleased
 
+### Fixed: windings
+
+KiCad does not check spacing between items on one net, so none of these showed up in DRC.
+**Review single-layer, parallel, square, racetrack and large wedge coils exported from 2.0.0 or earlier before ordering boards.**
+
+- Keep terminals and vias clear of other turns. The inner pad of a default single-layer or parallel coil overlapped the next turn and shorted it.
+- Drop turns that do not fit a circular coil. They were drawn through the center and back out over the winding.
+- Keep the requested gap at racetrack, wedge and polygon corners. Large coils lost most or all of it.
+- Report the measured copper gap. Logarithmic coils compared center spacing with the edge-to-edge rule.
+- Block placement and export of touching turns, overlapping motor coils and drills wider than their pads. Warn about narrow via gaps.
+- Reissue the [impedance test board](examples/inductor-coupons/README.md). Coupon B had a shorted turn. Coupon A is unchanged.
+
+### Fixed: KiCad connection and files
+
+- Write footprints, the library table and exports into the project folder. They went into its parent.
+- Stop status polling from canceling a board edit in progress, and allow slow edits 90 seconds instead of 5.
+- Detect a lost KiCad connection and reconnect.
+- Add **Quit Planar Studio** to the Commands menu. In a browser tab, every launch left a process running.
+- Check copper inside filled KiCad 9 and 10 shapes, custom pads and offset drills before placement.
+- Read boards with tabs in their text. Quote names that contain quotation marks or backslashes, and use filenames that work on Windows.
+
+### Fixed: editing
+
+- Step frequency fields from their stored value. Pressing an arrow key at 1.000M gave about 1 kHz.
+- Keep typed precision after pressing Enter, and keep out-of-range entries from freezing the page.
+- Preserve closed loops when simplifying paths. Show export errors. Keep save-conflict checks after opening Projects.
+
 ### Repository examples and documentation
 
 - Add the PlasmaBridge [R4G through R4M studies](examples/PlasmaBridge-R4/README.md#revision-guide), including an open positive output path, a separate full-size fit board and checks for assembly and sourcing.

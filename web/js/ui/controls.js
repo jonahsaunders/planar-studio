@@ -212,8 +212,11 @@ function buildRange(spec, panel) {
     spec.hint ? el('div', { class: 'hint', text: spec.hint }) : null);
 
   const decimals = spec.decimals != null ? spec.decimals : decimalsFor(spec.step);
+  // The box shows a rounded value. Enter commits and then blurs, which fires a
+  // second change event; text nobody edited must not replace the exact number.
+  let shown = '';
   const show = (v) => {
-    box.value = spec.format ? spec.format(v) : Number(v).toFixed(decimals);
+    box.value = shown = spec.format ? spec.format(v) : Number(v).toFixed(decimals);
     slider.value = clampToRange(v, spec);
     const pct = ((clampToRange(v, spec) - spec.min) / (spec.max - spec.min)) * 100;
     slider.style.setProperty('--fill', `${Math.max(0, Math.min(100, pct))}%`);
@@ -225,11 +228,10 @@ function buildRange(spec, panel) {
     panel.commit(spec.key, v, spec);
   });
   const commitBox = () => {
+    if (box.value === shown) return;
     const raw = spec.si ? parseEng(box.value) : parseFloat(box.value);
     if (!isFinite(raw)) { show(panel.state[spec.key]); return; }
-    const v = spec.hardMin != null || spec.hardMax != null
-      ? Math.min(spec.hardMax != null ? spec.hardMax : Infinity, Math.max(spec.hardMin != null ? spec.hardMin : -Infinity, raw))
-      : raw;
+    const v = withinLimits(raw, spec);
     show(v);
     panel.commit(spec.key, v, spec);
   };
@@ -240,12 +242,30 @@ function buildRange(spec, panel) {
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       e.preventDefault();
       const step = (spec.step || 0.01) * (e.shiftKey ? 10 : 1) * (e.key === 'ArrowUp' ? 1 : -1);
-      const v = (parseFloat(box.value) || 0) + step;
+      // Step from the stored value. The text is rounded and may carry an SI
+      // prefix: "1.000M" read as a plain number is 1, not a million.
+      const v = withinLimits((Number(panel.state[spec.key]) || 0) + step, spec);
       show(v); panel.commit(spec.key, v, spec);
     }
   });
 
   return { node, set: show, spec };
+}
+
+/* Typing may exceed the slider, but not reach values that have no meaning: a
+   count stays a whole number inside its range, and a positive quantity stays
+   positive and within reach of the slider. A field can widen or narrow this with hardMin and hardMax. */
+export function withinLimits(v, spec) {
+  const count = spec.step === 1 && !spec.unit && !spec.si;
+  const floor = spec.min > 0 ? spec.min / 100 : spec.min === 0 ? 0 : -Infinity;
+  const lo = spec.hardMin ?? (count ? spec.min : floor) ?? -Infinity;
+  // Ten times the slider leaves room for unusual designs. A slipped decimal
+  // point far beyond that would only freeze the page.
+  const ceiling = spec.max > 0 && !spec.si ? spec.max * 10 : Infinity;
+  const hi = spec.hardMax ?? (count ? spec.max : ceiling);
+  const limited = Math.min(hi, Math.max(lo, v));
+  // Repeated steps must not accumulate binary fractions such as 0.35000000000000003.
+  return count ? Math.round(limited) : Number(limited.toPrecision(12));
 }
 
 function clampToRange(v, spec) {
@@ -260,8 +280,10 @@ function buildNumber(spec, panel) {
   const box = el('input', { class: 'val', type: 'text', spellcheck: 'false', 'aria-label': spec.label });
   const node = el('div', { class: 'field' }, labelRow(spec, box),
     spec.hint ? el('div', { class: 'hint', text: spec.hint }) : null);
-  const show = (v) => { box.value = spec.format ? spec.format(v) : String(v); };
+  let shown = '';
+  const show = (v) => { box.value = shown = spec.format ? spec.format(v) : String(v); };
   const commit = () => {
+    if (box.value === shown) return;
     const v = spec.si ? parseEng(box.value) : parseFloat(box.value);
     if (!isFinite(v)) { show(panel.state[spec.key]); return; }
     show(v);
