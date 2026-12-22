@@ -263,7 +263,7 @@ export function rail(panel, app) {
         min: 0.05, max: 3.2, step: 0.01, hardMin: 0.02,
         hint: 'Used in manual mode or when KiCad lacks the physical layer thicknesses.',
       },
-      { key: 'subEr', type: 'range', label: 'Dielectric εr', min: 2.1, max: 10.5, step: 0.05 },
+      { key: 'subEr', type: 'range', label: 'Dielectric εr', min: 2.1, max: 10.5, step: 0.05, hardMin: 1 },
       { key: 'tanD', type: 'range', label: 'Loss tangent', min: 0.0002, max: 0.03, step: 0.0002, decimals: 4 },
       { key: 'subT', type: 'range', label: 'Copper thickness', unit: 'mm', min: 0.009, max: 0.14, step: 0.001, decimals: 3 },
       { key: 'minGap', type: 'range', label: 'Minimum gap', unit: 'mm', min: 0.05, max: 1, step: 0.01 },
@@ -792,8 +792,10 @@ export function notes(cfg, res) {
   if (m && m.insertionLoss > 3) {
     out.push({
       level: 'warn',
-      text: `${m.insertionLoss.toFixed(1)} dB of insertion loss. On FR-4 most of that is dielectric; a lower-loss `
-        + 'laminate or a wider line is the fix, not more order.',
+      text: Number.isFinite(m.insertionLoss)
+        ? `${m.insertionLoss.toFixed(1)} dB of insertion loss. On FR-4 most of that is dielectric; a lower-loss `
+          + 'laminate or a wider line is the fix, not more order.'
+        : 'No signal passes in the simulated band. Check the frequency, substrate and impedance settings.',
     });
   }
   if (cfg.family === 'lumped' && (cfg.band === 'bandpass' || cfg.band === 'bandstop')) {

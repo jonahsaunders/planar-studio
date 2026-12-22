@@ -27,12 +27,15 @@ KiCad does not check spacing between items on one net, so none of these showed u
 
 - Step frequency fields from their stored value. Pressing an arrow key at 1.000M gave about 1 kHz.
 - Keep typed precision after pressing Enter, and keep out-of-range entries from freezing the page.
+- Limit the filter dielectric constant to 1 or more. Lower values stopped the calculation with an internal error.
 - Preserve closed loops when simplifying paths. Show export errors. Keep save-conflict checks after opening Projects.
 
 ### Repository examples and documentation
 
 - Add the PlasmaBridge [R4G through R4M studies](examples/PlasmaBridge-R4/README.md#revision-guide), including an open positive output path, a separate full-size fit board and checks for assembly and sourcing.
 - Document the [OSCAR offline data format](examples/PlasmaBridge-R4/R4M/oscar/README.md), [four-volume inquiry](examples/PlasmaBridge-R4/PURCHASE.md) and [open engineering work](examples/PlasmaBridge-R4/READINESS.md). All hardware remains on hold.
+- Recheck the [5 W planar flyback A11](examples/planar-flyback-5w/manufacturing/ORDER-CHECKLIST.md) from its Gerbers and add an order checklist. Correct the order note and parts table, which described earlier revisions. The board files are unchanged.
+- Run the tests on every push to `main`.
 - Add a [documentation index](docs/README.md) and refresh installer, build, test and contributor instructions.
 
 ## 2.0.0 — Development preview

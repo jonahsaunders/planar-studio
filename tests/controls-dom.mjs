@@ -9,6 +9,7 @@ const { artwork, pad, track, label } = await import('../web/js/engine/artwork.js
 const { parseBoard, checkPlacement } = await import('../web/js/engine/boardcheck.js');
 const { exportKicadMod, exportKicadPcb } = await import('../web/js/engine/exporters.js');
 const { sexpr } = await import('../web/js/engine/boardcheck.js');
+const filter = await import('../web/js/ws/filter.js');
 
 const state = { freq: 1e6, traceW: 0.35, viaDrill: 0.3, layers: 2 }, commits = [];
 const panel = new Panel(document.createElement('div'), state, (key, value) => commits.push([key, value]));
@@ -38,6 +39,9 @@ type('layers', '2.6'); assert.equal(state.layers, 3);
 type('layers', '400'); assert.equal(state.layers, 16);
 type('traceW', '3.5'); assert.equal(state.traceW, 3.5, 'Typing may exceed the slider');
 type('traceW', '1000000'); assert.equal(state.traceW, 20);
+const filterFields = [];
+filter.rail({ state: filter.defaults(), fields: new Map(), group: g => { filterFields.push(...(g.fields || [])); return { append() {}, querySelector: () => null, dataset: {} }; } }, { config: filter.defaults });
+assert.equal(withinLimits(0.02, filterFields.find(f => f.key === 'subEr')), 1, 'A dielectric constant stays physical');
 assert.equal(withinLimits(-55, { min: -40, max: 125, step: 1, unit: '°C' }), -55);
 
 // KiCad 9 and 10 write (fill yes). Copper inside a filled shape is still copper.
