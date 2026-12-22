@@ -10,7 +10,8 @@ export function sexpr(text, type = 'kicad_pcb') {
   for (const t of tokens) {
     if (t === '(') { const a = []; stack.at(-1).push(a); stack.push(a); if (stack.length > 100) throw new Error('Board nesting too deep.'); }
     else if (t === ')') { if (stack.length === 1) throw new Error('Unbalanced board file.'); stack.pop(); }
-    else stack.at(-1).push(t.startsWith('"') ? JSON.parse(t) : t);
+    // KiCad leaves tabs and other control characters unescaped in strings.
+    else stack.at(-1).push(t.startsWith('"') ? JSON.parse(t.replace(/[\u0000-\u001f]/g, ' ')) : t);
   }
   if (stack.length !== 1 || root[0]?.[0] !== type) throw new Error('Expected a complete .'+type+' file.');
   return root[0];
@@ -32,6 +33,22 @@ export function arcPoints(a, m, b) {
   let sweep = mod(angle(b) - start); if (mod(angle(m) - start) > sweep) sweep -= tau;
   const n = Math.max(2, Math.ceil(Math.abs(sweep) / Math.min(0.1, 2 * Math.acos(Math.max(-1, 1 - 0.025 / r)))));
   return Array.from({ length: n + 1 }, (_, i) => [cx + r * Math.cos(start + sweep * i / n), cy + r * Math.sin(start + sweep * i / n)]);
+}
+
+/** Farthest copper of a custom pad from its anchor, for the enclosing circle. */
+function primitiveReach(primitives) {
+  let reach = 0;
+  for (const shape of primitives.filter(Array.isArray)) {
+    const stroke = number(shape, 'width') / 2;
+    const center = xy(shape, 'center');
+    const points = shape[0] === 'gr_circle' ? [] : ['start', 'mid', 'end'].filter(key => one(shape, key).length).map(key => xy(shape, key));
+    if (shape[0] === 'gr_rect' && points.length === 2) points.push([points[0][0], points[1][1]], [points[1][0], points[0][1]]);
+    for (const p of all(one(shape, 'pts'), 'xy')) points.push([Number(p[1]), Number(p[2])]);
+    if (shape[0] === 'gr_circle') reach = Math.max(reach, Math.hypot(...center) + distance(center, xy(shape, 'end')) + stroke);
+    const path = shape[0] === 'gr_arc' && points.length === 3 ? arcPoints(points[0], points[1], points[2]) : points;
+    for (const p of path) reach = Math.max(reach, Math.hypot(...p) + stroke);
+  }
+  return reach;
 }
 
 export function parseBoard(text, excludedIds = []) {
@@ -71,12 +88,17 @@ export function parseBoard(text, excludedIds = []) {
           out.holes.push({ ...base, point: p, radius: Math.max(...drill) / 2 + Math.hypot(...offset),
             layer: '*.Cu', layers: viaSpan });
         }
-        const radius = kind === 'via' ? size[0] / 2 : (item[3] === 'circle' ? size[0] : Math.hypot(...size)) / 2;
+        // The drill sits at the pad position; an offset moves the copper instead.
+        const shift = kind === 'pad' ? Math.hypot(...xy(drillSpec, 'offset')) : 0;
+        // "size" of a custom pad covers only its anchor, not the drawn copper.
+        const custom = kind === 'pad' && item[3] === 'custom' ? primitiveReach(one(item, 'primitives')) : 0;
+        const radius = kind === 'via' ? size[0] / 2
+          : Math.max((item[3] === 'circle' ? size[0] : Math.hypot(...size)) / 2, custom) + shift;
         if (!Number.isFinite(radius)) { out.warnings.push(`Unsupported pad ${id}.`); continue; }
         const plated = kind === 'via' || item[2] !== 'np_thru_hole';
         if (plated && (kind === 'via' || layers.some(copperLayer))) {
           out.copper.push({ ...base, owner: pose.owner, layer: layers.includes('*.Cu') || kind === 'via' ? '*.Cu' : layers[0],
-            layers: viaSpan || layers.filter(copperLayer), pts: [p, p], width: radius * 2, approxPad: kind === 'pad' && item[3] !== 'circle' });
+            layers: viaSpan || layers.filter(copperLayer), pts: [p, p], width: radius * 2, approxPad: kind === 'pad' && (item[3] !== 'circle' || shift > 0) });
         }
       } else if (kind === 'zone') {
         const zoneLayers = layers.length ? layers : [layer], keepout = one(item, 'keepout');
@@ -111,7 +133,7 @@ export function parseBoard(text, excludedIds = []) {
         pts = pts.map(point);
         if (layer === 'Edge.Cuts') out.edges.push(pts);
         else if (copperLayer(layer)) {
-          if (one(item, 'fill')[1] === 'solid' && ['rect', 'circle', 'poly'].includes(shape)) polygon = pts;
+          if (['solid', 'yes'].includes(one(item, 'fill')[1]) && ['rect', 'circle', 'poly'].includes(shape)) polygon = pts;
           const stroke = one(item, 'stroke');
           out.copper.push({ ...base, pts, polygon, width: stroke.length ? number(stroke, 'width') : number(item, 'width') });
         }

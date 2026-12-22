@@ -31,7 +31,8 @@ import threading
 import time
 import uuid
 from contextlib import contextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from functools import wraps
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 # --------------------------------------------------------------------------
@@ -49,6 +50,7 @@ try:  # pragma: no cover - depends on the host environment
         Track,
         Via,
     )
+    from kipy.errors import ApiError  # type: ignore
     from kipy.geometry import Vector2  # type: ignore
     from kipy.util import from_mm, to_mm  # type: ignore
 
@@ -56,6 +58,9 @@ try:  # pragma: no cover - depends on the host environment
 except Exception as exc:  # pragma: no cover
     HAVE_KIPY = False
     KIPY_IMPORT_ERROR = f"{type(exc).__name__}: {exc}"
+
+    class ApiError(Exception):  # type: ignore
+        pass
 
     def from_mm(v: float) -> int:  # type: ignore
         return int(round(v * 1_000_000))
@@ -157,6 +162,28 @@ def _socket_path() -> Optional[str]:
     return f"ipc://{raw}"
 
 
+# A status poll should notice a missing KiCad quickly. Reading or editing a
+# large board can legitimately keep KiCad busy for much longer than that.
+STATUS_TIMEOUT_MS = 5_000
+BOARD_TIMEOUT_MS = 90_000
+
+
+def _exclusive(fn: Callable) -> Callable:
+    """Run one board operation at a time on the board connection.
+
+    An IPC client owns a single request/reply socket. A second request sent
+    while the first awaits its reply cancels the first, and the UI server
+    handles every HTTP request on its own thread.
+    """
+
+    @wraps(fn)
+    def wrapper(self, *args, **kwargs):
+        with self._board_lock:
+            return fn(self, *args, **kwargs)
+
+    return wrapper
+
+
 class KiCadLink:
     """A lazily-established, self-healing connection to the running KiCad.
 
@@ -167,13 +194,27 @@ class KiCadLink:
 
     def __init__(self, client_name: str = "Planar Studio") -> None:
         self._client_name = client_name
-        self._kicad: Any = None
-        self._lock = threading.RLock()
+        self._kicad: Any = None         # board reads and edits, long timeout
+        self._status_client: Any = None  # liveness checks only, short timeout
+        self._lock = threading.RLock()        # guards the connection fields
+        self._board_lock = threading.RLock()  # held for a whole board operation
+        self._status_lock = threading.Lock()
+        self._last_state = LinkState()
         self._last_error = ""
         self._last_attempt = 0.0
         self._unsaved_board_scope = uuid.uuid4().hex
 
     # ---------------------------------------------------------------- connect
+
+    def _new_client(self, timeout_ms: int) -> Any:
+        kwargs: Dict[str, Any] = {"client_name": self._client_name, "timeout_ms": timeout_ms}
+        sock = _socket_path()
+        if sock:
+            kwargs["socket_path"] = sock
+        token = os.environ.get("KICAD_API_TOKEN")
+        if token:
+            kwargs["kicad_token"] = token
+        return KiCad(**kwargs)  # type: ignore[name-defined]
 
     def _connect(self, force: bool = False) -> Any:
         with self._lock:
@@ -189,60 +230,89 @@ class KiCadLink:
                 raise LinkError(self._last_error)
             self._last_attempt = time.time()
             try:
-                kwargs: Dict[str, Any] = {"client_name": self._client_name, "timeout_ms": 5000}
-                sock = _socket_path()
-                if sock:
-                    kwargs["socket_path"] = sock
-                token = os.environ.get("KICAD_API_TOKEN")
-                if token:
-                    kwargs["kicad_token"] = token
-                kicad = KiCad(**kwargs)  # type: ignore[name-defined]
-                kicad.ping()
+                status = self._new_client(STATUS_TIMEOUT_MS)
+                status.ping()
+                kicad = self._new_client(BOARD_TIMEOUT_MS)
+                self._status_client = status
                 self._kicad = kicad
                 self._last_error = ""
                 return kicad
             except Exception as exc:  # pragma: no cover - environment dependent
-                self._kicad = None
+                self._kicad = self._status_client = None
                 self._last_error = f"{type(exc).__name__}: {exc}"
                 raise LinkError(self._last_error) from exc
 
     def _board(self, force: bool = False) -> Any:
         kicad = self._connect(force=force)
-        board = kicad.get_board()
+        try:
+            board = kicad.get_board()
+        except ApiError as exc:
+            # KiCad answered, so the connection is fine; no PCB is available.
+            raise LinkError(f"No board is available in KiCad: {exc}") from exc
+        except Exception as exc:
+            self.invalidate()
+            raise LinkError(f"KiCad stopped responding: {exc}") from exc
         if board is None:
             raise LinkError("No board is open in KiCad.")
         return board
 
     def invalidate(self) -> None:
         with self._lock:
-            self._kicad = None
+            self._kicad = self._status_client = None
 
     # ----------------------------------------------------------------- status
+
+    def _editing(self) -> bool:
+        """Is another request thread using the board connection right now?"""
+        if not self._board_lock.acquire(blocking=False):
+            return True
+        self._board_lock.release()
+        return False
 
     def state(self) -> LinkState:
         st = LinkState()
         if not HAVE_KIPY:
             st.error = "kicad-python not importable"
             return st
-        try:
-            kicad = self._connect()
-        except LinkError as exc:
-            st.error = str(exc)
-            return st
-        st.connected = True
-        for attr, key in (("get_version", "kicad_version"), ("get_api_version", "api_version")):
+        with self._status_lock:
+            # KiCad answers requests in order. While it works through an edit,
+            # a slow status reply says nothing about the connection.
+            if self._last_state.connected and self._editing():
+                return replace(self._last_state)
             try:
-                setattr(st, key, str(getattr(kicad, attr)()))
-            except Exception:
-                pass
-        try:
-            board = kicad.get_board()
-            if board is not None:
-                st.has_board = True
-                st.board_name = str(getattr(board, "name", "") or "")
-        except Exception as exc:
-            st.error = f"{type(exc).__name__}: {exc}"
-        return st
+                self._connect()
+                with self._lock:
+                    kicad = self._status_client or self._kicad
+                if kicad is None:
+                    raise LinkError("The KiCad connection was reset.")
+                try:
+                    kicad.ping()
+                except ApiError:
+                    pass  # A refusal is still an answer.
+            except Exception as exc:
+                if self._last_state.connected and self._editing():
+                    return replace(self._last_state)
+                if not isinstance(exc, LinkError):
+                    # Drop the dead socket so that the next poll reconnects.
+                    self.invalidate()
+                st.error = str(exc) if isinstance(exc, LinkError) else f"{type(exc).__name__}: {exc}"
+                self._last_state = st
+                return st
+            st.connected = True
+            for attr, key in (("get_version", "kicad_version"), ("get_api_version", "api_version")):
+                try:
+                    setattr(st, key, str(getattr(kicad, attr)()))
+                except Exception:
+                    pass
+            try:
+                board = kicad.get_board()
+                if board is not None:
+                    st.has_board = True
+                    st.board_name = str(getattr(board, "name", "") or "")
+            except Exception as exc:
+                st.error = f"{type(exc).__name__}: {exc}"
+            self._last_state = st
+            return replace(st)
 
     # ---------------------------------------------------------------- context
 
@@ -259,6 +329,7 @@ class KiCadLink:
             board_id = f"unsaved:{self._unsaved_board_scope}:{name}"
         return {"name": name, "boardId": board_id}
 
+    @_exclusive
     def board_context(self) -> Dict[str, Any]:
         """Everything the design side wants to know about the open board.
 
@@ -338,30 +409,33 @@ class KiCadLink:
 
         return ctx
 
+    @_exclusive
     def board_snapshot(self) -> Dict[str, Any]:
         """Serialize live, including unsaved, board state without saving it."""
-        with self._lock:
-            board = self._board()
-            try:
-                text = board.get_as_string()
-            except Exception as exc:
-                raise LinkError("This KiCad API cannot serialize the board. Import a saved .kicad_pcb in Board checks instead.") from exc
-            if not isinstance(text, str) or len(text) > 40_000_000:
-                raise LinkError("The board snapshot is unavailable or exceeds 40 MB.")
-            result = {**self._board_identity(board), "text": text, "source": "live"}
-            try:
-                copper, _, _ = _read_stackup(board.get_stackup())
-                result["copperLayers"] = copper
-            except Exception:
-                pass
-            try:
-                result["nets"] = sorted({net.name for net in board.get_nets() if net.name})
-            except Exception:
-                pass  # The preview can still read nets from the serialized board.
-            return result
+        board = self._board()
+        try:
+            text = board.get_as_string()
+        except (ApiError, AttributeError) as exc:
+            raise LinkError("This KiCad API cannot serialize the board. Import a saved .kicad_pcb in Board checks instead.") from exc
+        except Exception as exc:
+            raise LinkError(f"KiCad did not return the board: {exc}. Retry, or import a saved .kicad_pcb in Board checks.") from exc
+        if not isinstance(text, str) or len(text) > 40_000_000:
+            raise LinkError("The board snapshot is unavailable or exceeds 40 MB.")
+        result = {**self._board_identity(board), "text": text, "source": "live"}
+        try:
+            copper, _, _ = _read_stackup(board.get_stackup())
+            result["copperLayers"] = copper
+        except Exception:
+            pass
+        try:
+            result["nets"] = sorted({net.name for net in board.get_nets() if net.name})
+        except Exception:
+            pass  # The preview can still read nets from the serialized board.
+        return result
 
     # ------------------------------------------------------------------ nets
 
+    @_exclusive
     def resolve_net(self, name: Optional[str]) -> Any:
         """Return the board's Net object for `name`, or None.
 
@@ -381,6 +455,7 @@ class KiCadLink:
 
     # ----------------------------------------------------------------- place
 
+    @_exclusive
     def place(
         self, placement: Placement, net_name: Optional[str] = None, replace_ids: Sequence[str] = (),
         remember: Optional[Callable[[List[str], Optional[str]], None]] = None,
@@ -553,9 +628,11 @@ class KiCadLink:
         except Exception as exc:
             raise BoardEditError(f"Could not read the previous placement: {exc}") from exc
 
+    @_exclusive
     def placement_item_ids(self) -> set:
         return {_kiid(item) for item in self._placeable_board_items(self._board())}
 
+    @_exclusive
     def placement_digest(self, ids: Sequence[str]) -> Optional[str]:
         items = self._placement_items(self._board(), ids)
         if len(items) != len(ids):
@@ -588,6 +665,7 @@ class KiCadLink:
                 ) from exc
             raise BoardEditError(f"KiCad canceled the edit: {exc}") from exc
 
+    @_exclusive
     def remove_ids(self, ids: Sequence[str]) -> Dict[str, Any]:
         board = self._board()
         victims = self._placement_items(board, ids)
@@ -598,6 +676,7 @@ class KiCadLink:
 
     # --------------------------------------------------------------- project
 
+    @_exclusive
     def project_dir(self) -> Optional[str]:
         """Directory of the open project, for writing a footprint library."""
         try:
@@ -613,12 +692,18 @@ class KiCadLink:
             for attr in ("board_filename", "project_name", "name", "path"):
                 try:
                     val = getattr(obj, attr, None)
-                    if isinstance(val, str) and os.sep in val:
-                        return os.path.dirname(val)
+                    if not isinstance(val, str) or not os.path.isabs(val):
+                        continue
+                    # KiCad reports the project path as a directory, without a
+                    # trailing separator. Only a file path needs its parent.
+                    folder = val if os.path.isdir(val) else os.path.dirname(val)
+                    if os.path.isdir(folder):
+                        return os.path.normpath(folder)
                 except Exception:
                     continue
         return None
 
+    @_exclusive
     def settings_dir(self) -> Optional[str]:
         try:
             kicad = self._connect()
@@ -626,6 +711,7 @@ class KiCadLink:
         except Exception:
             return None
 
+    @_exclusive
     def select(self, ids: Sequence[str]) -> int:
         """Leave the current selection alone when no placed items remain."""
         if not ids:
@@ -642,6 +728,7 @@ class KiCadLink:
         except Exception as exc:
             raise BoardEditError(f"Could not confirm the KiCad selection: {exc}") from exc
 
+    @_exclusive
     def refill_zones(self) -> None:
         try:
             self._board().refill_zones(block=False)

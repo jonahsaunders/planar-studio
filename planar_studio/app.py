@@ -31,6 +31,22 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB_ROOT = os.path.join(HERE, "web")
 
 
+def export_name(requested: Any) -> str:
+    """One plain filename that every supported platform can create.
+
+    Design names are free text. Windows reads ``coil:v2`` as a hidden stream on
+    a file called ``coil``, so the export would seem to succeed and be empty.
+    """
+    name = re.sub(r"^(\.{0,2}[/\\])+", "", str(requested or ""))
+    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]+', "_", name).strip(" .")
+    if not name:
+        return "export.txt"
+    if re.fullmatch(r"(?i)(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?", name):
+        name = "_" + name
+    stem, extension = os.path.splitext(name)
+    return stem[:180] + extension[:20]
+
+
 def _require_link(fn):
     """Turn a dead-KiCad LinkError into a typed RPC error, not a traceback."""
 
@@ -362,7 +378,7 @@ class Application:
             board is nearly always what was wanted, and the response says
             exactly where it went so the user is never left hunting.
             """
-            name = os.path.basename(str(params.get("name") or "export.txt"))
+            name = export_name(params.get("name"))
             text = params.get("text")
             binary = None
             if "base64" in params:

@@ -90,8 +90,15 @@ export const state = {
 let pollTimer = null;
 let pollDelay = 1500;
 
+let stopped = false;
+/** The plugin is shutting down; a missing answer is expected from here on. */
+export function stopPolling() {
+  stopped = true;
+  if (pollTimer) clearTimeout(pollTimer);
+}
+
 async function poll() {
-  if (STANDALONE) return;
+  if (STANDALONE || stopped) return;
   try {
     const st = await call('kicad.status', {}, { timeout: 8000 });
     const wasConnected = state.connected;
@@ -121,6 +128,7 @@ async function poll() {
     state.error = err.message;
     pollDelay = Math.min(pollDelay * 1.5, 15000);
   }
+  if (stopped) return;
   emit('status', state);
   pollTimer = setTimeout(poll, pollDelay);
 }
@@ -156,11 +164,11 @@ export const api = {
   info: () => call('app.info'),
   quit: () => call('app.quit'),
   context: () => call('board.context'),
-  snapshot: (designId) => call('board.snapshot', { designId }),
+  snapshot: (designId) => call('board.snapshot', { designId }, { timeout: 100000 }),
   checkPlacementRules: (placement, expectedSnapshot) =>
     call('board.drc', { placement, expectedSnapshot }, { timeout: 110000 }),
   place: (placement, opt = {}) => call('board.place', { placement, ...opt }, { timeout: 120000 }),
-  unplace: (designId) => call('board.unplace', { designId }),
+  unplace: (designId) => call('board.unplace', { designId }, { timeout: 100000 }),
   selectPlacement: (designId) => call('board.select', { designId }),
   writeLibrary: (name, text) => call('library.write', { name, text }),
   listLibrary: () => call('library.list'),
@@ -208,6 +216,9 @@ export const api = {
     designRevisions.set(id, result.revision);
     return result;
   },
+  /** Read for display only. Opening a list must not mark a newer revision as
+      seen, or the next save would silently overwrite another session's work. */
+  peekDesign: async id => STANDALONE ? browserDesign(id) : call('designs.load', { id }),
   async deleteDesign(id) {
     if (!STANDALONE) {
       const result = await call('designs.delete', { id, expectedRevision: designRevisions.get(id) ?? null });

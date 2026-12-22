@@ -19,6 +19,8 @@ import os
 import re
 from typing import Dict, List, Optional, Tuple
 
+from .store import atomic_output
+
 LIB_DIR_NAME = "planar-studio.pretty"
 LIB_NICKNAME = "planar-studio"
 
@@ -36,7 +38,7 @@ def write_footprint(project_dir: str, name: str, text: str) -> str:
     lib_dir = os.path.join(project_dir, LIB_DIR_NAME)
     os.makedirs(lib_dir, exist_ok=True)
     path = os.path.join(lib_dir, _sanitise(name) + ".kicad_mod")
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+    with atomic_output(path) as fh:
         fh.write(text)
     return path
 
@@ -56,14 +58,17 @@ def ensure_registered(project_dir: str) -> Tuple[bool, str]:
     )
 
     if not os.path.exists(table):
-        with open(table, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("(fp_lib_table\n  (version 7)\n" + row + "\n)\n")
+        try:
+            with atomic_output(table) as fh:
+                fh.write("(fp_lib_table\n  (version 7)\n" + row + "\n)\n")
+        except OSError as exc:
+            return False, f"could not create fp-lib-table ({exc})"
         return True, f"created {os.path.basename(table)} and registered '{LIB_NICKNAME}'"
 
     try:
         with open(table, "r", encoding="utf-8") as fh:
             body = fh.read()
-    except OSError as exc:
+    except (OSError, UnicodeDecodeError) as exc:
         return False, f"could not read fp-lib-table ({exc})"
 
     if f'(name "{LIB_NICKNAME}")' in body or f"(name {LIB_NICKNAME})" in body:
@@ -77,7 +82,7 @@ def ensure_registered(project_dir: str) -> Tuple[bool, str]:
     try:
         with open(table + ".planarstudio.bak", "w", encoding="utf-8", newline="\n") as fh:
             fh.write(body)
-        with open(table, "w", encoding="utf-8", newline="\n") as fh:
+        with atomic_output(table) as fh:
             fh.write(updated)
     except OSError as exc:
         return False, f"could not write fp-lib-table ({exc})"

@@ -20,6 +20,10 @@ const f3 = (v) => {
   return x.toFixed(6).replace(/\.?0+$/, '') || '0';
 };
 
+/* A KiCad string token. Names and nets are free text, and one stray quote or
+   backslash would make the whole file unreadable. */
+const quote = (value) => `"${String(value ?? '').replace(/[\\"]/g, '\\$&').replace(/\r/g, '').replace(/\n/g, '\\n').replace(/\t/g, ' ')}"`;
+
 const TECH_LAYERS = [
   [32, 'B.Adhes', 'user', 'B.Adhesive'], [33, 'F.Adhes', 'user', 'F.Adhesive'],
   [34, 'B.Paste', 'user'], [35, 'F.Paste', 'user'],
@@ -60,15 +64,15 @@ export function exportKicadMod(A, opt = {}) {
   const R = Math.max(Math.abs(b.x0), Math.abs(b.x1), Math.abs(b.y0), Math.abs(b.y1)) + 1;
   const L = [];
 
-  L.push(`(footprint "${name}"`);
+  L.push(`(footprint ${quote(name)}`);
   L.push(`  (version 20221018)`);
   L.push(`  (generator "planar-studio")`);
   L.push(`  (layer "F.Cu")`);
-  L.push(`  (descr "${(opt.description || art.meta.kind || 'Planar Studio structure').replace(/"/g, "'")}")`);
-  L.push(`  (tags "${(opt.tags || 'planar studio').replace(/"/g, '')}")`);
+  L.push(`  (descr ${quote(opt.description || art.meta.kind || 'Planar Studio structure')})`);
+  L.push(`  (tags ${quote(opt.tags || 'planar studio')})`);
   L.push(`  (attr ${art.pads.some(p => p.drill > 0) || art.vias.length ? 'through_hole' : 'smd'})`);
   L.push(`  (fp_text reference "${opt.reference || ({ antenna: 'ANT**', transformer: 'T**' })[art.meta.kind] || 'L**'}" (at 0 ${f3(-b.y1 - 1.6)} 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))`);
-  L.push(`  (fp_text value "${name}" (at 0 ${f3(-b.y0 + 1.6)} 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))`);
+  L.push(`  (fp_text value ${quote(name)} (at 0 ${f3(-b.y0 + 1.6)} 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))`);
 
   for (const t of art.tracks) {
     for (let i = 1; i < t.pts.length; i++) {
@@ -90,11 +94,11 @@ export function exportKicadMod(A, opt = {}) {
     const shape = p.shape === 'rect' ? 'rect' : 'circle';
     const type = p.drill > 0 ? 'thru_hole' : 'smd';
     const layers = p.drill > 0 ? '"*.Cu" "*.Mask"' : `"${p.layer}"${p.mask === false ? '' : ` "${p.layer.replace('.Cu', '.Mask')}"`}`;
-    L.push(`  (pad "${p.number}" ${type} ${shape} (at ${f3(p.x)} ${f3(-p.y)}) (size ${f3(p.w)} ${f3(p.h)}) `
+    L.push(`  (pad ${quote(p.number)} ${type} ${shape} (at ${f3(p.x)} ${f3(-p.y)}) (size ${f3(p.w)} ${f3(p.h)}) `
       + (p.drill > 0 ? `(drill ${f3(p.drill)}) ` : '') + `(layers ${layers}))`);
   }
   for (const t of art.labels) {
-    L.push(`  (fp_text user "${String(t.text).replace(/"/g, "'")}" (at ${f3(t.x)} ${f3(-t.y)} 0) (layer "${t.layer}") `
+    L.push(`  (fp_text user ${quote(t.text)} (at ${f3(t.x)} ${f3(-t.y)} 0) (layer "${t.layer}") `
       + `(effects (font (size ${f3(t.size)} ${f3(t.size)}) (thickness ${f3(t.size * 0.15)}))))`);
   }
   L.push(`  (fp_circle (center 0 0) (end ${f3(R)} 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))`);
@@ -156,15 +160,15 @@ export function exportKicadPcb(A, opt = {}) {
   const allNets = new Set();
   [...art.tracks, ...art.arcs, ...art.vias, ...art.pads].forEach((o) => { if (o.net) allNets.add(o.net); });
   if (referencePlane) allNets.add('GND');
-  for (const n of Array.from(allNets).sort()) { netNames.push(`"${n}"`); netIndex.set(n, netNames.length - 1); }
+  for (const n of Array.from(allNets).sort()) { netNames.push(quote(n)); netIndex.set(n, netNames.length - 1); }
   netNames.forEach((n, i) => L.push(`  (net ${i} ${n})`));
   const netOf = (o) => (o.net && netIndex.has(o.net) ? netIndex.get(o.net) : 0);
 
   if (art.meta.kind === 'filter') {
     for (const p of art.pads.filter(p => p.drill > 0)) {
       L.push(`  (footprint "Planar_Filter_Terminal" (layer "${p.layer}") (at ${f3(p.x)} ${f3(-p.y)}) (attr through_hole)`
-        + ` (pad "${p.number}" thru_hole circle (at 0 0) (size ${f3(p.w)} ${f3(p.h)}) (drill ${f3(p.drill)})`
-        + ` (layers "*.Cu" "*.Mask") (net ${netOf(p)} "${p.net || ''}")))`);
+        + ` (pad ${quote(p.number)} thru_hole circle (at 0 0) (size ${f3(p.w)} ${f3(p.h)}) (drill ${f3(p.drill)})`
+        + ` (layers "*.Cu" "*.Mask") (net ${netOf(p)} ${quote(p.net)})))`);
     }
     art = { ...art, pads: art.pads.filter(p => !(p.drill > 0)) };
   }
@@ -201,12 +205,12 @@ export function exportKicadPcb(A, opt = {}) {
     } else {
       const mask = p.mask === false ? '' : ` "${p.layer.replace('.Cu', '.Mask')}"`;
       L.push(`  (footprint "planar-pad" (layer "F.Cu") (at ${f3(p.x)} ${f3(-p.y)}) (attr smd)`
-        + ` (pad "${p.number}" smd ${p.shape === 'rect' ? 'rect' : 'circle'} (at 0 0) (size ${f3(p.w)} ${f3(p.h)})`
-        + ` (layers "${p.layer}"${mask}) (net ${netOf(p)} "${p.net || ''}")))`);
+        + ` (pad ${quote(p.number)} smd ${p.shape === 'rect' ? 'rect' : 'circle'} (at 0 0) (size ${f3(p.w)} ${f3(p.h)})`
+        + ` (layers "${p.layer}"${mask}) (net ${netOf(p)} ${quote(p.net)})))`);
     }
   }
   for (const t of art.labels) {
-    L.push(`  (gr_text "${String(t.text).replace(/"/g, "'")}" (at ${f3(t.x)} ${f3(-t.y)}) (layer "${t.layer}") `
+    L.push(`  (gr_text ${quote(t.text)} (at ${f3(t.x)} ${f3(-t.y)}) (layer "${t.layer}") `
       + `(effects (font (size ${f3(t.size)} ${f3(t.size)}) (thickness ${f3(t.size * 0.15)}))))`);
   }
   if (referencePlane) {

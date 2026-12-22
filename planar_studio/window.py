@@ -51,6 +51,7 @@ class Shell:
         self.url = url
         self.on_close = on_close
         self.mode = "none"
+        self._window = None
         self._closed = threading.Event()
 
     # -------------------------------------------------------------- lifecycle
@@ -73,6 +74,12 @@ class Shell:
 
     def close(self) -> None:
         self._closed.set()
+        if self._window is not None:
+            # webview.start() holds the main thread until its window goes away.
+            try:
+                self._window.destroy()
+            except Exception:
+                pass
 
     # ---------------------------------------------------------------- window
 
@@ -90,7 +97,10 @@ class Shell:
             confirm_close=False,
         )
 
+        self._window = window
+
         def _on_closed() -> None:
+            self._window = None
             self._closed.set()
 
         try:
@@ -116,6 +126,6 @@ def report(url: str, mode: str) -> None:
         print(f"[planar-studio] opened in your browser: {url}", file=sys.stderr)
         print(
             "[planar-studio] leave this plugin running while you work; "
-            "closing the tab stops nothing, use Quit in the app.",
+            "closing the tab stops nothing, use Quit Planar Studio in the Commands menu.",
             file=sys.stderr,
         )

@@ -54,13 +54,30 @@ def default_dir() -> str:
     return os.path.join(base, "planar-studio")
 
 
+def _read_umask() -> int:
+    value = os.umask(0o022)
+    os.umask(value)
+    return value
+
+
+_UMASK = _read_umask()  # Read once at import, before any worker thread exists.
+
+
 @contextmanager
-def atomic_output(path: str, *, binary: bool = False):
+def atomic_output(path: str, *, binary: bool = False, default_mode: int = 0o666 & ~_UMASK):
     """Make the completed file visible in a single same-directory rename."""
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".", suffix=".tmp")
     try:
         with os.fdopen(fd, "wb" if binary else "w", **({} if binary else {"encoding": "utf-8", "newline": "\n"})) as stream:
             yield stream
+        if os.name != "nt":
+            # mkstemp creates private files. Keep an existing file's mode, and
+            # give new exports the permissions that open() would have used.
+            try:
+                mode = os.stat(path).st_mode & 0o777
+            except OSError:
+                mode = default_mode
+            os.chmod(tmp, mode)
         # Windows readers can briefly hold a file without delete sharing.
         for attempt in range(6):
             try:
@@ -123,7 +140,7 @@ class Store:
                 raise StoreError(f"Could not save Planar Studio data to {self.path}: {exc}") from exc
 
     def _write(self, data: Dict[str, Any]) -> None:
-        with atomic_output(self.path) as fh:
+        with atomic_output(self.path, default_mode=0o600) as fh:
             json.dump(data, fh, indent=1)
 
     # -------------------------------------------------------------- prefs

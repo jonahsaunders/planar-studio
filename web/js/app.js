@@ -760,16 +760,20 @@ function openExport() {
       el('span', { class: 't', text: o.title }),
       el('span', { class: 'd', text: o.disabledReason || o.desc }));
     card.addEventListener('click', async () => {
-      const saved = await (o.binary?bridge.saveBytes:bridge.saveFile)(o.file, o.make(), o.mime);
-      toast(saved.local ? `Downloaded ${o.file}.` : `Wrote ${o.file}.`, 'ok', { path: saved.path });
-      close();
+      try {
+        const saved = await (o.binary?bridge.saveBytes:bridge.saveFile)(o.file, o.make(), o.mime);
+        toast(saved.local ? `Downloaded ${o.file}.` : `Wrote ${o.file}.`, 'ok', { path: saved.path });
+        close();
+      } catch (err) { toast(`Could not export ${o.file}: ${err.message}`, 'error'); }
     });
     grid.append(card);
   }
   const buttons = [{label:'Close',onClick:close=>close()}];
   if(app.ws==='wireless')buttons.unshift({label:'Receiver board',onClick:async close=>{
-    await bridge.saveFile('RX1.kicad_pcb',exportKicadPcb(app.result.receiver,{boardThickness:cfg().boardT,tolerance:cfg().tolerance}));
-    close();
+    try {
+      await bridge.saveFile('RX1.kicad_pcb',exportKicadPcb(app.result.receiver,{boardThickness:cfg().boardT,tolerance:cfg().tolerance}));
+      close();
+    } catch (err) { toast(err.message, 'error'); }
   }});
   if ((app.ws==='inductor' && (cfg().layers===1 || cfg().connection==='series'))
       || (app.ws==='antenna' && cfg().family==='patch')) {
@@ -1034,7 +1038,7 @@ async function openDesignPicker(dashboard=false) {
     if(dashboard)requestAnimationFrame(async()=>{
       if(!row.isConnected)return;
       try {
-        const entry=prepareDesign(await bridge.api.loadDesign(d.id),d.kind);
+        const entry=prepareDesign(await bridge.api.peekDesign(d.id),d.kind);
         const r=WORKSPACES[entry.kind].compute(entry.config,{}, {quick:true});
         if(row.isConnected)row.prepend(thumbnail(r.art));
       }catch { /* Older projects retain their name even without a preview. */ }
@@ -1121,6 +1125,18 @@ function adoptBoard(ctx) {
   }
 }
 
+/* The plugin is its own process. In a browser tab nothing else ends it, so
+   without this every launch from KiCad would leave another one running. */
+async function quitStudio() {
+  if (app.dirtyWorkspaces.size && !window.confirm('Quit without saving? Recover drafts keeps a copy of unsaved changes.')) return;
+  await pendingSave;
+  try { await bridge.api.quit(); }
+  catch (err) { toast(`Could not quit: ${err.message}`, 'error'); return; }
+  bridge.stopPolling();
+  app.dirtyWorkspaces.clear();
+  modal('Planar Studio has stopped', el('p', { text: 'You can close this window. Open Planar Studio from PCB Editor to start again.' }), []);
+}
+
 /* ------------------------------------------------------------------ boot */
 
 function openInspector(fn){
@@ -1139,7 +1155,8 @@ function wireChrome() {
     simulation:()=>openInspector(simulations),review:()=>openInspector(manufacturing),
     actions:{'Design revisions':()=>$('design-revisions')?.click(),'Toggle copper dimensions':()=>$('t-measure').click(),'Save current design':saveDesign,'Save a copy':saveDesignCopy,'Import design JSON':importDesignJson,
       'Fabrication profiles':openFabrication,'Edit KiCad selection':editSelection,'Fit layout':()=>$('t-fit').click(),
-      'Toggle analysis':()=>$('t-side').click(),'Toggle parameters':()=>$('t-rail').click()},
+      'Toggle analysis':()=>$('t-side').click(),'Toggle parameters':()=>$('t-rail').click(),
+      ...(bridge.STANDALONE?{}:{'Quit Planar Studio':quitStudio})},
   });
   [...document.querySelectorAll('.tab')].filter(t=>t instanceof window.HTMLButtonElement).forEach((t) => {
     t.addEventListener('click', () => switchWorkspace(t.dataset.ws));
