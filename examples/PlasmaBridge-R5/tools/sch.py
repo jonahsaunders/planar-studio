@@ -282,7 +282,7 @@ s.notes(178,9,['# 3.3 V supply','U5 0.3 mA, U8 0.3 mA, sense pullups 1.4 mA.','#
 # ------------------------------------------------------------------ 8 processor
 s=mc;Y=lambda r,k:s.pins[r][str(k)][1]/2.54;Xp=lambda r,k:s.pins[r][str(k)][0]/2.54
 s.box(4,4,80,74,'RP2040');s.p('U6',40,42)
-for k,n in {2:'LED_A',3:'LED_B',4:'LED_C',6:'TX',7:'RX',11:'SDA',12:'SCL',15:'K_EN',29:'RUN',30:'GATE_EN',31:'ESTOP_OK',32:'ISET_PWM',35:'FAN_PWM',36:'ENABLE'}.items():
+for k,n in {2:'LED_A',3:'LED_B',4:'LED_C',6:'TX',7:'RX',11:'SDA',12:'SCL',15:'K_EN',29:'GATE_EN',30:'ISET_PWM',31:'RUN',32:'ESTOP_OK',35:'FAN_PWM',36:'ENABLE'}.items():
     y=Y('U6',k);s.w((16,y),f'U6.{k}',c='ctl');s.hl(n,(16,y),'l','input' if n in INP else 'bidirectional' if n in('SDA','SCL') else 'output')
 y=Y('U6',41);s.w((22,y),'U6.41',c='ctl');s.lab('USB_ON',(22,y))
 for k,n in {38:'IMON',39:'VX_SENSE',40:'HV_SENSE'}.items(): y=Y('U6',k);s.w((16,y),f'U6.{k}',c='sense');s.hl(n,(16,y),'l','input')

@@ -2128,26 +2128,26 @@
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "254bae19-989c-51ce-8eb5-197ddbd033ad")
 	)
-	(hierarchical_label "RUN"
+	(hierarchical_label "GATE_EN"
 		(shape output)
 		(at 40.64 86.36 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "453bae78-081f-5bd8-ac88-9218f83dc595")
 	)
-	(hierarchical_label "GATE_EN"
+	(hierarchical_label "ISET_PWM"
 		(shape output)
 		(at 40.64 88.9 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "e4929781-ff04-54ec-a68c-c55112b04c65")
 	)
-	(hierarchical_label "ESTOP_OK"
-		(shape input)
+	(hierarchical_label "RUN"
+		(shape output)
 		(at 40.64 91.44 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "58061438-d476-57c3-8713-9b0de7d840f9")
 	)
-	(hierarchical_label "ISET_PWM"
-		(shape output)
+	(hierarchical_label "ESTOP_OK"
+		(shape input)
 		(at 40.64 93.98 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "910d0f32-5989-5808-8b15-5065e4dea334")

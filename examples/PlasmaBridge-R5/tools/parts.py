@@ -109,7 +109,7 @@ two('R103','R10k','SHDN','VREF');add('Q6','NFET',p1='RUN',p2=S,p3='SHDN');two('R
 two('R105','R10','AOUT','PWM_A');two('R106','R10','BOUT','PWM_B');two('R107','R10k','PWM_A',S);two('R108','R10k','PWM_B',S)
 two('R109','R10','OUT_RTN','SH_P');two('R110','R10',S,'SH_N');two('C63','C10n','SH_P','SH_N');add('U5','INA',p1='IMON',p2=S,p3='SH_P',p4='SH_N',p5='+3V3');two('C64','C100n','+3V3',S)
 # --- supervisor
-gp={2:'LED_A',3:'LED_B',4:'LED_C',6:'TX',7:'RX',11:'SDA',12:'SCL',15:'K_EN',29:'RUN',30:'GATE_EN',31:'ESTOP_OK',32:'ISET_PWM',35:'FAN_PWM',36:'ENABLE',38:'IMON',39:'VX_SENSE',40:'HV_SENSE',41:'USB_ON',
+gp={2:'LED_A',3:'LED_B',4:'LED_C',6:'TX',7:'RX',11:'SDA',12:'SCL',15:'K_EN',29:'GATE_EN',30:'ISET_PWM',31:'RUN',32:'ESTOP_OK',35:'FAN_PWM',36:'ENABLE',38:'IMON',39:'VX_SENSE',40:'HV_SENSE',41:'USB_ON',
  19:S,20:'XIN',21:'XOUT',23:'+1V1',50:'+1V1',45:'+1V1',24:'SWCLK',25:'SWDIO',26:'RST_N',43:'ADC_AVDD',44:'+3V3',48:'+3V3',46:'USB_DM',47:'USB_DP',51:'SD3',52:'SCLK',53:'SD0',54:'SD2',55:'SD1',56:'SS_N',57:S}
 for k in(1,10,22,33,42,49): gp[k]='+3V3'
 add('U6','RP2040',**{f'p{k}':gp.get(k) for k in range(1,58)})

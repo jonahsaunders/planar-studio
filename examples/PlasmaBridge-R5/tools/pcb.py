@@ -151,7 +151,7 @@ def rail(P,w=1.4,pitch=2.0):
         L=math.dist(p,q);n=round(L/pitch)
         for i in range(n+(q==P[-1])): b.via(N['SGND'],p[0]+(q[0]-p[0])*i/n,p[1]+(q[1]-p[1])*i/n,0.7,0.35)
 for P_ in FENCE: rail(P_)
-import digital;digital.draw(b,N)
+import digital,control;digital.draw(b,N);control.draw(b,N)
 ux,uy=PL['U6'][:2];vias('SGND',grid(ux-1.05,uy-1.05,3,3,1.05,1.05),0.6,0.3)
 tr('SGND',F,0.2,'U6.19',(PL['U6'][0]+1.0,PL['U6'][1]-1.4))
 jx,jy=PL['J8'][:2]

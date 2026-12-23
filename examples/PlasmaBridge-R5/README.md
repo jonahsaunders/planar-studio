@@ -1,4 +1,4 @@
-# PlasmaBridge R5, revision D
+# PlasmaBridge R5, revision E
 
 One board that strikes and runs a plasma arc from 120 V dc. The transformer windings are copper in the board, drawn by Planar Studio. JLCPCB builds and assembles everything except the ferrite core, which you slide in and tape.
 
@@ -6,7 +6,7 @@ One board that strikes and runs a plasma arc from 120 V dc. The transformer wind
 
 **Not built or powered yet.** Every number is simulation, calculation or a check of the files unless a line says otherwise.
 
-| | R5 rev D |
+| | R5 rev E |
 |---|---|
 | Input | 110 to 125 V dc, isolated and current-limited source |
 | Arc output | 0.3 to 3 A regulated, 500 W ceiling, 285 V nominal |
@@ -64,7 +64,9 @@ This depends on the stackup. JLCPCB's default 2 oz build has only 0.1375 mm betw
 
 ![The six copper layers of the digital section](review/digital-layers.png)
 
-Flash, USB, crystal and reset stay on the top layer without a via. Control signals leave to the left as one bus, link and sensor signals to the right, passing under the rail between the fence vias. The processor pins were assigned to match, so firmware from revisions B and C does not run on this board, and the reverse. On the output side, In3 carries three sense lines and their 3.3 V feed, and In2 carries the output return. In the half bridge the gate-drive tracks still use the bottom layer.
+![Top and routing layers of the control section](review/control-layers.png)
+
+Flash, USB, crystal and reset stay on the top layer without a via. Control signals leave to the left as one bus, link and sensor signals to the right, passing under the rail between the fence vias. The processor pins were assigned to match, so use the firmware from the same revision as the board. On the output side, In3 carries three sense lines and their 3.3 V feed, and In2 carries the output return. In the control area the UC3846 has its analog pins toward the processor and its outputs toward the gate drivers, with each filter, timing and feedback part beside its pin. 12 V, 5 V and the E-stop supply run as straight trunks on In2. Each connector has its own parts directly above it. In the full bridge the gate-drive tracks still use the bottom layer.
 
 **The large module at the lower left** is PS1, a 20 W isolated converter (`URB1D12LD-20WR3`, 51 x 25 x 12 mm). It makes the 12 V control supply from the 120 V input.
 
@@ -121,7 +123,7 @@ Host commands, 115200 8N1: `SET 1.2`, `START`, `STOP`, `STAT`, `CLR`.
 |---|---|
 | Schematic against the parts table | 831 pins, 0 differences |
 | ERC | 0 errors, 0 warnings |
-| DRC with schematic parity | 0 errors, 0 unconnected; 49 warnings, all silkscreen |
+| DRC with schematic parity | 0 errors, 0 unconnected; 51 warnings, all silkscreen |
 | Nets rebuilt from the Gerbers and drills | match the schematic |
 | Transformer turns measured from the Gerber copper | 6.00 and 32.00; 64 mR and 1.09 R at 25 C |
 | 3D models | every footprint has one |
@@ -144,4 +146,4 @@ Revision B had two faults here that this revision fixes. It assumed 0.20 mm of p
 
 ## Rebuilding
 
-`tools/` draws everything. `fps.py` makes the land patterns and 3D models, `build_sch.sh` draws and checks the schematic, `pcb.py` places parts and draws the power copper, `digital.py` holds the tracks laid by hand around the processor, `kiroute.py` routes the remaining small signals with KiStack Backplane's `SketchRoute`, `fill.py` fills the zones and `export.sh` writes `production/`. Files are in KiCad 10.0 format.
+`tools/` draws everything. `fps.py` makes the land patterns and 3D models, `build_sch.sh` draws and checks the schematic, `pcb.py` places parts and draws the power copper, `digital.py` and `control.py` hold the tracks laid by hand around the processor and the controller, `kiroute.py` routes the remaining small signals with KiStack Backplane's `SketchRoute`, `fill.py` fills the zones and `export.sh` writes `production/`. Files are in KiCad 10.0 format.

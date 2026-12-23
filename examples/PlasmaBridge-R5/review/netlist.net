@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/claude/planar-studio/examples/PlasmaBridge-R5/PlasmaBridge_R5.kicad_sch")
-		(date "2026-12-22T20:35:08")
+		(date "2026-12-22T21:10:13")
 		(tool "Eeschema 10.99.0-bp.17.3")
 		(sheet
 			(number "1")
@@ -23334,8 +23334,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "32")
-				(pinfunction "GPIO21_32")
+				(pin "30")
+				(pinfunction "GPIO19_30")
 				(pintype "bidirectional")
 			)
 		)
@@ -23356,8 +23356,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "29")
-				(pinfunction "GPIO18_29")
+				(pin "31")
+				(pinfunction "GPIO20_31")
 				(pintype "bidirectional")
 			)
 		)
@@ -23831,8 +23831,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "31")
-				(pinfunction "GPIO20_31")
+				(pin "32")
+				(pinfunction "GPIO21_32")
 				(pintype "bidirectional")
 			)
 		)
@@ -23897,8 +23897,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "30")
-				(pinfunction "GPIO19_30")
+				(pin "29")
+				(pinfunction "GPIO18_29")
 				(pintype "bidirectional")
 			)
 		)
