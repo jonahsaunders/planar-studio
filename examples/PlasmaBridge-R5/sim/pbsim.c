@@ -4,8 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
-#define NMAX 130
-#define EMAX 260
+#define NMAX 230
+#define EMAX 420
 typedef enum{R_,C_,L_,D_,S_,V_,XF_}Ty;
 typedef struct{Ty t;int a,b,c,d,br;double v,v2,st,i,Is,nVt,Rs,Cj,Vj,M,vd,e,pk,rms,vmx;char nm[12];int on;}El;
 static El E[EMAX];static int ne=0,nn=1,nb=0;static char NN[NMAX][12]={"0"};
@@ -35,7 +35,7 @@ int main(int c,char**v){
  double tfire=P(c,v,"tfire",0);int gap=P(c,v,"gap",0),str=P(c,v,"str",0),roll=P(c,v,"roll",1);double Vbd=P(c,v,"Vbd",6000),Vc=P(c,v,"Vc",370),dg=P(c,v,"d",.1),tau=P(c,v,"tau",20e-6),Itr=P(c,v,"Itr",.5),ttr=P(c,v,"ttr",20e-6),Dgap=P(c,v,"darc",-1);
  double toff_relay=P(c,v,"trel",1e9),tstep=P(c,v,"tstepR",1e9),Rl2=P(c,v,"Rl2",Rl),cR=P(c,v,"Rea",1e3),cC=P(c,v,"Cea",2.2e-9),ten=P(c,v,"ten",0),Larc=P(c,v,"Lcab",1e-6),Vz=P(c,v,"Vz",0);dt=P(c,v,"dt",10e-9);
  const char*wf=Ps(c,v,"w");int dec=P(c,v,"dec",5);FILE*f=wf?fopen(wf,"w"):0;double ts=1/fo;
- char a[12],b[12];
+ char a[12],b[12];int pr=P(c,v,"pairs",0);static float PM[NMAX][NMAX];   /* pairs=1: resistor chains node by node, and the peak voltage between every two nodes */
  El*VI=add(V_,"VIN","vs","0",Vin);VI->br=nb++;R("RSRC","vs","bus",.02);C("CB","bus","0",20e-6,Vin);
  El*s1=S("Q1","bus","l1",Rds),*s2=S("Q2","l1","0",Rds),*s3=S("Q3","bus","l2",Rds),*s4=S("Q4","l2","0",Rds);
  D("BD1","l1","bus",1e-11,1.2,.02,400e-12,.7,.5);D("BD2","0","l1",1e-11,1.2,.02,400e-12,.7,.5);D("BD3","l2","bus",1e-11,1.2,.02,400e-12,.7,.5);D("BD4","0","l2",1e-11,1.2,.02,400e-12,.7,.5);
@@ -48,13 +48,13 @@ int main(int c,char**v){
  El*Lp=L("LP","rp","x1",Lc*nL,0);R("RLP","x1","x",.06*nL);El*Ln=L("LN","sg","n1",Lc*nL,0);R("RLN","n1","rn",.06*nL);
  C("CPLP","rp","x",4e-12,0);
  if(Cx>0){C("CX","x","cx",Cx,xc);R("RX","cx","om",Rx);}R("RXB","x","om",P(c,v,"Rxb",480e3));if(P(c,v,"Cxd",1e-9)>0)C("CXD","x","om",P(c,v,"Cxd",1e-9),xc);
- if(str){strcpy(a,"x");for(int i=0;i<8;i++){if(i==7)strcpy(b,"out");else sprintf(b,"y%d",i);char m[12];sprintf(m,"DS%d",i);D(m,a,b,4.9e-10,2,.042,72e-12,.6,.4);sprintf(m,"RB%d",i);R(m,a,b,20e6);strcpy(a,b);}}
+ if(str){strcpy(a,"x");for(int i=0;i<8;i++){if(i==7)strcpy(b,"out");else sprintf(b,"y%d",i);char m[12];sprintf(m,"DS%d",i);D(m,a,b,4.9e-10,2,.042,72e-12,.6,.4);if(!pr){sprintf(m,"RB%d",i);R(m,a,b,20e6);}else{char p1[12],p2[12];snprintf(p1,12,"b%d_1",i+1);snprintf(p2,12,"b%d_2",i+1);R("RBa",a,p1,10e6);R("RBb",p1,p2,10e6);R("RBc",p2,b,10e6);}strcpy(a,b);}}
  else{D("DSTR","x","out",4.9e-10,16,.336,9e-12,4.8,.4);E[ne-1].st=E[ne-1].vd=-pre+xc;R("RBS","x","out",160e6);}
- R("RHV","out","om",200e6);C("COUT","out","om",Co,pre);El*sh=R("RSH","om","sg",.05);R("RG","sg","0",1e6);C("CY","sg","0",P(c,v,"Cy",2.2e-9),0);
+ if(!pr)R("RHV","out","om",200e6);else{char p[12]="out",q[12];for(int i=1;i<=24;i++){if(i==24)strcpy(q,"sg");else snprintf(q,12,"hd%d",i);R("RHD",p,q,10e6);strcpy(p,q);}}C("COUT","out","om",Co,pre);El*sh=R("RSH","om","sg",.05);R("RG","sg","0",1e6);C("CY","sg","0",P(c,v,"Cy",2.2e-9),0);
  double sd=P(c,v,"sd",2);El*sk=0,*sk2=0;if(Nl>0){double vs=pre/Nl;sk=S("K1","a","k",.1);C("CK","a","k",2e-12,0);if(P(c,v,"Cref",470e-12)>0){sk2=S("K2","b","kb",.1);R("RREF","kb","kc",510);C("CREF","kc","om",P(c,v,"Cref",470e-12),0);}C("CS","k","l0",Cs,0);R("RLI","l0","u0",510);strcpy(a,"u0");strcpy(b,"om");
   for(int i=0;i<Nl;i++){char m[12],nd[12],nu[12];sprintf(m,"DLA%d",i);D(m,b,a,1e-9,1.9*sd,.3*sd,18e-12/sd,.6*sd,.35);if(i==Nl-1)strcpy(nd,"lo");else sprintf(nd,"d%d",i);sprintf(m,"DLB%d",i);D(m,a,nd,1e-9,1.9*sd,.3*sd,18e-12/sd,.6*sd,.35);
    sprintf(m,"CLD%d",i);C(m,nd,b,Cl,vs);if(i<Nl-1){sprintf(nu,"u%d",i+1);sprintf(m,"CLA%d",i);C(m,nu,a,Cl,vs);strcpy(a,nu);}strcpy(b,nd);}
-  R("ROUT","lo","out",Ro);}
+  if(!pr)R("ROUT","lo","out",Ro);else{char p[12]="lo",q[12];for(int i=1;i<=10;i++){if(i==10)strcpy(q,"out");else snprintf(q,12,"ro%d",i);R("ROUT",p,q,Ro/10);strcpy(p,q);}}}
  El*lcab=0,*load=0;int cab=(gap||Rl>0||Vz>0);if(cab){lcab=L("LCAB","out","g",Larc,0);if(gap){load=add(S_,"GAP","g","gm",1);load->on=0;El*z=add(V_,"VCATH","gm","om",Vc);z->br=nb++;}else if(Vz>0){R("RL","g","gm",Rl);El*z=add(V_,"VZ","gm","om",Vz);z->br=nb++;}else load=R("RL","g","om",Rl);}
  /* branch numbering for L, V, XF */
  int nl=0;for(int i=0;i<ne;i++)if(E[i].t==L_)E[i].br=nb++;int n0=nn,n1=nn+nb;if(n1>=NMAX){puts("too big");return 1;}
@@ -109,11 +109,13 @@ int main(int c,char**v){
   if(k%(int)(ts/dt)==0&&0)puts("");double io=Lp->i,vo=X[N("out")]-X[N("om")],vr=X[N("rp")]-X[N("rn")],vx=X[N("x")]-X[N("om")];
   if(vo>vom)vom=vo;if(vx>Vxm)Vxm=vx;if(vr>Vrm)Vrm=vr;if(fabs(lk->i)>Ipk)Ipk=fabs(lk->i);double Bf=lm->i*Lm/(Np*225e-6);if(fabs(Bf)>Bmx)Bmx=fabs(Bf);
   if(ms){nm++;mI+=io;mI2+=io*io;mVo+=vo;mPi+=-VI->i*Vin;if(io>Imx)Imx=io;if(io<Imn)Imn=io;mCC+=X[N("cc")]-X[N("rn")];if(cab)PL+=vo*lcab->i;}
+  if(pr)for(int i=0;i<nn;i++)for(int j=0;j<i;j++){float q=fabs(X[i]-X[j]);if(q>PM[i][j])PM[i][j]=q;}
   if(vm)for(int i=1;i<nn;i++){double q=X[i]-X[N("sg")];if(q>nmx[i])nmx[i]=q;if(q<nmn[i])nmn[i]=q;}
   if(f&&k%dec==0)fprintf(f,"%.4g %.5g %.5g %.5g %.5g %.5g %.5g %.5g %d\n",t*1e6,vo,vx,io,cab?lcab->i:0,vr,lk->i,comp,gst);
  }
  if(f)fclose(f);double q1=1.0/nm;
  printf("Vo=%.4g Io=%.4g Ipp=%.3g Imin=%.3g Pin=%.4g Pout=%.4g eff=%.4g Vrect_pk=%.4g Vclamp=%.4g Ipri_pk=%.3g Ipri_rms=%.3g D=%.3g Bpk=%.3g Vx_max=%.4g Vout_max=%.5g gap=%d nbd=%d next=%d tbd_us=%.4g tarc_us=%.4g nonconv=%g\n",mVo*q1,mI*q1,Imx-Imn,Imn,mPi*q1,PL*q1,PL/mPi,Vrm,mCC*q1,Ipk,sqrt(lk->rms*q1),onT/(nm*dt),Bmx,Vxm,vom,gst,nbd,next,tbd*1e6,tarc*1e6,q0);
  if(P(c,v,"loss",0)){double sum=0,src=0;for(int i=0;i<ne;i++){if(E[i].t==V_&&!strcmp(E[i].nm,"VIN"))src=-Pw[i]*q1;else if(E[i].t!=XF_)sum+=Pw[i]*q1;}printf("  balance: source %.3f W, sum of all other elements %.3f W, error %.3f %%\n",src,sum,100*(src-sum)/src);for(int i=0;i<ne;i++)if(fabs(Pw[i]*q1)>.02)printf("  %-7s %8.3f W  Ipk %.3g A  Irms %.3g A  Vmax %.4g V\n",E[i].nm,Pw[i]*q1,E[i].pk,sqrt(E[i].rms*q1),E[i].vmx);}
+ if(pr)for(int i=0;i<nn;i++)for(int j=0;j<i;j++)printf("PAIR %s %s %.0f\n",NN[i],NN[j],PM[i][j]);
  if(vm){for(int i=1;i<nn;i++)printf("  node %-6s %8.0f %8.0f V to SGND\n",NN[i],nmn[i],nmx[i]);for(int i=0;i<ne;i++)printf("  %-7s Vmax %.4g V\n",E[i].nm,E[i].vmx);}
  return 0;}

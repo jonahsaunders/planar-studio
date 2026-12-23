@@ -14,7 +14,7 @@
 
 | Project | What to explore | Review files |
 | --- | --- | --- |
-| [PlasmaBridge R5 revision G](PlasmaBridge-R5/README.md) | Explore the [6:32 planar transformer](PlasmaBridge-R5/magnetics/T1.planar.json) shared by the strike circuit and the arc supply. | [3D view](PlasmaBridge-R5/review/board-3d.png) · [KiCad project](PlasmaBridge-R5/PlasmaBridge_R5.kicad_pro) · [Schematic PDF](PlasmaBridge-R5/review/schematic.pdf) · [Simulation](PlasmaBridge-R5/sim/README.md) |
+| [PlasmaBridge R5 revision H](PlasmaBridge-R5/README.md) | Explore the [6:32 planar transformer](PlasmaBridge-R5/magnetics/T1.planar.json) shared by the strike circuit and the arc supply. | [3D view](PlasmaBridge-R5/review/board-3d.png) · [KiCad project](PlasmaBridge-R5/PlasmaBridge_R5.kicad_pro) · [Schematic PDF](PlasmaBridge-R5/review/schematic.pdf) · [Simulation](PlasmaBridge-R5/sim/README.md) |
 | [PlasmaBridge 600 W study](PlasmaBridge-600W/README.md) | Compare two planar inductor geometries and check the DC reactor assumptions against the research. | [Power budget](PlasmaBridge-600W/power.csv) · [Winding cases](PlasmaBridge-600W/magnetics.csv) |
 | [Field Buck](field-buck/README.md) | Compare magnetic coupling across four buck stages. | [KiCad](field-buck/FieldBuck-review.zip?raw=true) · [Test](field-buck/TEST.md) |
 | [FieldBuck Crossover](field-buck-crossover/README.md) | Compare crossed, parallel and spiral windings. | [KiCad](field-buck-crossover/Crossover-review.zip?raw=true) · [3D model](field-buck-crossover/review/Crossover.glb?raw=true) · [Assembly](field-buck-crossover/ASSEMBLY.md) · [Test](field-buck-crossover/TEST.md) |

@@ -13,6 +13,7 @@ python3 run_strike.py      # cold start through breakdown to arc
 python3 run_open.py        # unloaded strike voltage
 python3 run_arc_sweep.py   # 324 arc cases per line, about 5 minutes each
 python3 crosscheck.py      # against ngspice
+python3 run_pairs.py       # peak voltage between every two nodes, for tools/hv_check.py
 ./run_all.sh               # everything above
 ```
 

@@ -24,7 +24,7 @@ def drillset(n,num,d,sz=None):
             one(p,'drill')[1:]=[d]
             if sz: one(p,'size')[1:]=list(sz)
     save(n,f)
-drillset('DCDC_SIP4_11.6x6.0mm',None,'1.0',('2.0','1.4'))      # Mornsun: 1.00 mm holes
+drillset('DCDC_SIP4_11.6x6.0mm',None,'1.0',('1.5','2.0'))      # Mornsun: 1.00 mm holes; narrow along the row, 1.04 mm between primary and secondary pins
 # 2 kV capacitors: 3.3 mm between pads, the full gap the 4.5 mm body allows
 f=parse(open(f'{OUT}/C_1812_4532Metric.kicad_mod').read())
 for p in find(f,'pad'): one(p,'at')[1]=round(math.copysign(2.3,float(one(p,'at')[1])),3);one(p,'size')[1]='1.3'

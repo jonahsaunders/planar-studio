@@ -19,7 +19,7 @@ for n,x in LEG.items():
     P(f'U{n}',x,79,90)
     # high side: bootstrap capacitors across pins 16 and 14, diode beside them, gate resistor at the gate
     P(f'C{c+4}',x-3.175,71.2);P(f'C{c+5}',x-3.175,69.4);P('D2' if n==1 else 'D3',x-6.7,68.9,270);P(f'R{r+1}',x-7.0,73.95,270)
-    P(f'R{r+2}',x+3.6,51.6,90);P(f'R{r+3}',x+5.1,51.6,270)
+    P(f'R{r+2}',x+3.6,51.6,90);P(f'R{r+3}',x+1.905,52.35,270)      # pull-down under the gate pin, out of the switch node's path to T2
     # low side: supply capacitors across pins 11 and 9, gate resistor in line with pin 10 and the gate
     P(f'C{c+2}',x+3.175,71.2);P(f'C{c+3}',x+1.45,69.4,180);P(f'R{r+4}',x+3.2,66.9,90);P(f'R{r+5}',x+4.3,64.6)
     P(f'C{c}',x-1.5,87.0);P(f'R{r}',x+1.91,87.1,270);P(f'C{c+1}',x+4.45,87.1,270)
@@ -28,9 +28,9 @@ P('PS1',17,H-28,270);P('C9',24.2,78.9,270)
 # ---- current transformer and its bridge
 P('T2',57,48,90);P('D38',56.3,57.0);P('D39',60.4,57.0);P('R89',56.3,60.4);P('R90',60.4,60.4)
 # ---- rectifier: SEC_A rows above, SEC_B rows below
-R1X,R2X=148.5,164.5
+R1X,R2X=148.5,164.43
 for r,(a,b,rot) in zip((20.4,31.8,43.2,54.6),(('D9','D8',180),('D4','D5',0),('D6','D7',0),('D11','D10',180))): P(a,R1X,r,rot);P(b,R2X,r,rot)
-P('D12',176.24,53.5,90);P('D13',176.24,61.3,90)
+P('D12',176.25,53.5,90);P('D13',176.25,61.3,90)
 P('C29',159.46,63.8,180);P('C28',165.06,63.8,180)
 # ---- output chokes: RECT_N leg above, RECT_P leg below
 col(rr('L',4,6),185.0,17.0,14.6,0,90);col(rr('L',1,3),185.0,43.0,14.6,0,90)
@@ -39,7 +39,7 @@ col(rr('R',13,17),183.4,63.6,7.7,0)
 col(rr('R',21,25),183.8,71.8,-7.7,0,180)
 P('R26',146.8,71.0,180);P('C36',146.8,72.8,180)
 P('C32',229.6,41.0,90);col(rr('R',18,20),229.6,33.6,0,-7.7,90)
-P('C33',223.4,38.6,90);P('C34',223.4,33.6,90)
+P('C33',223.1,38.6,90);P('C34',223.1,33.6,90)
 # ---- output current shunt
 P('R88',152.0,76.6,180)
 # ---- strike drive
@@ -59,12 +59,12 @@ col(rr('R',29,38),JX,H-10.6,0,-7.7,90)
 P('J2',JX,63.0,270);P('J3',JX,14.0,270)
 # ---- blocking string, its balance resistors and the output divider: three straight lines, same voltage gradient
 SX0,SP=139.6,12.4
-SY,RY,DY=101.4,89.3,82.6
+SY,RY,DY=101.4,89.3,82.36
 for i in range(8):
     P(f'D{46+i}',SX0+SP*(i+.5),SY)
     for k in range(3): P(f'R{39+3*i+k}',round(SX0+SP*(i+(k+.5)/3),3),RY)
 for k in range(24): P(f'R{63+k}',round(SX0+SP*8-SP*(k+.5)/3,3),DY,180)
-P('R87',138.3,82.2,90);P('C52',136.5,82.2,90)
+P('R87',138.3,82.05,90);P('C52',136.5,82.05,90)
 P('R110',145.8,76.0,180);P('R109',145.8,78.8,180);P('C63',143.4,77.4,90);P('U5',140.9,77.4,90);P('C64',138.3,75.6,90)
 # ---- current control. Outputs face the gate drivers (left), analog pins face the processor (right), each part at its pin
 UY3=112.0

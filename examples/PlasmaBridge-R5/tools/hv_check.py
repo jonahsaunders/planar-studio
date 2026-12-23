@@ -1,123 +1,62 @@
 #!/usr/bin/env python3
-"""Copper spacing against voltage on all six layers, from the filled board, plus the stress through the dielectric between layers.
-Voltages: unloaded strike at 125 V input from sim/ (VX 1.36 kV, output 7.7 kV, rectifier 1.61 kV).
-Limits, IPC-2221B: outer layers column B4 (coated) 0.8 mm at 500 V plus 3.05 mm per kV above; inner layers column B1 0.25 mm at 500 V plus 2.5 mm per kV above."""
-import sys,math,re
-from shapely.geometry import Point,Polygon,LineString,box
-from shapely.affinity import rotate,translate
+"""High-voltage spacing on the filled board: copper gaps on all six layers, through the board, T1 core, screws and lugs.
+Voltages come from the simulator, node pair by node pair (volts.py). Two limits, the larger applies:
+  sustained, IPC-2221B: outer layers coated (B4) 0.8 mm at 500 V plus 3.05 mm per kV; inner layers (B1) 0.25 mm at 500 V plus 2.5 mm per kV
+  surge of microseconds, when the gap breaks down: IEC 60664-1 clearance in air for an uneven field; 10 kV/mm inside the board"""
+import sys,math
+import numpy as np
+from shapely.geometry import Point,box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
-from sx import parse,find,one
-import board
-INV=board.INV;f=sys.argv[1]
-d=parse(open(f).read());VX,VO,VR=1358.0,7680.0,1610.0;S=VO/6;D=(VO-VX)/8
-LV={'+120V':125,'IN_P':125,'VFUSE':125,'LX1':146,'LX2':146,'XF_P1':146,'OH1':146,'OH2':146,'GH1':146,'GH2':146,'BST1':158,'BST2':158,'BR1':158,'BR2':158}
-def dc(n):      # potential during a strike, everything that rises together
-    m=re.fullmatch(r'([A-Z]+)(\d+)(?:_(\d))?',n)
-    T={'VX':VX,'HV_OUT':VO,'XR0':VX,'XR1':VX*2/3,'XR2':VX/3,'CXM':VX/2}
-    if n in T: return T[n]
-    if m:
-        a,k,j=m.group(1),int(m.group(2)),m.group(3)
-        if a=='S': return S*k
-        if a=='RO': return VO
-        if a=='Y': return VX+D*k
-        if a=='B' and j: return VX+D*(k-1+int(j)/3)
-        if a=='HD': return VO*(24-k)/24
-        if a=='VB': return VX*(5-k)/5
-# range of each switching node to SGND, read from the simulator (sim/pbsim ... vmax=1)
-R={'SEC_A':(-546,1344),'SEC_B':(-546,1344),'RECT_P':(-35,1689),'RECT_N':(-544,388),'VCLAMP':(-36,1889),'M5':(-36,1889),'CLM':(-300,1140),'KA':(-546,1344),'KB':(-546,1344),'LI':(-546,1344),'KR':(-690,690)}
-def ac(n):
-    m=re.fullmatch(r'(M|LP|LN|VC)(\d)',n)
-    if n in R: return R[n]
-    if m: return {'M':(-546,1689),'LP':(-35,1689),'LN':(-544,388),'VC':(VX,1889-(1889-VX)*int(m[2])/5)}[m[1]] if not(m[1]=='M' and m[2] in '34') else (-546,1344)
-SIM={('KA','LI'):200,('KB','KR'):690,('LI','U0'):715,('KA','U0'):915,('RECT_P','VX'):562,('RECT_P','VCLAMP'):1110,('M5','RECT_P'):665,('M5','VCLAMP'):665}
-def stage(n):   # ladder node = a + k*u, u is the drive swing 0..S that every upper node shares; t is the sharing tolerance of a diode pair
-    m=re.fullmatch(r'(U|LA|LB|S)(\d)',n)
-    if not m: return (0,0,0) if n in('OUT_RTN','SGND') else (dc(n),0,0) if dc(n) is not None else None
-    k=int(m[2]);return {'S':(S*k,0,0),'U':(S*k,1,0),'LA':(S*k,.5,.1*S),'LB':(S*(k+.5),.5,.1*S)}[m[1]]
-def dv(a,b):
-    if a>b: a,b=b,a
-    if (a,b) in SIM: return SIM[(a,b)]
-    A,B=stage(a),stage(b);x,y=ac(a),ac(b);P={a,b}
-    if x and y:
-        for g in(r'VC\d|VCLAMP',):
-            if all(re.fullmatch(g,n) for n in P): return abs(x[1]-y[1])
-        if all(re.fullmatch(r'LP\d|RECT_P',n) for n in P) or all(re.fullmatch(r'LN\d|RECT_N',n) for n in P): return 562
-        if 'CLM' in P and P&{'VCLAMP','RECT_N'}: return VR/2*1.1      # equal capacitors, 10 percent parts
-        for m,q in {'M1':('SEC_A','RECT_P'),'M2':('SEC_B','RECT_P'),'M3':('SEC_A','RECT_N'),'M4':('SEC_B','RECT_N')}.items():
-            if m in P and P&set(q): return VR/2*1.2       # two diodes in series, 20 percent sharing error
-        return VR                       # the bridge clamps every other pair to the rectified peak
-    if x or y:
-        r,o,w=(x,b,B) if x else (y,a,A)
-        if w is None: return max(r[1]-0,LV.get(o,15)-r[0])
-        return max(abs(r[1]-w[0]),abs(w[0]+w[1]*S-r[0]))
-    if A and B: return max(abs(A[0]-B[0]+(A[1]-B[1])*u) for u in(0,S))+A[2]+B[2]
-    f=lambda n,w:(w[0]+w[1]*S) if w else LV.get(n,15)
-    return max(f(a,A),f(b,B))
-hot=lambda n:dc(n) is not None or ac(n) or re.match(r'(U|LA|LB)\d$',n)
-def need(v,outer): 
-    if outer: return 0.13 if v<=100 else 0.4 if v<=300 else 0.8 if v<=500 else 0.8+0.00305*(v-500)
-    return 0.1 if v<=100 else 0.2 if v<=300 else 0.25 if v<=500 else 0.25+0.0025*(v-500)
-CU=['F.Cu','In1.Cu','In2.Cu','In3.Cu','In4.Cu','B.Cu'];DIEL=[.3555,.30,.325,.30,.3555]      # JLCPCB JLC062022-7628
-cu={}
-def add(l,net,g,ref): cu.setdefault(l,[]).append((INV.get(net,net),g,ref))
-num=lambda e:[float(x) for x in e[1:3]]
-for fp in find(d,'footprint'):
-    ref=[p[2] for p in find(fp,'property') if p[1]=='Reference'][0];a=[float(x) for x in one(fp,'at')[1:]];x0,y0=a[:2];r0=a[2] if len(a)>2 else 0
-    for p in find(fp,'pad'):
-        L=[str(q) for q in one(p,'layers')[1:]];n=one(p,'net')
-        if not any('Cu' in q for q in L) or p[2]=='np_thru_hole': continue
-        at=[float(x) for x in one(p,'at')[1:]];x,y=board.rot(at[0],at[1],r0);sx,sy=[float(q) for q in one(p,'size')[1:]];pa=at[2] if len(at)>2 else 0
-        g=Point(0,0).buffer(sx/2) if p[3]=='circle' else box(-sx/2,-sy/2,sx/2,sy/2);g=rotate(g,-pa,origin=(0,0))
-        g=translate(g,x0+x,y0+y)
-        for l in CU:
-            if l in L or '*.Cu' in L: add(l,str(n[1]) if n else 'T1 winding' if ref=='T1' else 'nc',g,ref)
-    if ref=='T1':
-        for s in find(fp,'fp_line'):
-            l=str(one(s,'layer')[1])
-            if l in CU:
-                p=[board.rot(*num(one(s,k)),r0) for k in('start','end')];add(l,'LX1' if l in('F.Cu','B.Cu') else 'SEC_A',LineString([(x0+q[0],y0+q[1]) for q in p]).buffer(float(one(one(s,'stroke'),'width')[1])/2),'T1')
-for s in find(d,'segment'): add(str(one(s,'layer')[1]),str(one(s,'net')[1]),LineString([num(one(s,'start')),num(one(s,'end'))]).buffer(float(one(s,'width')[1])/2),'')
-for s in find(d,'via'):
-    for l in CU: add(l,str(one(s,'net')[1]),Point(num(one(s,'at'))).buffer(float(one(s,'size')[1])/2),'')
-for z in find(d,'zone'):
-    n=one(z,'net')
-    for fl in find(z,'filled_polygon'): add(str(one(fl,'layer')[1]),str(n[1]),Polygon([num(q) for q in find(one(fl,'pts'),'xy')]).buffer(0),'')
+import copper
+from volts import dv2,PRI
+G=copper.load(sys.argv[1]) if len(sys.argv)>1 else copper.load();CU=['F','In1','In2','In3','In4','B']
+B4=lambda v:.13 if v<=100 else .4 if v<=300 else .8 if v<=500 else .8+.00305*(v-500)
+B1=lambda v:.1 if v<=100 else .2 if v<=300 else .25 if v<=500 else .25+.0025*(v-500)
+AIR=lambda v:float(np.interp(v,[0,330,500,800,1500,2500,4000,6000,8000,12000],[0,.01,.04,.1,.5,1.5,3,5.5,8,14]))
+SAME=[{'T1P','LX2','XF_P1','nc:T1.PM'},{'T1S','SEC_A','SEC_B','nc:T1.SA','nc:T1.SB','nc:T1.SC'}]      # one winding; t1_check.py takes it turn by turn
 bad={}
-for li,l in enumerate(CU):
-    items=[i for i in cu.get(l,[]) if i[0]!='nc' and not i[0].startswith('unconn')];g=[i[1] for i in items];t=STRtree(g)
-    for k,i in enumerate(items):
-        if not hot(i[0]): continue
-        for j in t.query(g[k].buffer(24)):
-            n1,n2=i[0],items[j][0]
-            if n1==n2 or 'T1 winding' in(n1,n2) or (i[2]=='T1' and items[j][2]=='T1'): continue
-            v=dv(n1,n2);q=g[k].distance(g[j]);w=need(v,li in(0,5))
-            if q<w-1e-3:
-                same=i[2] and i[2]==items[j][2];key=(l,*sorted((n1,n2)),bool(same))
-                if key not in bad or q<bad[key][0]: bad[key]=(q,w,v,i[2],items[j][2],g[k].centroid.coords[0])
-lim=[(k,v) for k,v in bad.items() if not k[3]];comp=[(k,v) for k,v in bad.items() if k[3]]
-print('layout spacings below the limit:',len(lim))
-for k,v in sorted(lim,key=lambda t:t[1][0]/t[1][1])[:60]: print(f'  {k[0]} {k[1]} - {k[2]}: {v[0]:.2f} mm, limit {v[1]:.2f} at {v[2]:.0f} V  {v[3]} {v[4]} ({v[5][0]:.1f},{v[5][1]:.1f})')
-print('set by the part itself (pad to pad inside one footprint):',len(comp))
-P={}
-for k,v in comp: P.setdefault(re.match('[A-Z]*',v[3])[0],[]).append((round(v[0],2),round(v[1],2),round(v[2]),v[3]))
-for a,L in sorted(P.items()): print('  ',a,min(L))
-print('through the board, outside T1 (worst per layer pair):')
-T1={}
-U=[]
-for l in CU:
-    m={}
-    for n,gg,ref in cu.get(l,[]):
-        if ref!='T1' and n!='nc': m.setdefault(n,[]).append(gg)
-    U.append({k:unary_union(v) for k,v in m.items()})
-W=[]
-for i in range(6):
-    for j in range(i+1,6):
-        t=sum(DIEL[i:j])
-        for na,ga in U[i].items():
-            for nb,gb in U[j].items():
-                if na!=nb and(hot(na) or hot(nb)) and ga.intersects(gb):
-                    ar=ga.intersection(gb)
-                    if ar.area>0.02: W.append((dv(na,nb)/1000/t,dv(na,nb),t,CU[i],na,CU[j],nb,[round(x) for x in ar.representative_point().coords[0]]))
-W.sort(reverse=True)
-for w in W[:8]: print(f'   {w[0]:.1f} kV/mm: {w[1]:.0f} V over {w[2]:.2f} mm, {w[3]} {w[4]} - {w[5]} {w[6]} near {w[7]}')
+for li in range(6):
+    it=[(n,g,k,r) for l,n,g,k,r in G['cu'] if l==li];t=STRtree([i[1] for i in it]);nets={i[0] for i in it};o=li in(0,5);f=B4 if o else B1
+    lim=lambda a,b:(lambda s,w,u:(max(f(s),AIR(u) if o else u/1e4),s,w,u))(*dv2(a,b))
+    hot={n for n in nets if max(dv2(n,'SGND')[0],dv2(n,'PGND')[0],dv2(n,'SGND')[2])>100};reach={n:max(lim(n,m)[0] for m in nets) for n in hot}
+    for a,(n,g,k,r) in enumerate(it):
+        if n not in hot: continue
+        for b in t.query(g.buffer(reach[n])):
+            m,h,k2,r2=it[b]
+            if m==n or (m in hot and b<a) or any({n,m}<=s for s in SAME): continue
+            need,s,w,u=lim(n,m)
+            if max(s,u)<=50: continue
+            q=g.distance(h);part=k==k2=='pad' and r==r2;key=(CU[li],*sorted((n,m)),part)
+            if q<need-1e-3 and (key not in bad or q<bad[key][0]): bad[key]=(q,need,s,u,w,f'{k} {r}'.strip(),f'{k2} {r2}'.strip(),[round(c,1) for c in g.centroid.coords[0]])
+own={k[:3]:v[0] for k,v in bad.items() if k[3]}      # a gap no tighter than the part's own pads is the part's
+lay={k:v for k,v in bad.items() if not k[3] and v[0]<own.get(k[:3],9e9)*.99-1e-3 and not(k[:3] in own and v[0]>=own[k[:3]]-.03)}
+show=lambda k,v:f'  {k[0]:3} {k[1]} - {k[2]}: {v[0]:.2f} mm, limit {v[1]:.2f}; sustained {v[2]:.0f} V ({v[4]}), surge {v[3]:.0f} V; {v[5]} / {v[6]} near {v[7]}'
+print('layout gaps below the limit:',len(lay))
+for k,v in sorted(lay.items(),key=lambda t:t[1][0]/t[1][1]): print(show(k,v))
+P=[(k,v) for k,v in bad.items() if k[3]];print('set by the part itself, pad to pad:',len(P))
+for k,v in sorted(P,key=lambda t:t[1][0]/t[1][1]): print(show(k,v))
+U={}
+for l,n,g,k,r in G['cu']: U.setdefault((l,n),[]).append(g)
+U={q:unary_union(v) for q,v in U.items()}
+print('through the board, outside T1, worst:');DI=[.3555,.30,.325,.30,.3555];W=[]
+for (l,a),ga in U.items():
+    for (m,b),gb in U.items():
+        if m<=l or a==b or any({a,b}<=s for s in SAME) or {a[:2],b[:2]}=={'T1'}: continue
+        s,w,u=dv2(a,b);t=sum(DI[l:m]);v=max(s,u)
+        if v/1000/t>1.5 and ga.intersects(gb):
+            x=ga.intersection(gb)
+            if x.area>.01: W.append((v/1000/t,f'  {v/1000/t:.1f} kV/mm: {v:.0f} V over {t:.2f} mm, {CU[l]} {a} - {CU[m]} {b} near {[round(c) for c in x.representative_point().coords[0]]}'))
+for w in sorted(W,reverse=True)[:5]: print(w[1])
+prim=set(PRI)|{'T1P'};best={}
+for (l,a),ga in U.items():
+    for (m,b),gb in U.items():
+        if m==l and a in prim and b not in prim and b[:2]!='nc' and b[:6]!='unconn': best[CU[l]]=min(best.get(CU[l],(9e9,)),(ga.distance(gb),a,b))
+print('primary to secondary, smallest per layer:',', '.join(f'{k} {v[0]:.2f} mm ({v[1]}-{v[2]})' for k,v in best.items()))
+sl=[box(84.8,33,114,42),box(84.8,54.5,114,59.9),box(84.8,15.2,114,20.4)]
+print('T1 copper to the core slot walls: secondary, buried,',round(min(min(g.distance(s) for s in sl) for (l,n),g in U.items() if n=='T1S'),2),'mm; primary, outer faces,',round(min(min(g.distance(s) for s in sl) for (l,n),g in U.items() if n=='T1P'),2),'mm')
+for ref,x,y,d in G['holes']:
+    if ref[0]!='H': continue
+    c=Point(x,y).buffer(3.5);L=[(g.distance(c),B4(v),n,v) for (l,n),g in U.items() if l in(0,5) for v in[max(dv2(n,'SGND')[0],dv2(n,'PGND')[0])] if v>150];q=min(L,key=lambda t:t[0]/t[1]);print(f'screw {ref}, 7 mm head: {q[0]:.1f} mm to {q[2]} at {q[3]:.0f} V, limit {q[1]:.1f}'+('  -> nylon hardware here' if q[0]<q[1] else ''))
+j={p[0]:p[4] for p in G['pads'] if p[0] in('J2','J3')};L=sorted((g.distance(j['J2']),n) for (l,n),g in U.items() if l in(0,5) and n!='HV_OUT' and dv2('HV_OUT',n)[0]>3000);print(f'HV OUT lug: {L[0][0]:.1f} mm to {L[0][1]}, limit {B4(dv2("HV_OUT",L[0][1])[0]):.1f} coated; {j["J2"].distance(j["J3"]):.0f} mm to ARC RETURN')
+e=box(0,0,254,152).exterior;print('closest 7.8 kV copper to the board edge:',round(min(g.distance(e) for (l,n),g in U.items() if dv2(n,'SGND')[0]>7000),1),'mm')

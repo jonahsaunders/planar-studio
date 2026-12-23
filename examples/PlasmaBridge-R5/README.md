@@ -1,4 +1,4 @@
-# PlasmaBridge R5, revision G
+# PlasmaBridge R5, revision H
 
 One board that strikes and runs a plasma arc from 120 V dc. The transformer windings are copper in the board, drawn by Planar Studio. JLCPCB builds and assembles everything except the ferrite core, which you slide in and tape.
 
@@ -6,7 +6,7 @@ One board that strikes and runs a plasma arc from 120 V dc. The transformer wind
 
 **Not built or powered yet.** Every number is simulation, calculation or a check of the files unless a line says otherwise.
 
-| | R5 rev G |
+| | R5 rev H |
 |---|---|
 | Input | 110 to 125 V dc, isolated and current-limited source |
 | Arc output | 0.3 to 3 A regulated, 500 W ceiling, 285 V nominal |
@@ -70,13 +70,13 @@ This depends on the stackup. JLCPCB's default 2 oz build has only 0.1375 mm betw
 
 ![Top and routing layers of the control section](review/control-layers.png)
 
-Flash, USB, crystal and reset stay on the top layer without a via. Control signals leave to the left as one bus, link and sensor signals to the right, passing under the rail between the fence vias. The processor pins were assigned to match, so use matching firmware. Revisions E, F and G share one firmware. On the output side, In3 carries three sense lines and their 3.3 V feed, and In2 carries the output return. In the control area the UC3846 has its analog pins toward the processor and its outputs toward the gate drivers, with each filter, timing and feedback part beside its pin. 12 V, 5 V and the E-stop supply run as straight trunks on In2. Each connector has its own parts directly above it.
+Flash, USB, crystal and reset stay on the top layer without a via. Control signals leave to the left as one bus, link and sensor signals to the right, passing under the rail between the fence vias. The processor pins were assigned to match, so use matching firmware. Revisions E to H share one firmware. On the output side, In3 carries three sense lines and their 3.3 V feed, and In2 carries the output return. In the control area the UC3846 has its analog pins toward the processor and its outputs toward the gate drivers, with each filter, timing and feedback part beside its pin. 12 V, 5 V and the E-stop supply run as straight trunks on In2. Each connector has its own parts directly above it.
 
 **Gate drive.** Both legs use the same layout. The bootstrap capacitors sit across driver pins 16 and 14, the supply capacitors across pins 11 and 9, and each gate resistor is at its gate. The low-side gate runs straight up the top layer. The high-side gate runs on In2 under its return, a wide track from the switch node to the driver on the top layer. The bottom layer carries no gate signal; it still carries the LX2 connection to the transformer and the heat spreaders under Q2 and Q4.
 
 ![Top, routing and bottom layers of the gate drive](review/gate-layers.png)
 
-**Power copper on In2.** The 120 V area fills the primary side, about 1.75 mm inside the ground planes above and below it. It stays 1 mm from the pins ahead of the fuse and thermistor. The output return is 4 mm wide from the ARC RETURN terminal to the strike ladder. The SGND track under it on In3 is also 4 mm. Where they pass between the RECT_P vias and L1 pin 1 (1.7 kV), the gap is 3.2 mm on each side, which is the inner-layer limit. Do not widen them there.
+**Power copper on In2.** The 120 V area fills the primary side, about 1.75 mm inside the ground planes above and below it. It stays 1 mm from the pins ahead of the fuse and thermistor. The output return is 4 mm wide from the ARC RETURN terminal to the strike ladder. The SGND track under it on In3 is also 4 mm. Where they pass between the RECT_P vias and L1 pin 1 (1.7 kV), the gap is 3.3 mm on each side, which is the inner-layer limit. Do not widen them there.
 
 **The large module at the lower left** is PS1, a 20 W isolated converter (`URB1D12LD-20WR3`, 51 x 25 x 12 mm). It makes the 12 V control supply from the 120 V input.
 
@@ -133,20 +133,41 @@ Host commands, 115200 8N1: `SET 1.2`, `START`, `STOP`, `STAT`, `CLR`.
 |---|---|
 | Schematic against the parts table | 831 pins, 0 differences |
 | ERC | 0 errors, 0 warnings |
-| DRC with schematic parity | 0 errors, 0 unconnected; 49 warnings, all silkscreen |
+| DRC with schematic parity | 0 errors, 0 unconnected; 51 warnings: 49 silkscreen, 2 for PS2 pin 3, which has one thermal spoke on the outer layers, carries 0.1 A and connects on five |
 | Nets rebuilt from the Gerbers and drills | match the schematic |
 | Transformer turns measured from the Gerber copper | 6.00 and 32.00; 64 mR and 1.09 R at 25 C |
 | 3D models | every footprint has one |
-| Voltage spacing, all six layers | see below |
+| Voltage spacing, all six layers | no layout gap below the limit; see below |
+| Current through the copper, 500 W at 3 A | traces warm by about 6 C; the winding is the limit, see below |
 | Simulator against ngspice, fixed duty | output, input and choke current within 1.2 %, peak voltages within 2.1 % |
 | Regulation, 0.3 to 3 A | holds at 285 V and 100 V |
 | Short from 1 A, from 3 A | 2.7 A and 6.2 A choke peak, then back to the setpoint |
 | Arc handoff | at 120 V in, 318 of 324 modeled arcs held at 1.0 A and at 1.5 A; at 110 V in, 298 of 324. The losses are all at the highest cathode voltage. Revision A held only 169 of 324 at 0.5 A, so the firmware always strikes at 1.5 A or more |
 | Firmware | 14 tests against a plant model, not run on hardware |
 
-**Spacing.** `tools/hv_check.py` measures every copper gap on every layer against the peak voltage between the two nets, using node ranges read from the simulator (up to 1.9 kV at the clamp, 7.7 kV at the output). The limits are IPC-2221B for coated outer layers and for inner layers. Every gap drawn on the board passes. The one exception is the relay: its open contacts are 5 mm apart, which leaves 3.4 mm between pads against a 4.2 mm limit at 1.6 kV. A milled slot runs between those pins. The limits assume the conformal coating, so do not skip it.
+**Spacing.** `tools/hv_check.py` measures every copper gap on every layer. The voltage between each pair of nets is the highest the simulator recorded in seven runs at up to 125 V in: an unloaded strike, a spark, a running arc and a lost arc (`sim/run_pairs.py`). It applies two limits. Voltages that last use IPC-2221B for coated outer layers and for inner layers. Microsecond surges use the IEC 60664-1 clearance in air. Every gap drawn on the board passes. Nine pairs of pads inside single parts (D4, D5, D8, D9, C28, C29, C32, C33, C34) sit 1 to 21 % under the coated IPC figure; the part sets those. The limits assume the conformal coating, so do not skip it.
 
-Through the board, the worst stress outside the transformer is 2.9 kV/mm.
+Up to revision G this check used steady strike voltages only. It missed two cases that revision H is laid out for:
+
+- When the gap breaks down, the blocking string drops to zero in under a microsecond while the ladder still holds 7.8 kV. The diode copper now stays 7.8 mm from the ladder.
+- When a 3 A arc goes out, the chokes empty into VX and push it to about 1.9 kV for a few microseconds.
+
+Through the board, the worst stress outside the transformer is 3.0 kV/mm. Primary and secondary copper are at least 1.04 mm apart, set by the pins of PS2.
+
+**Around the board.** The check covers the board only. HV OUT, the ladder and R29 to R38 reach 7.8 kV and come within 3.4 mm of the board edge, and the M4 bolt stands out below. Keep grounded metal at least 25 mm from them on every side, or put an insulating sheet between. Use nylon hardware at the marked corner, where a metal screw head would be 1 mm from 7.8 kV.
+
+**Current.** `tools/current_check.py` solves the current through the actual copper and vias at the worst point: 500 W at 3 A from 110 V, with 11.5 A rms in the primary. The traces lose 1.1 W in total and warm by about 6 C in still air from their own loss. The densest spots are 93 A/mm2 for under a millimetre beside T2 and 1.7 A in one 0.3 mm via under Q2 and Q4.
+
+**The transformer winding is the limit, not the traces.** Its copper fills the core window. Estimated rise from winding loss alone, before core and diode heat; 10 and 35 W/m2K are assumptions, not measurements:
+
+| Output | Winding loss | Still air | Fan |
+|---|---|---|---|
+| 300 W, 285 V, 1.05 A | 4.8 W | +68 C | +28 C |
+| 500 W, 285 V, 1.75 A | 9.8 W | +140 C | +58 C |
+| 300 W, 100 V, 3 A | 10 W | +143 C | +60 C |
+| 500 W, 167 V, 3 A | 16.3 W | +234 C | +97 C |
+
+Run the fan for anything above 300 W or 1 A, and treat 500 W at 3 A as short-term until a thermocouple on T1 says otherwise. The board's temperature sensor, U8, is 48 mm from the winding and does not protect it.
 
 Revision B had two faults here that this revision fixes. It assumed 0.20 mm of prepreg that JLCPCB's default stackup does not provide, and its secondary vias sat 0.8 mm from the ferrite, which the spacing check did not cover.
 
@@ -156,4 +177,4 @@ Revision B had two faults here that this revision fixes. It assumed 0.20 mm of p
 
 ## Rebuilding
 
-`tools/` draws everything. `fps.py` makes the land patterns and 3D models, `build_sch.sh` draws and checks the schematic, `pcb.py` places parts and draws the power copper, `digital.py`, `control.py` and `gate.py` hold the tracks laid by hand around the processor, the controller and the gate drivers, `kiroute.py` routes the remaining small signals with KiStack Backplane's `SketchRoute`, `fill.py` fills the zones and `export.sh` writes `production/`. Files are in KiCad 10.0 format.
+`tools/` draws everything. `fps.py` makes the land patterns and 3D models, `build_sch.sh` draws and checks the schematic, `pcb.py` places parts and draws the power copper, `digital.py`, `control.py` and `gate.py` hold the tracks laid by hand around the processor, the controller and the gate drivers, `kiroute.py` routes the remaining small signals with KiStack Backplane's `SketchRoute`, `fill.py` fills the zones, `hv_check.py` and `current_check.py` audit the result (`divider_field.py` works out how the output divider follows a collapse), and `export.sh` writes `production/`. Files are in KiCad 10.0 format.

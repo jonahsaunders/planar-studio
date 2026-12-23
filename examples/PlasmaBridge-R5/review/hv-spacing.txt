@@ -1,15 +1,27 @@
-layout spacings below the limit: 3
-  F.Cu KA - SEC_B: 3.44 mm, limit 4.19 at 1610 V  K1  (113.7,74.0)
-  F.Cu KB - SEC_A: 3.44 mm, limit 4.19 at 1610 V  K1  (113.7,81.6)
-  B.Cu KB - SEC_A: 3.84 mm, limit 4.19 at 1610 V  K1  (118.7,81.6)
-set by the part itself (pad to pad inside one footprint): 4
-   K (3.44, 4.19, 1610, 'K1')
-through the board, outside T1 (worst per layer pair):
-   2.9 kV/mm: 1889 V over 0.66 mm, F.Cu VCLAMP - In2.Cu OUT_RTN near [173, 64]
-   2.6 kV/mm: 1689 V over 0.66 mm, F.Cu RECT_P - In2.Cu OUT_RTN near [173, 40]
-   2.1 kV/mm: 1358 V over 0.66 mm, In3.Cu SGND - B.Cu VX near [173, 69]
-   2.1 kV/mm: 1344 V over 0.66 mm, F.Cu M4 - In2.Cu OUT_RTN near [171, 57]
-   2.0 kV/mm: 1280 V over 0.66 mm, F.Cu U0 - In2.Cu OUT_RTN near [134, 106]
-   1.9 kV/mm: 1889 V over 0.98 mm, F.Cu VCLAMP - In3.Cu SGND near [173, 64]
-   1.8 kV/mm: 544 V over 0.30 mm, In3.Cu SGND - In4.Cu RECT_N near [173, 40]
-   1.7 kV/mm: 1689 V over 0.98 mm, F.Cu RECT_P - In3.Cu SGND near [173, 40]
+layout gaps below the limit: 0
+set by the part itself, pad to pad: 9
+  F   CXM - VX: 2.00 mm, limit 2.53; sustained 1066 V (arc lost 3 A 167 V), surge 743 V; pad C33 / pad C33 near [223.1, 40.2]
+  F   CXM - OUT_RTN: 2.00 mm, limit 2.53; sustained 1066 V (arc lost 3 A 167 V), surge 743 V; pad C34 / pad C34 near [223.1, 35.1]
+  F   M3 - SEC_A: 2.38 mm, limit 2.52; sustained 1064 V (open strike), surge 1041 V; pad D9 / pad D9 near [146.5, 20.4]
+  F   M3 - RECT_N: 2.38 mm, limit 2.52; sustained 1064 V (open strike), surge 1041 V; pad D8 / pad D8 near [162.4, 20.4]
+  F   M1 - SEC_A: 2.38 mm, limit 2.52; sustained 1063 V (open strike), surge 1041 V; pad D4 / pad D4 near [150.5, 31.8]
+  F   M1 - RECT_P: 2.38 mm, limit 2.52; sustained 1063 V (open strike), surge 1041 V; pad D5 / pad D5 near [166.5, 31.8]
+  F   VX - XR0: 3.30 mm, limit 3.42; sustained 1359 V (open strike), surge 1341 V; pad C32 / pad C32 near [229.6, 43.3]
+  F   CLM - RECT_N: 2.00 mm, limit 2.02; sustained 899 V (open strike), surge 879 V; pad C29 / pad C29 near [161.0, 63.8]
+  F   CLM - VCLAMP: 2.00 mm, limit 2.02; sustained 899 V (open strike), surge 879 V; pad C28 / pad C28 near [166.6, 63.8]
+through the board, outside T1, worst:
+  3.0 kV/mm: 1939 V over 0.66 mm, In3 SGND - B VX near [173, 69]
+  2.9 kV/mm: 1915 V over 0.66 mm, F VCLAMP - In2 OUT_RTN near [173, 64]
+  2.7 kV/mm: 820 V over 0.30 mm, In3 SGND - In4 RECT_N near [173, 40]
+  2.6 kV/mm: 1722 V over 0.66 mm, F RECT_P - In2 OUT_RTN near [173, 40]
+  2.0 kV/mm: 1315 V over 0.66 mm, F U0 - In2 OUT_RTN near [134, 106]
+primary to secondary, smallest per layer: F 1.04 mm (PGND-+12V), In1 1.04 mm (PGND-+12V), In2 1.04 mm (PGND-+12V), In3 1.04 mm (PGND-+12V), In4 1.04 mm (PGND-+12V), B 1.04 mm (PGND-+12V)
+T1 copper to the core slot walls: secondary, buried, 0.79 mm; primary, outer faces, 0.45 mm
+screw H1, 7 mm head: 237.5 mm to U5 at 7792 V, limit 23.0
+screw H2, 7 mm head: 51.2 mm to HV_OUT at 7791 V, limit 23.0
+screw H3, 7 mm head: 183.2 mm to U5 at 7792 V, limit 23.0
+screw H4, 7 mm head: 1.0 mm to S6 at 7791 V, limit 23.0  -> nylon hardware here
+screw H5, 7 mm head: 15.5 mm to SEC_A at 1348 V, limit 3.4
+screw H6, 7 mm head: 176.0 mm to HV_OUT at 7791 V, limit 23.0
+HV OUT lug: 19.1 mm to VX, limit 18.9 coated; 40 mm to ARC RETURN
+closest 7.8 kV copper to the board edge: 3.4 mm
