@@ -114,7 +114,7 @@ Under **Artifacts**, download `planar-studio-demo-<commit SHA>`. Extract it and 
 
 The repository includes these KiCad 10 projects separately from the plugin installer.
 
-### [PlasmaBridge R5 revision F](examples/PlasmaBridge-R5/README.md)
+### [PlasmaBridge R5 revision G](examples/PlasmaBridge-R5/README.md)
 
 This single-board plasma power supply uses one planar transformer to strike and sustain the arc.
 The gold outline surrounds the RP2040 and USB-C port. The row of eight ultrafast diodes above the strike ladder
@@ -128,22 +128,22 @@ replaces revision A’s blocking bridges.
 | --- | --- | --- | --- |
 | 110–125 V, isolated and current-limited | 285 V nominal, 0.3–3 A with a 500 W limit | 6 kV | 254 × 152 mm, 6 layers, 2.0 mm thick, 2 oz copper per layer |
 
-[![KiCad 3D render of PlasmaBridge R5 revision F with the planar transformer in the center and six copper output chokes at the right](examples/PlasmaBridge-R5/review/board-3d.png)](examples/PlasmaBridge-R5/review/board-3d.png)
+[![KiCad 3D render of PlasmaBridge R5 revision G with the planar transformer in the center and six copper output chokes at the right](examples/PlasmaBridge-R5/review/board-3d.png)](examples/PlasmaBridge-R5/review/board-3d.png)
 
 <table>
 <tr>
 <td width="50%" align="center" valign="top">
-<a href="examples/PlasmaBridge-R5/review/board-top.png"><img src="examples/PlasmaBridge-R5/review/board-top.png" alt="R5 revision F top view with the RP2040 and USB-C inside the gold outline and eight blocking diodes above the strike ladder" width="100%"></a>
+<a href="examples/PlasmaBridge-R5/review/board-top.png"><img src="examples/PlasmaBridge-R5/review/board-top.png" alt="R5 revision G top view with the RP2040 and USB-C inside the gold outline and eight blocking diodes above the strike ladder" width="100%"></a>
 <strong>Top</strong> · Controller and strike circuit
 </td>
 <td width="50%" align="center" valign="top">
-<a href="examples/PlasmaBridge-R5/review/board-bottom.png"><img src="examples/PlasmaBridge-R5/review/board-bottom.png" alt="R5 revision F underside showing the winding around the ferrite core and the via fence around the controller" width="100%"></a>
+<a href="examples/PlasmaBridge-R5/review/board-bottom.png"><img src="examples/PlasmaBridge-R5/review/board-bottom.png" alt="R5 revision G underside showing the winding around the ferrite core and the via fence around the controller" width="100%"></a>
 <strong>Underside</strong> · Transformer and via fence
 </td>
 </tr>
 </table>
 
-[![The six copper layers of PlasmaBridge R5 revision F, seen from the top](examples/PlasmaBridge-R5/review/layers/all-layers.png)](examples/PlasmaBridge-R5/review/layers/all-layers.png)
+[![The six copper layers of PlasmaBridge R5 revision G, seen from the top](examples/PlasmaBridge-R5/review/layers/all-layers.png)](examples/PlasmaBridge-R5/review/layers/all-layers.png)
 
 Open [T1.planar.json](examples/PlasmaBridge-R5/magnetics/T1.planar.json) in Planar Studio to explore the
 [6:32 winding layout](examples/PlasmaBridge-R5/magnetics/T1-windings.svg). The two outer layers carry the six primary turns.

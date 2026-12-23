@@ -6,10 +6,10 @@ set by the part itself (pad to pad inside one footprint): 4
    K (3.44, 4.19, 1610, 'K1')
 through the board, outside T1 (worst per layer pair):
    2.9 kV/mm: 1889 V over 0.66 mm, F.Cu VCLAMP - In2.Cu OUT_RTN near [173, 64]
-   2.6 kV/mm: 1689 V over 0.66 mm, F.Cu RECT_P - In2.Cu OUT_RTN near [173, 39]
+   2.6 kV/mm: 1689 V over 0.66 mm, F.Cu RECT_P - In2.Cu OUT_RTN near [173, 40]
    2.1 kV/mm: 1358 V over 0.66 mm, In3.Cu SGND - B.Cu VX near [173, 69]
-   2.0 kV/mm: 1280 V over 0.66 mm, F.Cu U0 - In2.Cu OUT_RTN near [134, 107]
+   2.1 kV/mm: 1344 V over 0.66 mm, F.Cu M4 - In2.Cu OUT_RTN near [171, 57]
+   2.0 kV/mm: 1280 V over 0.66 mm, F.Cu U0 - In2.Cu OUT_RTN near [134, 106]
    1.9 kV/mm: 1889 V over 0.98 mm, F.Cu VCLAMP - In3.Cu SGND near [173, 64]
-   1.8 kV/mm: 544 V over 0.30 mm, In3.Cu SGND - In4.Cu RECT_N near [173, 42]
-   1.7 kV/mm: 1689 V over 0.98 mm, F.Cu RECT_P - In3.Cu SGND near [173, 39]
-   1.4 kV/mm: 1358 V over 0.98 mm, In2.Cu OUT_RTN - B.Cu VX near [173, 69]
+   1.8 kV/mm: 544 V over 0.30 mm, In3.Cu SGND - In4.Cu RECT_N near [173, 40]
+   1.7 kV/mm: 1689 V over 0.98 mm, F.Cu RECT_P - In3.Cu SGND near [173, 40]

@@ -23,4 +23,8 @@ open(ROOT+'/PlasmaBridge_R5.kicad_dru','w').write('''(version 1)
 (rule "strike nodes to low voltage"
   (constraint clearance (min 5mm))
   (condition "A.NetClass == 'HV_STRIKE' && B.NetClass == 'Default'"))
+(rule "120 V area to the pins ahead of the fuse and thermistor"
+  (layer inner)
+  (constraint clearance (min 1mm))
+  (condition "A.NetName == '*+120V' && (B.NetName == '*IN_P' || B.NetName == '*VFUSE')"))
 ''')

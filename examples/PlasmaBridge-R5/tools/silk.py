@@ -25,7 +25,7 @@ def draw(b):
     def lab(t,x,y,s=1.0,just=None,a=0):
         b.text(t,x,y,s,just=just,a=a);w=len(t)*s*0.9;x0=x if just=='left' else x-w if just=='right' else x-w/2;labels.append((x0,y-s*.7,x0+w,y+s*.7) if not a else (x-s*.7,y-w/2,x+s*.7,y+w/2))
     S='F.SilkS'
-    lab('PLASMABRIDGE R5',98,4.4,2.2);lab('120 V DC IN    285 V 1 A ARC    6 kV STRIKE',98,7.9,1.0);lab('REV F   2026-12   6 LAYER   2.0 MM   2 OZ',98,10.1,0.9)
+    lab('PLASMABRIDGE R5',98,4.4,2.2);lab('120 V DC IN    285 V 1 A ARC    6 kV STRIKE',98,7.9,1.0);lab('REV G   2026-12   6 LAYER   2.0 MM   2 OZ',98,10.1,0.9)
     lab('T1  6:32   TDK B66291G + B66291K',99.4,62.4,1.0)
     lab('+',2.0,16.0,1.4);lab('-',2.0,10.9,1.4)
     lab('HV OUT 7.6 kV',240,55.6,1.3);lab('ARC RETURN',242,21.0,1.2)
