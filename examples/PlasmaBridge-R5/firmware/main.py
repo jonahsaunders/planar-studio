@@ -1,15 +1,16 @@
-"""Raspberry Pi Pico, MicroPython. Copy this file and supervisor.py to the board."""
+"""RP2040 on the PlasmaBridge board, MicroPython (the standard RPI_PICO build: same chip, crystal and 2 MB flash).
+Hold BOOT, tap RESET, drop the MicroPython .uf2 on the USB drive that appears, then copy this file and supervisor.py."""
 from machine import Pin,PWM,ADC,I2C,UART,WDT
 import time
 from supervisor import Supervisor
 
-RUN,GATE,RLY=(Pin(n,Pin.OUT,value=0) for n in(2,3,6))
-FAN=PWM(Pin(7));FAN.freq(25000);FAN.duty_u16(0)
-ISET=PWM(Pin(8));ISET.freq(61000);ISET.duty_u16(0)
-ESTOP,EN=Pin(9,Pin.IN),Pin(10,Pin.IN)
-LED=[Pin(n,Pin.OUT,value=0) for n in(11,12,13)]
+RUN,GATE,RLY=(Pin(n,Pin.OUT,value=0) for n in(20,21,2))
+FAN=PWM(Pin(23));FAN.freq(25000);FAN.duty_u16(0)
+ISET=PWM(Pin(19));ISET.freq(61000);ISET.duty_u16(0)
+ESTOP,EN,USB=Pin(22,Pin.IN),Pin(10,Pin.IN),Pin(24,Pin.IN)
+LED=[Pin(n,Pin.OUT,value=0) for n in(5,6,7)]
 A_I,A_VX,A_HV=ADC(26),ADC(27),ADC(28)
-I2=I2C(0,sda=Pin(4),scl=Pin(5),freq=100000)
+I2=I2C(0,sda=Pin(8),scl=Pin(9),freq=100000)
 U=UART(0,115200,tx=Pin(0),rx=Pin(1),invert=UART.INV_TX)      # Q10 inverts TX
 VREF=3.3;K=VREF/65535
 R_VX=501.0;R_HV=(240e6+68e3)/68e3
@@ -23,6 +24,7 @@ class IO:
     def temp(self): return self.t_c
     def estop(self): return ESTOP.value()==1
     def enable(self): return EN.value()==1
+    def usb(self): return USB.value()==1
     def iset(self,a): ISET.duty_u16(min(65535,max(0,int(a/VREF*65535))))
     def run(self,b): RUN.value(1 if b else 0)
     def gate(self,b): GATE.value(1 if b else 0)

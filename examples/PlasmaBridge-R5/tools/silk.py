@@ -7,7 +7,7 @@ def draw(b):
     for p in b.pads:
         r=math.radians(p['a']);c,s=abs(math.cos(r)),abs(math.sin(r));hx=(p['sx']*c+p['sy']*s)/2+.12;hy=(p['sx']*s+p['sy']*c)/2+.12
         if any('Cu' in l or 'Mask' in l for l in p['layers']): boxes.append((p['x']-hx,p['y']-hy,p['x']+hx,p['y']+hy))
-    T1=[(73.4,17,118.6,25),(73.4,34.9,118.6,45.1),(73.4,55,118.6,63)]
+    T1=[(80.4,14.6,123.6,60.6)]
     boxes+=T1
     from board import rot
     body={}
@@ -24,17 +24,23 @@ def draw(b):
     labels=[]
     def lab(t,x,y,s=1.0,just=None,a=0):
         b.text(t,x,y,s,just=just,a=a);w=len(t)*s*0.9;x0=x if just=='left' else x-w if just=='right' else x-w/2;labels.append((x0,y-s*.7,x0+w,y+s*.7) if not a else (x-s*.7,y-w/2,x+s*.7,y+w/2))
-    lab('PlasmaBridge R5',96,3.2,2.0);lab('120 V dc in, 285 V 1 A arc, 6 kV strike',96,6.4,1.1);lab('JLC PCBA, core fitted after assembly',96,8.6,0.9)
-    lab('T1  8:44  2x TDK E43/10/28 half, N87',96,29.5,1.2) if 0 else None
-    lab('T1 CORE: TDK B66291G + B66291K, N87 or N97',96,65.0,0.9)
-    lab('+120V',13.6,15.9,0.9) if 0 else None
-    lab('+',3.6,13.0+3,1.6);lab('-',3.6,10.9,1.6)
-    lab('HV OUT 7 kV',238.5,52.4,1.5);lab('RETURN',240,21.0,1.3)
-    lab('DANGER HIGH VOLTAGE',222,29.5,1.6) if 0 else lab('DANGER HIGH VOLTAGE',196,115.9,1.8)
-    lab('NYLON STANDOFF',236,154.2-1.2,0.9) if 0 else lab('NYLON SCREW',240,154.6,0.8)
-    lab('ESTOP',45.2,147.4,0.8);lab('FAN 12V',57.8,147.4,0.8);lab('ENABLE',100.6,154.9,0.7) if 0 else lab('ENABLE',98.6,148.1,0.8);lab('RS-422: Y Z A B G G',119.2,147.6,0.8)
-    lab('PRIMARY',45,8,1.2);lab('ISOLATION',43,78.6,0.9) if 0 else None
-    lab('STRIKE LADDER',206,119.3,1.1);lab('BLOCKING STRING',199,78.4,1.0) if 0 else None
+    S='F.SilkS'
+    lab('PLASMABRIDGE R5',98,4.4,2.2);lab('120 V DC IN    285 V 1 A ARC    6 kV STRIKE',98,7.9,1.0);lab('REV B   2026-12   6 LAYER   2 OZ',98,10.1,0.9)
+    lab('T1  6:32   TDK B66291G + B66291K',102,62.4,1.0)
+    lab('+',2.0,16.0,1.4);lab('-',2.0,10.9,1.4)
+    lab('HV OUT 7.6 kV',240,55.6,1.3);lab('ARC RETURN',242,21.0,1.2)
+    for t,x,y,s_ in(('RECTIFIER',157,13.8,1.1),('OUTPUT CHOKES',199.6,3.8,1.1),('OUTPUT DIVIDER',186,79.4,1.0),('BLOCKING STRING',189,113.6,1.1),('STRIKE LADDER',184,150.7,1.0),('CONTROL',58,99.6,1.1),('DIGITAL',101.4,99.6,1.0),('ISOLATED LINK',122,117.2,0.8),
+        ('E-STOP',39.8,143.2,0.8),('FAN 12 V',50.8,143.2,0.8),('ENABLE',61.8,143.2,0.8),('Y  Z  A  B  G  G',119.9,143.6,0.8),('BOOT',101.8,143.6,0.8),('RESET',101.4,108.0,0.8),('NYLON SCREW',240.5,150.9,0.8),('PRIMARY',57,8,1.1)): lab(t,x,y,s_)
+    for t,x in(('ARC',74.6),('STRIKE',77.0),('FAULT',79.4)): lab(t,x,147.9,0.7,a=90)
+    # isolation barriers, dashed
+    def dash(*P,on=1.6,off=1.0):
+        for p,q in zip(P,P[1:]):
+            L=math.dist(p,q);t=0
+            while t<L:
+                u=min(L,t+on);b.line(S,0.2,(p[0]+(q[0]-p[0])*t/L,p[1]+(q[1]-p[1])*t/L),(p[0]+(q[0]-p[0])*u/L,p[1]+(q[1]-p[1])*u/L));t+=on+off
+    dash((52.75,53.0),(52.75,78.6),(27.4,78.6));dash((116.3,122.6),(116.3,133))
+    # warning triangle with a bolt
+    x,y=221.5,57.2;b.line(S,0.3,(x,y-3),(x+3.4,y+2.8),(x-3.4,y+2.8),(x,y-3));b.line(S,0.35,(x+.5,y-1.2),(x-.7,y+.7),(x+.5,y+.7),(x-.4,y+2.2));labels.append((x-3.6,y-3.2,x+3.6,y+3))
     def hit(r,skip=None):
         if r[0]<.6 or r[1]<.6 or r[2]>W-.6 or r[3]>H-.6: return True
         for q in boxes+labels:
@@ -49,7 +55,7 @@ def draw(b):
         ft=one(one(pr,'effects'),'font');sz=one(ft,'size');th=one(ft,'thickness')
         one(pr,'effects')[:]=[e for e in one(pr,'effects') if not(isinstance(e,list) and e[0]=='justify')]
         if ref[0]=='H' : one(pr,'layer')[1]=Q('F.Fab');continue
-        B=body.get(ref,(fx-1,fy-1,fx+1,fy+1));cx,cy=(B[0]+B[2])/2,(B[1]+B[3])/2;big=(B[2]-B[0])*(B[3]-B[1])>45;best=None
+        B=body.get(ref,(fx-1,fy-1,fx+1,fy+1));cx,cy=(B[0]+B[2])/2,(B[1]+B[3])/2;big=(B[2]-B[0])*(B[3]-B[1])>45 and 'TO-252' not in str(f[1]) and 'SOIC' not in str(f[1]);best=None
         for s in((1.2,1.0,0.8) if big else (0.8,0.7)):
             w=len(ref)*s*0.86+.1;h=s*1.05
             C=[(cx+dx,cy+dy,0) for dy in(0,2,-2,4,-4,6,-6) for dx in(0,3,-3,6,-6)] if big else []

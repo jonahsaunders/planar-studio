@@ -96,7 +96,7 @@ for(const id of Object.keys(CORE_CATALOG))check(`${id}: mechanical fit, complete
   assert.equal(checkCoreCutouts(r.assembly.openings,{loops:board.loops.slice(0,1)}).complete,false);
   assert.equal(checkCoreCutouts(r.assembly.openings,board,[10,0]).complete,false);
   assert.throws(()=>compute({...c,corePostW:20}),/Custom core/);
-  assert.throws(()=>compute({...c,boardT:10}),/window height/);
+  assert.throws(()=>compute({...c,boardT:Math.min(10,CORE_CATALOG[id].windowMin),coreClearance:.4}),/window height/);
 });
 check('Physical copper heights override uniform spacing without overwriting user heights',()=>{
   const board={layerCount:4,copperLayers:['F.Cu','In1.Cu','In2.Cu','B.Cu'].map((name,i)=>({name,centerHeightMm:[.02,.15,1.42,1.58][i]}))};

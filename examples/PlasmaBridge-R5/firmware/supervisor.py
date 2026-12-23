@@ -12,10 +12,11 @@ VX_TRIP,T_TRIP=1650.0,2    # V, ms
 I_TRIP=3.6                 # A
 TEMP_TRIP,TEMP_FAN=85.0,40.0
 RAMP=0.002                 # A per ms
+USB_OK=False               # True only with an isolated USB cable: the port ties the output return to the computer's ground
 
 
 class Supervisor:
-    """io provides: imon() vx() hv() temp() estop() enable(), and iset(a) run(b) gate(b) relay(b) fan(x) leds(a,b,c)."""
+    """io provides: imon() vx() hv() temp() estop() enable() usb(), and iset(a) run(b) gate(b) relay(b) fan(x) leds(a,b,c)."""
 
     def __init__(self,io):
         self.io=io;self.req=1.0;self.host=False;self.fault='';self.state=IDLE
@@ -42,6 +43,7 @@ class Supervisor:
             self.req=a;return 'OK'
         if w[0]=='START':
             if self.state==FAULT: return 'ERR fault '+self.fault
+            if self.io.usb() and not USB_OK: return 'ERR unplug USB'
             self.host=True;return 'OK'
         if w[0]=='STOP': self.host=False;self.off();self.go(IDLE);self.last_en=True;return 'OK'
         if w[0]=='CLR':
@@ -64,6 +66,7 @@ class Supervisor:
         if not io.estop(): return self.trip('ESTOP')
         if tc>TEMP_TRIP: return self.trip('TEMP')
         live=self.state in(STRIKE,ARC,RAMP)
+        if io.usb() and not USB_OK and (live or self.state==WAIT or start): return self.trip('USB')
         self.n_trip=self.n_trip+1 if live and (self.v>VX_TRIP or self.i>I_TRIP) else 0
         if self.n_trip>=T_TRIP: return self.trip('VX' if self.v>VX_TRIP else 'CURRENT')
         if live and not (self.host or en): self.off();return self.go(IDLE)       # local enable released

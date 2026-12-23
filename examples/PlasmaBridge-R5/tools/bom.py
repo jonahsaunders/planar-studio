@@ -24,8 +24,8 @@ miss=[r for L in g.values() for r in L if r not in have]
 polar=('D','U','Q','PS','K','BR','T2','C1','C2','J')
 with open(out+'/pin1-check.csv','w',newline='') as f:
     w=csv.writer(f);w.writerow(['Designator','Part','Pin 1 is (from part centre)','Pin 1 net'])
-    for r in sorted((r for r in have if ''.join(c for c in r if c.isalpha()) in('D','U','Q','PS','K','BR','J') or r in('C1','C2','T2')),key=key):
-        ps=[p for p in b.pads if p['ref']==r and p['num']];p1=next((p for p in ps if p['num'] in('1','11')),None)
+    for r in sorted((r for r in have if ''.join(c for c in r if c.isalpha()) in('D','U','Q','PS','K','J','Y') or r in('C1','C2','T2')),key=key):
+        ps=[p for p in b.pads if p['ref']==r and p['num']];p1=next((p for p in ps if p['num'] in('1','11','A1')),None)
         if r=='K1': p1=next(p for p in ps if p['num']=='A1')
         cx=(min(p['x'] for p in ps)+max(p['x'] for p in ps))/2;cy=(min(p['y'] for p in ps)+max(p['y'] for p in ps))/2;dx,dy=p1['x']-cx,p1['y']-cy
         s=' '.join(x for x in(('left' if dx<-.3 else 'right' if dx>.3 else ''),('up' if dy<-.3 else 'down' if dy>.3 else '')) if x);w.writerow([r,T[P[r]][4],s,board.INV.get(p1['net'],p1['net'])])

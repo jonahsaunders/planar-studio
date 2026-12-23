@@ -3200,13 +3200,13 @@
 		(effects (font (size 1.35 1.35)) (justify left top))
 		(uuid "b3b3f10a-fe74-5fd2-8da5-424046c701e6")
 	)
-	(text "300 W at 285 V: D = 0.45, IPRI = 5.8 A flat, 4.9 A rms."
+	(text "300 W at 285 V: D = 0.47, IPRI = 5.6 A flat, 5.4 A rms."
 		(exclude_from_sim no)
 		(at 462.28 36.91 0)
 		(effects (font (size 1.35 1.35)) (justify left top))
 		(uuid "162e7441-5e9b-59ad-8b25-7f4b974c3183")
 	)
-	(text "300 W at 100 V: D = 0.18, IPRI = 16.5 A flat, 7.5 A rms."
+	(text "300 W at 100 V: D = 0.19, IPRI = 16 A flat, 7.7 A rms."
 		(exclude_from_sim no)
 		(at 462.28 42.49 0)
 		(effects (font (size 1.35 1.35)) (justify left top))

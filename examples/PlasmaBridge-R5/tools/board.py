@@ -28,7 +28,7 @@ class Board:
         fileof={r:v for v in sch.S.values() for r in v.placed}
         for ref,(x,y,a) in place.PL.items():
             t=parts.T[parts.P[ref]];fp=t[2];f=parse(open(f'{ROOT}/PB_R5.pretty/{fp}.kicad_mod').read())
-            sh=fileof[ref];symid=suid(sh.file,'sym',ref);path='/'+symid if sh.root else f'/{sh.symuuid}/{symid}'
+            sh=fileof[ref];symid=suid(sh.file,'sym',ref);par=sch.S[sh.parent] if getattr(sh,'parent',None) else None;pre=f'/{par.symuuid}' if par else '';path='/'+symid if sh.root else f'{pre}/{sh.symuuid}/{symid}'
             f=[x_ for x_ in f if not(isinstance(x_,list) and x_[0] in('version','generator','generator_version','layer','embedded_fonts','at','uuid'))]
             f[1]=Q('PB_R5:'+fp);out=['footprint',f[1],['layer',Q('F.Cu')],['uuid',uid('fp',ref)],['at',r4(x),r4(y)]+([a] if a else [])]
             val=(t[1] if parts.P[ref]!='TP' else INV[NM[(ref,'1')]])
@@ -60,7 +60,7 @@ class Board:
             k=max(i for i,q in enumerate(out) if isinstance(q,list) and q[0]=='property')+1
             for nm,v in props:
                 if v: out.insert(k,['property',Q(nm),Q(v),['at',0,0,0],['layer',Q('F.Fab')],['hide','yes'],['uuid',uid('pr',ref,nm)],['effects',['font',['size',1,1],['thickness',0.15]]]]);k+=1
-            out.insert(k,['path',Q(path)]);out.insert(k+1,['sheetname',Q('/' if sh.root else f'/{sh.name}/')]);out.insert(k+2,['sheetfile',Q(sh.file)])
+            out.insert(k,['path',Q(path)]);out.insert(k+1,['sheetname',Q('/' if sh.root else (f'/{par.name}' if par else '')+f'/{sh.name}/')]);out.insert(k+2,['sheetfile',Q(sh.file)])
             b.fps[ref]=out
     def xy(b,ref,num,k=0):
         p=[q for q in b.pads if q['ref']==ref and q['num']==str(num)][k];return p['x'],p['y']

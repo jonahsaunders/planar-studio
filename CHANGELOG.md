@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — experimental
+
+- Add TDK EELP and EILP 43/10/28 core sets.
+- Add film-spaced core gaps: one insulating film on every mating face.
+- Add a winding-to-winding copper spacing rule for two series windings on a catalog core. Windings leave at opposite ends with rounded turns, and the measured spacing is reported.
+- Add [PlasmaBridge R5](examples/PlasmaBridge-R5/README.md), a 300 W arc supply whose transformer was designed with these options.
+
 ## 2.0.1 — Development preview
 
 [Published preview and installer](https://github.com/jonahsaunders/planar-studio/releases/tag/v2.0.1)

@@ -243,13 +243,16 @@ explicit application.
 
 ## Catalog assemblies and board cutouts
 
-Two ungapped N87 sets are included from the [TDK ELP 32/6/20 drawing, October
-2022, pages 6–7](https://www.tdk-electronics.tdk.com/inf/80/db/fer/elp_32_6_20.pdf):
+Ungapped N87 sets are included from the [TDK ELP 32/6/20 drawing, October
+2022, pages 6–7](https://www.tdk-electronics.tdk.com/inf/80/db/fer/elp_32_6_20.pdf)
+and the [ELP 43/10/28 drawing](https://www.tdk-electronics.tdk.com/inf/80/db/fer/elp_43_10_28.pdf):
 
 | Assembly | Parts | AL | Minimum PCB window |
 | --- | --- | --- | --- |
 | EELP 32/6/20, E+E | 2 × B66457G0000X187 | 5,700 nH/turn² | 6.10 mm |
 | EILP 32/6/20, E+I | B66457G0000X187 + B66457K0000X187 | 6,300 nH/turn² | 3.05 mm |
+| EELP 43/10/28, E+E | 2 × B66291G0000X187 | 7,300 nH/turn² | 10.5 mm |
+| EILP 43/10/28, E+I | B66291G0000X187 + B66291K0000X187 | 8,500 nH/turn² | 5.25 mm |
 
 Selection loads a fitting rectangular winding and manufacturer dimensions.
 Maximum post and minimum window dimensions govern clearance checks. Copper,
@@ -258,6 +261,19 @@ assembly clearance must fit the window. Catalog magnetic data and dimensions
 cannot be silently edited; choose Custom core first. These parts are ungapped
 and have no clamp recess or integral mounting holes; assembly uses adhesive or
 an external fixture. Availability is not checked.
+
+**Insulating film on every mating face** gaps an ungapped set without grinding.
+Enter the total gap: two films in series. The model adds it to the catalog
+reluctance with the effective area and ignores fringing. Measure the assembled
+inductance.
+
+**Winding-to-winding copper spacing** suits transformers with a voltage between
+two series windings. The windings leave the core at opposite ends. Each turn is a
+rounded loop that steps inward outside the core window, and the end turns stretch
+until copper and vias of the two windings meet the requested distance on every
+layer. The result reports the measured spacing. It is a distance, not an
+insulation rating, and says nothing about the dielectric between layers.
+[PlasmaBridge R5](../examples/PlasmaBridge-R5/README.md) uses both options.
 
 Board export includes a surrounding outline and three closed core-leg openings.
 Footprint export/direct placement does not cut the destination board. **Check

@@ -3,11 +3,11 @@
 import json,re
 from board import IN,ROOT
 from parts import NET
-HVN=re.compile(r'(S|U|LA|LB|RO|Y|YM)\d$|B[AB]\d_\d$|HD\d+$|HV_OUT$')
-SECN=re.compile(r'SEC_[AB]$|M\d$|RECT_[PN]$|VCLAMP$|VC\d$|L[PN]\d$|VX$|VB\d$|XR\d$|K[AB]$|KR$|LI$')
+HVN=re.compile(r'(S|U|LA|LB|RO|Y)\d$|B\d_\d$|HD\d+$|HV_OUT$')
+SECN=re.compile(r'SEC_[AB]$|M\d$|RECT_[PN]$|VCLAMP$|VC\d$|L[PN]\d$|VX$|VB\d$|XR\d$|K[AB]$|KR$|LI$|CLM$|CXM$')
 PRIN={'IN_P','VFUSE','+120V','PGND','LX1','LX2','XF_P1','+12V_DRV','GH1','GH2','GL1','GL2','OH1','OH2','OL1','OL2','BST1','BST2','BR1','BR2'}
 ISO={'GND_ISO','+5V_ISO','RS_A','RS_B','RS_Y','RS_Z'}
-def cls(n): return 'HV_1K4' if n in('U0','LA0','LB0','S1','HD20','HD21','HD22','HD23') else 'HV_STRIKE' if HVN.match(n) else 'HV_1K4' if SECN.match(n) else 'PRIMARY' if n in PRIN else 'RS422_ISO' if n in ISO else None
+def cls(n): return 'HV_1K4' if n in('U0','LA0','LB0','S1','HD19','HD20','HD21','HD22','HD23','Y1','B1_1','B1_2') else 'HV_STRIKE' if HVN.match(n) else 'HV_1K4' if SECN.match(n) else 'PRIMARY' if n in PRIN else 'RS422_ISO' if n in ISO else None
 def nc(name,clr,w,col,pri): return {"name":name,"clearance":clr,"track_width":w,"via_diameter":0.6,"via_drill":0.3,"microvia_diameter":0.3,"microvia_drill":0.1,"diff_pair_gap":0.25,"diff_pair_width":0.2,"diff_pair_via_gap":0.25,"line_style":0,"pcb_color":col,"schematic_color":"rgba(0, 0, 0, 0.000)","wire_width":6,"bus_width":12,"priority":pri}
 G="rgba(0, 0, 0, 0.000)"
 pro={"meta":{"filename":"PlasmaBridge_R5.kicad_pro","version":3},"erc":{"rule_severities":{"four_way_junction":"error"}},
@@ -22,5 +22,5 @@ open(ROOT+'/PlasmaBridge_R5.kicad_dru','w').write('''(version 1)
   (condition "A.NetClass == 'PRIMARY' && B.NetClass != 'PRIMARY' && B.NetClass != 'HV_1K4' && !A.memberOfFootprint('U*') && !B.memberOfFootprint('U*') && !A.memberOfFootprint('PS*') && !B.memberOfFootprint('PS*') && !A.memberOfFootprint('T*') && !B.memberOfFootprint('T*') && !A.memberOfFootprint('C9') && !B.memberOfFootprint('C9') && A.NetName != '*CT_?' && B.NetName != '*CT_?' && A.NetName != '' && B.NetName != ''"))
 (rule "strike nodes to low voltage"
   (constraint clearance (min 5mm))
-  (condition "A.NetClass == 'HV_STRIKE' && B.NetClass == 'Default' && B.NetName != '*HV_SENSE' && !A.memberOfFootprint('R8?')"))
+  (condition "A.NetClass == 'HV_STRIKE' && B.NetClass == 'Default'"))
 ''')

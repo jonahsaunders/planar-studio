@@ -3,13 +3,14 @@ import unittest
 import supervisor as S
 
 class Plant:
-    def __init__(p): p.set=0;p.r=p.g=p.k=False;p.I=0.;p.V=0.;p.H=0.;p.arc=False;p.varc=285.;p.can=True;p.T=30.;p.es=True;p.en=False;p.f=0;p.max_set=0;p.over=0.
+    def __init__(p): p.set=0;p.r=p.g=p.k=False;p.I=0.;p.V=0.;p.H=0.;p.arc=False;p.varc=285.;p.can=True;p.T=30.;p.es=True;p.en=False;p.f=0;p.max_set=0;p.over=0.;p.u=False
     def imon(p): return p.I+p.over
     def vx(p): return p.V
     def hv(p): return p.H
     def temp(p): return p.T
     def estop(p): return p.es
     def enable(p): return p.en
+    def usb(p): return p.u
     def iset(p,a): p.set=a;p.max_set=max(p.max_set,a)
     def run(p,b): p.r=b
     def gate(p,b): p.g=b
@@ -45,6 +46,9 @@ class T(unittest.TestCase):
         t.p.en=True;t.go(1500);t.assertEqual(t.s.state,S.ARC);t.p.en=False;t.go(2);t.assertEqual(t.s.state,S.IDLE);t.assertFalse(t.p.r);t.p.en=True;t.go(1500);t.assertEqual(t.s.state,S.ARC)
     def test_held_enable_does_not_restart_after_clear(t):
         t.p.en=True;t.go(1500);t.p.es=False;t.go(2);t.p.es=True;t.s.command('CLR');t.go(500);t.assertEqual(t.s.state,S.IDLE)
+    def test_usb_blocks_high_voltage(t):
+        t.p.u=True;t.assertEqual(t.s.command('START'),'ERR unplug USB');t.p.en=True;t.go(5);t.assertEqual(t.s.fault,'USB');t.assertFalse(t.p.r or t.p.g or t.p.k)
+        t.p.u=False;t.s.command('CLR');t.p.en=False;t.go(2);t.s.command('START');t.go(1500);t.assertEqual(t.s.state,S.ARC);t.p.u=True;t.go(1);t.assertFalse(t.p.r)
     def test_stop(t): t.s.command('START');t.go(1500);t.s.command('STOP');t.go(5);t.assertFalse(t.p.r or t.p.g or t.p.k)
     def test_bad_input(t): t.assertTrue(t.s.command('SET 9').startswith('ERR'));t.assertTrue(t.s.command('SET x').startswith('ERR'));t.assertTrue(t.s.command('HELLO').startswith('ERR'));t.assertEqual(t.s.command(''),'')
 if __name__=='__main__': unittest.main()

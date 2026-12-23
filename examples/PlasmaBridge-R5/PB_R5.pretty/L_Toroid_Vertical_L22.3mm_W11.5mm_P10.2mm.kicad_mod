@@ -132,4 +132,9 @@
 		(uuid "094eba3c-15f9-5621-b3e6-54258d66c208")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/Choke_Toroid_22.3x11.5mm.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

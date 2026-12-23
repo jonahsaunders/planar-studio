@@ -50,6 +50,100 @@ function minRadius(pts) {
   return r;
 }
 
+/* Concentric rounded turns. Each turn steps inward on the terminal side only, outside the
+   core window, so every window side carries exactly one conductor per turn. The step slopes
+   the copper, which narrows the gap; the terminal side uses a larger pitch to keep it. */
+function concentricTurns(turns, pitch, width, outer) {
+  const inner = outer - pitch * (turns - 1), corner = width / 2 + .6;
+  if (inner - width / 2 <= 0) throw new Error('Turns do not fit around the catalog core.');
+  const step = 2 * Math.max(0, inner - corner), sine = turns > 1 ? pitch / step : 0;
+  if (!(sine < .9)) throw new Error('No room for the step between turns. Reduce the winding width or turns.');
+  const wide = pitch / Math.sqrt(1 - sine * sine), P = [];
+  const add = (x, y) => { const q = P.at(-1); if (!q || Math.hypot(q[0] - x, q[1] - y) > 1e-6) P.push([x, y]); };
+  const bend = (x, y, radius, from) => arcPts(x, y, radius, from, from + Math.PI / 2, .01).forEach(p => add(...p));
+  for (let k = 0; k < turns; k++) {
+    const half = outer - pitch * k, right = inner + wide * (turns - 1 - k), radius = corner + pitch * (turns - 1 - k), q = Math.PI / 2;
+    add(right, step / 2);
+    bend(right - radius, half - radius, radius, 0); bend(-half + radius, half - radius, radius, q);
+    bend(-half + radius, -half + radius, radius, 2 * q); bend(right - radius, -half + radius, radius, 3 * q);
+    add(right, -step / 2);
+  }
+  return P;
+}
+/* Two series windings leave a rectangular core at opposite ends. Stretch each end
+   turn past the other winding's vias so every layer keeps the requested spacing. */
+function isolatedHeads(c, catalog, base, names) {
+  range(c, 'windingIsolation', 0, 20);
+  if (names.length !== 2 || names.some(n => windingSettings(c, n).connection === 'parallel')) throw new Error('Winding isolation needs two series windings.');
+  const side = { [names[0]]: 1, [names[1]]: -1 }, ext = (c.corePostH - c.corePostW) / 2, rv = c.viaPad / 2;
+  const width = n => windingSettings(c, n).width, reach = {};
+  for (const n of names) {
+    const rot = rotatePts(base[n], side[n] * Math.PI / 2);
+    reach[n] = {};
+    for (const s of [1, -1]) {
+      const ys = rot.filter(p => p[1] * s >= Math.abs(p[0]) - 1e-9).map(p => p[1] * s);
+      reach[n][s] = [Math.min(...ys) + ext, Math.max(...ys) + ext];
+    }
+  }
+  // Two inner vias in a row: each lead runs beside the innermost step, clear of the other via, then drops to its own.
+  const slope = {}, lane = {}, count = n => tokens(c.stackPlan).filter(q => q === n).length;
+  const pitch = n => (c.viaPad + Math.max(c.traceS, 2 * c.windingIsolation / count(n))) / 2;
+  for (const n of names) {
+    const first = base[n][0], last = base[n].at(-1);
+    slope[n] = count(n) > 2 && last[1] ? Math.abs((first[0] - last[0]) / Math.max(1, Math.round(c[n === 'P' ? 'primaryTurns' : 'secondaryTurns']) - 1) / (2 * last[1])) : 0;
+    lane[n] = slope[n] * (Math.abs(last[1]) + pitch(n));
+  }
+  const inside = {}, head = {}, outside = {};
+  for (const n of names) { head[n] = {}; inside[n] = c.corePostH / 2 + c.coreClearance + Math.max(.5, c.traceS) + Math.max(rv, width(n) / 2); }
+  for (const n of names) {
+    const other = names.find(q => q !== n), s = side[n];
+    head[n][s] = Math.max(0, inside[n] + rv + c.traceS + width(n) / 2 + lane[n] - reach[n][s][0]);
+    head[other][s] = Math.max(0, inside[n] + rv + c.windingIsolation + width(other) / 2 - reach[other][s][0]);
+    outside[n] = rv + Math.max(reach[n][s][1] + head[n][s] + width(n) / 2 + c.traceS, reach[other][s][1] + head[other][s] + width(other) / 2 + c.windingIsolation);
+  }
+  const square = (n, y) => { const s = Math.sign(y); return s * (Math.abs(y) - ext - head[n][s]); };
+  return {
+    // Vias in one row sit two sections apart, so they carry 2/count of the winding voltage.
+    nodes: (n, count) => Array.from({ length: count + 1 }, (_, j) => {
+      const radius = j % 2 ? inside[n] : outside[n], s = side[n];
+      return { x: s * (j - count / 2) * pitch(n), y: square(n, s * radius), theta: s * Math.PI / 2, radius, baseRadius: radius, direction: j % 2 ? -1 : 1, terminal: j === 0 || j === count, id: `${n}:${j}` };
+    }),
+    lead: (n, p, node) => slope[n] && node.direction < 0 ? [p, [node.x, p[1] - side[n] * slope[n] * Math.abs(node.x - p[0])], [node.x, node.y]] : [p, [node.x, node.y]],
+    apply(A, windings) {
+      const seen = new Set(), move = (n, p) => { if (!seen.has(p)) { seen.add(p); const s = Math.sign(p[1]) || side[n]; p[1] += s * (ext + head[n][s]); } };
+      const shift = (n, p) => { p.y += side[n] * (ext + head[n][side[n]]); };
+      A.tracks.forEach(t => t.pts.forEach(p => move(t.winding, p)));
+      const owner = net => windings.find(q => q.net === net).name;
+      for (const p of [...A.pads, ...A.vias, ...A.ports]) shift(owner(p.net), p);
+      A.labels.forEach((p, i) => { const port = A.ports[i]; p.x = port.x; p.y = port.y + c.viaPad + .5; });
+      for (const q of windings) {
+        q.paths.forEach(path => path.forEach(p => move(q.name, p))); q.nodes.forEach(p => shift(q.name, p));
+        q.sections.forEach(s => { s.length = s.path.slice(1).reduce((sum, p, k) => sum + Math.hypot(p[0] - s.path[k][0], p[1] - s.path[k][1]) * 1e-3, 0); });
+      }
+    },
+  };
+}
+const segmentGap = (a, b, p, q) => {
+  const side = (u, v, w) => (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0]);
+  if (side(a, b, p) * side(a, b, q) < 0 && side(p, q, a) * side(p, q, b) < 0) return 0;
+  return Math.min(pointSegment(a, p, q), pointSegment(b, p, q), pointSegment(p, a, b), pointSegment(q, a, b));
+};
+function checkIsolation(c, A, windings) {
+  let gap = Infinity;
+  const nodes = windings.flatMap(w => w.nodes.map(n => ({ ...n, winding: w.name })));
+  for (const t of A.tracks) for (let i = 1; i < t.pts.length; i++) {
+    for (const u of A.tracks) if (u.winding !== t.winding && u.layer === t.layer) for (let j = 1; j < u.pts.length; j++) gap = Math.min(gap, segmentGap(t.pts[i - 1], t.pts[i], u.pts[j - 1], u.pts[j]) - (t.width + u.width) / 2);
+    for (const n of nodes) {
+      const d = pointSegment([n.x, n.y], t.pts[i - 1], t.pts[i]) - c.viaPad / 2 - t.width / 2;
+      if (n.winding !== t.winding) gap = Math.min(gap, d);
+      else if (t.startNode !== n.id && t.endNode !== n.id && d < c.traceS - 1e-6) throw new Error(`${t.winding} via ${n.id} is ${d.toFixed(2)} mm from its own ${t.layer} copper. Increase spacing or isolation.`);
+    }
+  }
+  for (const n of nodes) for (const m of nodes) if (n.winding !== m.winding) gap = Math.min(gap, Math.hypot(n.x - m.x, n.y - m.y) - c.viaPad);
+  if (gap < c.windingIsolation - 1e-6) throw new Error(`Winding spacing is ${gap.toFixed(2)} mm, below the ${c.windingIsolation} mm request.`);
+  return gap;
+}
+
 export function buildTransformer(input, env = {}, opt = {}) {
   const c = { ...transformerExtras(), ...input };
   choice(c, 'family', Object.keys(TRANSFORMER_FAMILIES));
@@ -88,7 +182,8 @@ export function buildTransformer(input, env = {}, opt = {}) {
   A.meta.boardLayers = fullLayers;
   const base = {};
   for (const n of names) {
-    const settings = windingSettings(c, n); range(settings, 'width', .1, 3); choice(settings, 'connection', ['series', 'parallel']);
+    const settings = windingSettings(c, n); range(settings, 'width', .1, 6); choice(settings, 'connection', ['series', 'parallel']);
+    if (catalog && c.windingIsolation > 0) { base[n] = concentricTurns(turns[n], settings.width + c.traceS, settings.width, c.dOuter / 2); continue; }
     if (catalog) {
       const steps = turns[n]*128, pitch = settings.width+c.traceS;
       base[n] = Array.from({length:steps+1},(_,i)=>{const a=i/128*2*Math.PI,r=c.dOuter/2-pitch*i/128;
@@ -101,7 +196,8 @@ export function buildTransformer(input, env = {}, opt = {}) {
     base[n] = coil.layers[0].pts;
   }
   const maxWidth = Math.max(...names.map(n => windingSettings(c, n).width));
-  const inner = Math.min(...names.map(n => minRadius(base[n]) - windingSettings(c, n).width / 2)) - c.traceS - c.viaPad / 2 - 0.1;
+  const isolated = catalog && c.windingIsolation > 0 ? isolatedHeads(c, catalog, base, names) : null;
+  const inner = isolated ? Infinity : Math.min(...names.map(n => minRadius(base[n]) - windingSettings(c, n).width / 2)) - c.traceS - c.viaPad / 2 - 0.1;
   const outer = c.dOuter / 2 + maxWidth / 2 + c.traceS + c.viaPad / 2 + 0.5;
   if (inner < 2 * (c.viaPad + c.traceS)) throw new Error('No clear central area for isolated transition vias. Increase diameter or reduce turns/width/clearance.');
   const core = mode.magnetic === 'ferrite' ? coreParameters(c, inner) : null;
@@ -115,11 +211,11 @@ export function buildTransformer(input, env = {}, opt = {}) {
     // Catalog rectangular spirals must stay aligned with the core's leg slots.
     const sector=catalog&&names.length>2?Math.PI/2:2*Math.PI/names.length;
     const angle = wi * sector + (catalog ? Math.PI / 2 : 0);
-    const delta = 2 * Math.asin((c.viaPad + c.traceS + maxWidth + 0.15) / (2 * inner));
+    const delta = isolated ? 0 : 2 * Math.asin((c.viaPad + c.traceS + maxWidth + 0.15) / (2 * inner));
     if (delta * (nodeCount + 1) > sector * 0.85) throw new Error('Transition vias need more angular clearance. Increase diameter or reduce layer count.');
     const net = windingNet(c,name,`${slug}_${name === 'P' ? 'PRI' : name === 'S' ? 'SEC' : `SEC${name.slice(1)}`}`);
     if(windings.some(w=>w.net===net))throw new Error('Separate windings must use separate nets.');
-    const nodes = Array.from({ length: nodeCount + 1 }, (_, j) => {
+    const nodes = isolated ? isolated.nodes(name, nodeCount) : Array.from({ length: nodeCount + 1 }, (_, j) => {
       const theta = angle + (j - nodeCount / 2) * delta, baseRadius = j % 2 ? inner : outer;
       const terminal=j===0||j===nodeCount||(tappedSecondary&&name==='S'&&j===count/2),offset=terminal?(c.terminalOffsets?.[`${name}:${j}`]||0):0;
       if(!Number.isFinite(offset)||offset<0||offset>3)throw new Error('Terminal offsets must be between 0 and 3 mm.');
@@ -145,7 +241,7 @@ export function buildTransformer(input, env = {}, opt = {}) {
       const raw = !parallel && j % 2 ? base[name].slice().reverse().map(([x, y]) => [x, -y]) : base[name];
       const pts = rotatePts(raw, theta);
       const start = nodes[parallel ? 0 : j], end = nodes[parallel ? 1 : j + 1];
-      const first = fanLead(pts[0], start, theta), last = fanLead(pts.at(-1), end, theta);
+      const first = isolated ? isolated.lead(name, pts[0], start) : fanLead(pts[0], start, theta), last = isolated ? isolated.lead(name, pts.at(-1), end) : fanLead(pts.at(-1), end, theta);
       const poly = [...first.slice().reverse(), ...pts.slice(1), ...last.slice(1)];
       A.tracks.push(track(layers[layer], width, poly, { net, role: 'winding', startNode: start.id, endNode: end.id, winding: name, section: j }));
       const path = poly.map(([x, y]) => [x, y, z[layer]]);
@@ -156,8 +252,9 @@ export function buildTransformer(input, env = {}, opt = {}) {
     }
     windings.push({ name, net, turns: windingTurns(c, name, count), connection, width, layers: indices.map(i => layers[i]), nodes, paths, sections, terminals: terminalNames });
   }
-  checkVias(A, windings, c.traceS);
-  if (catalog) {
+  if (!isolated) checkVias(A, windings, c.traceS);
+  if (isolated) isolated.apply(A, windings);
+  else if (catalog) {
     // Extend the straight sides of the square spiral around a rectangular E
     // post without scaling trace width or turn spacing. Apply the same mapping
     // to routed artwork and model paths; shared point objects are visited once.
@@ -186,6 +283,7 @@ export function buildTransformer(input, env = {}, opt = {}) {
   A.meta.model = model; A.meta.stack = stack.map((winding, i) => ({ layer: layers[i], winding, z: z[i] }));
   const r = { art: A, bounds: bounds(A), layers, notes, model, windings, core, mode,temperature:c.tempC };
   r.assembly = catalog ? assemblyStatus(c, A) : null;
+  if (isolated) { r.isolation = checkIsolation(c, A, windings); notes.push(info(`Measured winding-to-winding copper spacing is ${r.isolation.toFixed(2)} mm on every layer. This is a layout distance, not an insulation rating; dielectric thickness between layers is separate.`)); }
   if (r.assembly && !r.assembly.fits) throw new Error(r.assembly.issues[0]);
   if (opt.quick) return r;
   const rho = RHO_CU20 * (1 + ALPHA_CU * (c.tempC - 20)), t = c.copperOz * OZ_MM * 1e-3;

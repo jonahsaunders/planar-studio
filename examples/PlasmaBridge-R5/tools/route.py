@@ -12,6 +12,10 @@ def dom_of(n):
     return 0 if n in pr else 2 if n in iso else 1
 SKIP={'+120V','IN_P','VFUSE','XF_P1','OUT_RTN','SH_P','SH_N'}
 WID={'+12V':0.6,'+12V_SAFE':0.5,'+12V_DRV':0.5,'+5V':0.5,'+3V3':0.4,'VSYS':0.6,'+5V_ISO':0.4,'FAN_N':0.6,'K_DRV':0.4,'GH1':0.5,'GH2':0.5,'GL1':0.5,'GL2':0.5,'OH1':0.5,'OH2':0.5,'OL1':0.5,'OL2':0.5,'BST1':0.5,'BST2':0.5,'BR1':0.4,'BR2':0.4,'LX1':0.5,'LX2':0.5,'SGND':0.4,'PGND':0.5,'GND_ISO':0.4}
+import parts
+MCU={n for n,p in parts.NET.items() if any(q.startswith('U6.') for q in p)}-{'SGND'}
+for n in MCU: WID[n]=0.2
+WID.update({'VBUS':0.4,'UD_P':0.2,'UD_N':0.2,'CC1':0.2,'CC2':0.2,'BOOT':0.2,'XTO':0.2})
 from shapely.geometry import Point,Polygon
 P=[Polygon(DOM[k]) for k in('PRI','SEC','ISO')]
 nets={}
@@ -23,6 +27,7 @@ for p in b.pads:
     if not P[d].buffer(0.3).contains(Point(p['x'],p['y'])): continue
     thru=p['kind']=='thru_hole'
     if n in('SGND','PGND','GND_ISO') and thru: continue
+    if (p['ref'],p['num']) in(('U6','57'),('U6','19')) or p['ref']=='J8' and n=='SGND': continue
     if n in('LX1','LX2') and p['ref'] in('T1','T2'): continue
     if n in('LX1','LX2') and p['ref'].startswith('Q') and p['num']!='5': continue
     if n in('LX1','LX2') and p['ref'] in('Q1','Q3'): continue
@@ -50,7 +55,7 @@ for n in order:
 cid={}
 for i,(n,_,_) in enumerate(chunks): cid.setdefault(n,i)
 out=out[:4]+[str(len(chunks))]
-for n,pl,t in chunks: out.append(f"{n[:15]} {WID.get(n,0.25)} {0.35 if dom_of(n)==0 else 0.2} {dom_of(n)} {pl} {len(t)} "+' '.join(f'{l} {x:.4f} {y:.4f}' for l,x,y,*_ in t))
+for n,pl,t in chunks: out.append(f"{n[:15]} {WID.get(n,0.25)} {0.35 if dom_of(n)==0 else 0.199} {dom_of(n)} {pl} {len(t)} "+' '.join(f'{l} {x:.4f} {y:.4f}' for l,x,y,*_ in t))
 obs=[]
 G={}
 def O(net,mask,kind,*v):
@@ -64,6 +69,8 @@ for p in b.pads:
     th=p['kind'] in('thru_hole','np_thru_hole');m=15 if th else 1
     if not th and not any(l in('F.Cu','*.Cu') for l in p['layers']): continue
     if p['shape']=='custom': p['sx'],p['sy']=3.2,1.6
+    if p['ref']=='U6': p['sx']-=.008;p['sy']-=.008      # lets a 0.2 mm track leave between 0.4 mm pitch pads
+    if p['kind']=='np_thru_hole': p['sx']+=.12;p['sy']+=.12
     if p['shape']=='circle': O(p['net'],m,1,p['x'],p['y'],p['sx']/2,0,0)
     else: O(p['net'],m,0,p['x'],p['y'],p['sx']/2,p['sy']/2,math.radians(p['a']))
     if not th and p['net']: O(p['net'],0,4,p['x'],p['y'],p['sx']/2,p['sy']/2,math.radians(p['a']))
@@ -71,11 +78,11 @@ for it in b.items:
     if it[0]=='segment':
         l=str(one(it,'layer')[1])
         if l in LM: s,e=one(it,'start'),one(it,'end');O(str(one(it,'net')[1]),1<<LM[l],2,s[1],s[2],e[1],e[2],one(it,'width')[1]/2)
-    if it[0]=='via': a=one(it,'at');O(str(one(it,'net')[1]),15,1,a[1],a[2],one(it,'size')[1]/2,0,0)
+    if it[0]=='via': a=one(it,'at');O(str(one(it,'net')[1]),15,1,a[1],a[2],one(it,'size')[1]/2+.004,0,0)
 for net,l,pts in POUR:
     if l in LM: O(IN.get(net,net),1<<LM[l],5 if l=='F.Cu' and net in('LX1','LX2','+120V') else 3,*pts)
 O(IN['+120V'],2,6,*pcb.P120)
-for x0,y0,x1,y1 in((74,17,118,63),): O(None,15,3,(x0,y0),(x1,y0),(x1,y1),(x0,y1))
+for x0,y0,x1,y1 in((66,14,138,63),): O(None,15,3,(x0,y0),(x1,y0),(x1,y1),(x0,y1))
 lines=[]
 for n,m,k,v in obs:
     ids=[-1]
@@ -90,7 +97,7 @@ for ids,m,k,body in lines: flat.append(f'{al.get(ids[0],-1) if ids[0]>=0 else -1
 out.append(str(len(flat)));out+=flat;out.append(' '.join(str(al[i]) for i in range(len(chunks))))
 open('/tmp/r5_route.in','w').write('\n'.join(out)+'\n')
 subprocess.run(['gcc','-O3','-march=native','-ffast-math','-w','-o','/tmp/r5_route',pcb.HERE+'/route.c','-lm'],check=True)
-r=subprocess.run(['/tmp/r5_route',os.environ.get('IT','1500')],stdin=open('/tmp/r5_route.in'),capture_output=True,text=True)
+r=subprocess.run(['timeout','400','/tmp/r5_route',os.environ.get('IT','1500')],stdin=open('/tmp/r5_route.in'),capture_output=True,text=True)
 print(r.stderr[-3000:])
 S={};V=[]
 for ln in r.stdout.splitlines():

@@ -5,4 +5,4 @@
   (condition "A.NetClass == 'PRIMARY' && B.NetClass != 'PRIMARY' && B.NetClass != 'HV_1K4' && !A.memberOfFootprint('U*') && !B.memberOfFootprint('U*') && !A.memberOfFootprint('PS*') && !B.memberOfFootprint('PS*') && !A.memberOfFootprint('T*') && !B.memberOfFootprint('T*') && !A.memberOfFootprint('C9') && !B.memberOfFootprint('C9') && A.NetName != '*CT_?' && B.NetName != '*CT_?' && A.NetName != '' && B.NetName != ''"))
 (rule "strike nodes to low voltage"
   (constraint clearance (min 5mm))
-  (condition "A.NetClass == 'HV_STRIKE' && B.NetClass == 'Default' && B.NetName != '*HV_SENSE' && !A.memberOfFootprint('R8?')"))
+  (condition "A.NetClass == 'HV_STRIKE' && B.NetClass == 'Default'"))

@@ -142,36 +142,12 @@
         "pattern": "+5V_ISO"
       },
       {
-        "netclass": "HV_STRIKE",
+        "netclass": "HV_1K4",
         "pattern": "Net-(R39-Pad2)"
       },
       {
-        "netclass": "HV_STRIKE",
+        "netclass": "HV_1K4",
         "pattern": "Net-(R40-Pad2)"
-      },
-      {
-        "netclass": "HV_STRIKE",
-        "pattern": "Net-(R45-Pad2)"
-      },
-      {
-        "netclass": "HV_STRIKE",
-        "pattern": "Net-(R46-Pad2)"
-      },
-      {
-        "netclass": "HV_STRIKE",
-        "pattern": "Net-(R51-Pad2)"
-      },
-      {
-        "netclass": "HV_STRIKE",
-        "pattern": "Net-(R52-Pad2)"
-      },
-      {
-        "netclass": "HV_STRIKE",
-        "pattern": "Net-(R57-Pad2)"
-      },
-      {
-        "netclass": "HV_STRIKE",
-        "pattern": "Net-(R58-Pad2)"
       },
       {
         "netclass": "HV_STRIKE",
@@ -183,6 +159,14 @@
       },
       {
         "netclass": "HV_STRIKE",
+        "pattern": "Net-(R45-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R46-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
         "pattern": "Net-(R48-Pad2)"
       },
       {
@@ -191,11 +175,27 @@
       },
       {
         "netclass": "HV_STRIKE",
+        "pattern": "Net-(R51-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R52-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
         "pattern": "Net-(R54-Pad2)"
       },
       {
         "netclass": "HV_STRIKE",
         "pattern": "Net-(R55-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R57-Pad2)"
+      },
+      {
+        "netclass": "HV_STRIKE",
+        "pattern": "Net-(R58-Pad2)"
       },
       {
         "netclass": "HV_STRIKE",
@@ -220,6 +220,14 @@
       {
         "netclass": "PRIMARY",
         "pattern": "Net-(D3-K)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(C28-Pad2)"
+      },
+      {
+        "netclass": "HV_1K4",
+        "pattern": "Net-(C33-Pad2)"
       },
       {
         "netclass": "PRIMARY",
@@ -282,7 +290,7 @@
         "pattern": "Net-(R80-Pad2)"
       },
       {
-        "netclass": "HV_STRIKE",
+        "netclass": "HV_1K4",
         "pattern": "Net-(R81-Pad2)"
       },
       {
@@ -646,32 +654,32 @@
         "pattern": "Net-(R19-Pad2)"
       },
       {
-        "netclass": "HV_STRIKE",
-        "pattern": "Net-(BR1-+)"
+        "netclass": "HV_1K4",
+        "pattern": "Net-(D46-K)"
       },
       {
         "netclass": "HV_STRIKE",
-        "pattern": "Net-(BR2-+)"
+        "pattern": "Net-(D47-K)"
       },
       {
         "netclass": "HV_STRIKE",
-        "pattern": "Net-(BR3-+)"
+        "pattern": "Net-(D48-K)"
       },
       {
         "netclass": "HV_STRIKE",
-        "pattern": "Net-(BR1-~-Pad2)"
+        "pattern": "Net-(D49-K)"
       },
       {
         "netclass": "HV_STRIKE",
-        "pattern": "Net-(BR2-~-Pad2)"
+        "pattern": "Net-(D50-K)"
       },
       {
         "netclass": "HV_STRIKE",
-        "pattern": "Net-(BR3-~-Pad2)"
+        "pattern": "Net-(D51-K)"
       },
       {
         "netclass": "HV_STRIKE",
-        "pattern": "Net-(BR4-~-Pad2)"
+        "pattern": "Net-(D52-K)"
       }
     ]
   }

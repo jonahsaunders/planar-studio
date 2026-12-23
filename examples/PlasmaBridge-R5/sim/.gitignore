@@ -1,0 +1,3 @@
+pbsim
+*.txt
+!results.txt

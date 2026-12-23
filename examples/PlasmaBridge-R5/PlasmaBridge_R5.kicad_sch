@@ -9,8 +9,8 @@
 		(date "2026-12-22")
 		(rev "R5")
 		(company "PlasmaBridge  •  120 V to spark and arc supply")
-		(comment 1 "120 V dc to a 7.5 kV spark and a 0.5 to 3 A arc, 600 V compliance, isolated.")
-		(comment 2 "All physical connectors are on this page. Every functional block has its own sheet.")
+		(comment 1 "120 V dc to a 7.4 kV spark and a 0.5 to 3 A arc, 600 V compliance, isolated.")
+		(comment 2 "Power and signal connectors are on this page; USB-C is on the processor sheet. Every functional block has its own sheet.")
 	)
 	(lib_symbols
 		(symbol "PB_R5:CONN2"
@@ -1499,7 +1499,7 @@
 		(effects (font (size 1.35 1.35)) (justify left top))
 		(uuid "9e7be592-bc88-58ca-8336-9a58b09a51cb")
 	)
-	(text "J2  spark and arc output, 7.5 kV peak"
+	(text "J2  spark and arc output, 7.6 kV peak"
 		(exclude_from_sim no)
 		(at 20.32 163.58 0)
 		(effects (font (size 1.35 1.35)) (justify left top))

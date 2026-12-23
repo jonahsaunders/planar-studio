@@ -6,6 +6,9 @@ export const CORE_SOURCE = 'https://www.tdk-electronics.tdk.com/inf/80/db/fer/el
 const base = { manufacturer: 'TDK', material: 'N87', width: 31.75, depth: 20.35, postW: 6.35, postH: 20.35,
   postMaxW: 6.5, postMaxH: 20.75, innerLegSpan: 25.4, innerLegSpanMin: 24.9, outerLegW: 3.175,
   ae: 130, source: CORE_SOURCE, mounting: 'Adhesive or an external fixture; no integral screw holes. No clamp recess on B66457.' };
+const core43 = { width: 43.2, widthMax: 44.1, depth: 27.9, postW: 8.1, postH: 27.9, postMaxW: 8.3, postMaxH: 28.5,
+  innerLegSpan: 35.4, innerLegSpanMin: 34.7, outerLegW: 3.9, ae: 225,
+  source: 'https://www.tdk-electronics.tdk.com/inf/80/db/fer/elp_43_10_28.pdf', mounting: 'Clamp, tape or adhesive; no integral screw holes.' };
 export const CORE_CATALOG = {
   'eelp22-stock-gap': { manufacturer:'TDK', material:'N87', name:'TDK EELP 22/6/16 · 2 × factory 0.05 mm gap · N87',
     parts:['2 × B66285G0050X187', '2 × B66286A2000X000 clamps'],
@@ -16,6 +19,9 @@ export const CORE_CATALOG = {
     alScope:'Estimated pair AL from the 0.10 mm total-gap table; each ordered half has 0.05 ±0.01 mm gap. Measure assembled L; not a toleranced-AL assembly.',
     mounting:'Two B66286A2000X000 spring clamps. Reserve separate clamp clearance; ferrite openings alone do not verify clamp fit.' },
   'eelp32': { ...base, name: 'TDK EELP 32/6/20 · E + E · N87', parts: ['2 × B66457G0000X187'], le: 41.4, volume: 5390, al: 5700e-9, height: 12.7, windowHeight: 6.4, windowMin: 6.1 },
+  // TDK ELP 43/10/28 drawing: 43.2 ±0.9 x 27.9 ±0.6 mm, post 8.1 ±0.2, leg span 35.4 ±0.7, depth 5.4 ±0.15.
+  'eilp43': { manufacturer: 'TDK', material: 'N87', name: 'TDK EILP 43/10/28 · E + I · N87', parts: ['B66291G0000X187', 'B66291K0000X187'], ...core43, le: 50.8, volume: 11430, al: 8500e-9, height: 13.6, windowHeight: 5.4, windowMin: 5.25 },
+  'eelp43': { manufacturer: 'TDK', material: 'N87', name: 'TDK EELP 43/10/28 · E + E · N87', parts: ['2 × B66291G0000X187'], ...core43, le: 61.6, volume: 13748, al: 7300e-9, height: 19, windowHeight: 10.8, windowMin: 10.5 },
   'eilp32': { ...base, name: 'TDK EILP 32/6/20 · E + I · N87', parts: ['B66457G0000X187', 'B66457K0000X187'], le: 35.1, volume: 4560, al: 6300e-9, height: 9.5, windowHeight: 3.2, windowMin: 3.05 },
 };
 export function corePresetPatch(id) {
@@ -34,8 +40,10 @@ export function catalogFor(c) {
   if (p.factoryGap) {
     if (c.coreGap !== p.factoryGap || c.coreGapTreatment !== 'factory-gapped') throw new Error('Factory-gapped catalog assembly has a fixed total gap. Select Custom core to change the ordered parts.');
   } else {
-    if (c.coreGap !== 0 && c.coreGapTreatment !== 'ground-center-leg') throw new Error('Catalog parts are ungapped. Select Custom core or explicitly specify a ground center-leg assembly.');
-    if (c.coreGap !== 0 && (c.corePreset !== 'eelp32' || c.coreGap <= .1 || c.coreGap >= 1.5)) throw new Error('Published EELP32 N87 gap data requires 0.10 < gap < 1.50 mm.');
+    const film = c.coreGapTreatment === 'film';
+    if (c.coreGap !== 0 && !film && c.coreGapTreatment !== 'ground-center-leg') throw new Error('Catalog parts are ungapped. Select Custom core or explicitly specify a ground center-leg assembly.');
+    if (film && !(c.coreGap > 0 && c.coreGap <= 1)) throw new Error('Film spacing needs a total gap from 0 to 1 mm: one film on every mating face, two in series.');
+    if (c.coreGap !== 0 && !film && (c.corePreset !== 'eelp32' || c.coreGap <= .1 || c.coreGap >= 1.5)) throw new Error('Published EELP32 N87 gap data requires 0.10 < gap < 1.50 mm.');
   }
   if (c.corePostW !== p.postMaxW || c.corePostH !== p.postMaxH || c.coreAe !== p.ae || c.coreLe !== p.le || c.coreWindowHeight !== p.windowMin || c.coreMaterial !== p.material || c.coreShape !== 'rectangular') throw new Error('Catalog dimensions were edited. Select Custom core before changing the assembly or magnetic data.');
   if (c.shape !== 'polygon') throw new Error('Catalog E cores require the rectangular winding shape. Select Square or use a custom core.');
@@ -44,6 +52,8 @@ export function catalogFor(c) {
 export function catalogAL(c, p) {
   // TDK EELP32 N87: AL[nH] = K1 * s[mm]^K2, page 6.
   // This is an ordered/prepared center-leg gap, not an ungapped stock part.
+  // A film under all three legs puts two films in series with the flux path; both areas equal Ae.
+  if (c.coreGapTreatment === 'film' && !p.factoryGap) return 1 / (1 / p.al + c.coreGap * 1e-3 / (4e-7 * Math.PI * p.ae * 1e-6));
   return p.factoryGap ? p.al : c.coreGap > 0 ? 208e-9 * c.coreGap ** -.819 : p.al;
 }
 export function coreOpenings(c) {
@@ -71,7 +81,8 @@ export function assemblyStatus(c, art) {
       if(v.x>=Math.min(...xs)-m&&v.x<=Math.max(...xs)+m&&v.y>=Math.min(...ys)-m&&v.y<=Math.max(...ys)+m)issues.push(`Terminal or via intersects core opening ${slot+1}.`);}
   });
   if(c.boardT+2*c.coreClearance>p.windowMin)issues.push('PCB and clearance exceed the minimum core window.');
-  return { ...p, parts: c.coreGap > 0 && !p.factoryGap ? [`Prepared EELP32 N87 set: ${c.coreGap} mm total center-leg gap; supplier drawing required`, 'Base geometry: 2 × B66457G0000X187; do not substitute an ungapped pair'] : p.parts, modified: c.coreGap > 0 && !p.factoryGap, issues: [...new Set(issues)], fits: !issues.length, openings: slots, cutoutStatus: 'Not checked against destination board' };
+  const film = c.coreGapTreatment === 'film';
+  return { ...p, parts: film ? [...p.parts, `${+(c.coreGap/2).toFixed(3)} mm polyimide film on every mating face`] : c.coreGap > 0 && !p.factoryGap ? [`Prepared EELP32 N87 set: ${c.coreGap} mm total center-leg gap; supplier drawing required`, 'Base geometry: 2 × B66457G0000X187; do not substitute an ungapped pair'] : p.parts, modified: c.coreGap > 0 && !p.factoryGap && !film, issues: [...new Set(issues)], fits: !issues.length, openings: slots, cutoutStatus: 'Not checked against destination board' };
 }
 
 export function checkCoreCutouts(required, board, origin = [0,0], tolerance = .08) {

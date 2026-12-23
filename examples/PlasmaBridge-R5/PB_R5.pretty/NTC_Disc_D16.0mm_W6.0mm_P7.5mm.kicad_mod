@@ -142,7 +142,7 @@
 		(uuid "2935d467-8d00-4b7b-92a0-44da5c70cd9e")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Varistor.3dshapes/RV_Disc_D15.5mm_W4.2mm_P7.5mm.step"
+	(model "${KIPRJMOD}/models/RV_Disc_D15.5mm_W4.2mm_P7.5mm.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

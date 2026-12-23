@@ -179,7 +179,7 @@
 		(uuid "b377edbf-adf8-4b38-8bfd-909474d5e7d2")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Converter_DCDC.3dshapes/Converter_DCDC_Murata_CRE1xxxxxxSC_THT.step"
+	(model "${KIPRJMOD}/models/Converter_DCDC_Murata_CRE1xxxxxxSC_THT.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

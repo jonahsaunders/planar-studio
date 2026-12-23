@@ -126,7 +126,7 @@
 		(uuid "118349d3-6d67-474c-a6ff-45fc28bcbfe6")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_Littelfuse-NANO2-451_453.step"
+	(model "${KIPRJMOD}/models/Fuse_Nano2_6.1x2.7mm.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

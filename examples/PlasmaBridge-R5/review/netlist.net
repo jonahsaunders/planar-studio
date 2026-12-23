@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "PlasmaBridge_R5.kicad_sch")
-		(date "2026-12-22T16:47:54")
+		(source "/home/claude/planar-studio/examples/PlasmaBridge-R5/PlasmaBridge_R5.kicad_sch")
+		(date "2026-12-22T19:14:08")
 		(tool "Eeschema 10.99.0-bp.17.3")
 		(sheet
 			(number "1")
@@ -16,11 +16,11 @@
 				(source "PlasmaBridge_R5.kicad_sch")
 				(comment
 					(number "1")
-					(value "120 V dc to a 7.5 kV spark and a 0.5 to 3 A arc, 600 V compliance, isolated.")
+					(value "120 V dc to a 7.4 kV spark and a 0.5 to 3 A arc, 600 V compliance, isolated.")
 				)
 				(comment
 					(number "2")
-					(value "All physical connectors are on this page. Every functional block has its own sheet.")
+					(value "Power and signal connectors are on this page; USB-C is on the processor sheet. Every functional block has its own sheet.")
 				)
 				(comment
 					(number "3")
@@ -164,7 +164,7 @@
 				)
 				(comment
 					(number "2")
-					(value "8 : 44 turns printed in the board. The choke is split between both output legs.")
+					(value "6 : 32 turns printed in the board, designed in Planar Studio. The choke is split.")
 				)
 				(comment
 					(number "3")
@@ -208,7 +208,7 @@
 				(source "Strike.kicad_sch")
 				(comment
 					(number "1")
-					(value "ST STTH112; GBJ2516 1600 V bridges used as series rectifiers.")
+					(value "ST STTH112A (75 ns) and STTH512B (48 ns) ultrafast diodes.")
 				)
 				(comment
 					(number "2")
@@ -304,11 +304,59 @@
 				(source "Supervisor.kicad_sch")
 				(comment
 					(number "1")
-					(value "Raspberry Pi Pico datasheet; Analog Devices ADM2582E, Rev. H.")
+					(value "Analog Devices ADM2582E, Rev. H; NXP LM75B.")
 				)
 				(comment
 					(number "2")
-					(value "The Pico sets current and starts the strike. Hardware limits stay independent.")
+					(value "The processor sets current and starts the strike. Hardware limits stay independent.")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "8")
+			(name "/Supervisor and link/Processor and USB-C/")
+			(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			(title_block
+				(title "RP2040, flash, USB-C programming port and 3.3 V supply")
+				(company "PlasmaBridge  •  120 V to spark and arc supply")
+				(rev "R5")
+				(date "2026-12-22")
+				(source "Processor.kicad_sch")
+				(comment
+					(number "1")
+					(value "Raspberry Pi RP2040 datasheet and hardware design guide; Winbond W25Q16JV.")
+				)
+				(comment
+					(number "2")
+					(value "USB powers and programs this sheet with the 120 V input off.")
 				)
 				(comment
 					(number "3")
@@ -4534,132 +4582,16 @@
 			)
 		)
 		(comp
-			(ref "C30")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
-			(fields
-				(field
-					(name "LCSC") "C427530")
-				(field
-					(name "MPN") "202S41W472KV4E")
-				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C427530")
-			)
-			(property
-				(name "MPN")
-				(value "202S41W472KV4E")
-			)
-			(property
-				(name "Sheetname")
-				(value "Transformer and rectifier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Rectifier.kicad_sch")
-			)
-			(sheetpath
-				(names "/Transformer and rectifier/")
-				(tstamps "/f1cd295f-0b9e-5e32-922a-463c559c5abe/")
-			)
-			(tstamps "987261b9-c25e-59d5-a1c9-75b9e6c99480")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C31")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
-			(fields
-				(field
-					(name "LCSC") "C427530")
-				(field
-					(name "MPN") "202S41W472KV4E")
-				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C427530")
-			)
-			(property
-				(name "MPN")
-				(value "202S41W472KV4E")
-			)
-			(property
-				(name "Sheetname")
-				(value "Transformer and rectifier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Rectifier.kicad_sch")
-			)
-			(sheetpath
-				(names "/Transformer and rectifier/")
-				(tstamps "/f1cd295f-0b9e-5e32-922a-463c559c5abe/")
-			)
-			(tstamps "4861afec-7c03-5625-9349-f60bdacc68f1")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "C32")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
+			(value "10 nF / 2 kV")
+			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C427530")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "202S41W472KV4E")
+					(name "MPN") "C1812X103K202T")
 				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
+					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -4674,11 +4606,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C427530")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -4809,64 +4741,6 @@
 				(tstamps "/f1cd295f-0b9e-5e32-922a-463c559c5abe/")
 			)
 			(tstamps "003ac5d0-8178-5b7a-9f2a-5ee01d2e7c38")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C35")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
-			(fields
-				(field
-					(name "LCSC") "C427530")
-				(field
-					(name "MPN") "202S41W472KV4E")
-				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C427530")
-			)
-			(property
-				(name "MPN")
-				(value "202S41W472KV4E")
-			)
-			(property
-				(name "Sheetname")
-				(value "Transformer and rectifier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Rectifier.kicad_sch")
-			)
-			(sheetpath
-				(names "/Transformer and rectifier/")
-				(tstamps "/f1cd295f-0b9e-5e32-922a-463c559c5abe/")
-			)
-			(tstamps "d32b5d43-7f14-5152-ba89-34cc157cd923")
 			(units
 				(unit
 					(name "A")
@@ -6681,13 +6555,13 @@
 		)
 		(comp
 			(ref "T1")
-			(value "8 : 44 planar")
-			(footprint "PB_R5:T1_Planar_E43_8T_44T")
+			(value "6 : 32 planar")
+			(footprint "PB_R5:T1_PlanarStudio_E43_6T_32T")
 			(fields
 				(field
 					(name "MPN") "PCB winding + TDK B66291G/B66291K N87 or N97")
 				(field
-					(name "Footprint") "PB_R5:T1_Planar_E43_8T_44T")
+					(name "Footprint") "PB_R5:T1_PlanarStudio_E43_6T_32T")
 				(field
 					(name "Datasheet")
 				)
@@ -6741,270 +6615,14 @@
 			)
 		)
 		(comp
-			(ref "BR1")
-			(value "GBJ2516")
-			(footprint "PB_R5:GBJ_30.0x4.6mm_P10.0mm_P7.5mm")
-			(fields
-				(field
-					(name "LCSC") "C50327217")
-				(field
-					(name "MPN") "GBJ2516")
-				(field
-					(name "Footprint") "PB_R5:GBJ_30.0x4.6mm_P10.0mm_P7.5mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "GBJ")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C50327217")
-			)
-			(property
-				(name "MPN")
-				(value "GBJ2516")
-			)
-			(property
-				(name "Sheetname")
-				(value "Strike and output")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Strike.kicad_sch")
-			)
-			(sheetpath
-				(names "/Strike and output/")
-				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
-			)
-			(tstamps "1731e71d-cdc5-5f14-b867-410c72223ccc")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "4")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "BR2")
-			(value "GBJ2516")
-			(footprint "PB_R5:GBJ_30.0x4.6mm_P10.0mm_P7.5mm")
-			(fields
-				(field
-					(name "LCSC") "C50327217")
-				(field
-					(name "MPN") "GBJ2516")
-				(field
-					(name "Footprint") "PB_R5:GBJ_30.0x4.6mm_P10.0mm_P7.5mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "GBJ")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C50327217")
-			)
-			(property
-				(name "MPN")
-				(value "GBJ2516")
-			)
-			(property
-				(name "Sheetname")
-				(value "Strike and output")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Strike.kicad_sch")
-			)
-			(sheetpath
-				(names "/Strike and output/")
-				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
-			)
-			(tstamps "7f7c2fdb-79aa-5c2a-b3fe-654d450a6e5e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "4")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "BR3")
-			(value "GBJ2516")
-			(footprint "PB_R5:GBJ_30.0x4.6mm_P10.0mm_P7.5mm")
-			(fields
-				(field
-					(name "LCSC") "C50327217")
-				(field
-					(name "MPN") "GBJ2516")
-				(field
-					(name "Footprint") "PB_R5:GBJ_30.0x4.6mm_P10.0mm_P7.5mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "GBJ")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C50327217")
-			)
-			(property
-				(name "MPN")
-				(value "GBJ2516")
-			)
-			(property
-				(name "Sheetname")
-				(value "Strike and output")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Strike.kicad_sch")
-			)
-			(sheetpath
-				(names "/Strike and output/")
-				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
-			)
-			(tstamps "4446d452-71cf-5374-bfe9-6cf4ade4e2a2")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "4")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "BR4")
-			(value "GBJ2516")
-			(footprint "PB_R5:GBJ_30.0x4.6mm_P10.0mm_P7.5mm")
-			(fields
-				(field
-					(name "LCSC") "C50327217")
-				(field
-					(name "MPN") "GBJ2516")
-				(field
-					(name "Footprint") "PB_R5:GBJ_30.0x4.6mm_P10.0mm_P7.5mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "GBJ")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C50327217")
-			)
-			(property
-				(name "MPN")
-				(value "GBJ2516")
-			)
-			(property
-				(name "Sheetname")
-				(value "Strike and output")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Strike.kicad_sch")
-			)
-			(sheetpath
-				(names "/Strike and output/")
-				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
-			)
-			(tstamps "1154309d-7234-5cf0-9258-91624e168b14")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "4")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "C37")
-			(value "270 pF / 2 kV C0G")
+			(value "10 nF / 2 kV")
 			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C2364980")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "CC1812JKNPODBN271")
+					(name "MPN") "C1812X103K202T")
 				(field
 					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
@@ -7021,11 +6639,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2364980")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "CC1812JKNPODBN271")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7055,72 +6673,14 @@
 			)
 		)
 		(comp
-			(ref "C38")
-			(value "270 pF / 2 kV C0G")
-			(footprint "PB_R5:C_1812_4532Metric")
-			(fields
-				(field
-					(name "LCSC") "C2364980")
-				(field
-					(name "MPN") "CC1812JKNPODBN271")
-				(field
-					(name "Footprint") "PB_R5:C_1812_4532Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C2364980")
-			)
-			(property
-				(name "MPN")
-				(value "CC1812JKNPODBN271")
-			)
-			(property
-				(name "Sheetname")
-				(value "Strike and output")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Strike.kicad_sch")
-			)
-			(sheetpath
-				(names "/Strike and output/")
-				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
-			)
-			(tstamps "c7efd0b1-523c-57a1-b279-c31e26cdff75")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "C39")
-			(value "270 pF / 2 kV C0G")
+			(value "10 nF / 2 kV")
 			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C2364980")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "CC1812JKNPODBN271")
+					(name "MPN") "C1812X103K202T")
 				(field
 					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
@@ -7137,11 +6697,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2364980")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "CC1812JKNPODBN271")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7171,14 +6731,14 @@
 			)
 		)
 		(comp
-			(ref "C40")
-			(value "270 pF / 2 kV C0G")
+			(ref "C41")
+			(value "10 nF / 2 kV")
 			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C2364980")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "CC1812JKNPODBN271")
+					(name "MPN") "C1812X103K202T")
 				(field
 					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
@@ -7195,69 +6755,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2364980")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "CC1812JKNPODBN271")
-			)
-			(property
-				(name "Sheetname")
-				(value "Strike and output")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Strike.kicad_sch")
-			)
-			(sheetpath
-				(names "/Strike and output/")
-				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
-			)
-			(tstamps "f6f45233-3d37-5339-a448-768e677b0915")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C41")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
-			(fields
-				(field
-					(name "LCSC") "C427530")
-				(field
-					(name "MPN") "202S41W472KV4E")
-				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C427530")
-			)
-			(property
-				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7288,15 +6790,15 @@
 		)
 		(comp
 			(ref "C42")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
+			(value "10 nF / 2 kV")
+			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C427530")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "202S41W472KV4E")
+					(name "MPN") "C1812X103K202T")
 				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
+					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -7311,11 +6813,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C427530")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7346,15 +6848,15 @@
 		)
 		(comp
 			(ref "C43")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
+			(value "10 nF / 2 kV")
+			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C427530")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "202S41W472KV4E")
+					(name "MPN") "C1812X103K202T")
 				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
+					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -7369,11 +6871,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C427530")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7404,15 +6906,15 @@
 		)
 		(comp
 			(ref "C44")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
+			(value "10 nF / 2 kV")
+			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C427530")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "202S41W472KV4E")
+					(name "MPN") "C1812X103K202T")
 				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
+					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -7427,11 +6929,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C427530")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7462,15 +6964,15 @@
 		)
 		(comp
 			(ref "C45")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
+			(value "10 nF / 2 kV")
+			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C427530")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "202S41W472KV4E")
+					(name "MPN") "C1812X103K202T")
 				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
+					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -7485,11 +6987,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C427530")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7520,15 +7022,15 @@
 		)
 		(comp
 			(ref "C46")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
+			(value "10 nF / 2 kV")
+			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C427530")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "202S41W472KV4E")
+					(name "MPN") "C1812X103K202T")
 				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
+					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -7543,11 +7045,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C427530")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7578,15 +7080,15 @@
 		)
 		(comp
 			(ref "C47")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
+			(value "10 nF / 2 kV")
+			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C427530")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "202S41W472KV4E")
+					(name "MPN") "C1812X103K202T")
 				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
+					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -7601,11 +7103,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C427530")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7636,15 +7138,15 @@
 		)
 		(comp
 			(ref "C48")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
+			(value "10 nF / 2 kV")
+			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C427530")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "202S41W472KV4E")
+					(name "MPN") "C1812X103K202T")
 				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
+					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -7659,11 +7161,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C427530")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7694,15 +7196,15 @@
 		)
 		(comp
 			(ref "C49")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
+			(value "10 nF / 2 kV")
+			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C427530")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "202S41W472KV4E")
+					(name "MPN") "C1812X103K202T")
 				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
+					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -7717,11 +7219,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C427530")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7752,15 +7254,15 @@
 		)
 		(comp
 			(ref "C50")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
+			(value "10 nF / 2 kV")
+			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C427530")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "202S41W472KV4E")
+					(name "MPN") "C1812X103K202T")
 				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
+					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -7775,11 +7277,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C427530")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -7810,15 +7312,15 @@
 		)
 		(comp
 			(ref "C51")
-			(value "4.7 nF / 2 kV")
-			(footprint "PB_R5:C_1210_3225Metric")
+			(value "10 nF / 2 kV")
+			(footprint "PB_R5:C_1812_4532Metric")
 			(fields
 				(field
-					(name "LCSC") "C427530")
+					(name "LCSC") "C106145")
 				(field
-					(name "MPN") "202S41W472KV4E")
+					(name "MPN") "C1812X103K202T")
 				(field
-					(name "Footprint") "PB_R5:C_1210_3225Metric")
+					(name "Footprint") "PB_R5:C_1812_4532Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -7833,11 +7335,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C427530")
+				(value "C106145")
 			)
 			(property
 				(name "MPN")
-				(value "202S41W472KV4E")
+				(value "C1812X103K202T")
 			)
 			(property
 				(name "Sheetname")
@@ -9317,6 +8819,470 @@
 			)
 		)
 		(comp
+			(ref "D46")
+			(value "STTH512B")
+			(footprint "PB_R5:TO-252-2_NC_A_TabK")
+			(fields
+				(field
+					(name "LCSC") "C2969785")
+				(field
+					(name "MPN") "STTH512B-TR")
+				(field
+					(name "Footprint") "PB_R5:TO-252-2_NC_A_TabK")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2969785")
+			)
+			(property
+				(name "MPN")
+				(value "STTH512B-TR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Strike and output")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Strike.kicad_sch")
+			)
+			(sheetpath
+				(names "/Strike and output/")
+				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
+			)
+			(tstamps "e61cf521-44b5-5c7b-b6c1-8561e0f1de60")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D47")
+			(value "STTH512B")
+			(footprint "PB_R5:TO-252-2_NC_A_TabK")
+			(fields
+				(field
+					(name "LCSC") "C2969785")
+				(field
+					(name "MPN") "STTH512B-TR")
+				(field
+					(name "Footprint") "PB_R5:TO-252-2_NC_A_TabK")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2969785")
+			)
+			(property
+				(name "MPN")
+				(value "STTH512B-TR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Strike and output")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Strike.kicad_sch")
+			)
+			(sheetpath
+				(names "/Strike and output/")
+				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
+			)
+			(tstamps "4729116c-9def-5beb-bd56-6229889a9e4f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D48")
+			(value "STTH512B")
+			(footprint "PB_R5:TO-252-2_NC_A_TabK")
+			(fields
+				(field
+					(name "LCSC") "C2969785")
+				(field
+					(name "MPN") "STTH512B-TR")
+				(field
+					(name "Footprint") "PB_R5:TO-252-2_NC_A_TabK")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2969785")
+			)
+			(property
+				(name "MPN")
+				(value "STTH512B-TR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Strike and output")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Strike.kicad_sch")
+			)
+			(sheetpath
+				(names "/Strike and output/")
+				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
+			)
+			(tstamps "dd354241-4a6d-502f-8b12-da3ab624fa8b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D49")
+			(value "STTH512B")
+			(footprint "PB_R5:TO-252-2_NC_A_TabK")
+			(fields
+				(field
+					(name "LCSC") "C2969785")
+				(field
+					(name "MPN") "STTH512B-TR")
+				(field
+					(name "Footprint") "PB_R5:TO-252-2_NC_A_TabK")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2969785")
+			)
+			(property
+				(name "MPN")
+				(value "STTH512B-TR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Strike and output")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Strike.kicad_sch")
+			)
+			(sheetpath
+				(names "/Strike and output/")
+				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
+			)
+			(tstamps "10245451-93de-56ae-a930-ed89e551c20a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D50")
+			(value "STTH512B")
+			(footprint "PB_R5:TO-252-2_NC_A_TabK")
+			(fields
+				(field
+					(name "LCSC") "C2969785")
+				(field
+					(name "MPN") "STTH512B-TR")
+				(field
+					(name "Footprint") "PB_R5:TO-252-2_NC_A_TabK")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2969785")
+			)
+			(property
+				(name "MPN")
+				(value "STTH512B-TR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Strike and output")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Strike.kicad_sch")
+			)
+			(sheetpath
+				(names "/Strike and output/")
+				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
+			)
+			(tstamps "943b3889-5d5e-51c3-a1be-25bd6fd66b2b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D51")
+			(value "STTH512B")
+			(footprint "PB_R5:TO-252-2_NC_A_TabK")
+			(fields
+				(field
+					(name "LCSC") "C2969785")
+				(field
+					(name "MPN") "STTH512B-TR")
+				(field
+					(name "Footprint") "PB_R5:TO-252-2_NC_A_TabK")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2969785")
+			)
+			(property
+				(name "MPN")
+				(value "STTH512B-TR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Strike and output")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Strike.kicad_sch")
+			)
+			(sheetpath
+				(names "/Strike and output/")
+				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
+			)
+			(tstamps "00cb9805-9266-5c65-b84f-f4f54d97d60d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D52")
+			(value "STTH512B")
+			(footprint "PB_R5:TO-252-2_NC_A_TabK")
+			(fields
+				(field
+					(name "LCSC") "C2969785")
+				(field
+					(name "MPN") "STTH512B-TR")
+				(field
+					(name "Footprint") "PB_R5:TO-252-2_NC_A_TabK")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2969785")
+			)
+			(property
+				(name "MPN")
+				(value "STTH512B-TR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Strike and output")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Strike.kicad_sch")
+			)
+			(sheetpath
+				(names "/Strike and output/")
+				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
+			)
+			(tstamps "7b062893-16d8-5e19-9421-e9fb5a88503f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D53")
+			(value "STTH512B")
+			(footprint "PB_R5:TO-252-2_NC_A_TabK")
+			(fields
+				(field
+					(name "LCSC") "C2969785")
+				(field
+					(name "MPN") "STTH512B-TR")
+				(field
+					(name "Footprint") "PB_R5:TO-252-2_NC_A_TabK")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2969785")
+			)
+			(property
+				(name "MPN")
+				(value "STTH512B-TR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Strike and output")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Strike.kicad_sch")
+			)
+			(sheetpath
+				(names "/Strike and output/")
+				(tstamps "/2b4b9ab5-8a96-5ebb-9ac7-db1a1db02eb0/")
+			)
+			(tstamps "a067c7d1-d03b-540a-9e2e-ed6bf30d24b5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "K1")
 			(value "HF115F-012-2HS4")
 			(footprint "PB_R5:Relay_DPST_Hongfa_HF115F-2H")
@@ -10088,9 +10054,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10107,11 +10073,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10146,9 +10112,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10165,11 +10131,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10204,9 +10170,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10223,11 +10189,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10262,9 +10228,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10281,11 +10247,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10320,9 +10286,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10339,11 +10305,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10378,9 +10344,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10397,11 +10363,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10436,9 +10402,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10455,11 +10421,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10494,9 +10460,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10513,11 +10479,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10552,9 +10518,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10571,11 +10537,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10610,9 +10576,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10629,11 +10595,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10668,9 +10634,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10687,11 +10653,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10726,9 +10692,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10745,11 +10711,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10784,9 +10750,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10803,11 +10769,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10842,9 +10808,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10861,11 +10827,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10900,9 +10866,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10919,11 +10885,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -10958,9 +10924,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -10977,11 +10943,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11016,9 +10982,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11035,11 +11001,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11074,9 +11040,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11093,11 +11059,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11132,9 +11098,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11151,11 +11117,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11190,9 +11156,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11209,11 +11175,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11248,9 +11214,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11267,11 +11233,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11306,9 +11272,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11325,11 +11291,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11364,9 +11330,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11383,11 +11349,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11422,9 +11388,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11441,11 +11407,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11480,9 +11446,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11499,11 +11465,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11538,9 +11504,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11557,11 +11523,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11596,9 +11562,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11615,11 +11581,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11654,9 +11620,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11673,11 +11639,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11712,9 +11678,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11731,11 +11697,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11770,9 +11736,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11789,11 +11755,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11828,9 +11794,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11847,11 +11813,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11886,9 +11852,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11905,11 +11871,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -11944,9 +11910,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -11963,11 +11929,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12002,9 +11968,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12021,11 +11987,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12060,9 +12026,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12079,11 +12045,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12118,9 +12084,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12137,11 +12103,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12176,9 +12142,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12195,11 +12161,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12234,9 +12200,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12253,11 +12219,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12292,9 +12258,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12311,11 +12277,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12350,9 +12316,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12369,11 +12335,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12408,9 +12374,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12427,11 +12393,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12466,9 +12432,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12485,11 +12451,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12524,9 +12490,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12543,11 +12509,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12582,9 +12548,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12601,11 +12567,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12640,9 +12606,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12659,11 +12625,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12698,9 +12664,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12717,11 +12683,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12756,9 +12722,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12775,11 +12741,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -12814,9 +12780,9 @@
 			(footprint "PB_R5:R_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C2933576")
+					(name "LCSC") "C326960")
 				(field
-					(name "MPN") "FRC1206F1005TS")
+					(name "MPN") "RV1206FR-0710ML")
 				(field
 					(name "Footprint") "PB_R5:R_1206_3216Metric")
 				(field
@@ -12833,11 +12799,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2933576")
+				(value "C326960")
 			)
 			(property
 				(name "MPN")
-				(value "FRC1206F1005TS")
+				(value "RV1206FR-0710ML")
 			)
 			(property
 				(name "Sheetname")
@@ -13679,6 +13645,64 @@
 			)
 		)
 		(comp
+			(ref "C74")
+			(value "100 pF C0G")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14858")
+				(field
+					(name "MPN") "CL10C101JB8NNNC")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14858")
+			)
+			(property
+				(name "MPN")
+				(value "CL10C101JB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Current control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Control.kicad_sch")
+			)
+			(sheetpath
+				(names "/Current control/")
+				(tstamps "/7acc347f-b5dc-5c6f-a6fa-90e86367ede5/")
+			)
+			(tstamps "952f133e-d827-5f20-9b7b-6b3b244f0b83")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "D38")
 			(value "BAV99")
 			(footprint "PB_R5:SOT-23")
@@ -14504,13 +14528,13 @@
 		)
 		(comp
 			(ref "R99")
-			(value "33 kR")
+			(value "22 kR")
 			(footprint "PB_R5:R_0603_1608Metric")
 			(fields
 				(field
-					(name "LCSC") "C4216")
+					(name "LCSC") "C31850")
 				(field
-					(name "MPN") "0603WAF3302T5E")
+					(name "MPN") "0603WAF2202T5E")
 				(field
 					(name "Footprint") "PB_R5:R_0603_1608Metric")
 				(field
@@ -14527,11 +14551,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C4216")
+				(value "C31850")
 			)
 			(property
 				(name "MPN")
-				(value "0603WAF3302T5E")
+				(value "0603WAF2202T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -15709,122 +15733,6 @@
 			)
 		)
 		(comp
-			(ref "C65")
-			(value "10 uF / 50 V")
-			(footprint "PB_R5:C_1206_3216Metric")
-			(fields
-				(field
-					(name "LCSC") "C13585")
-				(field
-					(name "MPN") "CL31A106KBHNNNE")
-				(field
-					(name "Footprint") "PB_R5:C_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C13585")
-			)
-			(property
-				(name "MPN")
-				(value "CL31A106KBHNNNE")
-			)
-			(property
-				(name "Sheetname")
-				(value "Supervisor and link")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Supervisor.kicad_sch")
-			)
-			(sheetpath
-				(names "/Supervisor and link/")
-				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/")
-			)
-			(tstamps "52b46308-7fde-5961-886a-ab21b7d735a9")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C66")
-			(value "1 uF / 50 V")
-			(footprint "PB_R5:C_0805_2012Metric")
-			(fields
-				(field
-					(name "LCSC") "C28323")
-				(field
-					(name "MPN") "CL21B105KBFNNNE")
-				(field
-					(name "Footprint") "PB_R5:C_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C28323")
-			)
-			(property
-				(name "MPN")
-				(value "CL21B105KBFNNNE")
-			)
-			(property
-				(name "Sheetname")
-				(value "Supervisor and link")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Supervisor.kicad_sch")
-			)
-			(sheetpath
-				(names "/Supervisor and link/")
-				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/")
-			)
-			(tstamps "5c327662-556d-5b60-9a82-52dfe6c04269")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "C67")
 			(value "100 nF / 50 V")
 			(footprint "PB_R5:C_0603_1608Metric")
@@ -16216,64 +16124,6 @@
 				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/")
 			)
 			(tstamps "35614709-e963-5fae-9bb0-21b142c7387f")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D40")
-			(value "SS14")
-			(footprint "PB_R5:D_SMA")
-			(fields
-				(field
-					(name "LCSC") "C511349")
-				(field
-					(name "MPN") "SS14-E3/5AT")
-				(field
-					(name "Footprint") "PB_R5:D_SMA")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "D")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C511349")
-			)
-			(property
-				(name "MPN")
-				(value "SS14-E3/5AT")
-			)
-			(property
-				(name "Sheetname")
-				(value "Supervisor and link")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Supervisor.kicad_sch")
-			)
-			(sheetpath
-				(names "/Supervisor and link/")
-				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/")
-			)
-			(tstamps "fe9d9d4e-4fde-5753-98d2-23944d14fdc6")
 			(units
 				(unit
 					(name "A")
@@ -17867,224 +17717,6 @@
 			)
 		)
 		(comp
-			(ref "TP3")
-			(value "+3V3")
-			(footprint "PB_R5:TestPoint_Pad_D1.5mm")
-			(fields
-				(field
-					(name "Footprint") "PB_R5:TestPoint_Pad_D1.5mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "TP")
-				(description "")
-			)
-			(property
-				(name "Sheetname")
-				(value "Supervisor and link")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Supervisor.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(sheetpath
-				(names "/Supervisor and link/")
-				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/")
-			)
-			(tstamps "33ca52cb-3cbb-57cf-a6b7-9b218470f5ac")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U6")
-			(value "Raspberry Pi Pico")
-			(footprint "PB_R5:RaspberryPi_Pico_SMD")
-			(fields
-				(field
-					(name "LCSC") "C7203002")
-				(field
-					(name "MPN") "Raspberry Pi Pico")
-				(field
-					(name "Footprint") "PB_R5:RaspberryPi_Pico_SMD")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PB_R5")
-				(part "PICO")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C7203002")
-			)
-			(property
-				(name "MPN")
-				(value "Raspberry Pi Pico")
-			)
-			(property
-				(name "Sheetname")
-				(value "Supervisor and link")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Supervisor.kicad_sch")
-			)
-			(sheetpath
-				(names "/Supervisor and link/")
-				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/")
-			)
-			(tstamps "e7363fc8-c0f3-5b9a-ab9b-d0c56c9ce2f9")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "15")
-						)
-						(pin
-							(num "16")
-						)
-						(pin
-							(num "17")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "18")
-						)
-						(pin
-							(num "39")
-						)
-						(pin
-							(num "40")
-						)
-						(pin
-							(num "37")
-						)
-						(pin
-							(num "36")
-						)
-						(pin
-							(num "35")
-						)
-						(pin
-							(num "31")
-						)
-						(pin
-							(num "32")
-						)
-						(pin
-							(num "34")
-						)
-						(pin
-							(num "33")
-						)
-						(pin
-							(num "30")
-						)
-						(pin
-							(num "19")
-						)
-						(pin
-							(num "20")
-						)
-						(pin
-							(num "21")
-						)
-						(pin
-							(num "22")
-						)
-						(pin
-							(num "24")
-						)
-						(pin
-							(num "25")
-						)
-						(pin
-							(num "26")
-						)
-						(pin
-							(num "27")
-						)
-						(pin
-							(num "29")
-						)
-						(pin
-							(num "23")
-						)
-						(pin
-							(num "28")
-						)
-						(pin
-							(num "38")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "U7")
 			(value "ADM2582E")
 			(footprint "PB_R5:SOIC-20W_7.5x12.8mm_P1.27mm")
@@ -18267,6 +17899,2719 @@
 						)
 						(pin
 							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C65")
+			(value "10 uF / 50 V")
+			(footprint "PB_R5:C_1206_3216Metric")
+			(fields
+				(field
+					(name "LCSC") "C13585")
+				(field
+					(name "MPN") "CL31A106KBHNNNE")
+				(field
+					(name "Footprint") "PB_R5:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C13585")
+			)
+			(property
+				(name "MPN")
+				(value "CL31A106KBHNNNE")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "740c0215-a4a7-5787-9810-d452e237eec1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C66")
+			(value "10 uF / 50 V")
+			(footprint "PB_R5:C_1206_3216Metric")
+			(fields
+				(field
+					(name "LCSC") "C13585")
+				(field
+					(name "MPN") "CL31A106KBHNNNE")
+				(field
+					(name "Footprint") "PB_R5:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C13585")
+			)
+			(property
+				(name "MPN")
+				(value "CL31A106KBHNNNE")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "be3aefee-ef14-558b-84d6-cde5fa1ad073")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C75")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "e7b507d2-3dd6-5796-ae48-b83f1ca96ff6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C76")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "f5ef719d-2a1a-52b3-b4dd-10893df35830")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C77")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "ba1b1d47-c080-510b-80a2-91cd71934343")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C78")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "0efcad49-ed11-5daf-b243-c9e97588428c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C79")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "924e6161-28f1-56a3-8819-c90876bc1f97")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C80")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "bcc015a2-9308-534b-9a74-505bf7af3332")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C81")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "814eabba-8880-554b-a31f-c2f1c103f4bf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C82")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "c39c4be6-f275-5298-83eb-6dcc0341e312")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C83")
+			(value "1 uF / 50 V")
+			(footprint "PB_R5:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C28323")
+				(field
+					(name "MPN") "CL21B105KBFNNNE")
+				(field
+					(name "Footprint") "PB_R5:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C28323")
+			)
+			(property
+				(name "MPN")
+				(value "CL21B105KBFNNNE")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "3d2e5898-e600-5912-8e1b-aa63b99a240c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C84")
+			(value "1 uF / 50 V")
+			(footprint "PB_R5:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C28323")
+				(field
+					(name "MPN") "CL21B105KBFNNNE")
+				(field
+					(name "Footprint") "PB_R5:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C28323")
+			)
+			(property
+				(name "MPN")
+				(value "CL21B105KBFNNNE")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "d3cabaf8-5fab-5f35-8e14-db44de12320e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C85")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "461cc616-45a8-506d-80a4-58540d48d568")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C86")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "a43f1f4e-1a25-5828-8aad-c4cb92f7f7bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C87")
+			(value "1 uF / 50 V")
+			(footprint "PB_R5:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C28323")
+				(field
+					(name "MPN") "CL21B105KBFNNNE")
+				(field
+					(name "Footprint") "PB_R5:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C28323")
+			)
+			(property
+				(name "MPN")
+				(value "CL21B105KBFNNNE")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "f8f3707f-02b3-51fb-bbff-6e00aeab55d9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C88")
+			(value "33 pF C0G")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C1663")
+				(field
+					(name "MPN") "CL10C330JB8NNNC")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C1663")
+			)
+			(property
+				(name "MPN")
+				(value "CL10C330JB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "a8a10ae5-f64f-5ce5-bfa2-4c7d0c873aa7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C89")
+			(value "33 pF C0G")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C1663")
+				(field
+					(name "MPN") "CL10C330JB8NNNC")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C1663")
+			)
+			(property
+				(name "MPN")
+				(value "CL10C330JB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "ce27b60b-8779-5815-9ffe-17254fbb177d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C90")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "0eae2fd8-42e1-590e-a6a3-b8835b80b85e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C91")
+			(value "100 nF / 50 V")
+			(footprint "PB_R5:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Footprint") "PB_R5:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "28e88811-6c8b-52be-8e20-7d2e20a61687")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D40")
+			(value "SS14")
+			(footprint "PB_R5:D_SMA")
+			(fields
+				(field
+					(name "LCSC") "C511349")
+				(field
+					(name "MPN") "SS14-E3/5AT")
+				(field
+					(name "Footprint") "PB_R5:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C511349")
+			)
+			(property
+				(name "MPN")
+				(value "SS14-E3/5AT")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "8af1e368-fafe-5b81-b522-98cd2fbb373a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D54")
+			(value "SS14")
+			(footprint "PB_R5:D_SMA")
+			(fields
+				(field
+					(name "LCSC") "C511349")
+				(field
+					(name "MPN") "SS14-E3/5AT")
+				(field
+					(name "Footprint") "PB_R5:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C511349")
+			)
+			(property
+				(name "MPN")
+				(value "SS14-E3/5AT")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "7c6b4b4e-8890-507c-9497-ef5aa50b8a69")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J8")
+			(value "USB-C 2.0")
+			(footprint "PB_R5:USB_C_Receptacle_HRO_TYPE-C-31-M-12")
+			(fields
+				(field
+					(name "LCSC") "C165948")
+				(field
+					(name "MPN") "TYPE-C-31-M-12")
+				(field
+					(name "Footprint") "PB_R5:USB_C_Receptacle_HRO_TYPE-C-31-M-12")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "USBC")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C165948")
+			)
+			(property
+				(name "MPN")
+				(value "TYPE-C-31-M-12")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "b8d3c2c2-2543-5696-924c-f2b332b25065")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "A4")
+						)
+						(pin
+							(num "A9")
+						)
+						(pin
+							(num "B9")
+						)
+						(pin
+							(num "B4")
+						)
+						(pin
+							(num "A5")
+						)
+						(pin
+							(num "B5")
+						)
+						(pin
+							(num "A6")
+						)
+						(pin
+							(num "B6")
+						)
+						(pin
+							(num "A7")
+						)
+						(pin
+							(num "B7")
+						)
+						(pin
+							(num "A8")
+						)
+						(pin
+							(num "B8")
+						)
+						(pin
+							(num "B1")
+						)
+						(pin
+							(num "B12")
+						)
+						(pin
+							(num "A1")
+						)
+						(pin
+							(num "A12")
+						)
+						(pin
+							(num "SH")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R129")
+			(value "27 R")
+			(footprint "PB_R5:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25190")
+				(field
+					(name "MPN") "0603WAF270JT5E")
+				(field
+					(name "Footprint") "PB_R5:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25190")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF270JT5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "ae2aeaba-f02d-5a78-813b-c92ae83353d5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R130")
+			(value "27 R")
+			(footprint "PB_R5:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25190")
+				(field
+					(name "MPN") "0603WAF270JT5E")
+				(field
+					(name "Footprint") "PB_R5:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25190")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF270JT5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "9e968fd7-e434-5686-b966-98193959c2f1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R131")
+			(value "5.1 kR")
+			(footprint "PB_R5:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C23186")
+				(field
+					(name "MPN") "0603WAF5101T5E")
+				(field
+					(name "Footprint") "PB_R5:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C23186")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF5101T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "741270e2-edc6-5901-8cbd-9d6e8a47fd3a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R132")
+			(value "5.1 kR")
+			(footprint "PB_R5:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C23186")
+				(field
+					(name "MPN") "0603WAF5101T5E")
+				(field
+					(name "Footprint") "PB_R5:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C23186")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF5101T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "e55e18c3-a5fd-5aeb-b12b-f4d3fa7bead5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R133")
+			(value "10 kR")
+			(footprint "PB_R5:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "MPN") "0603WAF1002T5E")
+				(field
+					(name "Footprint") "PB_R5:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1002T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "0698e9e8-96a8-56e6-bdc4-51c745b38ad9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R134")
+			(value "1 kR")
+			(footprint "PB_R5:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C21190")
+				(field
+					(name "MPN") "0603WAF1001T5E")
+				(field
+					(name "Footprint") "PB_R5:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C21190")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1001T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "02e2902d-3ca4-5488-8d70-598d1760496d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R135")
+			(value "1 kR")
+			(footprint "PB_R5:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C21190")
+				(field
+					(name "MPN") "0603WAF1001T5E")
+				(field
+					(name "Footprint") "PB_R5:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C21190")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1001T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "8623195b-0168-5e85-9341-20213bc462e7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R136")
+			(value "10 kR")
+			(footprint "PB_R5:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "MPN") "0603WAF1002T5E")
+				(field
+					(name "Footprint") "PB_R5:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1002T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "99248ae8-1dcc-5f78-9d68-207a0bcf256d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R137")
+			(value "10 R")
+			(footprint "PB_R5:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C22859")
+				(field
+					(name "MPN") "0603WAF100JT5E")
+				(field
+					(name "Footprint") "PB_R5:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C22859")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF100JT5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "68393bb0-9936-5686-8a4f-a8e0299eefec")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R138")
+			(value "10 kR")
+			(footprint "PB_R5:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "MPN") "0603WAF1002T5E")
+				(field
+					(name "Footprint") "PB_R5:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1002T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "0afd83b2-e03b-586e-9550-904ed4b37aa1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R139")
+			(value "10 kR")
+			(footprint "PB_R5:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "MPN") "0603WAF1002T5E")
+				(field
+					(name "Footprint") "PB_R5:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1002T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "5403d417-2f1d-5568-860a-b3919f9fa949")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW1")
+			(value "TS-1187A")
+			(footprint "PB_R5:SW_Push_1P1T_XKB_TS-1187A")
+			(fields
+				(field
+					(name "LCSC") "C318884")
+				(field
+					(name "MPN") "TS-1187A-B-A-B")
+				(field
+					(name "Footprint") "PB_R5:SW_Push_1P1T_XKB_TS-1187A")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "SW")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C318884")
+			)
+			(property
+				(name "MPN")
+				(value "TS-1187A-B-A-B")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "c6de8f60-0789-569f-b0d8-f1026f992135")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW2")
+			(value "TS-1187A")
+			(footprint "PB_R5:SW_Push_1P1T_XKB_TS-1187A")
+			(fields
+				(field
+					(name "LCSC") "C318884")
+				(field
+					(name "MPN") "TS-1187A-B-A-B")
+				(field
+					(name "Footprint") "PB_R5:SW_Push_1P1T_XKB_TS-1187A")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "SW")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C318884")
+			)
+			(property
+				(name "MPN")
+				(value "TS-1187A-B-A-B")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "542c87e6-c820-5f42-8487-03fbb371a932")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP3")
+			(value "+3V3")
+			(footprint "PB_R5:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "Footprint") "PB_R5:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "d87c505f-bad7-5e07-8ba1-a6e45fe1b495")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP11")
+			(value "SWCLK")
+			(footprint "PB_R5:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "Footprint") "PB_R5:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "38f1961a-7ec6-5e72-9c46-561245b57d9a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP12")
+			(value "SWDIO")
+			(footprint "PB_R5:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "Footprint") "PB_R5:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "372c527a-4b24-5c32-85b8-353e62a73de4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "RP2040")
+			(footprint "PB_R5:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm")
+			(fields
+				(field
+					(name "LCSC") "C2040")
+				(field
+					(name "MPN") "RP2040")
+				(field
+					(name "Footprint") "PB_R5:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "RP2040")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2040")
+			)
+			(property
+				(name "MPN")
+				(value "RP2040")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "f300b412-baeb-56cd-bdf5-eff4d5fab7c9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "41")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "42")
+						)
+						(pin
+							(num "49")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "44")
+						)
+						(pin
+							(num "45")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "50")
+						)
+						(pin
+							(num "43")
+						)
+						(pin
+							(num "47")
+						)
+						(pin
+							(num "46")
+						)
+						(pin
+							(num "56")
+						)
+						(pin
+							(num "52")
+						)
+						(pin
+							(num "53")
+						)
+						(pin
+							(num "55")
+						)
+						(pin
+							(num "54")
+						)
+						(pin
+							(num "51")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "57")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U9")
+			(value "TLV75733P")
+			(footprint "PB_R5:SOT-23-5")
+			(fields
+				(field
+					(name "LCSC") "C485517")
+				(field
+					(name "MPN") "TLV75733PDBVR")
+				(field
+					(name "Footprint") "PB_R5:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "LDO5")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C485517")
+			)
+			(property
+				(name "MPN")
+				(value "TLV75733PDBVR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "48d15135-4fe3-5590-a700-c1f3516b31cc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U10")
+			(value "USBLC6-2SC6")
+			(footprint "PB_R5:SOT-23-6")
+			(fields
+				(field
+					(name "LCSC") "C7519")
+				(field
+					(name "MPN") "USBLC6-2SC6")
+				(field
+					(name "Footprint") "PB_R5:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "USBLC6")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C7519")
+			)
+			(property
+				(name "MPN")
+				(value "USBLC6-2SC6")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "f23b5bb3-4acc-5f2c-ad93-0b4e193ab9e9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U11")
+			(value "W25Q16JVSSIQ")
+			(footprint "PB_R5:SOIC-8_5.3x5.3mm_P1.27mm")
+			(fields
+				(field
+					(name "LCSC") "C131025")
+				(field
+					(name "MPN") "W25Q16JVSSIQ")
+				(field
+					(name "Footprint") "PB_R5:SOIC-8_5.3x5.3mm_P1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "W25Q16")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C131025")
+			)
+			(property
+				(name "MPN")
+				(value "W25Q16JVSSIQ")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "7f25c7bc-8121-5f2c-a64e-aff15d4cd340")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Y1")
+			(value "12 MHz / 20 pF")
+			(footprint "PB_R5:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+			(fields
+				(field
+					(name "LCSC") "C9002")
+				(field
+					(name "MPN") "X322512MSB4SI")
+				(field
+					(name "Footprint") "PB_R5:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PB_R5")
+				(part "XTAL4")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C9002")
+			)
+			(property
+				(name "MPN")
+				(value "X322512MSB4SI")
+			)
+			(property
+				(name "Sheetname")
+				(value "Processor and USB-C")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Processor.kicad_sch")
+			)
+			(sheetpath
+				(names "/Supervisor and link/Processor and USB-C/")
+				(tstamps "/89d9175b-8012-5ac4-b9a5-2e7a69dbeb70/6ed3199d-0746-53d7-99d4-8d9ccd6207f9/")
+			)
+			(tstamps "47868238-262c-5b89-ae6e-0b101fd2c427")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
 						)
 					)
 				)
@@ -18702,47 +21047,6 @@
 		)
 		(libpart
 			(lib "PB_R5")
-			(part "GBJ")
-			(fields
-				(field
-					(name "Reference") "BR")
-				(field
-					(name "Value") "GBJ")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "+")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "~")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "~")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "-")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "PB_R5")
 			(part "HOLE")
 			(fields
 				(field
@@ -18834,6 +21138,52 @@
 					(num "2")
 					(name "")
 					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PB_R5")
+			(part "LDO5")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LDO5")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "5")
+					(name "OUT")
+					(type "power_out")
 				)
 			)
 		)
@@ -19152,227 +21502,6 @@
 		)
 		(libpart
 			(lib "PB_R5")
-			(part "PICO")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "PICO")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "GP0_TX")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GP1_RX")
-					(type "bidirectional")
-				)
-				(pin
-					(num "3")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "4")
-					(name "GP2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "5")
-					(name "GP3")
-					(type "bidirectional")
-				)
-				(pin
-					(num "6")
-					(name "GP4_SDA")
-					(type "bidirectional")
-				)
-				(pin
-					(num "7")
-					(name "GP5_SCL")
-					(type "bidirectional")
-				)
-				(pin
-					(num "8")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "9")
-					(name "GP6")
-					(type "bidirectional")
-				)
-				(pin
-					(num "10")
-					(name "GP7")
-					(type "bidirectional")
-				)
-				(pin
-					(num "11")
-					(name "GP8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "12")
-					(name "GP9")
-					(type "bidirectional")
-				)
-				(pin
-					(num "13")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "14")
-					(name "GP10")
-					(type "bidirectional")
-				)
-				(pin
-					(num "15")
-					(name "GP11")
-					(type "bidirectional")
-				)
-				(pin
-					(num "16")
-					(name "GP12")
-					(type "bidirectional")
-				)
-				(pin
-					(num "17")
-					(name "GP13")
-					(type "bidirectional")
-				)
-				(pin
-					(num "18")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "19")
-					(name "GP14")
-					(type "no_connect")
-				)
-				(pin
-					(num "20")
-					(name "GP15")
-					(type "no_connect")
-				)
-				(pin
-					(num "21")
-					(name "GP16")
-					(type "no_connect")
-				)
-				(pin
-					(num "22")
-					(name "GP17")
-					(type "no_connect")
-				)
-				(pin
-					(num "23")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "24")
-					(name "GP18")
-					(type "no_connect")
-				)
-				(pin
-					(num "25")
-					(name "GP19")
-					(type "no_connect")
-				)
-				(pin
-					(num "26")
-					(name "GP20")
-					(type "no_connect")
-				)
-				(pin
-					(num "27")
-					(name "GP21")
-					(type "no_connect")
-				)
-				(pin
-					(num "28")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "29")
-					(name "GP22")
-					(type "no_connect")
-				)
-				(pin
-					(num "30")
-					(name "RUN")
-					(type "no_connect")
-				)
-				(pin
-					(num "31")
-					(name "ADC0")
-					(type "bidirectional")
-				)
-				(pin
-					(num "32")
-					(name "ADC1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "33")
-					(name "AGND")
-					(type "power_in")
-				)
-				(pin
-					(num "34")
-					(name "ADC2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "35")
-					(name "VREF")
-					(type "no_connect")
-				)
-				(pin
-					(num "36")
-					(name "3V3")
-					(type "power_out")
-				)
-				(pin
-					(num "37")
-					(name "3V3_EN")
-					(type "no_connect")
-				)
-				(pin
-					(num "38")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "39")
-					(name "VSYS")
-					(type "power_in")
-				)
-				(pin
-					(num "40")
-					(name "VBUS")
-					(type "no_connect")
-				)
-			)
-		)
-		(libpart
-			(lib "PB_R5")
 			(part "PS1")
 			(fields
 				(field
@@ -19577,6 +21706,343 @@
 				(pin
 					(num "A2")
 					(name "A2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PB_R5")
+			(part "RP2040")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "RP2040")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IOVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GPIO0_TX")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "GPIO1_RX")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "GPIO2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "GPIO3")
+					(type "no_connect")
+				)
+				(pin
+					(num "6")
+					(name "GPIO4")
+					(type "no_connect")
+				)
+				(pin
+					(num "7")
+					(name "GPIO5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "GPIO6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "GPIO7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "10")
+					(name "IOVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "11")
+					(name "GPIO8_SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "12")
+					(name "GPIO9_SCL")
+					(type "bidirectional")
+				)
+				(pin
+					(num "13")
+					(name "GPIO10")
+					(type "bidirectional")
+				)
+				(pin
+					(num "14")
+					(name "GPIO11")
+					(type "no_connect")
+				)
+				(pin
+					(num "15")
+					(name "GPIO12")
+					(type "no_connect")
+				)
+				(pin
+					(num "16")
+					(name "GPIO13")
+					(type "no_connect")
+				)
+				(pin
+					(num "17")
+					(name "GPIO14")
+					(type "no_connect")
+				)
+				(pin
+					(num "18")
+					(name "GPIO15")
+					(type "no_connect")
+				)
+				(pin
+					(num "19")
+					(name "TESTEN")
+					(type "input")
+				)
+				(pin
+					(num "20")
+					(name "XIN")
+					(type "input")
+				)
+				(pin
+					(num "21")
+					(name "XOUT")
+					(type "output")
+				)
+				(pin
+					(num "22")
+					(name "IOVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "23")
+					(name "DVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "24")
+					(name "SWCLK")
+					(type "input")
+				)
+				(pin
+					(num "25")
+					(name "SWDIO")
+					(type "bidirectional")
+				)
+				(pin
+					(num "26")
+					(name "RUN")
+					(type "input")
+				)
+				(pin
+					(num "27")
+					(name "GPIO16")
+					(type "no_connect")
+				)
+				(pin
+					(num "28")
+					(name "GPIO17")
+					(type "no_connect")
+				)
+				(pin
+					(num "29")
+					(name "GPIO18")
+					(type "no_connect")
+				)
+				(pin
+					(num "30")
+					(name "GPIO19")
+					(type "bidirectional")
+				)
+				(pin
+					(num "31")
+					(name "GPIO20")
+					(type "bidirectional")
+				)
+				(pin
+					(num "32")
+					(name "GPIO21")
+					(type "bidirectional")
+				)
+				(pin
+					(num "33")
+					(name "IOVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "34")
+					(name "GPIO22")
+					(type "bidirectional")
+				)
+				(pin
+					(num "35")
+					(name "GPIO23")
+					(type "bidirectional")
+				)
+				(pin
+					(num "36")
+					(name "GPIO24")
+					(type "bidirectional")
+				)
+				(pin
+					(num "37")
+					(name "GPIO25")
+					(type "no_connect")
+				)
+				(pin
+					(num "38")
+					(name "ADC0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "39")
+					(name "ADC1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "40")
+					(name "ADC2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "41")
+					(name "ADC3")
+					(type "no_connect")
+				)
+				(pin
+					(num "42")
+					(name "IOVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "43")
+					(name "ADC_AVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "44")
+					(name "VREG_VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "45")
+					(name "VREG_VOUT")
+					(type "power_out")
+				)
+				(pin
+					(num "46")
+					(name "USB_DM")
+					(type "bidirectional")
+				)
+				(pin
+					(num "47")
+					(name "USB_DP")
+					(type "bidirectional")
+				)
+				(pin
+					(num "48")
+					(name "USB_VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "49")
+					(name "IOVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "50")
+					(name "DVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "51")
+					(name "QSPI_SD3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "52")
+					(name "QSPI_SCLK")
+					(type "output")
+				)
+				(pin
+					(num "53")
+					(name "QSPI_SD0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "54")
+					(name "QSPI_SD2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "55")
+					(name "QSPI_SD1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "56")
+					(name "QSPI_SS")
+					(type "output")
+				)
+				(pin
+					(num "57")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "PB_R5")
+			(part "SW")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SW")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
 					(type "passive")
 				)
 			)
@@ -19811,6 +22277,224 @@
 		)
 		(libpart
 			(lib "PB_R5")
+			(part "USBC")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "USBC")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "A1")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "A4")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "A5")
+					(name "CC1")
+					(type "passive")
+				)
+				(pin
+					(num "A6")
+					(name "D+")
+					(type "passive")
+				)
+				(pin
+					(num "A7")
+					(name "D-")
+					(type "passive")
+				)
+				(pin
+					(num "A8")
+					(name "SBU1")
+					(type "no_connect")
+				)
+				(pin
+					(num "A9")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "A12")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "B1")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "B4")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "B5")
+					(name "CC2")
+					(type "passive")
+				)
+				(pin
+					(num "B6")
+					(name "D+")
+					(type "passive")
+				)
+				(pin
+					(num "B7")
+					(name "D-")
+					(type "passive")
+				)
+				(pin
+					(num "B8")
+					(name "SBU2")
+					(type "no_connect")
+				)
+				(pin
+					(num "B9")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "B12")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "SH")
+					(name "SHIELD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PB_R5")
+			(part "USBLC6")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "USBLC6")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IO1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "IO2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "IO2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "VBUS")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "IO1")
+					(type "bidirectional")
+				)
+			)
+		)
+		(libpart
+			(lib "PB_R5")
+			(part "W25Q16")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "W25Q16")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "/CS")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "IO1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "IO2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "IO0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "CLK")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "IO3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "PB_R5")
 			(part "XFMR")
 			(fields
 				(field
@@ -19850,6 +22534,47 @@
 				)
 			)
 		)
+		(libpart
+			(lib "PB_R5")
+			(part "XTAL4")
+			(fields
+				(field
+					(name "Reference") "Y")
+				(field
+					(name "Value") "XTAL4")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "G")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "G")
+					(type "passive")
+				)
+			)
+		)
 	)
 	(libraries
 		(library
@@ -19860,6 +22585,44 @@
 	(nets
 		(net
 			(code "1")
+			(name "+1V1")
+			(class "Default")
+			(node
+				(ref "C81")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C82")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C83")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "23")
+				(pinfunction "DVDD_23")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "45")
+				(pinfunction "VREG_VOUT_45")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U6")
+				(pin "50")
+				(pinfunction "DVDD_50")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
 			(name "+3V3")
 			(class "Default")
 			(node
@@ -19874,6 +22637,51 @@
 			)
 			(node
 				(ref "C68")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C75")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C76")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C77")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C78")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C79")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C80")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C84")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C85")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C91")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -19893,10 +22701,31 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R133")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R136")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R137")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "TP3")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "8")
+				(pinfunction "VCC_8")
+				(pintype "power_in")
 			)
 			(node
 				(ref "U5")
@@ -19906,9 +22735,51 @@
 			)
 			(node
 				(ref "U6")
-				(pin "36")
-				(pinfunction "3V3_36")
-				(pintype "power_out")
+				(pin "1")
+				(pinfunction "IOVDD_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "10")
+				(pinfunction "IOVDD_10")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "22")
+				(pinfunction "IOVDD_22")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "33")
+				(pinfunction "IOVDD_33")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "42")
+				(pinfunction "IOVDD_42")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "44")
+				(pinfunction "VREG_VIN_44")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "48")
+				(pinfunction "USB_VDD_48")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "49")
+				(pinfunction "IOVDD_49")
+				(pintype "power_in")
 			)
 			(node
 				(ref "U8")
@@ -19916,9 +22787,15 @@
 				(pinfunction "VCC_8")
 				(pintype "power_in")
 			)
+			(node
+				(ref "U9")
+				(pin "5")
+				(pinfunction "OUT_5")
+				(pintype "power_out")
+			)
 		)
 		(net
-			(code "2")
+			(code "3")
 			(name "+5V")
 			(class "Default")
 			(node
@@ -19995,7 +22872,7 @@
 			)
 		)
 		(net
-			(code "3")
+			(code "4")
 			(name "+5V_ISO")
 			(class "RS422_ISO")
 			(node
@@ -20027,7 +22904,7 @@
 			)
 		)
 		(net
-			(code "4")
+			(code "5")
 			(name "+12V")
 			(class "Default")
 			(node
@@ -20114,7 +22991,7 @@
 			)
 		)
 		(net
-			(code "5")
+			(code "6")
 			(name "+12V_DRV")
 			(class "PRIMARY")
 			(node
@@ -20172,7 +23049,7 @@
 			)
 		)
 		(net
-			(code "6")
+			(code "7")
 			(name "+12V_SAFE")
 			(class "Default")
 			(node
@@ -20243,7 +23120,7 @@
 			)
 		)
 		(net
-			(code "7")
+			(code "8")
 			(name "+120V")
 			(class "PRIMARY")
 			(node
@@ -20311,11 +23188,16 @@
 			)
 		)
 		(net
-			(code "8")
+			(code "9")
 			(name "/Current control/CS_P")
 			(class "Default")
 			(node
 				(ref "C53")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C74")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -20343,7 +23225,7 @@
 			)
 		)
 		(net
-			(code "9")
+			(code "10")
 			(name "/Current control/CT_A")
 			(class "Default")
 			(node
@@ -20360,7 +23242,7 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "11")
 			(name "/Current control/CT_B")
 			(class "Default")
 			(node
@@ -20377,7 +23259,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "12")
 			(name "/Current control/IMON")
 			(class "Default")
 			(node
@@ -20398,13 +23280,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "31")
-				(pinfunction "ADC0_31")
+				(pin "38")
+				(pinfunction "ADC0_38")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "12")
+			(code "13")
 			(name "/Current control/ISET_F")
 			(class "Default")
 			(node
@@ -20437,7 +23319,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "14")
 			(name "/Current control/ISET_PWM")
 			(class "Default")
 			(node
@@ -20452,13 +23334,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "11")
-				(pinfunction "GP8_11")
+				(pin "30")
+				(pinfunction "GPIO19_30")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "14")
+			(code "15")
 			(name "/Current control/RUN")
 			(class "Default")
 			(node
@@ -20474,13 +23356,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "4")
-				(pinfunction "GP2_4")
+				(pin "31")
+				(pinfunction "GPIO20_31")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "15")
+			(code "16")
 			(name "/Current control/VREF")
 			(class "Default")
 			(node
@@ -20512,7 +23394,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "17")
 			(name "/Full bridge/GATE_DIS")
 			(class "Default")
 			(node
@@ -20540,7 +23422,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "18")
 			(name "/Full bridge/LX1")
 			(class "PRIMARY")
 			(node
@@ -20596,7 +23478,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "19")
 			(name "/Full bridge/LX2")
 			(class "PRIMARY")
 			(node
@@ -20652,7 +23534,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "/Full bridge/PWM_A")
 			(class "Default")
 			(node
@@ -20685,7 +23567,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "/Full bridge/PWM_B")
 			(class "Default")
 			(node
@@ -20718,7 +23600,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
 			(name "/Full bridge/XF_P1")
 			(class "PRIMARY")
 			(node
@@ -20735,7 +23617,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "23")
 			(name "/Input and bias/IN_P")
 			(class "PRIMARY")
 			(node
@@ -20750,13 +23632,13 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "24")
 			(name "/Strike and output/HV_OUT")
 			(class "HV_STRIKE")
 			(node
-				(ref "BR4")
+				(ref "D53")
 				(pin "1")
-				(pinfunction "+_1")
+				(pinfunction "K_1")
 				(pintype "passive")
 			)
 			(node
@@ -20782,7 +23664,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "25")
 			(name "/Strike and output/HV_SENSE")
 			(class "Default")
 			(node
@@ -20802,13 +23684,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "34")
-				(pinfunction "ADC2_34")
+				(pin "40")
+				(pinfunction "ADC2_40")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "25")
+			(code "26")
 			(name "/Strike and output/K_DRV")
 			(class "Default")
 			(node
@@ -20831,11 +23713,11 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "27")
 			(name "/Strike and output/OUT_RTN")
 			(class "Default")
 			(node
-				(ref "C35")
+				(ref "C34")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -20878,7 +23760,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "28")
 			(name "/Supervisor and link/ENABLE")
 			(class "Default")
 			(node
@@ -20898,13 +23780,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "14")
-				(pinfunction "GP10_14")
+				(pin "13")
+				(pinfunction "GPIO10_13")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "28")
+			(code "29")
 			(name "/Supervisor and link/EN_IN")
 			(class "Default")
 			(node
@@ -20919,7 +23801,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "30")
 			(name "/Supervisor and link/EN_SRC")
 			(class "Default")
 			(node
@@ -20934,7 +23816,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "31")
 			(name "/Supervisor and link/ESTOP_OK")
 			(class "Default")
 			(node
@@ -20949,13 +23831,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "12")
-				(pinfunction "GP9_12")
+				(pin "34")
+				(pinfunction "GPIO22_34")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "31")
+			(code "32")
 			(name "/Supervisor and link/FAN_N")
 			(class "Default")
 			(node
@@ -20977,7 +23859,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "33")
 			(name "/Supervisor and link/FAN_PWM")
 			(class "Default")
 			(node
@@ -20993,13 +23875,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "10")
-				(pinfunction "GP7_10")
+				(pin "35")
+				(pinfunction "GPIO23_35")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "33")
+			(code "34")
 			(name "/Supervisor and link/GATE_EN")
 			(class "Default")
 			(node
@@ -21015,13 +23897,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "5")
-				(pinfunction "GP3_5")
+				(pin "32")
+				(pinfunction "GPIO21_32")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "34")
+			(code "35")
 			(name "/Supervisor and link/K_EN")
 			(class "Default")
 			(node
@@ -21037,13 +23919,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "9")
-				(pinfunction "GP6_9")
+				(pin "4")
+				(pinfunction "GPIO2_4")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "35")
+			(code "36")
 			(name "/Supervisor and link/LED_A")
 			(class "Default")
 			(node
@@ -21053,13 +23935,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "15")
-				(pinfunction "GP11_15")
+				(pin "7")
+				(pinfunction "GPIO5_7")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "36")
+			(code "37")
 			(name "/Supervisor and link/LED_B")
 			(class "Default")
 			(node
@@ -21069,13 +23951,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "16")
-				(pinfunction "GP12_16")
+				(pin "8")
+				(pinfunction "GPIO6_8")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "37")
+			(code "38")
 			(name "/Supervisor and link/LED_C")
 			(class "Default")
 			(node
@@ -21085,13 +23967,482 @@
 			)
 			(node
 				(ref "U6")
-				(pin "17")
-				(pinfunction "GP13_17")
+				(pin "9")
+				(pinfunction "GPIO7_9")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "38")
+			(code "39")
+			(name "/Supervisor and link/Processor and USB-C/ADC_AVDD")
+			(class "Default")
+			(node
+				(ref "C86")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C87")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R137")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "43")
+				(pinfunction "ADC_AVDD_43")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "40")
+			(name "/Supervisor and link/Processor and USB-C/CC1")
+			(class "Default")
+			(node
+				(ref "J8")
+				(pin "A5")
+				(pinfunction "CC1_A5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R131")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "/Supervisor and link/Processor and USB-C/CC2")
+			(class "Default")
+			(node
+				(ref "J8")
+				(pin "B5")
+				(pinfunction "CC2_B5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R132")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "/Supervisor and link/Processor and USB-C/RST_N")
+			(class "Default")
+			(node
+				(ref "C90")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R133")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "26")
+				(pinfunction "RUN_26")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "43")
+			(name "/Supervisor and link/Processor and USB-C/SCLK")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "6")
+				(pinfunction "CLK_6")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "52")
+				(pinfunction "QSPI_SCLK_52")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "44")
+			(name "/Supervisor and link/Processor and USB-C/SD0")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "5")
+				(pinfunction "IO0_5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "53")
+				(pinfunction "QSPI_SD0_53")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "45")
+			(name "/Supervisor and link/Processor and USB-C/SD1")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "2")
+				(pinfunction "IO1_2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "55")
+				(pinfunction "QSPI_SD1_55")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "46")
+			(name "/Supervisor and link/Processor and USB-C/SD2")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "3")
+				(pinfunction "IO2_3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "54")
+				(pinfunction "QSPI_SD2_54")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "47")
+			(name "/Supervisor and link/Processor and USB-C/SD3")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "7")
+				(pinfunction "IO3_7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "51")
+				(pinfunction "QSPI_SD3_51")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "48")
+			(name "/Supervisor and link/Processor and USB-C/SS_N")
+			(class "Default")
+			(node
+				(ref "R134")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R136")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "1")
+				(pinfunction "/CS_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "56")
+				(pinfunction "QSPI_SS_56")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "49")
+			(name "/Supervisor and link/Processor and USB-C/SWCLK")
+			(class "Default")
+			(node
+				(ref "TP11")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "24")
+				(pinfunction "SWCLK_24")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "50")
+			(name "/Supervisor and link/Processor and USB-C/SWDIO")
+			(class "Default")
+			(node
+				(ref "TP12")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "25")
+				(pinfunction "SWDIO_25")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "51")
+			(name "/Supervisor and link/Processor and USB-C/UD_N")
+			(class "Default")
+			(node
+				(ref "J8")
+				(pin "A7")
+				(pinfunction "D-_A7")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "B7")
+				(pinfunction "D-_B7")
+				(pintype "passive")
+			)
+			(node
+				(ref "R130")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "3")
+				(pinfunction "IO2_3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U10")
+				(pin "4")
+				(pinfunction "IO2_4")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "52")
+			(name "/Supervisor and link/Processor and USB-C/UD_P")
+			(class "Default")
+			(node
+				(ref "J8")
+				(pin "A6")
+				(pinfunction "D+_A6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "B6")
+				(pinfunction "D+_B6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R129")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "1")
+				(pinfunction "IO1_1")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U10")
+				(pin "6")
+				(pinfunction "IO1_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "53")
+			(name "/Supervisor and link/Processor and USB-C/USB_DM")
+			(class "Default")
+			(node
+				(ref "R130")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "46")
+				(pinfunction "USB_DM_46")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "54")
+			(name "/Supervisor and link/Processor and USB-C/USB_DP")
+			(class "Default")
+			(node
+				(ref "R129")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "47")
+				(pinfunction "USB_DP_47")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "55")
+			(name "/Supervisor and link/Processor and USB-C/USB_ON")
+			(class "Default")
+			(node
+				(ref "R138")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R139")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "36")
+				(pinfunction "GPIO24_36")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "56")
+			(name "/Supervisor and link/Processor and USB-C/VBUS")
+			(class "Default")
+			(node
+				(ref "D54")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "A4")
+				(pinfunction "VBUS_A4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "A9")
+				(pinfunction "VBUS_A9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "B4")
+				(pinfunction "VBUS_B4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "B9")
+				(pinfunction "VBUS_B9")
+				(pintype "passive")
+			)
+			(node
+				(ref "R138")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "5")
+				(pinfunction "VBUS_5")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "57")
+			(name "/Supervisor and link/Processor and USB-C/VSYS")
+			(class "Default")
+			(node
+				(ref "C65")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D40")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D54")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "1")
+				(pinfunction "IN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "58")
+			(name "/Supervisor and link/Processor and USB-C/XIN")
+			(class "Default")
+			(node
+				(ref "C88")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "20")
+				(pinfunction "XIN_20")
+				(pintype "input")
+			)
+			(node
+				(ref "Y1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
+			(name "/Supervisor and link/Processor and USB-C/XOUT")
+			(class "Default")
+			(node
+				(ref "R135")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "21")
+				(pinfunction "XOUT_21")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "60")
 			(name "/Supervisor and link/RS_A")
 			(class "RS422_ISO")
 			(node
@@ -21112,7 +24463,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "61")
 			(name "/Supervisor and link/RS_B")
 			(class "RS422_ISO")
 			(node
@@ -21133,7 +24484,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "62")
 			(name "/Supervisor and link/RS_Y")
 			(class "RS422_ISO")
 			(node
@@ -21149,7 +24500,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "63")
 			(name "/Supervisor and link/RS_Z")
 			(class "RS422_ISO")
 			(node
@@ -21165,7 +24516,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "64")
 			(name "/Supervisor and link/RX")
 			(class "Default")
 			(node
@@ -21180,13 +24531,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "2")
-				(pinfunction "GP1_RX_2")
+				(pin "3")
+				(pinfunction "GPIO1_RX_3")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "43")
+			(code "65")
 			(name "/Supervisor and link/SCL")
 			(class "Default")
 			(node
@@ -21196,8 +24547,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "7")
-				(pinfunction "GP5_SCL_7")
+				(pin "12")
+				(pinfunction "GPIO9_SCL_12")
 				(pintype "bidirectional")
 			)
 			(node
@@ -21208,7 +24559,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "66")
 			(name "/Supervisor and link/SDA")
 			(class "Default")
 			(node
@@ -21218,8 +24569,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "6")
-				(pinfunction "GP4_SDA_6")
+				(pin "11")
+				(pinfunction "GPIO8_SDA_11")
 				(pintype "bidirectional")
 			)
 			(node
@@ -21230,7 +24581,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "67")
 			(name "/Supervisor and link/TX")
 			(class "Default")
 			(node
@@ -21241,35 +24592,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "1")
-				(pinfunction "GP0_TX_1")
+				(pin "2")
+				(pinfunction "GPIO0_TX_2")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "46")
-			(name "/Supervisor and link/VSYS")
-			(class "Default")
-			(node
-				(ref "C65")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D40")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U6")
-				(pin "39")
-				(pinfunction "VSYS_39")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "47")
+			(code "68")
 			(name "/Supervisor and link/VX_SENSE")
 			(class "Default")
 			(node
@@ -21289,32 +24618,17 @@
 			)
 			(node
 				(ref "U6")
-				(pin "32")
-				(pinfunction "ADC1_32")
+				(pin "39")
+				(pinfunction "ADC1_39")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "48")
+			(code "69")
 			(name "/Transformer and rectifier/RECT_N")
 			(class "HV_1K4")
 			(node
-				(ref "C28")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "C29")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C30")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C31")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -21337,7 +24651,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "70")
 			(name "/Transformer and rectifier/RECT_P")
 			(class "HV_1K4")
 			(node
@@ -21365,7 +24679,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "71")
 			(name "/Transformer and rectifier/SEC_A")
 			(class "HV_1K4")
 			(node
@@ -21382,8 +24696,8 @@
 			)
 			(node
 				(ref "K1")
-				(pin "11")
-				(pinfunction "11_11")
+				(pin "21")
+				(pinfunction "21_21")
 				(pintype "passive")
 			)
 			(node
@@ -21394,7 +24708,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "72")
 			(name "/Transformer and rectifier/SEC_B")
 			(class "HV_1K4")
 			(node
@@ -21411,8 +24725,8 @@
 			)
 			(node
 				(ref "K1")
-				(pin "21")
-				(pinfunction "21_21")
+				(pin "11")
+				(pinfunction "11_11")
 				(pintype "passive")
 			)
 			(node
@@ -21423,26 +24737,11 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "73")
 			(name "/Transformer and rectifier/VCLAMP")
 			(class "HV_1K4")
 			(node
 				(ref "C28")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C29")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C30")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C31")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -21459,15 +24758,9 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "74")
 			(name "/Transformer and rectifier/VX")
 			(class "HV_1K4")
-			(node
-				(ref "BR1")
-				(pin "4")
-				(pinfunction "-_4")
-				(pintype "passive")
-			)
 			(node
 				(ref "C32")
 				(pin "1")
@@ -21479,13 +24772,9 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C34")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C35")
-				(pin "1")
+				(ref "D46")
+				(pin "2")
+				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node
@@ -21510,7 +24799,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "75")
 			(name "GND_ISO")
 			(class "RS422_ISO")
 			(node
@@ -21564,210 +24853,26 @@
 			)
 		)
 		(net
-			(code "55")
-			(name "Net-(BR1-+)")
-			(class "HV_STRIKE")
+			(code "76")
+			(name "Net-(C28-Pad2)")
+			(class "HV_1K4")
 			(node
-				(ref "BR1")
-				(pin "1")
-				(pinfunction "+_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "BR2")
-				(pin "4")
-				(pinfunction "-_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "R44")
+				(ref "C28")
 				(pin "2")
 				(pintype "passive")
 			)
 			(node
-				(ref "R45")
+				(ref "C29")
 				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "56")
-			(name "Net-(BR1-~-Pad2)")
-			(class "HV_STRIKE")
-			(node
-				(ref "BR1")
-				(pin "2")
-				(pinfunction "~_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "BR1")
-				(pin "3")
-				(pinfunction "~_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R41")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R42")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "57")
-			(name "Net-(BR2-+)")
-			(class "HV_STRIKE")
-			(node
-				(ref "BR2")
-				(pin "1")
-				(pinfunction "+_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "BR3")
-				(pin "4")
-				(pinfunction "-_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "R50")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R51")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "58")
-			(name "Net-(BR2-~-Pad2)")
-			(class "HV_STRIKE")
-			(node
-				(ref "BR2")
-				(pin "2")
-				(pinfunction "~_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "BR2")
-				(pin "3")
-				(pinfunction "~_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R47")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R48")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "59")
-			(name "Net-(BR3-+)")
-			(class "HV_STRIKE")
-			(node
-				(ref "BR3")
-				(pin "1")
-				(pinfunction "+_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "BR4")
-				(pin "4")
-				(pinfunction "-_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "R56")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R57")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "60")
-			(name "Net-(BR3-~-Pad2)")
-			(class "HV_STRIKE")
-			(node
-				(ref "BR3")
-				(pin "2")
-				(pinfunction "~_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "BR3")
-				(pin "3")
-				(pinfunction "~_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R53")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R54")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "61")
-			(name "Net-(BR4-~-Pad2)")
-			(class "HV_STRIKE")
-			(node
-				(ref "BR4")
-				(pin "2")
-				(pinfunction "~_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "BR4")
-				(pin "3")
-				(pinfunction "~_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R59")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R60")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "62")
+			(code "77")
 			(name "Net-(C32-Pad2)")
 			(class "HV_1K4")
 			(node
 				(ref "C32")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C33")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C34")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -21778,16 +24883,26 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "78")
+			(name "Net-(C33-Pad2)")
+			(class "HV_1K4")
+			(node
+				(ref "C33")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C34")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "79")
 			(name "Net-(C37-Pad1)")
 			(class "HV_1K4")
 			(node
 				(ref "C37")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C38")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -21799,16 +24914,11 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "80")
 			(name "Net-(C37-Pad2)")
 			(class "HV_1K4")
 			(node
 				(ref "C37")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C38")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -21819,16 +24929,11 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "81")
 			(name "Net-(C39-Pad1)")
 			(class "HV_1K4")
 			(node
 				(ref "C39")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C40")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -21840,16 +24945,11 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "82")
 			(name "Net-(C39-Pad2)")
 			(class "HV_1K4")
 			(node
 				(ref "C39")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C40")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -21860,7 +24960,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "83")
 			(name "Net-(C58-Pad1)")
 			(class "Default")
 			(node
@@ -21875,7 +24975,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "84")
 			(name "Net-(C59-Pad1)")
 			(class "Default")
 			(node
@@ -21895,7 +24995,28 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "85")
+			(name "Net-(C89-Pad1)")
+			(class "Default")
+			(node
+				(ref "C89")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R135")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Y1")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "86")
 			(name "Net-(D1-K)")
 			(class "PRIMARY")
 			(node
@@ -21916,7 +25037,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "87")
 			(name "Net-(D2-A)")
 			(class "PRIMARY")
 			(node
@@ -21932,7 +25053,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "88")
 			(name "Net-(D2-K)")
 			(class "PRIMARY")
 			(node
@@ -21959,7 +25080,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "89")
 			(name "Net-(D3-A)")
 			(class "PRIMARY")
 			(node
@@ -21975,7 +25096,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "90")
 			(name "Net-(D3-K)")
 			(class "PRIMARY")
 			(node
@@ -22002,7 +25123,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "91")
 			(name "Net-(D4-K)")
 			(class "HV_1K4")
 			(node
@@ -22019,7 +25140,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "92")
 			(name "Net-(D6-K)")
 			(class "HV_1K4")
 			(node
@@ -22036,7 +25157,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "93")
 			(name "Net-(D8-K)")
 			(class "HV_1K4")
 			(node
@@ -22053,7 +25174,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "94")
 			(name "Net-(D10-K)")
 			(class "HV_1K4")
 			(node
@@ -22070,7 +25191,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "95")
 			(name "Net-(D12-K)")
 			(class "HV_1K4")
 			(node
@@ -22087,7 +25208,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "96")
 			(name "Net-(D14-K)")
 			(class "HV_1K4")
 			(node
@@ -22104,7 +25225,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "97")
 			(name "Net-(D15-K)")
 			(class "HV_1K4")
 			(node
@@ -22131,7 +25252,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "98")
 			(name "Net-(D16-K)")
 			(class "HV_1K4")
 			(node
@@ -22148,7 +25269,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "99")
 			(name "Net-(D17-K)")
 			(class "HV_1K4")
 			(node
@@ -22175,7 +25296,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "100")
 			(name "Net-(D18-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22192,7 +25313,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "101")
 			(name "Net-(D19-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22219,7 +25340,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "102")
 			(name "Net-(D20-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22236,7 +25357,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "103")
 			(name "Net-(D21-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22263,7 +25384,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "104")
 			(name "Net-(D22-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22280,7 +25401,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "105")
 			(name "Net-(D23-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22307,7 +25428,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "106")
 			(name "Net-(D24-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22324,7 +25445,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "107")
 			(name "Net-(D25-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22351,7 +25472,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "108")
 			(name "Net-(D26-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22368,7 +25489,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "109")
 			(name "Net-(D27-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22395,7 +25516,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "110")
 			(name "Net-(D28-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22412,7 +25533,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "111")
 			(name "Net-(D29-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22439,7 +25560,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "112")
 			(name "Net-(D30-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22456,7 +25577,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "113")
 			(name "Net-(D31-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22483,7 +25604,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "114")
 			(name "Net-(D32-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22500,7 +25621,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "115")
 			(name "Net-(D33-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22527,7 +25648,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "116")
 			(name "Net-(D34-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22544,7 +25665,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "117")
 			(name "Net-(D35-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22566,7 +25687,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "118")
 			(name "Net-(D36-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22583,7 +25704,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "119")
 			(name "Net-(D37-K)")
 			(class "HV_STRIKE")
 			(node
@@ -22604,7 +25725,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "120")
 			(name "Net-(D38-K2)")
 			(class "Default")
 			(node
@@ -22636,7 +25757,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "121")
 			(name "Net-(D43-A)")
 			(class "Default")
 			(node
@@ -22652,7 +25773,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "122")
 			(name "Net-(D44-A)")
 			(class "Default")
 			(node
@@ -22668,7 +25789,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "123")
 			(name "Net-(D45-A)")
 			(class "Default")
 			(node
@@ -22684,7 +25805,196 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "124")
+			(name "Net-(D46-K)")
+			(class "HV_1K4")
+			(node
+				(ref "D46")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D47")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R41")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R42")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "125")
+			(name "Net-(D47-K)")
+			(class "HV_STRIKE")
+			(node
+				(ref "D47")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D48")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R44")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R45")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "126")
+			(name "Net-(D48-K)")
+			(class "HV_STRIKE")
+			(node
+				(ref "D48")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D49")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R47")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R48")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "127")
+			(name "Net-(D49-K)")
+			(class "HV_STRIKE")
+			(node
+				(ref "D49")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D50")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R50")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R51")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "128")
+			(name "Net-(D50-K)")
+			(class "HV_STRIKE")
+			(node
+				(ref "D50")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D51")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R53")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R54")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "129")
+			(name "Net-(D51-K)")
+			(class "HV_STRIKE")
+			(node
+				(ref "D51")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D52")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R56")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R57")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "130")
+			(name "Net-(D52-K)")
+			(class "HV_STRIKE")
+			(node
+				(ref "D52")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D53")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R59")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R60")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "131")
 			(name "Net-(L1-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -22699,7 +26009,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "132")
 			(name "Net-(L2-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -22714,7 +26024,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "133")
 			(name "Net-(L4-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -22729,7 +26039,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "134")
 			(name "Net-(L5-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -22744,7 +26054,7 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "135")
 			(name "Net-(Q1-G)")
 			(class "PRIMARY")
 			(node
@@ -22765,7 +26075,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "136")
 			(name "Net-(Q2-G)")
 			(class "PRIMARY")
 			(node
@@ -22786,7 +26096,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "137")
 			(name "Net-(Q3-G)")
 			(class "PRIMARY")
 			(node
@@ -22807,7 +26117,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "138")
 			(name "Net-(Q4-G)")
 			(class "PRIMARY")
 			(node
@@ -22828,7 +26138,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "139")
 			(name "Net-(Q5-B)")
 			(class "Default")
 			(node
@@ -22850,7 +26160,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "140")
 			(name "Net-(Q5-E)")
 			(class "Default")
 			(node
@@ -22866,7 +26176,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "141")
 			(name "Net-(Q6-D)")
 			(class "Default")
 			(node
@@ -22888,7 +26198,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "142")
 			(name "Net-(Q10-D)")
 			(class "Default")
 			(node
@@ -22910,7 +26220,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "143")
 			(name "Net-(R13-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -22925,7 +26235,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "144")
 			(name "Net-(R14-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -22940,7 +26250,7 @@
 			)
 		)
 		(net
-			(code "121")
+			(code "145")
 			(name "Net-(R15-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -22955,7 +26265,7 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "146")
 			(name "Net-(R16-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -22970,7 +26280,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "147")
 			(name "Net-(R18-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -22985,7 +26295,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "148")
 			(name "Net-(R19-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -23000,7 +26310,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "149")
 			(name "Net-(R21-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -23015,7 +26325,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "150")
 			(name "Net-(R22-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -23030,7 +26340,7 @@
 			)
 		)
 		(net
-			(code "127")
+			(code "151")
 			(name "Net-(R23-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -23045,7 +26355,7 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "152")
 			(name "Net-(R24-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -23060,7 +26370,7 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "153")
 			(name "Net-(R29-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23075,7 +26385,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "154")
 			(name "Net-(R30-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23090,7 +26400,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "155")
 			(name "Net-(R31-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23105,7 +26415,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "156")
 			(name "Net-(R32-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23120,7 +26430,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "157")
 			(name "Net-(R33-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23135,7 +26445,7 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "158")
 			(name "Net-(R34-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23150,7 +26460,7 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "159")
 			(name "Net-(R35-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23165,7 +26475,7 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "160")
 			(name "Net-(R36-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23180,7 +26490,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "161")
 			(name "Net-(R37-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23195,9 +26505,9 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "162")
 			(name "Net-(R39-Pad2)")
-			(class "HV_STRIKE")
+			(class "HV_1K4")
 			(node
 				(ref "R39")
 				(pin "2")
@@ -23210,9 +26520,9 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "163")
 			(name "Net-(R40-Pad2)")
-			(class "HV_STRIKE")
+			(class "HV_1K4")
 			(node
 				(ref "R40")
 				(pin "2")
@@ -23225,7 +26535,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "164")
 			(name "Net-(R42-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23240,7 +26550,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "165")
 			(name "Net-(R43-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23255,7 +26565,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "166")
 			(name "Net-(R45-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23270,7 +26580,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "167")
 			(name "Net-(R46-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23285,7 +26595,7 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "168")
 			(name "Net-(R48-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23300,7 +26610,7 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "169")
 			(name "Net-(R49-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23315,7 +26625,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "170")
 			(name "Net-(R51-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23330,7 +26640,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "171")
 			(name "Net-(R52-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23345,7 +26655,7 @@
 			)
 		)
 		(net
-			(code "148")
+			(code "172")
 			(name "Net-(R54-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23360,7 +26670,7 @@
 			)
 		)
 		(net
-			(code "149")
+			(code "173")
 			(name "Net-(R55-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23375,7 +26685,7 @@
 			)
 		)
 		(net
-			(code "150")
+			(code "174")
 			(name "Net-(R57-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23390,7 +26700,7 @@
 			)
 		)
 		(net
-			(code "151")
+			(code "175")
 			(name "Net-(R58-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23405,7 +26715,7 @@
 			)
 		)
 		(net
-			(code "152")
+			(code "176")
 			(name "Net-(R60-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23420,7 +26730,7 @@
 			)
 		)
 		(net
-			(code "153")
+			(code "177")
 			(name "Net-(R61-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23435,7 +26745,7 @@
 			)
 		)
 		(net
-			(code "154")
+			(code "178")
 			(name "Net-(R63-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23450,7 +26760,7 @@
 			)
 		)
 		(net
-			(code "155")
+			(code "179")
 			(name "Net-(R64-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23465,7 +26775,7 @@
 			)
 		)
 		(net
-			(code "156")
+			(code "180")
 			(name "Net-(R65-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23480,7 +26790,7 @@
 			)
 		)
 		(net
-			(code "157")
+			(code "181")
 			(name "Net-(R66-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23495,7 +26805,7 @@
 			)
 		)
 		(net
-			(code "158")
+			(code "182")
 			(name "Net-(R67-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23510,7 +26820,7 @@
 			)
 		)
 		(net
-			(code "159")
+			(code "183")
 			(name "Net-(R68-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23525,7 +26835,7 @@
 			)
 		)
 		(net
-			(code "160")
+			(code "184")
 			(name "Net-(R69-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23540,7 +26850,7 @@
 			)
 		)
 		(net
-			(code "161")
+			(code "185")
 			(name "Net-(R70-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23555,7 +26865,7 @@
 			)
 		)
 		(net
-			(code "162")
+			(code "186")
 			(name "Net-(R71-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23570,7 +26880,7 @@
 			)
 		)
 		(net
-			(code "163")
+			(code "187")
 			(name "Net-(R72-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23585,7 +26895,7 @@
 			)
 		)
 		(net
-			(code "164")
+			(code "188")
 			(name "Net-(R73-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23600,7 +26910,7 @@
 			)
 		)
 		(net
-			(code "165")
+			(code "189")
 			(name "Net-(R74-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23615,7 +26925,7 @@
 			)
 		)
 		(net
-			(code "166")
+			(code "190")
 			(name "Net-(R75-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23630,7 +26940,7 @@
 			)
 		)
 		(net
-			(code "167")
+			(code "191")
 			(name "Net-(R76-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23645,7 +26955,7 @@
 			)
 		)
 		(net
-			(code "168")
+			(code "192")
 			(name "Net-(R77-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23660,7 +26970,7 @@
 			)
 		)
 		(net
-			(code "169")
+			(code "193")
 			(name "Net-(R78-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23675,7 +26985,7 @@
 			)
 		)
 		(net
-			(code "170")
+			(code "194")
 			(name "Net-(R79-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23690,7 +27000,7 @@
 			)
 		)
 		(net
-			(code "171")
+			(code "195")
 			(name "Net-(R80-Pad2)")
 			(class "HV_STRIKE")
 			(node
@@ -23705,9 +27015,9 @@
 			)
 		)
 		(net
-			(code "172")
+			(code "196")
 			(name "Net-(R81-Pad2)")
-			(class "HV_STRIKE")
+			(class "HV_1K4")
 			(node
 				(ref "R81")
 				(pin "2")
@@ -23720,7 +27030,7 @@
 			)
 		)
 		(net
-			(code "173")
+			(code "197")
 			(name "Net-(R82-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -23735,7 +27045,7 @@
 			)
 		)
 		(net
-			(code "174")
+			(code "198")
 			(name "Net-(R83-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -23750,7 +27060,7 @@
 			)
 		)
 		(net
-			(code "175")
+			(code "199")
 			(name "Net-(R84-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -23765,7 +27075,7 @@
 			)
 		)
 		(net
-			(code "176")
+			(code "200")
 			(name "Net-(R85-Pad2)")
 			(class "HV_1K4")
 			(node
@@ -23780,7 +27090,7 @@
 			)
 		)
 		(net
-			(code "177")
+			(code "201")
 			(name "Net-(R101-Pad2)")
 			(class "Default")
 			(node
@@ -23800,7 +27110,22 @@
 			)
 		)
 		(net
-			(code "178")
+			(code "202")
+			(name "Net-(R134-Pad2)")
+			(class "Default")
+			(node
+				(ref "R134")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "203")
 			(name "Net-(U1-DT)")
 			(class "Default")
 			(node
@@ -23816,7 +27141,7 @@
 			)
 		)
 		(net
-			(code "179")
+			(code "204")
 			(name "Net-(U1-OUTA)")
 			(class "PRIMARY")
 			(node
@@ -23832,7 +27157,7 @@
 			)
 		)
 		(net
-			(code "180")
+			(code "205")
 			(name "Net-(U1-OUTB)")
 			(class "PRIMARY")
 			(node
@@ -23848,7 +27173,7 @@
 			)
 		)
 		(net
-			(code "181")
+			(code "206")
 			(name "Net-(U2-DT)")
 			(class "Default")
 			(node
@@ -23864,7 +27189,7 @@
 			)
 		)
 		(net
-			(code "182")
+			(code "207")
 			(name "Net-(U2-OUTA)")
 			(class "PRIMARY")
 			(node
@@ -23880,7 +27205,7 @@
 			)
 		)
 		(net
-			(code "183")
+			(code "208")
 			(name "Net-(U2-OUTB)")
 			(class "PRIMARY")
 			(node
@@ -23896,7 +27221,7 @@
 			)
 		)
 		(net
-			(code "184")
+			(code "209")
 			(name "Net-(U3-A_OUT)")
 			(class "Default")
 			(node
@@ -23912,7 +27237,7 @@
 			)
 		)
 		(net
-			(code "185")
+			(code "210")
 			(name "Net-(U3-B_OUT)")
 			(class "Default")
 			(node
@@ -23928,7 +27253,7 @@
 			)
 		)
 		(net
-			(code "186")
+			(code "211")
 			(name "Net-(U3-COMP)")
 			(class "Default")
 			(node
@@ -23950,7 +27275,7 @@
 			)
 		)
 		(net
-			(code "187")
+			(code "212")
 			(name "Net-(U3-C{slash}L_SS)")
 			(class "Default")
 			(node
@@ -23976,7 +27301,7 @@
 			)
 		)
 		(net
-			(code "188")
+			(code "213")
 			(name "Net-(U3-E{slash}A-)")
 			(class "Default")
 			(node
@@ -23997,7 +27322,7 @@
 			)
 		)
 		(net
-			(code "189")
+			(code "214")
 			(name "Net-(U3-RT)")
 			(class "Default")
 			(node
@@ -24013,7 +27338,7 @@
 			)
 		)
 		(net
-			(code "190")
+			(code "215")
 			(name "Net-(U4--)")
 			(class "Default")
 			(node
@@ -24034,7 +27359,7 @@
 			)
 		)
 		(net
-			(code "191")
+			(code "216")
 			(name "Net-(U5-+)")
 			(class "Default")
 			(node
@@ -24055,7 +27380,7 @@
 			)
 		)
 		(net
-			(code "192")
+			(code "217")
 			(name "Net-(U5--)")
 			(class "Default")
 			(node
@@ -24076,7 +27401,7 @@
 			)
 		)
 		(net
-			(code "193")
+			(code "218")
 			(name "Net-(U7-RxD)")
 			(class "Default")
 			(node
@@ -24092,7 +27417,7 @@
 			)
 		)
 		(net
-			(code "194")
+			(code "219")
 			(name "PGND")
 			(class "PRIMARY")
 			(node
@@ -24248,7 +27573,7 @@
 			)
 		)
 		(net
-			(code "195")
+			(code "220")
 			(name "SGND")
 			(class "Default")
 			(node
@@ -24382,12 +27707,102 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C74")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C75")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C76")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C77")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C78")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C79")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C8")
 				(pin "2")
 				(pintype "passive")
 			)
 			(node
+				(ref "C80")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C81")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C82")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C83")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C84")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C85")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C86")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C87")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C88")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C89")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C90")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C91")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -24419,6 +27834,36 @@
 				(ref "D45")
 				(pin "1")
 				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "A1")
+				(pinfunction "GND_A1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "A12")
+				(pinfunction "GND_A12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "B1")
+				(pinfunction "GND_B1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "B12")
+				(pinfunction "GND_B12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "SH")
+				(pinfunction "SHIELD_SH")
 				(pintype "passive")
 			)
 			(node
@@ -24535,6 +27980,21 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R131")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R132")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R139")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R26")
 				(pin "2")
 				(pintype "passive")
@@ -24575,6 +28035,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "SW1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "TP4")
 				(pin "1")
 				(pinfunction "1_1")
@@ -24582,6 +28052,18 @@
 			)
 			(node
 				(ref "U1")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U10")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
 				(pin "4")
 				(pinfunction "GND_4")
 				(pintype "power_in")
@@ -24618,50 +28100,14 @@
 			)
 			(node
 				(ref "U6")
-				(pin "13")
-				(pinfunction "GND_13")
-				(pintype "power_in")
+				(pin "19")
+				(pinfunction "TESTEN_19")
+				(pintype "input")
 			)
 			(node
 				(ref "U6")
-				(pin "18")
-				(pinfunction "GND_18")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U6")
-				(pin "23")
-				(pinfunction "GND_23")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U6")
-				(pin "28")
-				(pinfunction "GND_28")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U6")
-				(pin "3")
-				(pinfunction "GND_3")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U6")
-				(pin "33")
-				(pinfunction "AGND_33")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U6")
-				(pin "38")
-				(pinfunction "GND_38")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U6")
-				(pin "8")
-				(pinfunction "GND_8")
+				(pin "57")
+				(pinfunction "GND_57")
 				(pintype "power_in")
 			)
 			(node
@@ -24718,9 +28164,49 @@
 				(pinfunction "A0_7")
 				(pintype "input")
 			)
+			(node
+				(ref "U9")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "Y1")
+				(pin "2")
+				(pinfunction "G_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Y1")
+				(pin "4")
+				(pinfunction "G_4")
+				(pintype "passive")
+			)
 		)
 		(net
-			(code "196")
+			(code "221")
+			(name "unconnected-(J8-SBU1-PadA8)")
+			(class "Default")
+			(node
+				(ref "J8")
+				(pin "A8")
+				(pinfunction "SBU1_A8")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "222")
+			(name "unconnected-(J8-SBU2-PadB8)")
+			(class "Default")
+			(node
+				(ref "J8")
+				(pin "B8")
+				(pinfunction "SBU2_B8")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "223")
 			(name "unconnected-(PS1-CTRL-Pad3)")
 			(class "Default")
 			(node
@@ -24731,7 +28217,7 @@
 			)
 		)
 		(net
-			(code "197")
+			(code "224")
 			(name "unconnected-(PS1-TRIM-Pad4)")
 			(class "Default")
 			(node
@@ -24742,7 +28228,7 @@
 			)
 		)
 		(net
-			(code "198")
+			(code "225")
 			(name "unconnected-(T2-NC-Pad2)")
 			(class "Default")
 			(node
@@ -24753,7 +28239,7 @@
 			)
 		)
 		(net
-			(code "199")
+			(code "226")
 			(name "unconnected-(T2-NC-Pad4)")
 			(class "Default")
 			(node
@@ -24764,7 +28250,7 @@
 			)
 		)
 		(net
-			(code "200")
+			(code "227")
 			(name "unconnected-(T2-NC-Pad5)")
 			(class "Default")
 			(node
@@ -24775,7 +28261,7 @@
 			)
 		)
 		(net
-			(code "201")
+			(code "228")
 			(name "unconnected-(T2-NC-Pad6)")
 			(class "Default")
 			(node
@@ -24786,7 +28272,7 @@
 			)
 		)
 		(net
-			(code "202")
+			(code "229")
 			(name "unconnected-(U1-NC-Pad7)")
 			(class "Default")
 			(node
@@ -24797,7 +28283,7 @@
 			)
 		)
 		(net
-			(code "203")
+			(code "230")
 			(name "unconnected-(U1-NC-Pad12)")
 			(class "Default")
 			(node
@@ -24808,7 +28294,7 @@
 			)
 		)
 		(net
-			(code "204")
+			(code "231")
 			(name "unconnected-(U1-NC-Pad13)")
 			(class "Default")
 			(node
@@ -24819,7 +28305,7 @@
 			)
 		)
 		(net
-			(code "205")
+			(code "232")
 			(name "unconnected-(U2-NC-Pad7)")
 			(class "Default")
 			(node
@@ -24830,7 +28316,7 @@
 			)
 		)
 		(net
-			(code "206")
+			(code "233")
 			(name "unconnected-(U2-NC-Pad12)")
 			(class "Default")
 			(node
@@ -24841,7 +28327,7 @@
 			)
 		)
 		(net
-			(code "207")
+			(code "234")
 			(name "unconnected-(U2-NC-Pad13)")
 			(class "Default")
 			(node
@@ -24852,7 +28338,7 @@
 			)
 		)
 		(net
-			(code "208")
+			(code "235")
 			(name "unconnected-(U3-SYNC-Pad10)")
 			(class "Default")
 			(node
@@ -24863,156 +28349,156 @@
 			)
 		)
 		(net
-			(code "209")
-			(name "unconnected-(U6-3V3_EN-Pad37)")
+			(code "236")
+			(name "unconnected-(U6-ADC3-Pad41)")
 			(class "Default")
 			(node
 				(ref "U6")
-				(pin "37")
-				(pinfunction "3V3_EN_37")
+				(pin "41")
+				(pinfunction "ADC3_41")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "210")
-			(name "unconnected-(U6-GP14-Pad19)")
+			(code "237")
+			(name "unconnected-(U6-GPIO3-Pad5)")
 			(class "Default")
 			(node
 				(ref "U6")
-				(pin "19")
-				(pinfunction "GP14_19")
+				(pin "5")
+				(pinfunction "GPIO3_5")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "211")
-			(name "unconnected-(U6-GP15-Pad20)")
+			(code "238")
+			(name "unconnected-(U6-GPIO4-Pad6)")
 			(class "Default")
 			(node
 				(ref "U6")
-				(pin "20")
-				(pinfunction "GP15_20")
+				(pin "6")
+				(pinfunction "GPIO4_6")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "212")
-			(name "unconnected-(U6-GP16-Pad21)")
+			(code "239")
+			(name "unconnected-(U6-GPIO11-Pad14)")
 			(class "Default")
 			(node
 				(ref "U6")
-				(pin "21")
-				(pinfunction "GP16_21")
+				(pin "14")
+				(pinfunction "GPIO11_14")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "213")
-			(name "unconnected-(U6-GP17-Pad22)")
+			(code "240")
+			(name "unconnected-(U6-GPIO12-Pad15)")
 			(class "Default")
 			(node
 				(ref "U6")
-				(pin "22")
-				(pinfunction "GP17_22")
+				(pin "15")
+				(pinfunction "GPIO12_15")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "214")
-			(name "unconnected-(U6-GP18-Pad24)")
+			(code "241")
+			(name "unconnected-(U6-GPIO13-Pad16)")
 			(class "Default")
 			(node
 				(ref "U6")
-				(pin "24")
-				(pinfunction "GP18_24")
+				(pin "16")
+				(pinfunction "GPIO13_16")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "215")
-			(name "unconnected-(U6-GP19-Pad25)")
+			(code "242")
+			(name "unconnected-(U6-GPIO14-Pad17)")
 			(class "Default")
 			(node
 				(ref "U6")
-				(pin "25")
-				(pinfunction "GP19_25")
+				(pin "17")
+				(pinfunction "GPIO14_17")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "216")
-			(name "unconnected-(U6-GP20-Pad26)")
+			(code "243")
+			(name "unconnected-(U6-GPIO15-Pad18)")
 			(class "Default")
 			(node
 				(ref "U6")
-				(pin "26")
-				(pinfunction "GP20_26")
+				(pin "18")
+				(pinfunction "GPIO15_18")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "217")
-			(name "unconnected-(U6-GP21-Pad27)")
+			(code "244")
+			(name "unconnected-(U6-GPIO16-Pad27)")
 			(class "Default")
 			(node
 				(ref "U6")
 				(pin "27")
-				(pinfunction "GP21_27")
+				(pinfunction "GPIO16_27")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "218")
-			(name "unconnected-(U6-GP22-Pad29)")
+			(code "245")
+			(name "unconnected-(U6-GPIO17-Pad28)")
+			(class "Default")
+			(node
+				(ref "U6")
+				(pin "28")
+				(pinfunction "GPIO17_28")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "246")
+			(name "unconnected-(U6-GPIO18-Pad29)")
 			(class "Default")
 			(node
 				(ref "U6")
 				(pin "29")
-				(pinfunction "GP22_29")
+				(pinfunction "GPIO18_29")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "219")
-			(name "unconnected-(U6-RUN-Pad30)")
+			(code "247")
+			(name "unconnected-(U6-GPIO25-Pad37)")
 			(class "Default")
 			(node
 				(ref "U6")
-				(pin "30")
-				(pinfunction "RUN_30")
+				(pin "37")
+				(pinfunction "GPIO25_37")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "220")
-			(name "unconnected-(U6-VBUS-Pad40)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "40")
-				(pinfunction "VBUS_40")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "221")
-			(name "unconnected-(U6-VREF-Pad35)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "35")
-				(pinfunction "VREF_35")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "222")
+			(code "248")
 			(name "unconnected-(U8-OS-Pad3)")
 			(class "Default")
 			(node
 				(ref "U8")
 				(pin "3")
 				(pinfunction "OS_3")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "249")
+			(name "unconnected-(U9-NC-Pad4)")
+			(class "Default")
+			(node
+				(ref "U9")
+				(pin "4")
+				(pinfunction "NC_4")
 				(pintype "no_connect")
 			)
 		)

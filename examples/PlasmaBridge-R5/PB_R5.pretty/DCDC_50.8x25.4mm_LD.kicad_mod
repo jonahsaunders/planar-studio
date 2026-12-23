@@ -164,4 +164,9 @@
 		(uuid "82c23fc7-7d2e-5a85-9d3f-709a747c93fa")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/DCDC_50.8x25.4x12mm.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

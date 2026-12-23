@@ -1,39 +1,73 @@
-# regulation, 285 V and 100 V loads (run_steady.py)
-285 0.3 {'Vo': 283.9, 'Io': 0.298, 'Ipp': 0.573, 'Imin': 0.061, 'D': 0.311, 'Vrect_pk': 1056.0, 'Ipri_rms': 1.94, 'eff': 0.906}
-285 0.5 {'Vo': 284.7, 'Io': 0.498, 'Ipp': 0.634, 'Imin': 0.183, 'D': 0.445, 'Vrect_pk': 1194.0, 'Ipri_rms': 3.11, 'eff': 0.893}
-285 0.7 {'Vo': 284.8, 'Io': 0.698, 'Ipp': 0.634, 'Imin': 0.383, 'D': 0.449, 'Vrect_pk': 1191.0, 'Ipri_rms': 3.64, 'eff': 0.908}
-285 1.0 {'Vo': 284.8, 'Io': 0.998, 'Ipp': 0.655, 'Imin': 0.678, 'D': 0.453, 'Vrect_pk': 1186.0, 'Ipri_rms': 4.55, 'eff': 0.916}
-285 1.5 {'Vo': 284.9, 'Io': 1.498, 'Ipp': 0.701, 'Imin': 1.16, 'D': 0.46, 'Vrect_pk': 1179.0, 'Ipri_rms': 6.23, 'eff': 0.918}
-100 0.3 {'Vo': 99.53, 'Io': 0.298, 'Ipp': 0.772, 'Imin': 0.09, 'D': 0.144, 'Vrect_pk': 1165.0, 'Ipri_rms': 2.24, 'eff': 0.732}
-100 0.5 {'Vo': 101.2, 'Io': 0.505, 'Ipp': 0.813, 'Imin': 0.19, 'D': 0.167, 'Vrect_pk': 1177.0, 'Ipri_rms': 2.52, 'eff': 0.779}
-100 0.7 {'Vo': 99.85, 'Io': 0.697, 'Ipp': 0.705, 'Imin': 0.395, 'D': 0.165, 'Vrect_pk': 1174.0, 'Ipri_rms': 2.74, 'eff': 0.81}
-100 1.0 {'Vo': 99.69, 'Io': 0.995, 'Ipp': 0.707, 'Imin': 0.676, 'D': 0.166, 'Vrect_pk': 1169.0, 'Ipri_rms': 3.2, 'eff': 0.835}
-100 1.5 {'Vo': 99.8, 'Io': 1.495, 'Ipp': 0.882, 'Imin': 1.1, 'D': 0.172, 'Vrect_pk': 1162.0, 'Ipri_rms': 4.17, 'eff': 0.833}
-100 2 {'Vo': 99.99, 'Io': 1.998, 'Ipp': 0.482, 'Imin': 1.79, 'D': 0.177, 'Vrect_pk': 1154.0, 'Ipri_rms': 5.25, 'eff': 0.828}
-100 3 {'Vo': 99.97, 'Io': 2.997, 'Ipp': 0.789, 'Imin': 2.61, 'D': 0.184, 'Vrect_pk': 1138.0, 'Ipri_rms': 7.51, 'eff': 0.824}
-
-# losses in watts (run_losses.py)
-300W 285V 1.05A: Vo 284 I 1.048 pp 0.73 min 0.69 Pout 303.5 eff 0.9193 D 0.45 Vrpk 1211 Ipk 18 rms 4.92 Bpk 0.12| SiC 4.6 string 7.4 FET 1.9 BD 0.6 RP 2.4 RS 1.9 RCL 2.1 RX 0.8 RXB 0.2 LLK 1.7 DCL 0.0 RSNS 0.0 choke 0.070T xfmr 0.33W
-300W 100V 3A: Vo 100 I 2.997 pp 0.68 min 2.69 Pout 300.2 eff 0.8289 D 0.18 Vrpk 1165 Ipk 34 rms 7.55 Bpk 0.28| SiC 13.7 string 22.6 FET 4.5 BD 0.8 RP 5.7 RS 4.5 RCL 2.4 RX 0.0 RXB 0.0 LLK 1.7 DCL 0.0 RSNS 0.0 choke 0.042T xfmr 0.03W
-150W 285V .53A: Vo 282 I 0.519 pp 1.02 min -0.02 Pout 155.3 eff 0.8991 D 0.43 Vrpk 1215 Ipk 16 rms 3.45 Bpk 0.14| SiC 2.3 string 3.5 FET 0.9 BD 0.4 RP 1.2 RS 1.0 RCL 2.1 RX 2.5 RXB 0.2 LLK 1.4 DCL 0.0 RSNS 0.0 choke 0.104T xfmr 0.29W
-500W 285V 1.75A: Vo 285 I 1.749 pp 0.80 min 1.38 Pout 503.9 eff 0.9199 D 0.46 Vrpk 1202 Ipk 21 rms 7.22 Bpk 0.16| SiC 7.8 string 12.7 FET 4.2 BD 0.7 RP 5.2 RS 4.1 RCL 2.1 RX 0.5 RXB 0.2 LLK 1.7 DCL 0.0 RSNS 0.0 choke 0.066T xfmr 0.35W
-NASA 270R 1.05A 110Vin: Vo 285 I 1.049 pp 0.67 min 0.72 Pout 303.0 eff 0.9220 D 0.50 Vrpk 1114 Ipk 16 rms 4.96 Bpk 0.12| SiC 4.6 string 7.4 FET 2.0 BD 0.6 RP 2.5 RS 2.0 RCL 1.7 RX 0.7 RXB 0.2 LLK 1.4 DCL 0.0 RSNS 0.0 choke 0.063T xfmr 0.41W
-130Vin: Vo 285 I 1.050 pp 0.72 min 0.71 Pout 304.8 eff 0.9163 D 0.42 Vrpk 1309 Ipk 19 rms 4.91 Bpk 0.13| SiC 4.7 string 7.4 FET 1.9 BD 0.6 RP 2.4 RS 1.9 RCL 2.5 RX 0.9 RXB 0.2 LLK 1.9 DCL 0.0 RSNS 0.0 choke 0.069T xfmr 0.27W
-Csn22p: Vo 285 I 1.049 pp 0.70 min 0.70 Pout 303.9 eff 0.9158 D 0.45 Vrpk 1172 Ipk 18 rms 4.75 Bpk 0.13| SiC 4.5 string 7.4 FET 1.8 BD 0.6 RP 2.3 RS 1.8 RCL 1.9 RX 0.8 RXB 0.2 LLK 1.2 DCL 0.0 RSNS 3.0 choke 0.066T xfmr 0.33W
-
-# steps and shorts (run_steps.py)
-step_285_100 I before 1.048 choke pk 1.54 min 0.72 final 1.048 cable pk 2.29 Ipri pk 18.6 Vout max 212.0
-step_short I before 1.048 choke pk 2.78 min 0.6 final 1.048 cable pk 10.3 Ipri pk 24.8 Vout max 109.0
-step_short3A I before 2.998 choke pk 5.98 min 2.4 final 2.982 cable pk 12.5 Ipri pk 40.9 Vout max 115.0
-step_up I before 1.054 choke pk 1.42 min 0.47 final 1.049 cable pk 1.25 Ipri pk 18.2 Vout max 339.0
-open 3 ms: Vout 6021.5 Vx 1196.0 B 0.194 Vrect 1341.0
-
-# cold strike to arc (run_strike.py)
-370 {'Vo': 42.39, 'Io': 1.002, 'Vout_max': 6000.0, 'gap': 2.0, 'nbd': 1.0, 'next': 0.0, 'tbd_us': 2830.0, 'tarc_us': 2852.0, 'Vx_max': 1189.0, 'Ipri_pk': 96.3, 'Vrect_pk': 1341.0}
-460 {'Vo': 64.91, 'Io': 1.001, 'Vout_max': 6000.0, 'gap': 2.0, 'nbd': 1.0, 'next': 0.0, 'tbd_us': 2830.0, 'tarc_us': 2870.0, 'Vx_max': 1189.0, 'Ipri_pk': 96.3, 'Vrect_pk': 1341.0}
-
-# arc handoff: cases that held, by cathode fall in volts (run_arc_sweep.py)
-Vin120 1.0A {277: '108/108', 370: '108/108', 460: '99/108'} fail d: {0.05: 0, 0.1: 0, 0.2: 0, 0.3: 9}
-Vin120 1.5A {277: '108/108', 370: '108/108', 460: '99/108'} fail d: {0.05: 0, 0.1: 0, 0.2: 0, 0.3: 9}
-Vin110 1.5A {277: '108/108', 370: '104/108', 460: '82/108'} fail d: {0.05: 0, 0.1: 0, 0.2: 9, 0.3: 21}
-Vin120 0.5A {277: '76/108', 370: '63/108', 460: '30/108'} fail d: {0.05: 33, 0.1: 32, 0.2: 42, 0.3: 48}
+== steady
+285 0.3 {'Vo': 285.3, 'Io': 0.3, 'Ipp': 0.746, 'Imin': -0.041, 'D': 0.307, 'Vrect_pk': 1125.0, 'Ipri_rms': 2.81, 'eff': 0.861}
+285 0.5 {'Vo': 284.7, 'Io': 0.499, 'Ipp': 0.589, 'Imin': 0.215, 'D': 0.445, 'Vrect_pk': 1069.0, 'Ipri_rms': 2.8, 'eff': 0.914}
+285 0.7 {'Vo': 284.8, 'Io': 0.698, 'Ipp': 0.613, 'Imin': 0.394, 'D': 0.464, 'Vrect_pk': 1151.0, 'Ipri_rms': 3.97, 'eff': 0.902}
+285 1.0 {'Vo': 284.8, 'Io': 0.998, 'Ipp': 0.627, 'Imin': 0.687, 'D': 0.468, 'Vrect_pk': 1148.0, 'Ipri_rms': 4.81, 'eff': 0.911}
+285 1.5 {'Vo': 284.9, 'Io': 1.498, 'Ipp': 0.672, 'Imin': 1.16, 'D': 0.474, 'Vrect_pk': 1143.0, 'Ipri_rms': 6.4, 'eff': 0.915}
+100 0.3 {'Vo': 101.8, 'Io': 0.302, 'Ipp': 0.755, 'Imin': 0.09, 'D': 0.146, 'Vrect_pk': 1132.0, 'Ipri_rms': 2.65, 'eff': 0.751}
+100 0.5 {'Vo': 99.31, 'Io': 0.494, 'Ipp': 0.74, 'Imin': 0.216, 'D': 0.166, 'Vrect_pk': 1136.0, 'Ipri_rms': 2.92, 'eff': 0.761}
+100 0.7 {'Vo': 99.7, 'Io': 0.696, 'Ipp': 0.747, 'Imin': 0.381, 'D': 0.172, 'Vrect_pk': 1137.0, 'Ipri_rms': 3.18, 'eff': 0.779}
+100 1.0 {'Vo': 100.2, 'Io': 1.001, 'Ipp': 0.585, 'Imin': 0.724, 'D': 0.176, 'Vrect_pk': 1134.0, 'Ipri_rms': 3.61, 'eff': 0.798}
+100 1.5 {'Vo': 100.1, 'Io': 1.5, 'Ipp': 0.457, 'Imin': 1.28, 'D': 0.18, 'Vrect_pk': 1128.0, 'Ipri_rms': 4.48, 'eff': 0.81}
+100 2 {'Vo': 99.99, 'Io': 1.998, 'Ipp': 0.441, 'Imin': 1.79, 'D': 0.184, 'Vrect_pk': 1123.0, 'Ipri_rms': 5.45, 'eff': 0.814}
+100 3 {'Vo': 99.99, 'Io': 2.998, 'Ipp': 0.561, 'Imin': 2.73, 'D': 0.19, 'Vrect_pk': 1112.0, 'Ipri_rms': 7.64, 'eff': 0.807}
+== losses
+300W 285V 1.05A: Vo 285 I 1.050 pp 0.63 min 0.74 Pout 304.0 eff 0.9145 D 0.47 Vrpk 1185 Ipk 21 rms 5.35 Bpk 0.12| SiC 4.7 string 9.7 FET 2.3 BD 0.7 RP 2.1 RS 1.4 RCL 1.6 RX 0.8 RXB 0.2 LLK 2.3 DCL 0.0 RSNS 0.0 choke 0.060T xfmr 0.71W
+300W 100V 3A: Vo 100 I 2.998 pp 0.56 min 2.73 Pout 300.5 eff 0.8124 D 0.19 Vrpk 1149 Ipk 39 rms 7.85 Bpk 0.37| SiC 13.9 string 31.0 FET 4.9 BD 1.4 RP 4.6 RS 2.8 RCL 2.2 RX 0.0 RXB 0.0 LLK 2.7 DCL 0.0 RSNS 0.0 choke 0.035T xfmr 0.07W
+150W 285V .53A: Vo 286 I 0.528 pp 0.60 min 0.23 Pout 155.2 eff 0.9080 D 0.46 Vrpk 1110 Ipk 19 rms 3.53 Bpk 0.17| SiC 2.3 string 4.7 FET 1.0 BD 0.5 RP 0.9 RS 0.6 RCL 1.2 RX 1.4 RXB 0.2 LLK 1.5 DCL 0.0 RSNS 0.0 choke 0.062T xfmr 0.67W
+500W 285V 1.75A: Vo 285 I 1.748 pp 0.73 min 1.38 Pout 503.2 eff 0.9171 D 0.48 Vrpk 1178 Ipk 24 rms 7.52 Bpk 0.21| SiC 8.0 string 17.0 FET 4.5 BD 0.8 RP 4.2 RS 2.6 RCL 1.6 RX 0.5 RXB 0.2 LLK 2.5 DCL 0.0 RSNS 0.0 choke 0.061T xfmr 0.74W
+NASA 270R 1.05A 110Vin: Vo 285 I 1.051 pp 0.60 min 0.75 Pout 303.3 eff 0.9172 D 0.51 Vrpk 1089 Ipk 19 rms 5.33 Bpk 0.12| SiC 4.7 string 9.7 FET 2.3 BD 0.6 RP 2.1 RS 1.3 RCL 1.3 RX 0.7 RXB 0.2 LLK 2.0 DCL 0.0 RSNS 0.0 choke 0.057T xfmr 0.90W
+130Vin: Vo 285 I 1.050 pp 0.67 min 0.72 Pout 304.6 eff 0.9109 D 0.43 Vrpk 1281 Ipk 22 rms 5.41 Bpk 0.13| SiC 4.8 string 9.7 FET 2.3 BD 0.8 RP 2.2 RS 1.4 RCL 2.0 RX 0.9 RXB 0.2 LLK 2.7 DCL 0.0 RSNS 0.0 choke 0.064T xfmr 0.58W
+== steps
+step_285_100 I before 1.048 choke pk 1.76 min 0.72 final 1.051 cable pk 2.3 Ipri pk 22.4 Vout max 214.0
+step_short I before 1.048 choke pk 2.69 min 0.54 final 1.058 cable pk 10.33 Ipri pk 30.1 Vout max 108.0
+step_short3A I before 2.999 choke pk 6.17 min 2.32 final 2.997 cable pk 12.44 Ipri pk 44.2 Vout max 113.0
+step_up I before 1.043 choke pk 1.37 min 0.59 final 1.049 cable pk 1.24 Ipri pk 19.9 Vout max 336.0
+open 3 ms: Vout 7317.1 Vx 1284.0 B 0.214 Vrect 1474.0
+== strike
+370 {'Vo': 38.95, 'Io': 1.499, 'Vout_max': 6000.1, 'gap': 2.0, 'nbd': 1.0, 'next': 0.0, 'tbd_us': 984.4, 'tarc_us': 1006.0, 'Vx_max': 1205.0, 'Ipri_pk': 63.1, 'Vrect_pk': 1383.0}
+460 {'Vo': 57.86, 'Io': 1.501, 'Vout_max': 6000.1, 'gap': 2.0, 'nbd': 1.0, 'next': 0.0, 'tbd_us': 984.4, 'tarc_us': 1015.0, 'Vx_max': 1205.0, 'Ipri_pk': 63.1, 'Vrect_pk': 1384.0}
+== open
+110 V in: 6790.7 V peak
+125 V in: 7718.6 V peak
+2000 us Vout 7062.0
+4000 us Vout 7383.0
+6000 us Vout 7411.0
+8000 us Vout 7410.0
+10000 us Vout 7404.0
+15000 us Vout 7404.0
+20000 us Vout 7415.0
+29900 us Vout 7414.0
+{'Vo': 7410.0, 'Io': 0.002129, 'Ipp': 0.111, 'Imin': -0.0614, 'Pin': 10.74, 'Pout': 0.0, 'eff': 0.0, 'Vrect_pk': 1474.0, 'Vclamp': 1471.0, 'Ipri_pk': 60.9, 'Ipri_rms': 1.83, 'D': 0.941, 'Bpk': 0.214, 'Vx_max': 1289.0, 'Vout_max': 7415.8, 'gap': 0.0, 'nbd': 0.0, 'next': 0.0, 'tbd_us': -1000000.0, 'tarc_us': -1000000.0, 'nonconv': 0.0}
+== crosscheck against ngspice
+D 0.45 load 271 ohm, pbsim energy balance error 0.001 %
+   output V             pbsim     273.6   ngspice     274.9   -0.48 %
+   choke current A      pbsim     1.009   ngspice     1.013   -0.42 %
+   choke ripple A pp    pbsim     0.564   ngspice    0.5665   -0.44 %
+   rectifier peak V     pbsim      1185   ngspice      1213   -2.34 %
+   clamp V              pbsim      1181   ngspice      1205   -2.03 %
+   primary A rms        pbsim      5.15   ngspice     6.364   -19.08 %
+   input W              pbsim     306.8   ngspice     307.9   -0.36 %
+   efficiency %         pbsim     90.03   ngspice     90.58   -0.61 %
+D 0.18 load 33.3 ohm, pbsim energy balance error 0.001 %
+   output V             pbsim     94.59   ngspice     94.92   -0.35 %
+   choke current A      pbsim     2.839   ngspice     2.849   -0.34 %
+   choke ripple A pp    pbsim     0.318   ngspice    0.3308   -3.88 %
+   rectifier peak V     pbsim      1151   ngspice      1149   +0.20 %
+   clamp V              pbsim      1147   ngspice      1126   +1.86 %
+   primary A rms        pbsim      7.29   ngspice     7.704   -5.38 %
+   input W              pbsim     332.6   ngspice       331   +0.50 %
+   efficiency %         pbsim     80.78   ngspice     81.75   -1.18 %
+D 0.45 load 163 ohm, pbsim energy balance error 0.000 %
+   output V             pbsim     269.6   ngspice     270.8   -0.44 %
+   choke current A      pbsim     1.653   ngspice      1.66   -0.43 %
+   choke ripple A pp    pbsim     0.551   ngspice    0.5537   -0.49 %
+   rectifier peak V     pbsim      1177   ngspice      1166   +0.95 %
+   clamp V              pbsim      1174   ngspice      1148   +2.27 %
+   primary A rms        pbsim      7.01   ngspice     8.022   -12.61 %
+   input W              pbsim     490.7   ngspice     492.8   -0.43 %
+   efficiency %         pbsim     90.87   ngspice     91.29   -0.46 %
+== arc_sweep
+Vin120 1.0A {277: '108/108', 370: '108/108', 460: '102/108'} fail d: {0.05: 0, 0.1: 0, 0.2: 0, 0.3: 6}
+Vin120 1.5A {277: '108/108', 370: '108/108', 460: '102/108'} fail d: {0.05: 0, 0.1: 0, 0.2: 0, 0.3: 6}
+Vin110 1.5A {277: '108/108', 370: '108/108', 460: '82/108'} fail d: {0.05: 0, 0.1: 0, 0.2: 7, 0.3: 19}

@@ -73,7 +73,7 @@ s.w('T2.1',(168,69),c='sense');s.hl('CT_A',(168,69),'r','output');s.w('T2.3',(16
 s.w((138,84),(168,84),c='hv');s.lab('LX2',(138,84));s.hl('LX2',(168,84),'r','output')
 s.notes(135,89,['T2 reads both half cycles and resets itself.','Its secondary crosses to the control ground.'])
 s.box(180,5,229,101,'Bridge calculations')
-s.notes(182,9,['# Operating point','fSW = 110 kHz per diagonal, 220 kHz ripple.','300 W at 285 V: D = 0.45, IPRI = 5.8 A flat, 4.9 A rms.','300 W at 100 V: D = 0.18, IPRI = 16.5 A flat, 7.5 A rms.',
+s.notes(182,9,['# Operating point','fSW = 110 kHz per diagonal, 220 kHz ripple.','300 W at 285 V: D = 0.47, IPRI = 5.6 A flat, 5.4 A rms.','300 W at 100 V: D = 0.19, IPRI = 16 A flat, 7.7 A rms.',
  '# MOSFET loss','RDS(on) = 32 mR at 25 C, 60 mR hot.','Each device carries 3.4 A rms at 285 V: 0.7 W hot.','At 100 V / 3 A each device carries 5.3 A rms: 1.7 W hot.',
  '# Voltage stress','VDS = 125 V bus + 25 V ringing allowance = 150 V of 200 V.',
  '# Bootstrap','Q = 29 nC gate + 1.8 mA x 9 us bias = 45 nC.','dV = 45 nC / 1.1 uF = 41 mV per cycle.','2.2 R x 1.1 uF = 2.4 us recharge constant.',
@@ -81,7 +81,7 @@ s.notes(182,9,['# Operating point','fSW = 110 kHz per diagonal, 220 kHz ripple.'
  '# Two shutdown paths','SHDN stops the UC3846. GATE_DIS stops both drivers.','The E-stop loop removes +12V_SAFE, which is the driver input supply.',
  '# Single-fault behavior','A shorted MOSFET opens F1. T1 passes no dc to the output.'])
 # ------------------------------------------------------------------ 4 transformer and rectifier
-s=new('rx','Transformer and rectifier','Rectifier.kicad_sch',(594,254),'Planar transformer, rectifier and output chokes',('TDK B66291 ELP 43/10/28 with I 43/4/28; HXY HC3D05120E.','8 : 44 turns printed in the board. The choke is split between both output legs.'),idx=4)
+s=new('rx','Transformer and rectifier','Rectifier.kicad_sch',(594,254),'Planar transformer, rectifier and output chokes',('TDK B66291 ELP 43/10/28 with I 43/4/28; HXY HC3D05120E.','6 : 32 turns printed in the board, designed in Planar Studio. The choke is split.'),idx=4)
 s.box(5,5,64,56,'Planar transformer and full-wave rectifier')
 s.p('T1',24,30);s.hl('XF_P1',(9,28));s.w((9,28),'T1.1',c='hv');s.hl('LX2',(9,32));s.w((9,32),'T1.2',c='hv')
 for xx,top,mid,l2,l3,bot,yn in((44,'D5','D4','D9','D8',None,28),(56,'D7','D6','D11','D10',None,32)):
@@ -93,7 +93,7 @@ s.w((44,12),(93,12),c='hv');s.lab('RECT_P',(60,12));s.w((44,50),(93,50),c='hv');
 s.box(66,5,126,56,'Ringing clamp and split choke')
 s.p('D12',71,16,180);s.p('D13',71,21,180);s.w('D12.2','v',(71,12),c='hv');s.w('D12.1','D13.2',c='hv');s.w('D13.1','v',(71,26),c='hv')
 s.w((71,26),(94,26),c='hv')
-for i in range(4): s.p(f'C{28+i}',71+7*i,32);s.w(f'C{28+i}.1','v',(71+7*i,26),c='hv');s.w(f'C{28+i}.2','v',(71+7*i,50),c='hv')
+s.p('C28',71,32);s.p('C29',71,40);s.w('C28.1','v',(71,26),c='hv');s.w('C28.2','C29.1',c='hv');s.w('C29.2','v',(71,50),c='hv');s.note(76,33,'Two 2 kV parts in series: 715 V each,');s.note(76,35.2,'and twice the pad spacing.')
 s.lab('VCLAMP',(74,26))
 for i in range(5): s.p(f'R{13+i}',98+5.5*i,26,90)
 s.w((94,26),'R13.1',c='hv')
@@ -104,32 +104,29 @@ for a,b in(('L1','L2'),('L2','L3'),('L4','L5'),('L5','L6')): s.w(a+'.2',b+'.1',c
 s.w('L6.2',(120,50),c='gnd');s.down((120,50),'SGND')
 s.w('L3.2',(168,12),c='hv');s.w('R17.2',(124,26),(124,12),c='hv');s.hl('VX',(168,12),'r','output');s.lab('VX',(130,12))
 s.box(128,5,174,56,'Handoff reserve and voltage sense')
-for i in range(3): s.p(f'C{32+i}',132+6.5*i,17,refat=(1.9,-0.4,'left'),valat=(1.9,1.8,'left') if i==2 else (1.9,1.8,'left'));s.w(f'C{32+i}.1','v',(132+6.5*i,12),c='hv');s.w(f'C{32+i}.2','v',(132+6.5*i,21),c='hv')
-s.w((132,21),(145,21),c='hv');prev=(132,21)
+s.p('C32',132,17);s.w('C32.1','v',(132,12),c='hv');s.w('C32.2','R18.1',c='hv') if False else None;prev='C32.2'
 for i in range(3): s.p(f'R{18+i}',132,25+5*i);s.w(prev,f'R{18+i}.1',c='hv');prev=f'R{18+i}.2'
-s.w('R20.2','v',(132,40),c='gnd');s.p('C35',152,17);s.w('C35.1','v',(152,12),c='hv');s.w('C35.2','v',(152,40),c='gnd');s.w((132,40),(168,40),c='gnd') if False else s.w((132,40),(152,40),c='gnd')
+s.w('R20.2','v',(132,40),c='gnd');s.p('C33',148,17);s.p('C34',148,25);s.w('C33.1','v',(148,12),c='hv');s.w('C33.2','C34.1',c='hv');s.w('C34.2','v',(148,40),c='gnd');s.w((132,40),(148,40),c='gnd')
 s.w((140,40),(140,46),(152,46),c='gnd');s.hl('OUT_RTN',(152,46),'r','passive')
 prev=(161,12)
 for i in range(5): s.p(f'R{21+i}',161,16+5*i);s.w(prev,f'R{21+i}.1',c='sense');prev=f'R{21+i}.2'
 s.w('R25.2','v',(161,42),c='sense');s.p('R26',161,46);s.w((161,42),'R26.1',c='sense');s.down('R26.2');s.p('C36',167,46);s.w('C36.1','v',(167,42),c='sense');s.down('C36.2');s.w((161,42),(168,42),c='sense');s.hl('VX_SENSE',(168,42),'r','output')
 s.box(176,5,229,83,'Transformer, rectifier and choke calculations')
-s.notes(178,9,['# Core','TDK ELP 43/10/28 + I 43/4/28, N87 or N97. AE = 229 mm2, lE = 50.4 mm.','User fits the core. One 0.05 mm polyimide film on each mating face.','LM = 125 uH with that film.',
- '# Winding','Primary 8 turns: 4 on F.Cu, 4 on B.Cu, 2.6 mm wide.','Secondary 44 turns: 11 on each of In1 to In4, 0.70 mm wide.','70 um copper on all six layers. N = 44 / 8 = 5.5.',
- '# Flux','dB = 125 V x 4.5 us / (8 x 229 mm2) = 307 mT peak to peak at full duty.','B = 153 mT peak against 390 mT saturation at 100 C.','300 W at 285 V: B = 72 mT, core loss 0.3 W.',
- '# Voltage available for the spark','VSEC = 5.5 x 120 V = 660 V; 600 V sustained at the output, 1 A.','C28-C35 sit near 1.1 kV before breakdown and discharge first.',
- '# Rectifier stress','Open circuit: 1.4 kV across two series 1.2 kV diodes.','D12, D13 and C28-C31 catch the leakage ring. R13-R17 return it to VX.',
- '# Choke','L = 6 x 220 uH = 1.32 mH at zero bias, 0.8 mH at 3 A.','dI = VO (1 - D) / (L x 220 kHz) = 0.70 A pp at 285 V, 1 A.','Half sits in each output leg, so T1 sees no common-mode swing.',
+s.notes(178,9,['# Core','TDK ELP 43/10/28 + I 43/4/28, N87 or N97. AE = 225 mm2, lE = 50.8 mm.','User fits the core. One 0.05 mm polyimide film on each mating face.','LM = 76 uH with that film.',
+ '# Winding, from magnetics/T1.planar.json','Primary 6 turns: 3 on F.Cu, 3 on B.Cu, 3.4 mm wide.','Secondary 32 turns: 8 on each of In1 to In4, 1.0 mm wide.','Copper of the two windings stays 3.7 mm apart on every layer.','6:32 loses 2.8 W at 300 W. 8:44 loses 3.8 W, 4:24 runs at 126 mT.',
+ '# Flux','dB = 125 V x 4.5 us / (6 x 225 mm2) = 417 mT peak to peak at full duty.','B = 208 mT peak against 390 mT saturation at 100 C.','300 W at 285 V: B = 94 mT, core loss 1.1 W.',
+ '# Voltage available for the spark','VSEC = 5.33 x 120 V = 640 V; 570 V sustained at the output, 1 A.','C32-C34 sit near 1.2 kV before breakdown and discharge first.',
+ '# Rectifier stress','Open circuit: 1.45 kV across two series 1.2 kV SiC diodes. No recovery.','D12, D13 and C28, C29 catch the leakage ring. R13-R17 return it to VX.',
+ '# Choke','L = 6 x 220 uH = 1.32 mH at zero bias, 0.8 mH at 3 A.','dI = VO (1 - D) / (L x 220 kHz) = 0.61 A pp at 285 V, 1 A.','Half sits in each output leg, so T1 sees no common-mode swing.',
  '# Voltage sense','R21-R25 + R26 = 501 kR. VX_SENSE = VX / 501.','1400 V reads 2.79 V. 285 V reads 0.57 V.'])
 # ------------------------------------------------------------------ 5 strike
-s=new('st','Strike and output','Strike.kicad_sch',(594,350),'Strike ladder, blocking string and output shunt',('ST STTH112; GBJ2516 1600 V bridges used as series rectifiers.','T1 drives the ladder through K1. K1 opens after the arc is established.'),idx=5)
-s.box(5,5,56,60,'Ladder drive');s.hl('SEC_A',(9,40));s.hl('SEC_B',(9,44))
+s=new('st','Strike and output','Strike.kicad_sch',(594,350),'Strike ladder, blocking string and output shunt',('ST STTH112A (75 ns) and STTH512B (48 ns) ultrafast diodes.','T1 drives the ladder through K1. K1 opens after the arc is established.'),idx=5)
+s.box(5,5,56,60,'Ladder drive');s.hl('SEC_B',(9,40));s.hl('SEC_A',(9,44))
 s.p('K1',26,30);s.w((9,40),(26,40),'K1.11',c='hv');s.w((9,44),(29,44),'K1.21',c='hv')
 s.w('K1.A1','v',(22,25),c='rail');s.up((22,25),'+12V_SAFE',1);s.w('K1.A2','v',(22,36),(12,36),c='ctl');s.hl('K_DRV',(12,36))
 s.w('K1.14','v',(26,14),(38,14),c='hv')
 s.w('K1.24','v',(29,24),(38,24),c='hv')
-for c1,c2,y in(('C37','C38',14),('C39','C40',24)):
-    s.p(c1,42,y-1.5,90,refat=(0,-5.0),valat=(0,-3.2));s.p(c2,42,y+1.5,90,refat=(-6.8,0.6),valat=(8.8,0.6)) if False else s.p(c2,42,y+1.5,90,refat=(0,4.0),valat=(0,5.8))
-    for z in(-1.5,1.5): s.w((38,y),(38,y+z),(41,y+z),c='hv');s.w((43,y+z),(46,y+z),(46,y),c='hv')
+for c1,y in(('C37',14),('C39',24)): s.p(c1,42,y,90);s.w((38,y),c1+'.1',c='hv');s.w(c1+'.2',(46,y),c='hv')
 s.p('R27',51,14,90);s.w((46,14),'R27.1',c='hv');s.p('R28',51,24,90);s.w((46,24),'R28.1',c='hv');s.w('R28.2',(54,24),(54,50),c='hv');s.w((54,50),(66,50),c='gnd')
 s.box(58,5,174,60,'Six-stage strike ladder')
 X0=61;P=17;ya=14;yd=50;n=14;c=41;prev=(66,50)
@@ -141,26 +138,19 @@ for i in range(6):
     s.p(f'C{c}',X+8,yd,90);s.w((X+4,yd),(X+7,yd),c='hv');s.w((X+9,yd),(X+12,yd),c='hv');c+=1
     if i<5: s.p(f'C{c}',X+16.5,ya,90);s.w((X+12,ya),(X+15.5,ya),c='hv');s.w((X+17.5,ya),(X+P+4,ya),c='hv');s.w((X+12,yd),(X+P+4,yd),c='hv');c+=1
 s.lab('OUT_RTN',(57,50)) if False else None
-s.box(5,62,174,88,'Output resistor and blocking string')
+s.box(5,62,174,88,'Output resistor and ultrafast blocking string')
 yR=68;s.w((X0+5*P+12,50),(X0+5*P+12,58),(170,58),(170,yR),c='hv')
 for i in range(10): s.p(f'R{29+i}',166-5*i,yR,270)
 s.w((170,yR),'R29.1',c='hv')
 for i in range(9): s.w(f'R{29+i}.2',f'R{30+i}.1',c='hv')
-s.hl('VX',(8,80));s.w((8,80),(15,80),c='hv');cx=[22,48,74,100]
-r=39
-for i,x in enumerate(cx):
-    b=f'BR{i+1}';s.p(b,x,80,270,refat=(0,5.2),valat=(0,7.4))
-    L=x-12.5;Rr=x+13.5
-    s.w((x-13 if i else 15,80),b+'.4',c='hv');s.w(b+'.1',(x+13,80),c='hv')
-    xs=[x-13+2.2+4.3*k for k in range(6)]
-    for k in range(6): s.p(f'R{r+k}',round(xs[k]*2)/2,74,90)
-    s.w((x-13 if i else 9,74),f'R{r}.1',c='sense')
-    for k in range(5): s.w(f'R{r+k}.2',f'R{r+k+1}.1',c='sense')
-    s.w(f'R{r+5}.2',(x+13,74),c='sense');s.w(b+'.2','v',(x-0.5,77),c='hv') if False else None
-    s.w(b+'.2',b+'.3',c='hv');s.w(b+'.2',(x-0.5,74),c='hv')
-    s.w((x+13,74),(x+13,80),c='sense');r+=6
-s.w((9,74),(9,80),c='sense')
-s.w('R38.2',(117,68),(117,80),c='hv');s.w((113,80),(170,80),c='hv');s.hl('HV_OUT',(170,80),'r','output');s.lab('HV_OUT',(122,80))
+s.hl('VX',(8,80));s.w((8,80),(12,80),c='hv');s.w((12,74),(12,80),c='sense')
+for i in range(8):
+    x0=12+13*i;d=f'D{46+i}';s.p(d,x0+6.5,80,270,refat=(0,3.4),valat=(0,5.4));s.w((x0,80),d+'.2',c='hv');s.w(d+'.1',(x0+13,80),c='hv')
+    for k in range(3): s.p(f'R{39+3*i+k}',x0+2.5+4*k,74,90)
+    s.w((x0,74),f'R{39+3*i}.1',c='sense')
+    for k in range(2): s.w(f'R{39+3*i+k}.2',f'R{40+3*i+k}.1',c='sense')
+    s.w(f'R{41+3*i}.2',(x0+13,74),c='sense');s.w((x0+13,74),(x0+13,80),c='sense')
+s.w('R38.2',(120,68),(120,80),c='hv');s.w((116,80),(170,80),c='hv');s.hl('HV_OUT',(170,80),'r','output');s.lab('HV_OUT',(124,80))
 s.box(5,90,130,121,'Output voltage divider')
 s.lab('HV_OUT',(9,99));s.w((9,99),(17,99),c='hv')
 for k in range(12): s.p(f'R{63+k}',19+8.5*k,99,90)
@@ -174,13 +164,13 @@ s.hl('OUT_RTN',(168,100),'r','bidirectional');s.w((140,100),(168,100),c='gnd');s
 s.note(146,104,'Ladder current returns at OUT_RTN,');s.note(146,106.2,'ahead of the shunt. The spark pulse');s.note(146,108.4,'does not pass through R88.')
 s.lab('OUT_RTN',(57,50))
 s.box(176,5,229,121,'Strike and output calculations')
-s.notes(178,9,['# Ladder drive','SEC_B is held by C39 + C40. SEC_A then swings about 1.2 kV pp.','C37 + C38 = 540 pF limits the charging current to 70 mA.','R27, R28 limit the contact-closing pulse to 2.5 A.',
- '# Open-circuit voltage','VOUT = 6 x 1.27 kV = 7.6 kV at 120 V in.','Simulated 6.0 kV at 2.8 ms, 7.4 kV at 10 ms from a cold start.','A failed spark recharges and repeats in about 3 ms.',
- '# Ladder stress','D14-D37: two 1.2 kV diodes per position, 1.25 kV applied.','C41-C51: 1.25 kV on 2 kV parts.','Ladder energy at 7.5 kV: 11 x 0.5 x 2.5 nF x (1.25 kV)^2 = 21 mJ.',
- '# Blocking string','Four bridges: eight 1600 V junctions, 12.8 kV total.','Each bridge joins its ac pins, so two paths share the arc current.','VF = 8 x 0.72 V = 5.8 V at 1 A, 8 x 0.85 V = 6.8 V at 3 A.','R39-R62: 30 MR per junction. 940 V / 3 = 313 V each at 7.5 kV.',
- '# Resistor pulse limits','R29-R38: 7.5 kV / 10 kR = 0.75 A, tau = 10 kR x 0.42 nF = 4 us.','R39-R86 exceed 200 V only while striking.','Supervisor limits each strike burst to 1 s in 5 s.',
- '# Output sense','R63-R86 = 240 MR into 68 kR. 7.5 kV reads 2.12 V.','The divider and string discharge the ladder in 0.3 s.',
- '# Shunt','50 mR x 3 A = 150 mV, 0.45 W in a 2 W part.'])
+s.notes(178,9,['# Ladder drive','SEC_A is held by C39. SEC_B then swings about 1.25 kV pp.','R27, R28 limit the contact-closing pulse to 2.5 A.','C37, C39: 10 nF X7R, about 6 nF at bias.',
+ '# Open-circuit voltage','Simulated 6 kV 1 ms after soft start, 7.4 kV unloaded, at 120 V.','6.8 kV unloaded at 110 V, 7.7 kV at 125 V.',
+ '# Ladder stress','D14-D37: two 1.2 kV diodes per position, 1.25 kV applied: 625 V each.','C41-C51: 1.25 kV on 2 kV parts with 3.3 mm between pads.','Ladder energy at 7.4 kV: 11 x 0.5 x 5 nF x (1.25 kV)^2 = 43 mJ.',
+ '# Blocking string','Eight STTH512B, 9.6 kV total against 6.2 kV applied: 65 percent.','trr = 48 ns. The current never reverses in arc mode, so no recovery loss.','VF = 8 x 1.15 V = 9.2 V at 1 A, 8 x 1.25 V = 10 V at 3 A.','R39-R62: 30 MR per diode. 775 V / 3 = 258 V each.',
+ '# Output resistor','R29-R38 = 10 kR. Peak spark current from the ladder: 0.74 A.',
+ '# Divider','R63-R86 = 240 MR into 68 kR. HV_SENSE = VOUT / 3530.','7.6 kV reads 2.15 V. 317 V on each 500 V part.',
+ '# Shunt','R88 = 50 mR. 3 A drops 0.15 V and loses 0.45 W.'])
 # ------------------------------------------------------------------ 6 control
 s=new('ct','Current control','Control.kicad_sch',(594,320),'Peak-current-mode control and arc current loop',('TI UC3846, SLUS352C; TI INA180, SBOS741.','Every pulse has a hardware current limit. The supervisor only supplies a setpoint.'),idx=6)
 s.box(5,5,66,31,'Primary current sense')
@@ -188,7 +178,7 @@ s.hl('CT_A',(9,18));s.hl('CT_B',(9,26));s.p('D38',22,18);s.p('D39',34,18)
 s.w((9,18),'D38.3',c='sense');s.w((9,26),(29,26),(29,18),'D39.3',c='sense');s.w('D38.2','v',(22,13),c='sense');s.w('D39.2','v',(34,13),c='sense');s.w((22,13),(52,13),c='sense')
 s.down('D38.1');s.down('D39.1');s.p('R89',42,18);s.p('R90',49,18)
 for q,x in(('R89',42),('R90',49)): s.w(q+'.1','v',(x,13),c='sense');s.down(q+'.2')
-s.p('R91',55,13,90);s.w((52,13),'R91.1',c='sense');s.w('R91.2',(72,13),(72,34),c='sense');s.p('C53',61,18);s.w('C53.1','v',(61,13),c='sense');s.down('C53.2');s.lab('CS_P',(64,13));s.p('TP7',69,13)
+s.p('R91',55,13,90);s.w((52,13),'R91.1',c='sense');s.w('R91.2',(72,13),(72,34),c='sense');s.p('C53',61.5,18);s.w('C53.1','v',(61.5,13),c='sense');s.down('C53.2');s.p('C74',57,18,refat=(1.6,1.0,'left'),valat=(1.6,3.0,'left'));s.w('C74.1','v',(57,13),c='sense');s.down('C74.2');s.lab('CS_P',(64,13));s.p('TP7',69,13)
 s.box(68,5,150,80,'UC3846 current-mode controller')
 s.p('U3',95,47);y0=34
 s.w((72,34),'U3.4',c='sense');s.w('U3.3',(86,36),c='gnd');s.down((86,36),'SGND')
@@ -223,36 +213,24 @@ s.up('U5.5','+3V3',1);s.down('U5.2','SGND',1);s.p('C64',112,88);s.w((112,86),'C6
 s.w('U5.1',(140,93),c='sense');s.hl('IMON',(140,93),'r','output');s.p('TP9',122,93);s.lab('IMON',(126,93))
 s.box(152,5,229,109,'Current control calculations')
 s.notes(154,9,['# Oscillator','fOSC = 2.2 / (R92 x C54) = 2.2 / (10 kR x 1 nF) = 220 kHz.','Each output runs at 110 kHz. Discharge time = 145 ns.',
- '# Primary current scale','ICT = IPRI / 100. R89 || R90 = 5 R.','VCS = IOUT x 5.5 / 100 x 5 R = 0.275 V per output ampere.','The UC3846 amplifies VCS by 3 before the PWM comparator.',
+ '# Primary current scale','ICT = IPRI / 100. R89 || R90 = 5 R.','VCS = IOUT x 5.33 / 100 x 5 R = 0.267 V per output ampere.','The UC3846 amplifies VCS by 3 before the PWM comparator.',
  '# Slope compensation','Q5 buffers the 1.6 V ramp on CT. R93 and R91 divide it to 0.29 V.','Required: half of the choke down slope, 0.23 V at 600 V out.',
- '# Pulse limit','VCL = 1.19 V + 1.04 x ISET. The limit follows the setpoint.','ISET = 1 A: peak choke current 1.6 A. ISET = 3 A: 4.1 A.','C62 with R99 || R102 gives a 0.8 ms soft start.',
+ '# Pulse limit','VCL = 1.59 V + 0.94 x ISET. The limit follows the setpoint.','ISET = 1 A: peak choke current 1.9 A. ISET = 3 A: 4.1 A.','C62 with R99 || R102 gives a 0.8 ms soft start.',
  '# Average current loop','ISET = 1 V per ampere. IMON = 50 mR x 20 V/V = 1 V per ampere.','R94 x C58 = 20 us. Crossover = 0.40 / (2 pi x 20 us x 0.33) = 9 kHz.','R95 x C58 places the zero at 80 kHz.',
- '# Shutdown','VREF pulls SHDN high through R103 until RUN turns on Q6.','CL_SS source current = 4.1 V / 10 kR + 5.1 V / 33 kR = 0.56 mA.','Below 0.8 mA the UC3846 restarts when SHDN falls.',
- '# Simulated response','Short circuit from 1 A: 2.8 A choke peak, 1.0 A regulated.','285 V to 100 V arc step: 1.5 A peak, settled in 200 us.'])
+ '# Shutdown','VREF pulls SHDN high through R103 until RUN turns on Q6.','CL_SS source current = 4.1 V / 10 kR + 5.1 V / 22 kR = 0.64 mA.','Below 0.8 mA the UC3846 restarts when SHDN falls.',
+ '# Simulated response','Short circuit from 1 A: 2.8 A choke peak, 1.0 A regulated.','285 V to 100 V arc step: 1.7 A peak, settled in 200 us.'])
 # ------------------------------------------------------------------ 7 supervisor
-s=new('su','Supervisor and link','Supervisor.kicad_sch','A2','Start sequence, telemetry and isolated RS-422',('Raspberry Pi Pico datasheet; Analog Devices ADM2582E, Rev. H.','The Pico sets current and starts the strike. Hardware limits stay independent.'),idx=7)
-s.box(5,5,104,66,'Raspberry Pi Pico')
-s.p('U6',56,36);top=36-12
-PL=[(1,'TX'),(2,'RX'),(6,'SDA'),(7,'SCL'),(4,'RUN'),(5,'GATE_EN'),(9,'K_EN'),(10,'FAN_PWM'),(11,'ISET_PWM'),(12,'ESTOP_OK'),(14,'ENABLE'),(15,'LED_A'),(16,'LED_B'),(17,'LED_C')]
-HL={'RUN':'output','ISET_PWM':'output'}
-for n,nm in PL:
-    x,y=s.pins['U6'][str(n)];y/=2.54
-    if nm in HL: s.w(f'U6.{n}',(12,y),c='ctl');s.hl(nm,(12,y),'l','output')
-    else: s.w(f'U6.{n}',(36,y),c='ctl');s.lab(nm,(36,y))
-gy=[s.pins['U6'][k][1]/2.54 for k in('3','8','13','18')];
-for k,y in zip(('3','8','13','18'),gy): s.w(f'U6.{k}',(46,y),c='gnd')
-s.w((46,gy[0]),(46,gy[-1]),c='gnd');s.down((46,gy[-1]),'SGND',1)
-gy=[s.pins['U6'][k][1]/2.54 for k in('23','28','38')]
-for k,y in zip(('23','28','38'),gy): s.w(f'U6.{k}',(66,y),c='gnd')
-s.w((66,gy[0]),(66,gy[-1]),c='gnd');s.down((66,gy[-1]),'SGND',1)
-for k in('40','37','35','30','19','20','21','22','24','25','26','27','29'): s.nc('U6.'+k)
-y=s.pins['U6']['39'][1]/2.54;s.w('U6.39',(88,y),c='rail');s.lab('VSYS',(68,y));s.p('D40',89,y,90);s.w((88,y),'D40.1',c='rail');s.w('D40.2',(96,y),c='rail');s.up((96,y),'+5V',1);s.p('C65',80,y+3.5);s.w('C65.1','v',(80,y),c='rail');s.down('C65.2');s.flag((74,y))
-y=s.pins['U6']['36'][1]/2.54;s.w('U6.36',(72,y),(72,y+6) if False else (70,y),c='rail');s.lab('+3V3_OUT',(64,y)) if False else None
-s.w((70,y),(70,y+12.5) if False else (70,y),c='rail');s.up((70,y),'+3V3',0.5) if False else None
-s.w((70,y),(77,y),(77,y+9),(96,y+9),c='rail');s.up((90,y+9),'+3V3',1);s.p('C66',96,y+12);s.w('C66.1',(96,y+9),c='rail');s.down('C66.2');s.p('TP3',84,y+9)
-for k,nm in((31,'IMON'),(32,'VX_SENSE'),(34,'HV_SENSE')):
-    y=s.pins['U6'][str(k)][1]/2.54;s.w(f'U6.{k}',(69,y),c='sense');s.hl(nm,(69,y),'r','input')
-y=s.pins['U6']['33'][1]/2.54;s.w('U6.33',(66,y),c='gnd');s.down((66,y),'SGND',1)
+s=new('su','Supervisor and link','Supervisor.kicad_sch','A2','Start sequence, telemetry and isolated RS-422',('Analog Devices ADM2582E, Rev. H; NXP LM75B.','The processor sets current and starts the strike. Hardware limits stay independent.'),idx=7)
+s.box(5,5,104,66,'Processor and USB-C')
+mc=new('mc','Processor and USB-C','Processor.kicad_sch','A3','RP2040, flash, USB-C programming port and 3.3 V supply',('Raspberry Pi RP2040 datasheet and hardware design guide; Winbond W25Q16JV.','USB powers and programs this sheet with the 120 V input off.'),idx=8);mc.parent='su'
+CTL=['TX','RX','K_EN','LED_A','LED_B','LED_C','SDA','SCL','ENABLE','ISET_PWM','RUN','GATE_EN','ESTOP_OK','FAN_PWM'];SNS=['IMON','VX_SENSE','HV_SENSE'];INP={'RX','ENABLE','ESTOP_OK'}
+s.sheet(mc,36,12,34,48,[(n,'l',5+3*i,'input' if n in INP else 'bidirectional' if n in('SDA','SCL') else 'output') for i,n in enumerate(CTL)]+[(n,'r',8+4*i,'input') for i,n in enumerate(SNS)])
+for i,n in enumerate(CTL):
+    y=17+3*i;s.w((14,y),mc.name+'.'+n,c='ctl')
+    if n in('RUN','ISET_PWM'): s.hl(n,(14,y),'l','output')
+    else: s.lab(n,(14,y))
+for i,n in enumerate(SNS): y=20+4*i;s.w(mc.name+'.'+n,(90,y),c='sense');s.hl(n,(90,y),'r','input')
+s.note(74,36,'The fence of ground vias around this');s.note(74,38.2,'block keeps switching noise out of');s.note(74,40.4,'the crystal, flash and USB pair.')
 def fet(q,rg,x,y,g):
     s.p(q,x,y);s.lab(g,(x-14,y));s.w((x-14,y),q+'.1',c='ctl');s.p(rg,x-6,y+3.5);s.w(rg+'.1','v',(x-6,y),c='ctl');s.down(rg+'.2');s.down(q+'.2','SGND',1)
 s.box(5,68,56,96,'Gate disable');fet('Q7','R112',28,84,'GATE_EN');s.w('Q7.3','v',(28.5,79),(48,79),c='ctl');s.hl('GATE_DIS',(48,79),'r','output');s.p('R111',38,76);s.w('R111.2',(38,79),c='ctl');s.up('R111.1','+5V',0.5)
@@ -266,8 +244,8 @@ s.p('R117',85,107,90);s.w('R117.1',(80,107),c='rail');s.up((80,107),'+3V3',1);s.
 s.box(5,128,56,158,'Status LEDs')
 for i,l in enumerate('ABC'):
     x=14+13*i;s.p(f'R{120+i}',x+1,140);s.lab('LED_'+l,(x-5,135));s.w((x-5,135),(x+1,135),f'R{120+i}.1',c='ctl');s.p(f'D{43+i}',x+1,146,180);s.w(f'R{120+i}.2',f'D{43+i}.2');s.down(f'D{43+i}.1')
-s.note(9,152,'A: ready     B: arc on     C: fault')
-s.box(58,128,104,158,'Heat-spreader temperature')
+s.note(9,152,'A: arc on     B: striking     C: fault')
+s.box(58,128,104,158,'Board temperature')
 s.p('U8',84,143);s.p('R123',66,137);s.p('R124',72,137)
 s.w('U8.1',(62,141),c='ctl');s.w('U8.2',(62,142),c='ctl');s.lab('SDA',(62,141));s.lab('SCL',(62,142),just='left top');s.w('R123.2','v',(66,141),c='ctl');s.w('R124.2','v',(72,142),c='ctl');s.w('R123.1','v',(66,134),(72,134),c='rail');s.w('R124.1','v',(72,134),c='rail');s.up((69,134),'+3V3',0.5);s.nc('U8.3')
 s.w('U8.8',(95,141),c='rail');s.up((92,141),'+3V3',1);s.p('C68',95,145);s.w('C68.1',(95,141),c='rail');s.down('C68.2')
@@ -295,14 +273,68 @@ for k in('11','14','16','20'): s.w('U7.'+k,(149.5,Y(k)),c='gnd')
 s.w((149.5,Y('11')),(149.5,Y('20')),c='gnd');s.down((149.5,Y('20')),'GND_ISO',2)
 s.w((149.5,Y('20')),(149.5,60),(166,60),c='gnd') if False else None
 s.box(106,68,174,158,'Start sequence')
-s.notes(109,73,['1   Boot. RUN, GATE_EN and K_EN stay low. The UC3846 and drivers are off.','2   Wait for E-stop closed and ENABLE or a host start command.','3   Set ISET to 1.5 A or more. Raise GATE_EN, then RUN.','4   Close K1. The ladder charges and strikes about every 3 ms.','5   VX below 450 V and IMON above 0.3 A for 5 ms: arc established.','6   Open K1. Ramp ISET to the request. Report telemetry at 20 Hz.',
- '7   IMON below 0.1 A for 2 ms: arc lost. Return to step 4.','8   No arc within 1 s: stop for 4 s, then retry five times.','','# Fault stops','E-stop open, heat spreader above 85 C, VX above 1650 V while running,','IMON above 3.6 A for 1 ms, or 1 s without a watchdog refresh.','','# Host link','115200 baud, 8N1. ASCII commands: SET, START, STOP, STAT, CLR.','U7 inverts nothing. Q10 inverts TX; firmware sets UART.INV_TX.'],dy=2.5)
+s.notes(109,73,['1   Boot. RUN, GATE_EN and K_EN stay low. The UC3846 and drivers are off.','2   Wait for E-stop closed and ENABLE or a host start command.','3   Set ISET to 1.5 A or more. Raise GATE_EN, then RUN.','4   Close K1. The ladder charges and strikes in about 4 ms.','5   VX below 450 V and IMON above 0.3 A for 5 ms: arc established.','6   Open K1. Ramp ISET to the request. Report telemetry at 20 Hz.',
+ '7   IMON below 0.1 A for 2 ms: arc lost. Return to step 4.','8   No arc within 1 s: stop for 4 s, then retry five times.','','# Fault stops','E-stop open, board above 85 C at U8, VX above 1650 V while running,','IMON above 3.6 A for 1 ms, or 1 s without a watchdog refresh.','','# Host link','115200 baud, 8N1. ASCII commands: SET, START, STOP, STAT, CLR.','U7 inverts nothing. Q10 inverts TX; firmware sets UART.INV_TX.'],dy=2.5)
 s.box(176,5,229,120,'Supervisor calculations')
-s.notes(178,9,['# 3.3 V supply','U5 0.3 mA, U8 0.3 mA, sense pullups 1.4 mA.','The Pico regulator supplies up to 300 mA.','# 5 V supply','Pico 40 mA, U7 90 mA into a 120 R line, U4 0.2 mA.','PS3 supplies 500 mA.',
- '# RX divider','5 V x 10 / (10 + 4.7) = 3.40 V, inside the 3.63 V pin limit.','# E-stop sense','12 V x 10 / 43 = 2.79 V.','# ISET','PWM at 61 kHz, 11 bits: 3.3 V / 2048 = 1.6 mA per step.','R96, C59, R97, C60: two 1 ms poles, ripple below 1 mA.','R98 holds ISET at zero while the Pico resets.',
- '# ADC scale','IMON: 0.81 mA per count.','VX: 0.40 V per count.','HV output: 2.8 V per count.','# Watchdog','A Pico reset floats RUN and GATE_EN. R104 and R112 pull both low.'])
+s.notes(178,9,['# 3.3 V supply','U5 0.3 mA, U8 0.3 mA, sense pullups 1.4 mA.','# 5 V supply','Processor sheet 80 mA, U7 90 mA into a 120 R line, U4 0.2 mA.','PS3 supplies 500 mA.',
+ '# RX divider','5 V x 10 / (10 + 4.7) = 3.40 V, inside the 3.63 V pin limit.','# E-stop sense','12 V x 10 / 43 = 2.79 V.','# ISET','PWM at 61 kHz, 11 bits: 3.3 V / 2048 = 1.6 mA per step.','R96, C59, R97, C60: two 1 ms poles, ripple below 1 mA.','R98 holds ISET at zero while U6 resets.',
+ '# ADC scale','IMON: 0.81 mA per count.','VX: 0.40 V per count.','HV output: 2.8 V per count.','# Watchdog','A U6 reset floats RUN and GATE_EN. R104 and R112 pull both low.'])
+# ------------------------------------------------------------------ 8 processor
+s=mc;Y=lambda r,k:s.pins[r][str(k)][1]/2.54;Xp=lambda r,k:s.pins[r][str(k)][0]/2.54
+s.box(4,4,80,74,'RP2040');s.p('U6',40,42)
+for k,n in {2:'TX',3:'RX',4:'K_EN',7:'LED_A',8:'LED_B',9:'LED_C',11:'SDA',12:'SCL',13:'ENABLE',30:'ISET_PWM',31:'RUN',32:'GATE_EN',34:'ESTOP_OK',35:'FAN_PWM'}.items():
+    y=Y('U6',k);s.w((16,y),f'U6.{k}',c='ctl');s.hl(n,(16,y),'l','input' if n in INP else 'bidirectional' if n in('SDA','SCL') else 'output')
+y=Y('U6',36);s.w((22,y),'U6.36',c='ctl');s.lab('USB_ON',(22,y))
+for k,n in {38:'IMON',39:'VX_SENSE',40:'HV_SENSE'}.items(): y=Y('U6',k);s.w((16,y),f'U6.{k}',c='sense');s.hl(n,(16,y),'l','input')
+for k in(5,6,14,15,16,17,18,27,28,29,37,41): s.nc(f'U6.{k}')
+x=Xp('U6',1)+2
+for k in(1,10,22,33,42,49,48,44): s.w(f'U6.{k}',(x,Y('U6',k)),c='rail')
+s.w((x,Y('U6',1)),(x,Y('U6',44)),c='rail');s.up((x,Y('U6',1)),'+3V3',2)
+for k in(45,23,50): s.w(f'U6.{k}',(x,Y('U6',k)),c='rail')
+s.w((x,Y('U6',45)),(x,Y('U6',50)),c='rail');s.w((x,Y('U6',45)),(x+4,Y('U6',45)),c='rail');s.lab('+1V1',(x+4,Y('U6',45)),just='right bottom') if False else None;s.up((x+4,Y('U6',45)),'+1V1',1)
+for k,n in {43:'ADC_AVDD',47:'USB_DP',46:'USB_DM',56:'SS_N',52:'SCLK',53:'SD0',55:'SD1',54:'SD2',51:'SD3',20:'XIN',21:'XOUT',26:'RST_N',24:'SWCLK',25:'SWDIO'}.items():
+    y=Y('U6',k);s.w(f'U6.{k}',(66,y),c='rail' if k==43 else 'sig');s.lab(n,(66,y),just='right bottom')
+for k in(19,57): s.w(f'U6.{k}',(x,Y('U6',k)),c='gnd')
+s.w((x,Y('U6',19)),(x,Y('U6',57)),c='gnd');s.down((x,Y('U6',57)),'SGND',1)
+s.box(82,4,160,30,'Supply decoupling')
+for i,c in enumerate(['C75','C76','C77','C78','C79','C80','C85','C84']): xx=86+7*i;s.p(c,xx,13);s.w(c+'.1','v',(xx,10),c='rail');s.w(c+'.2','v',(xx,16),c='gnd')
+s.w((86,10),(135,10),c='rail');s.up((86,10),'+3V3',1);s.w((86,16),(135,16),c='gnd');s.down((86,16),'SGND',1)
+for i,c in enumerate(['C83','C81','C82']): xx=141+6*i;s.p(c,xx,13);s.w(c+'.1','v',(xx,10),c='rail');s.w(c+'.2','v',(xx,16),c='gnd')
+s.w((141,10),(153,10),c='rail');s.up((141,10),'+1V1',1);s.w((141,16),(153,16),c='gnd');s.down((141,16),'SGND',1)
+s.p('R137',100,23,90);s.w((94,23),'R137.1',c='rail');s.up((94,23),'+3V3',1);s.w('R137.2',(118,23),c='rail');s.lab('ADC_AVDD',(118,23),just='right bottom');s.flag((109,23))
+for c,xx in(('C86',106),('C87',113)): s.p(c,xx,25.5);s.w(c+'.1','v',(xx,23),c='rail');s.down(c+'.2','SGND',0.5)
+s.box(82,32,120,56,'Flash and boot select')
+s.p('U11',104,43)
+for k,n in {1:'SS_N',6:'SCLK',5:'SD0',2:'SD1',3:'SD2',7:'SD3'}.items(): y=Y('U11',k);s.w((94,y),f'U11.{k}');s.lab(n,(94,y))
+y=Y('U11',8);s.w('U11.8',(115,y),c='rail');s.up((115,y),'+3V3',1);s.p('C91',115,y+2.5);s.w('C91.1',(115,y),c='rail');s.down('C91.2');s.down('U11.4','SGND',1)
+s.p('R136',88,38.5);s.up('R136.1','+3V3',0.5);s.w('R136.2','v',(88,51.5));s.w((88,51.5),(91,51.5));s.lab('SS_N',(88.2,51.5));s.p('R134',92,51.5,90);s.w('R134.2',(98,51.5));s.p('SW1',100,51.5,90,refat=(0,-3.6),valat=(0,3.0));s.w((98,51.5),'SW1.1');s.w('SW1.2',(106,51.5),c='gnd');s.down((106,51.5),'SGND',1)
+s.box(122,32,160,56,'Crystal, reset and debug')
+s.lab('XIN',(124,38));s.w((124,38),(130,38));s.p('Y1',134,38);s.w((130,38),'Y1.1');s.down('Y1.2','SGND',1);s.w('Y1.3',(142,38));s.p('R135',146,38,90);s.w((142,38),'R135.1') if False else s.w((142,38),(145,38));s.w((147,38),(152,38));s.lab('XOUT',(152,38),just='right bottom')
+s.p('C88',129,41.5);s.w('C88.1','v',(129,38));s.down('C88.2','SGND',0.5);s.p('C89',140,41.5);s.w('C89.1','v',(140,38));s.down('C89.2','SGND',0.5)
+s.p('R133',126,48);s.up('R133.1','+3V3',0.5);s.w('R133.2',(126,50));s.w((126,50),(140,50));s.lab('RST_N',(127,50));s.p('C90',133,52);s.w('C90.1','v',(133,50));s.down('C90.2','SGND',0.5);s.p('SW2',140,52);s.w('SW2.1','v',(140,50));s.down('SW2.2','SGND',0.5)
+s.lab('SWCLK',(147,49));s.w((147,49),(154,49));s.p('TP11',154,49);s.lab('SWDIO',(147,53));s.w((147,53),(154,53));s.p('TP12',154,53)
+s.box(4,76,104,112,'USB-C programming port')
+s.p('J8',20,94);s.flag((62,Y('J8','A4')))
+yv=Y('J8','A4');s.w('J8.A4',(62,yv),c='rail');s.lab('VBUS',(30,yv))
+y5=Y('J8','A5');y6=Y('J8','B5')
+s.w('J8.A5',(32,y5));s.lab('CC1',(32,y5),just='right bottom');s.w('J8.B5',(32,y6));s.lab('CC2',(32,y6),just='right bottom')
+s.lab('CC1',(34,103));s.w((34,103),(38,103));s.p('R131',38,105);s.w((38,103),'R131.1','v') if False else s.w((38,103),'R131.1');s.down('R131.2','SGND',0.5);s.lab('CC2',(43,103));s.w((43,103),(47,103));s.p('R132',47,105);s.w((47,103),'R132.1');s.down('R132.2','SGND',0.5)
+yp=Y('J8','A6');yn=Y('J8','A7');s.w('J8.A6',(56,yp));s.w('J8.A7',(56,yn));s.lab('UD_P',(27,yp));s.lab('UD_N',(27,yn))
+s.p('R129',60,yp,90,refat=(0,-3.4),valat=(5.5,-1.2)) if False else None
+s.w((56,yp),(58,yp),(58,yp-2),(60,yp-2));s.p('R129',61,yp-2,90);s.w((62,yp-2),(74,yp-2));s.lab('USB_DP',(74,yp-2),just='right bottom')
+s.w((56,yn),(58,yn),(58,yn+2),(60,yn+2));s.p('R130',61,yn+2,90,refat=(0,3.0),valat=(0,5.0));s.w((62,yn+2),(74,yn+2));s.lab('USB_DM',(74,yn+2),just='right bottom')
+yg=Y('J8','A1');s.w('J8.A1',(26,yg),c='gnd');s.w('J8.SH',(26,Y('J8','SH')),c='gnd');s.w((26,yg),(26,Y('J8','SH')),c='gnd');s.down((26,Y('J8','SH')),'SGND',1);s.nc('J8.A8','J8.B8')
+s.p('U10',88,94);s.w((78,Y('U10',1)),'U10.1');s.lab('UD_P',(78,Y('U10',1)));s.w((78,Y('U10',3)),'U10.3');s.lab('UD_N',(78,Y('U10',3)));s.w('U10.2',(80,Y('U10',2)),c='gnd');s.down((80,Y('U10',2)),'SGND',1)
+s.w('U10.6',(98,Y('U10',6)));s.lab('UD_P',(98,Y('U10',6)),just='right bottom');s.w('U10.4',(98,Y('U10',4)));s.lab('UD_N',(98,Y('U10',4)),just='right bottom');s.w('U10.5',(98,Y('U10',5)),c='rail');s.lab('VBUS',(98,Y('U10',5)),just='right bottom')
+s.lab('VBUS',(56,104)) if False else None
+s.lab('VBUS',(78,103));s.w((78,103),(84,103),c='rail');s.p('R138',84,105);s.w((84,103),'R138.1',c='rail');s.p('R139',84,109);s.w('R138.2','R139.1',c='ctl');s.w((84,107),(92,107),c='ctl');s.lab('USB_ON',(92,107),just='right bottom');s.down('R139.2','SGND',0.5)
+s.box(106,58,160,84,'3.3 V supply, from the board or from USB')
+s.up((110,66),'+5V',1);s.w((110,66),(113,66),c='rail');s.p('D40',114,66,270);s.w('D40.1',(122,66),c='rail');s.lab('VBUS',(108,73));s.w((108,73),(113,73),c='rail');s.p('D54',114,73,270);s.w('D54.1',(119,73),c='rail');s.w((119,73),(119,66),c='rail')
+s.p('U9',134,67);s.w((122,66),'U9.1',c='rail');s.w('U9.3',(129,Y('U9',3)),c='rail');s.w((129,Y('U9',3)),(129,66),c='rail');s.lab('VSYS',(119.5,66));s.p('C65',124.5,70);s.w('C65.1','v',(124.5,66),c='rail');s.down('C65.2');s.down('U9.2','SGND',4) if False else s.w('U9.2',(130,Y('U9',2)),(130,72),c='gnd');s.down((130,72),'SGND',1)
+s.w('U9.5',(152,Y('U9',5)),c='rail');s.nc('U9.4');s.up((152,Y('U9',5)),'+3V3',1);s.p('C66',146,70);s.w('C66.1','v',(146,Y('U9',5)),c='rail');s.down('C66.2');s.p('TP3',149,Y('U9',5));s.flag((127.5,66))
+s.notes(108,83.5,['# Notes','VBUS sets USB_ON. Firmware will not strike while a USB cable is in.','D40 and D54 let either supply run U6 without back-feeding.','Hold BOOT, tap RESET, release BOOT: U6 mounts as a USB drive.','C88 = C89 = 2 x (20 pF - 4 pF) = 32 pF for the 20 pF crystal.','U9 is a 1 percent part. ISET and the ADC scales follow it.'])
 # ------------------------------------------------------------------ 1 root
-s=new('root','Root','PlasmaBridge_R5.kicad_sch','A3','PlasmaBridge R5',('120 V dc to a 7.5 kV spark and a 0.5 to 3 A arc, 600 V compliance, isolated.','All physical connectors are on this page. Every functional block has its own sheet.'),idx=1,root=True)
+s=new('root','Root','PlasmaBridge_R5.kicad_sch','A3','PlasmaBridge R5',('120 V dc to a 7.4 kV spark and a 0.5 to 3 A arc, 600 V compliance, isolated.','Power and signal connectors are on this page; USB-C is on the processor sheet. Every functional block has its own sheet.'),idx=1,root=True)
 s.sheet(S['in'],40,10,30,14,[('IN_P','l',4,'input'),('PGND','l',8,'passive')])
 s.sheet(S['br'],40,32,30,16,[('PWM_A','l',4,'input'),('PWM_B','l',6,'input'),('GATE_DIS','l',10,'input'),('XF_P1','r',4,'output'),('LX2','r',6,'output'),('CT_A','r',11,'output'),('CT_B','r',13,'output')])
 s.sheet(S['rx'],84,32,30,16,[('XF_P1','l',4,'input'),('LX2','l',6,'input'),('SEC_A','r',3,'output'),('SEC_B','r',5,'output'),('VX','r',8,'output'),('OUT_RTN','r',11,'passive'),('VX_SENSE','r',14,'output')])
@@ -329,10 +361,10 @@ s.p('J7',146,92,mir='y');s.w(u+'.RS_Y','J7.1',c='ctl');s.w(u+'.RS_Z',(120,91),(1
 s.w('J7.5',(138,93),c='gnd');s.w('J7.6',(138,94),c='gnd');s.w((138,93),(138,94),c='gnd');s.down((138,94),'GND_ISO',1);s.flag((138,93))
 for k in range(6): s.p(f'H{k+1}',12+7*k,110)
 s.p('TP4',58,110);s.down('TP4.1','SGND',0.5);s.w('TP4.1',(64,110),c='gnd');s.flag((64,110))
-s.note(8,62,'J1  120 V dc input');s.note(8,64.4,'J2  spark and arc output, 7.5 kV peak');s.note(8,66.8,'J3  output return');s.note(8,69.2,'J4  E-stop loop');s.note(8,71.6,'J5  enable contact');s.note(8,74,'J6  12 V fan');s.note(8,76.4,'J7  RS-422 host link')
+s.note(8,62,'J1  120 V dc input');s.note(8,64.4,'J2  spark and arc output, 7.6 kV peak');s.note(8,66.8,'J3  output return');s.note(8,69.2,'J4  E-stop loop');s.note(8,71.6,'J5  enable contact');s.note(8,74,'J6  12 V fan');s.note(8,76.4,'J7  RS-422 host link')
 root=S['root'];paths={root.file:'/'+root.uuid}
 for k,v in S.items():
-    if v is not root: paths[v.file]=f'/{root.uuid}/{v.symuuid}'
+    if v is not root: paths[v.file]=f'/{root.uuid}/'+(S[v.parent].symuuid+'/' if getattr(v,'parent',None) else '')+v.symuuid
 if __name__=='__main__':
     symlib.write_lib(f'{OUT}/PB_R5.kicad_sym')
     placed=[r for v in S.values() for r in v.placed]

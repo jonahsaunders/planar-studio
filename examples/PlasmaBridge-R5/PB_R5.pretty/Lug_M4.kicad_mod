@@ -48,4 +48,9 @@
 		(uuid "83812677-038e-526c-a870-e8dffe479b67")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/Terminal_M4_ring.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

@@ -41,15 +41,15 @@ int main(int c,char**v){
  D("BD1","l1","bus",1e-11,1.2,.02,400e-12,.7,.5);D("BD2","0","l1",1e-11,1.2,.02,400e-12,.7,.5);D("BD3","l2","bus",1e-11,1.2,.02,400e-12,.7,.5);D("BD4","0","l2",1e-11,1.2,.02,400e-12,.7,.5);
  R("RSNP","l1","sn",22);C("CSNP","sn","l2",P(c,v,"Csp",220e-12),0);
  El*lk=L("LLK","l1","p1",Llk,0);R("RP","p1","p2",P(c,v,"Rpri",.08));El*lm=L("LM","p2","l2",Lm,0);
- El*xf=add(XF_,"T1","a0","b",n);xf->c=N("p2");xf->d=N("l2");xf->br=nb++;R("RS","a0","a",P(c,v,"Rsec",.8));C("CW","a","b",Cw,0);if(Csn>0){R("RSNS","a","ss",Rsn);C("CSNS","ss","b",Csn,0);}
+ El*xf=add(XF_,"T1","a0","b",n);xf->c=N("p2");xf->d=N("l2");xf->br=nb++;R("RS","a0","a",P(c,v,"Rsec",.8));C("CW","a","b",Cw,0);{double cps=P(c,v,"Cps",0);if(cps>0){C("CPS1","p2","a",cps/2,0);C("CPS2","l2","b",cps/2,0);}}if(Csn>0){R("RSNS","a","ss",Rsn);C("CSNS","ss","b",Csn,0);}
  double q=195e-12*P(c,v,"kCj",.6);
  D("DA","a","rp",2e-15,2.2,.16,q,2,.45);D("DB","b","rp",2e-15,2.2,.16,q,2,.45);D("DC","rn","a",2e-15,2.2,.16,q,2,.45);D("DD","rn","b",2e-15,2.2,.16,q,2,.45);
  D("DCL","rp","cc",1e-9,1.9,.3,18e-12,.6,.35);C("CCL","cc","rn",Ccl,P(c,v,"vcc0",0));R("RCL","cc",P(c,v,"clx",0)?"x":"rn",Rcl);
  El*Lp=L("LP","rp","x1",Lc*nL,0);R("RLP","x1","x",.06*nL);El*Ln=L("LN","sg","n1",Lc*nL,0);R("RLN","n1","rn",.06*nL);
  C("CPLP","rp","x",4e-12,0);
  if(Cx>0){C("CX","x","cx",Cx,xc);R("RX","cx","om",Rx);}R("RXB","x","om",P(c,v,"Rxb",480e3));if(P(c,v,"Cxd",1e-9)>0)C("CXD","x","om",P(c,v,"Cxd",1e-9),xc);
- if(str){strcpy(a,"x");for(int i=0;i<8;i++){if(i==7)strcpy(b,"out");else sprintf(b,"y%d",i);char m[12];sprintf(m,"DS%d",i);D(m,a,b,2e-8,1.9,.01,300e-12,.6,.4);sprintf(m,"RB%d",i);R(m,a,b,20e6);strcpy(a,b);}}
- else{D("DSTR","x","out",2e-8,15.2,.05,38e-12,4.8,.4);E[ne-1].st=E[ne-1].vd=-pre+xc;R("RBS","x","out",160e6);}
+ if(str){strcpy(a,"x");for(int i=0;i<8;i++){if(i==7)strcpy(b,"out");else sprintf(b,"y%d",i);char m[12];sprintf(m,"DS%d",i);D(m,a,b,4.9e-10,2,.042,72e-12,.6,.4);sprintf(m,"RB%d",i);R(m,a,b,20e6);strcpy(a,b);}}
+ else{D("DSTR","x","out",4.9e-10,16,.336,9e-12,4.8,.4);E[ne-1].st=E[ne-1].vd=-pre+xc;R("RBS","x","out",160e6);}
  R("RHV","out","om",200e6);C("COUT","out","om",Co,pre);El*sh=R("RSH","om","sg",.05);R("RG","sg","0",1e6);C("CY","sg","0",P(c,v,"Cy",2.2e-9),0);
  double sd=P(c,v,"sd",2);El*sk=0,*sk2=0;if(Nl>0){double vs=pre/Nl;sk=S("K1","a","k",.1);C("CK","a","k",2e-12,0);if(P(c,v,"Cref",470e-12)>0){sk2=S("K2","b","kb",.1);R("RREF","kb","kc",510);C("CREF","kc","om",P(c,v,"Cref",470e-12),0);}C("CS","k","l0",Cs,0);R("RLI","l0","u0",510);strcpy(a,"u0");strcpy(b,"om");
   for(int i=0;i<Nl;i++){char m[12],nd[12],nu[12];sprintf(m,"DLA%d",i);D(m,b,a,1e-9,1.9*sd,.3*sd,18e-12/sd,.6*sd,.35);if(i==Nl-1)strcpy(nd,"lo");else sprintf(nd,"d%d",i);sprintf(m,"DLB%d",i);D(m,a,nd,1e-9,1.9*sd,.3*sd,18e-12/sd,.6*sd,.35);
@@ -59,12 +59,12 @@ int main(int c,char**v){
  /* branch numbering for L, V, XF */
  int nl=0;for(int i=0;i<ne;i++)if(E[i].t==L_)E[i].br=nb++;int n0=nn,n1=nn+nb;if(n1>=NMAX){puts("too big");return 1;}
  for(int i=0;i<ne;i++){E[i].vd=0;if(E[i].t==C_)E[i].e=0;}
- double lim0=P(c,v,"lim0",1.186),lim1=P(c,v,"lim1",1.044);double t=0,cs=0,sa=0,vcf=0,comp=0,ea=0;int latch=0,ph=0;double toffcmd=-1;long k=0,K=(long)(T/dt);int ga=0,gb=0;
+ double tcs=P(c,v,"tcs",200e-9),lim0=P(c,v,"lim0",1.186),lim1=P(c,v,"lim1",1.044);double t=0,cs=0,sa=0,vcf=0,comp=0,ea=0;int latch=0,ph=0;double Dfix=P(c,v,"Dfix",0);double toffcmd=-1;long k=0,K=(long)(T/dt);int ga=0,gb=0;
  double sis=0,th=0,tarc=-1,tbd=-1;int gst=0;long nm=0;double mI=0,mI2=0,mVo=0,mPi=0,Imx=-1e9,Imn=1e9,Vrm=0,Ipk=0,mCC=0,vom=0,Vxm=0,Vom_pre=0;double Pw[EMAX]={0};int nbd=0,next=0;double Bmx=0;double tlast=0;double q0=0;double PL=0,onT=0;
  for(k=0;k<K;k++){t=k*dt;
   long kp=lround(ts/dt);double tc=(k%kp)*dt;int newc=k%kp==0;
   if(newc){ph^=1;latch=1;toffcmd=-1;}
-  double ip=lk->i;cs+=(fabs(ip)/100*Rb-cs)*dt/100e-9;
+  double ip=lk->i;cs+=(fabs(ip)/100*Rb-cs)*dt/tcs;
   double shv=20*(X[N("om")]-X[N("sg")]);sa+=(shv-sa)*dt/1e-6;
   double lim=lim0+lim1*Iset;double iref=t<ten?0:Iset;
   /* error amp: inverting node virtual at iref, integrator + zero, 1 MHz GBW neglected inside 30 us loop */
@@ -72,7 +72,8 @@ int main(int c,char**v){
   double thr=(comp<lim?comp:lim)-.5;
   if(latch&&toffcmd<0&&tc>150e-9&&3*(cs+ramp*tc/ts)>thr)toffcmd=t+tdly;
   if(latch&&toffcmd>=0&&t>=toffcmd)latch=0;
-  int en=latch&&tc>200e-9&&tc<ts-60e-9&&t>=ten;ga=en&&ph;gb=en&&!ph;if(3*(ramp*0.03)>thr)ga=gb=0;
+  if(Dfix>0)latch=tc<Dfix*ts-1e-12;
+  int en=latch&&(Dfix>0||tc>200e-9)&&tc<ts-60e-9&&t>=ten;ga=en&&ph;gb=en&&!ph;if(Dfix<=0&&3*(ramp*0.03)>thr)ga=gb=0;
   s1->on=s4->on=ga;s2->on=s3->on=gb;if(sk)sk->on=t<toff_relay;if(sk2)sk2->on=t<toff_relay;
   if(ga||gb)onT+=(t>tm)*dt;
   double r_load=Rl;if(!gap&&load&&t>tstep)load->v=Rl2;
@@ -105,12 +106,12 @@ int main(int c,char**v){
   int ms=t>=tm;for(int i=0;i<ne;i++){El*e=&E[i];double vv=X[e->a]-X[e->b],cu=0;switch(e->t){case R_:cu=vv/e->v;break;case S_:cu=e->on?vv/e->v:0;break;case C_:cu=e->v/dt*(vv-e->st);e->st=vv;break;case D_:cu=e->e;e->st=e->vd;break;case V_:case L_:cu=X[n0+e->br];e->i=cu;break;case XF_:cu=X[n0+e->br];break;}
    if(fabs(vv)>e->vmx)e->vmx=fabs(vv);if(ms){Pw[i]+=vv*cu;if(fabs(cu)>e->pk)e->pk=fabs(cu);e->rms+=cu*cu;}}
   if(k%(int)(ts/dt)==0&&0)puts("");double io=Lp->i,vo=X[N("out")]-X[N("om")],vr=X[N("rp")]-X[N("rn")],vx=X[N("x")]-X[N("om")];
-  if(vo>vom)vom=vo;if(vx>Vxm)Vxm=vx;if(vr>Vrm)Vrm=vr;if(fabs(lk->i)>Ipk)Ipk=fabs(lk->i);double Bf=lm->i*Lm/(Np*229e-6);if(fabs(Bf)>Bmx)Bmx=fabs(Bf);
+  if(vo>vom)vom=vo;if(vx>Vxm)Vxm=vx;if(vr>Vrm)Vrm=vr;if(fabs(lk->i)>Ipk)Ipk=fabs(lk->i);double Bf=lm->i*Lm/(Np*225e-6);if(fabs(Bf)>Bmx)Bmx=fabs(Bf);
   if(ms){nm++;mI+=io;mI2+=io*io;mVo+=vo;mPi+=-VI->i*Vin;if(io>Imx)Imx=io;if(io<Imn)Imn=io;mCC+=X[N("cc")]-X[N("rn")];if(cab)PL+=vo*lcab->i;}
   if(f&&k%dec==0)fprintf(f,"%.4g %.5g %.5g %.5g %.5g %.5g %.5g %.5g %d\n",t*1e6,vo,vx,io,cab?lcab->i:0,vr,lk->i,comp,gst);
  }
  if(f)fclose(f);double q1=1.0/nm;
  printf("Vo=%.4g Io=%.4g Ipp=%.3g Imin=%.3g Pin=%.4g Pout=%.4g eff=%.4g Vrect_pk=%.4g Vclamp=%.4g Ipri_pk=%.3g Ipri_rms=%.3g D=%.3g Bpk=%.3g Vx_max=%.4g Vout_max=%.5g gap=%d nbd=%d next=%d tbd_us=%.4g tarc_us=%.4g nonconv=%g\n",mVo*q1,mI*q1,Imx-Imn,Imn,mPi*q1,PL*q1,PL/mPi,Vrm,mCC*q1,Ipk,sqrt(lk->rms*q1),onT/(nm*dt),Bmx,Vxm,vom,gst,nbd,next,tbd*1e6,tarc*1e6,q0);
- if(P(c,v,"loss",0)){for(int i=0;i<ne;i++)if(fabs(Pw[i]*q1)>.02)printf("  %-7s %8.3f W  Ipk %.3g A  Irms %.3g A  Vmax %.4g V\n",E[i].nm,Pw[i]*q1,E[i].pk,sqrt(E[i].rms*q1),E[i].vmx);}
+ if(P(c,v,"loss",0)){double sum=0,src=0;for(int i=0;i<ne;i++){if(E[i].t==V_&&!strcmp(E[i].nm,"VIN"))src=-Pw[i]*q1;else if(E[i].t!=XF_)sum+=Pw[i]*q1;}printf("  balance: source %.3f W, sum of all other elements %.3f W, error %.3f %%\n",src,sum,100*(src-sum)/src);for(int i=0;i<ne;i++)if(fabs(Pw[i]*q1)>.02)printf("  %-7s %8.3f W  Ipk %.3g A  Irms %.3g A  Vmax %.4g V\n",E[i].nm,Pw[i]*q1,E[i].pk,sqrt(E[i].rms*q1),E[i].vmx);}
  if(P(c,v,"vmax",0)){for(int i=0;i<ne;i++)printf("  %-7s Vmax %.4g V\n",E[i].nm,E[i].vmx);}
  return 0;}

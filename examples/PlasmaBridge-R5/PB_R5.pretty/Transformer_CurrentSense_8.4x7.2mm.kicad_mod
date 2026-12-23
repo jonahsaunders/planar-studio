@@ -209,9 +209,5 @@
 		(uuid "71f658e9-3458-460f-bdcc-b62662542415")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Transformer_SMD.3dshapes/Transformer_CurrentSense_8.4x7.2mm.step"
-		(offset (xyz 0 0 0))
-		(scale (xyz 1 1 1))
-		(rotate (xyz 0 0 0))
-	)
+	(model "${KIPRJMOD}/models/CT_FC-SCT5.0.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )
