@@ -73,7 +73,7 @@ function concentricTurns(turns, pitch, width, outer) {
 /* Two series windings leave a rectangular core at opposite ends. Stretch each end
    turn past the other winding's vias so every layer keeps the requested spacing. */
 function isolatedHeads(c, catalog, base, names) {
-  range(c, 'windingIsolation', 0, 20);
+  range(c, 'windingIsolation', 0, 20); range(c, 'viaCoreSpacing', 0, 20);
   if (names.length !== 2 || names.some(n => windingSettings(c, n).connection === 'parallel')) throw new Error('Winding isolation needs two series windings.');
   const side = { [names[0]]: 1, [names[1]]: -1 }, ext = (c.corePostH - c.corePostW) / 2, rv = c.viaPad / 2;
   const width = n => windingSettings(c, n).width, reach = {};
@@ -94,7 +94,7 @@ function isolatedHeads(c, catalog, base, names) {
     lane[n] = slope[n] * (Math.abs(last[1]) + pitch(n));
   }
   const inside = {}, head = {}, outside = {};
-  for (const n of names) { head[n] = {}; inside[n] = c.corePostH / 2 + c.coreClearance + Math.max(.5, c.traceS) + Math.max(rv, width(n) / 2); }
+  for (const n of names) { head[n] = {}; inside[n] = c.corePostH / 2 + c.coreClearance + Math.max(.5, c.traceS, n === names[1] ? c.viaCoreSpacing : 0) + Math.max(rv, width(n) / 2); }
   for (const n of names) {
     const other = names.find(q => q !== n), s = side[n];
     head[n][s] = Math.max(0, inside[n] + rv + c.traceS + width(n) / 2 + lane[n] - reach[n][s][0]);

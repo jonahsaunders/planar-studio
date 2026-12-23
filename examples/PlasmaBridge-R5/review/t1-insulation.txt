@@ -1,0 +1,20 @@
+Peak voltages used: 1610 V across the secondary, 1490 V secondary to primary.
+
+Turn to turn, same layer
+  F.Cu    0.30 mm at  26 V, IPC-2221B asks 0.13 mm
+  In1.Cu  0.30 mm at  47 V, IPC-2221B asks 0.10 mm
+  In2.Cu  0.30 mm at  47 V, IPC-2221B asks 0.10 mm
+  In3.Cu  0.30 mm at  47 V, IPC-2221B asks 0.10 mm
+  In4.Cu  0.30 mm at  47 V, IPC-2221B asks 0.10 mm
+  B.Cu    0.30 mm at  26 V, IPC-2221B asks 0.13 mm
+
+Layer to layer
+  F.Cu   In1.Cu  P-S   1490 V over 0.355 mm of 7628+1080+1080    4.2 kV/mm
+  In1.Cu In2.Cu  S-S    742 V over 0.300 mm of core              2.5 kV/mm
+  In2.Cu In3.Cu  S-S    766 V over 0.325 mm of 1080+7628+1080    2.4 kV/mm
+  In3.Cu In4.Cu  S-S    742 V over 0.300 mm of core              2.5 kV/mm
+  In4.Cu B.Cu    S-P   1490 V over 0.355 mm of 1080+1080+7628    4.2 kV/mm
+
+Secondary transition vias to the ferrite
+  3.40 mm at up to 1344 V, coated limit 3.37 mm
+  3.40 mm at up to 1344 V, coated limit 3.37 mm

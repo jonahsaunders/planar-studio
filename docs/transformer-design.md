@@ -271,7 +271,8 @@ inductance.
 two series windings. The windings leave the core at opposite ends. Each turn is a
 rounded loop that steps inward outside the core window, and the end turns stretch
 until copper and vias of the two windings meet the requested distance on every
-layer. The result reports the measured spacing. It is a distance, not an
+layer. **Secondary via to core slot** keeps the
+secondary's transition vias away from the ferrite, which conducts. The result reports the measured spacing. It is a distance, not an
 insulation rating, and says nothing about the dielectric between layers.
 [PlasmaBridge R5](../examples/PlasmaBridge-R5/README.md) uses both options.
 

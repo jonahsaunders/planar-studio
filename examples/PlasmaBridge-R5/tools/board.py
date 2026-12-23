@@ -9,7 +9,7 @@ def uid(*a): return Q(str(uuid.uuid5(NS,'pcb/'+'/'.join(map(str,a)))))
 r4=lambda v:round(v+0.0,4)
 LAY=[(0,'F.Cu','signal'),(4,'In1.Cu','signal'),(6,'In2.Cu','signal'),(8,'In3.Cu','signal'),(10,'In4.Cu','signal'),(2,'B.Cu','signal'),(9,'F.Adhes','user','F.Adhesive'),(11,'B.Adhes','user','B.Adhesive'),(13,'F.Paste','user'),(15,'B.Paste','user'),(5,'F.SilkS','user','F.Silkscreen'),(7,'B.SilkS','user','B.Silkscreen'),(1,'F.Mask','user'),(3,'B.Mask','user'),(17,'Dwgs.User','user','User.Drawings'),(19,'Cmts.User','user','User.Comments'),(21,'Eco1.User','user','User.Eco1'),(23,'Eco2.User','user','User.Eco2'),(25,'Edge.Cuts','user'),(27,'Margin','user'),(31,'F.CrtYd','user','F.Courtyard'),(29,'B.CrtYd','user','B.Courtyard'),(35,'F.Fab','user'),(33,'B.Fab','user')]
 CU=['F.Cu','In1.Cu','In2.Cu','In3.Cu','In4.Cu','B.Cu']
-DI=[('prepreg',0.12),('core',0.40),('prepreg',0.12),('core',0.40),('prepreg',0.12)]
+DI=[('prepreg',0.3555),('core',0.30),('prepreg',0.325),('core',0.30),('prepreg',0.3555)]      # JLCPCB JLC062022-7628, 2.0 mm
 def netmap():
     n=parse(open(ROOT+'/review/netlist.net').read());m={}
     for net in find(one(n,'nets'),'net'):
@@ -90,10 +90,10 @@ class Board:
     def write(b,path):
         st=['stackup',['layer',Q('F.SilkS'),['type',Q('Top Silk Screen')]],['layer',Q('F.Paste'),['type',Q('Top Solder Paste')]],['layer',Q('F.Mask'),['type',Q('Top Solder Mask')],['thickness',0.01]]]
         for i,l in enumerate(CU):
-            st.append(['layer',Q(l),['type',Q('copper')],['thickness',0.07]])
+            st.append(['layer',Q(l),['type',Q('copper')],['thickness',0.07 if i in(0,5) else 0.061]])
             if i<5: st.append(['layer',Q(f'dielectric {i+1}'),['type',Q(DI[i][0])],['thickness',DI[i][1]],['material',Q('FR4')],['epsilon_r',4.4],['loss_tangent',0.02]])
         st+=[['layer',Q('B.Mask'),['type',Q('Bottom Solder Mask')],['thickness',0.01]],['layer',Q('B.Paste'),['type',Q('Bottom Solder Paste')]],['layer',Q('B.SilkS'),['type',Q('Bottom Silk Screen')]],['copper_finish',Q('ENIG')],['dielectric_constraints','no']]
-        o=['kicad_pcb',['version','20260206'],['generator',Q('pcbnew')],['generator_version',Q('10.0')],['general',['thickness',1.6],['legacy_teardrops','no']],['paper',Q('A3')],
+        o=['kicad_pcb',['version','20260206'],['generator',Q('pcbnew')],['generator_version',Q('10.0')],['general',['thickness',2.03],['legacy_teardrops','no']],['paper',Q('A3')],
            ['title_block',['title',Q('PlasmaBridge R5')],['date',Q('2026-12-22')],['rev',Q('R5')],['company',Q('PlasmaBridge')]],['layers']+[[l[0],Q(l[1]),l[2]]+([Q(l[3])] if len(l)>3 else []) for l in LAY],
            ['setup',st,['pad_to_mask_clearance',0],['allow_soldermask_bridges_in_footprints','yes'],['tenting',['front','yes'],['back','yes']],['aux_axis_origin',0,round(place.H,3)]]]
         o+=list(b.fps.values())+b.items+[['embedded_fonts','no']]

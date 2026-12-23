@@ -1104,7 +1104,7 @@
 			)
 		)
 	)
-	(text "Two 2 kV parts in series: 715 V each,"
+	(text "Two 2 kV parts in series: 805 V each,"
 		(exclude_from_sim no)
 		(at 193.04 83.82 0)
 		(effects (font (size 1.35 1.35)) (justify left top))
@@ -1974,7 +1974,7 @@
 		(effects (font (size 1.7 1.7)) (justify left top))
 		(uuid "96025239-ff96-50c0-b13f-3ed099beebb1")
 	)
-	(text "Primary 6 turns: 3 on F.Cu, 3 on B.Cu, 3.4 mm wide."
+	(text "Primary 6 turns: 3 on F.Cu, 3 on B.Cu, 3.3 mm wide."
 		(exclude_from_sim no)
 		(at 452.12 56.54 0)
 		(effects (font (size 1.35 1.35)) (justify left top))
@@ -1986,13 +1986,13 @@
 		(effects (font (size 1.35 1.35)) (justify left top))
 		(uuid "711fb2e3-30b5-594e-a8d8-872e988bdc15")
 	)
-	(text "Copper of the two windings stays 3.7 mm apart on every layer."
+	(text "Copper of the two windings stays 3.9 mm apart on every layer."
 		(exclude_from_sim no)
 		(at 452.12 67.72 0)
 		(effects (font (size 1.35 1.35)) (justify left top))
 		(uuid "e936cf2f-f96a-5ba8-bd63-48b6439b9031")
 	)
-	(text "6:32 loses 2.8 W at 300 W. 8:44 loses 3.8 W, 4:24 runs at 126 mT."
+	(text "6:32 loses 2.9 W at 300 W. 8:44 loses 3.9 W, 4:24 runs at 126 mT."
 		(exclude_from_sim no)
 		(at 452.12 73.3 0)
 		(effects (font (size 1.35 1.35)) (justify left top))
@@ -2046,7 +2046,7 @@
 		(effects (font (size 1.7 1.7)) (justify left top))
 		(uuid "49d7117f-d5e8-5eb4-baaa-048534d1a35a")
 	)
-	(text "Open circuit: 1.45 kV across two series 1.2 kV SiC diodes. No recovery."
+	(text "Unloaded strike: 1.6 kV peak across two series 1.2 kV SiC diodes. No recovery."
 		(exclude_from_sim no)
 		(at 452.12 132.21 0)
 		(effects (font (size 1.35 1.35)) (justify left top))

@@ -9,11 +9,11 @@ import { corePresetPatch } from '../../../web/js/engine/transformer-cores.js';
 import { designFile } from '../../../web/js/engine/design-file.js';
 import { exportSvg, exportKicadPcb } from '../../../web/js/engine/exporters.js';
 const here = dirname(fileURLToPath(import.meta.url));
-// 1.6 mm, 6 layers, 2 oz: 0.20 prepreg, 0.35 core, 0.12 prepreg, 0.35 core, 0.20 prepreg.
-const heights = '0,0.27,0.69,0.88,1.30,1.57';
+// JLCPCB stackup JLC062022-7628: 2.0 mm, 2 oz everywhere. 0.3555 prepreg (3 plies), 0.30 core, 0.325 prepreg (3 plies), 0.30 core, 0.3555 prepreg.
+const heights = '0,0.421,0.782,1.168,1.529,1.950';
 const Vin = 120, f = 110e3, Ae = 225e-6;
 export const base = { ...defaults(), ...corePresetPatch('eilp43'), stackPlan: 'P,S,S,S,S,P', copperLayers: 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu', layerPositions: heights,
-  boardT: 1.64, copperOz: 2, traceS: .3, viaPad: 1.0, viaDrill: .5, coreClearance: .3, coreGap: .1, coreGapTreatment: 'film', windingIsolation: 3.7,
+  boardT: 2.02, copperOz: 2, traceS: .3, viaPad: 1.0, viaDrill: .5, coreClearance: .3, coreGap: .1, coreGapTreatment: 'film', windingIsolation: 3.9, viaCoreSpacing: 3.1,
   operatingLinked: false, driveMode: 'current', freq: f, tempC: 80, lossModel: 'ac', leakageModel: 'geometry', coreLossModel: 'n87-fit', coreTemperature: 100, dielectricEr: 4.4 };
 const point = (Np, Io, Vo, Ns = Np * 5.5) => {             // full bridge into a current-fed choke: duty from the output, flux from the volt-seconds
   const D = Vo / (Vin * Ns / Np * .955), B = Vin * D / (2 * f) / (2 * Np * Ae);

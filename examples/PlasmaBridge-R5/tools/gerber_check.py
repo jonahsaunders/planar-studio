@@ -74,7 +74,7 @@ print('nets seen',len(w),'of',len(board.INV))
 fl=[(P[i][0],round(P[i][1].area,2),[round(v,1) for v in P[i][1].centroid.coords[0]]) for i in range(len(P)) if f(i) not in groups and f(i)==i]
 print('copper with no pad on it:',fl or 'none')
 # ---- windings
-h=0.1;x0,x1,y0,y1=61.,140.,-62.,-12.;nx=int((x1-x0)/h);ny=int((y1-y0)/h);X=x0+(np.arange(nx)+.5)*h;Y=y0+(np.arange(ny)+.5)*h;GX,GY=np.meshgrid(X,Y);rho=1.72e-5
+h=0.1;x0,x1,y0,y1=58.,141.,-62.,-12.;nx=int((x1-x0)/h);ny=int((y1-y0)/h);X=x0+(np.arange(nx)+.5)*h;Y=y0+(np.arange(ny)+.5)*h;GX,GY=np.meshgrid(X,Y);rho=1.72e-5
 def wind(a,bn):
     comp=f(next(int(i) for i in tree.query(Point(T1[a][0]).buffer(.9)) if P[i][0]=='F_Cu' and P[i][1].distance(Point(T1[a][0]))<.8))
     M=[]
@@ -102,8 +102,8 @@ def wind(a,bn):
         return np.concatenate(o)
     ca,cb=cells(a),cells(bn);assert len(set(lab[ca])|set(lab[cb]))==1,'winding open';I[ca]=1/len(ca);I[cb]=-1/len(cb);keep=np.where(lab==lab[ca[0]])[0];gnd=cb[0];keep=keep[keep!=gnd]
     V=np.zeros(m);V[keep]=sl.spsolve(L[keep][:,keep].tocsc(),I[keep]);R=V[ca].mean()-V[cb].mean()
-    # current crossing the window: vertical cut at x = 102 (mid core), y from the core centre downwards
-    j=int((102-x0)/h);out=[]
+    # current crossing the window: vertical cut at x = 99.4 (mid core), y from the core centre downwards
+    j=int((99.4-x0)/h);out=[]
     for half in(Y>-37.5,Y<-37.5):
         s=0;per=[]
         for k in range(6):

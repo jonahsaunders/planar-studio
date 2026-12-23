@@ -61,6 +61,7 @@ int main(int c,char**v){
  for(int i=0;i<ne;i++){E[i].vd=0;if(E[i].t==C_)E[i].e=0;}
  double tcs=P(c,v,"tcs",200e-9),lim0=P(c,v,"lim0",1.186),lim1=P(c,v,"lim1",1.044);double t=0,cs=0,sa=0,vcf=0,comp=0,ea=0;int latch=0,ph=0;double Dfix=P(c,v,"Dfix",0);double toffcmd=-1;long k=0,K=(long)(T/dt);int ga=0,gb=0;
  double sis=0,th=0,tarc=-1,tbd=-1;int gst=0;long nm=0;double mI=0,mI2=0,mVo=0,mPi=0,Imx=-1e9,Imn=1e9,Vrm=0,Ipk=0,mCC=0,vom=0,Vxm=0,Vom_pre=0;double Pw[EMAX]={0};int nbd=0,next=0;double Bmx=0;double tlast=0;double q0=0;double PL=0,onT=0;
+ int vm=P(c,v,"vmax",0);static double nmx[NMAX],nmn[NMAX];
  for(k=0;k<K;k++){t=k*dt;
   long kp=lround(ts/dt);double tc=(k%kp)*dt;int newc=k%kp==0;
   if(newc){ph^=1;latch=1;toffcmd=-1;}
@@ -108,10 +109,11 @@ int main(int c,char**v){
   if(k%(int)(ts/dt)==0&&0)puts("");double io=Lp->i,vo=X[N("out")]-X[N("om")],vr=X[N("rp")]-X[N("rn")],vx=X[N("x")]-X[N("om")];
   if(vo>vom)vom=vo;if(vx>Vxm)Vxm=vx;if(vr>Vrm)Vrm=vr;if(fabs(lk->i)>Ipk)Ipk=fabs(lk->i);double Bf=lm->i*Lm/(Np*225e-6);if(fabs(Bf)>Bmx)Bmx=fabs(Bf);
   if(ms){nm++;mI+=io;mI2+=io*io;mVo+=vo;mPi+=-VI->i*Vin;if(io>Imx)Imx=io;if(io<Imn)Imn=io;mCC+=X[N("cc")]-X[N("rn")];if(cab)PL+=vo*lcab->i;}
+  if(vm)for(int i=1;i<nn;i++){double q=X[i]-X[N("sg")];if(q>nmx[i])nmx[i]=q;if(q<nmn[i])nmn[i]=q;}
   if(f&&k%dec==0)fprintf(f,"%.4g %.5g %.5g %.5g %.5g %.5g %.5g %.5g %d\n",t*1e6,vo,vx,io,cab?lcab->i:0,vr,lk->i,comp,gst);
  }
  if(f)fclose(f);double q1=1.0/nm;
  printf("Vo=%.4g Io=%.4g Ipp=%.3g Imin=%.3g Pin=%.4g Pout=%.4g eff=%.4g Vrect_pk=%.4g Vclamp=%.4g Ipri_pk=%.3g Ipri_rms=%.3g D=%.3g Bpk=%.3g Vx_max=%.4g Vout_max=%.5g gap=%d nbd=%d next=%d tbd_us=%.4g tarc_us=%.4g nonconv=%g\n",mVo*q1,mI*q1,Imx-Imn,Imn,mPi*q1,PL*q1,PL/mPi,Vrm,mCC*q1,Ipk,sqrt(lk->rms*q1),onT/(nm*dt),Bmx,Vxm,vom,gst,nbd,next,tbd*1e6,tarc*1e6,q0);
  if(P(c,v,"loss",0)){double sum=0,src=0;for(int i=0;i<ne;i++){if(E[i].t==V_&&!strcmp(E[i].nm,"VIN"))src=-Pw[i]*q1;else if(E[i].t!=XF_)sum+=Pw[i]*q1;}printf("  balance: source %.3f W, sum of all other elements %.3f W, error %.3f %%\n",src,sum,100*(src-sum)/src);for(int i=0;i<ne;i++)if(fabs(Pw[i]*q1)>.02)printf("  %-7s %8.3f W  Ipk %.3g A  Irms %.3g A  Vmax %.4g V\n",E[i].nm,Pw[i]*q1,E[i].pk,sqrt(E[i].rms*q1),E[i].vmx);}
- if(P(c,v,"vmax",0)){for(int i=0;i<ne;i++)printf("  %-7s Vmax %.4g V\n",E[i].nm,E[i].vmx);}
+ if(vm){for(int i=1;i<nn;i++)printf("  node %-6s %8.0f %8.0f V to SGND\n",NN[i],nmn[i],nmx[i]);for(int i=0;i<ne;i++)printf("  %-7s Vmax %.4g V\n",E[i].nm,E[i].vmx);}
  return 0;}

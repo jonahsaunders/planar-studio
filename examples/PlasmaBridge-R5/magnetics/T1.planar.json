@@ -31,7 +31,7 @@
   "routedWindings": true,
   "windingOptions": {
    "P": {
-    "width": 3.4,
+    "width": 3.3,
     "connection": "series"
    },
    "S": {
@@ -58,7 +58,8 @@
   "corePreset": "eilp43",
   "coreLossModel": "n87-fit",
   "coreGapTreatment": "film",
-  "windingIsolation": 3.7,
+  "windingIsolation": 3.9,
+  "viaCoreSpacing": 3.1,
   "steinmetzK": 1,
   "steinmetzAlpha": 1.3,
   "steinmetzBeta": 2.5,
@@ -127,7 +128,7 @@
   "family": "aircore",
   "stackPlan": "P,S,S,S,S,P",
   "copperLayers": "F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu",
-  "layerPositions": "0,0.27,0.69,0.88,1.30,1.57",
+  "layerPositions": "0,0.421,0.782,1.168,1.529,1.950",
   "secondary2Turns": 3,
   "secondary3Turns": 3,
   "viaPad": 1,
@@ -149,10 +150,10 @@
   "shape": "polygon",
   "primaryTurns": 3,
   "secondaryTurns": 8,
-  "dOuter": 29.7,
+  "dOuter": 29.8,
   "traceW": 0.35,
   "traceS": 0.3,
-  "boardT": 1.64,
+  "boardT": 2.02,
   "copperOz": 2,
   "tempC": 80,
   "freq": 110000,

@@ -4,10 +4,10 @@ from machine import Pin,PWM,ADC,I2C,UART,WDT
 import time
 from supervisor import Supervisor
 
-RUN,GATE,RLY=(Pin(n,Pin.OUT,value=0) for n in(20,21,2))
+RUN,GATE,RLY=(Pin(n,Pin.OUT,value=0) for n in(18,19,12))
 FAN=PWM(Pin(23));FAN.freq(25000);FAN.duty_u16(0)
-ISET=PWM(Pin(19));ISET.freq(61000);ISET.duty_u16(0)
-ESTOP,EN,USB=Pin(22,Pin.IN),Pin(10,Pin.IN),Pin(24,Pin.IN)
+ISET=PWM(Pin(21));ISET.freq(61000);ISET.duty_u16(0)
+ESTOP,EN,USB=Pin(20,Pin.IN),Pin(25,Pin.IN),Pin(24,Pin.IN)
 LED=[Pin(n,Pin.OUT,value=0) for n in(5,6,7)]
 A_I,A_VX,A_HV=ADC(26),ADC(27),ADC(28)
 I2=I2C(0,sda=Pin(8),scl=Pin(9),freq=100000)

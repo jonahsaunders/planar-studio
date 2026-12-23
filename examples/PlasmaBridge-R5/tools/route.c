@@ -28,8 +28,10 @@ static void bbox(Obs*o,float r,int*x0,int*y0,int*x1,int*y1){float a,b,c,d;
  else if(o->kind==3){a=b=1e9;c=d=-1e9;for(int i=0;i<o->np;i++){a=fminf(a,o->px[i]);c=fmaxf(c,o->px[i]);b=fminf(b,o->py[i]);d=fmaxf(d,o->py[i]);}}
  else{float R=sqrtf(o->hx*o->hx+o->hy*o->hy);a=o->x-R;c=o->x+R;b=o->y-R;d=o->y+R;}
  *x0=(int)((a-r)/G)-1;*x1=(int)((c+r)/G)+2;*y0=(int)((b-r)/G)-1;*y1=(int)((d+r)/G)+2;if(*x0<0)*x0=0;if(*y0<0)*y0=0;if(*x1>=NX)*x1=NX-1;if(*y1>=NY)*y1=NY-1;}
+static int ban=0;
 static void prep(int n){Net*N=&nt[n];float hw=N->w/2;memset(hard,0,NL*NC);memset(stat,0,4*NL*NC);memset(vhard,0,NC);memset(soft,0,sizeof(float)*NL*NC);memset(vsoft,0,sizeof(float)*NC);
  u8*D=dom[N->dom];
+ if(ban)for(int i=0;i<NC;i++)hard[NC+i]=hard[2*NC+i]=1;      /* inner layers stay solid planes */
  for(int i=0;i<NC;i++){float d=D[i]*0.05f;if(d<hw+0.05f)for(int l=0;l<NL;l++)hard[l*NC+i]=1;if(d<VR+0.05f)vhard[i]=1;}
  for(int k=0;k<no;k++){Obs*o=&ob[k];int soften=0,tonly=0;Obs qq=*o;if(o->kind==5||o->kind==6){soften=o->kind==5;tonly=1;qq.kind=3;}int own=o->net>=0&&o->net==al[n];if(own&&o->kind!=4)continue;if(o->kind==4&&!own)continue;
   float r=o->kind==4?VR+0.06f:N->clr+hw,rv=o->kind==4?VR+0.06f:N->clr+VR;float R=r>rv?r:rv;int x0,y0,x1,y1;Obs q=qq;if(o->kind==4)q.kind=0;bbox(&q,R,&x0,&y0,&x1,&y1);
@@ -59,7 +61,7 @@ static int search(int n,int*path,int*plen,float tx0,float ty0,float tx1,float ty
   for(int d=0;d<8;d++){int X=x+DX[d],Y=y+DY[d];if(X<1||Y<1||X>=NX-1||Y>=NY-1)continue;int j=ID(l,X,Y);if(closed[j])continue;if(hard[j]&&!tgt[j])continue;
    float w=(d<4?1:1.414f);float cs=w*((l==0||l==3)?1.0f:1.08f)+ (pd>=0&&pd!=d?0.6f:0)+w*(soft[j]*PF+hist[j]+stat[j]);
    float ng=g0+cs;if(ng<g[j]-1e-4f){if(g[j]>1e29f)touch[ntouch++]=j;g[j]=ng;from[j]=i;push(ng+H(X,Y),j);}}
-  if(!vhard[c])for(int m=0;m<NL;m++)if(m!=l){int j=ID(m,x,y);if(closed[j]||hard[j])continue;float ng=g0+14+vsoft[c]*PF*3+vhist[c];if(ng<g[j]-1e-4f){if(g[j]>1e29f)touch[ntouch++]=j;g[j]=ng;from[j]=i;push(ng+H(x,y),j);}}
+  if(!vhard[c]&&!plane)for(int m=0;m<NL;m++)if(m!=l){int j=ID(m,x,y);if(closed[j]||hard[j])continue;float ng=g0+14+vsoft[c]*PF*3+vhist[c];if(ng<g[j]-1e-4f){if(g[j]>1e29f)touch[ntouch++]=j;g[j]=ng;from[j]=i;push(ng+H(x,y),j);}}
  }return 0;}
 static void rip(int n){int k=0;for(int i=0;i<ns;i++)if(sg[i].net!=n)sg[k++]=sg[i];ns=k;k=0;for(int i=0;i<nv;i++)if(vi[i].net!=n)vi[k++]=vi[i];nv=k;}
 static int route(int n){Net*N=&nt[n];prep(n);int ok=1;static int*path;if(!path)path=malloc(sizeof(int)*NL*NC);
@@ -90,7 +92,7 @@ static int conflicts(int n,u8*hit){int c=0;float cn=nt[n].clr;
  for(int i=0;i<nv;i++)if(vi[i].net==n){for(int j=0;j<ns;j++)if(al[sg[j].net]!=al[n]&&!hit[sg[j].net]&&dseg(vi[i].x,vi[i].y,sg[j].x0,sg[j].y0,sg[j].x1,sg[j].y1)<fmaxf(cn,nt[sg[j].net].clr)+VR+sg[j].w/2-0.012f){hit[sg[j].net]=1;c++;int x=(int)(vi[i].x/G+.5f),y=(int)(vi[i].y/G+.5f);vhist[y*NX+x]+=3;}
   for(int j=0;j<nv;j++)if(al[vi[j].net]!=al[n]&&!hit[vi[j].net]&&hypotf(vi[i].x-vi[j].x,vi[i].y-vi[j].y)<fmaxf(cn,nt[vi[j].net].clr)+2*VR-0.012f){hit[vi[j].net]=1;c++;}}
  return c;}
-int main(int ac,char**av){int maxit=ac>1?atoi(av[1]):2000;int nd;float W,H;if(scanf("%f %f %d",&W,&H,&nd)!=3)return 1;NX=(int)(W/G)+1;NY=(int)(H/G)+1;NC=NX*NY;
+int main(int ac,char**av){int maxit=ac>1?atoi(av[1]):2000;ban=ac>2?atoi(av[2]):0;int nd;float W,H;if(scanf("%f %f %d",&W,&H,&nd)!=3)return 1;NX=(int)(W/G)+1;NY=(int)(H/G)+1;NC=NX*NY;
  for(int k=0;k<nd;k++){dom[k]=calloc(NC,1);int np;scanf("%d",&np);Obs o={0};o.kind=3;o.np=np;for(int i=0;i<np;i++)scanf("%f %f",&o.px[i],&o.py[i]);for(int y=0;y<NY;y++)for(int x=0;x<NX;x++){float d=-dobs(&o,x*G,y*G);dom[k][y*NX+x]=d<=0?0:d>12?240:(u8)(d/0.05f);}}
  scanf("%d",&nn);nt=calloc(nn,sizeof(Net));for(int i=0;i<nn;i++){Net*N=&nt[i];scanf("%15s %f %f %d %d %d",N->name,&N->w,&N->clr,&N->dom,&N->plane,&N->nt);for(int k=0;k<N->nt;k++)scanf("%d %f %f",&N->t[k].l,&N->t[k].x,&N->t[k].y);}
  scanf("%d",&no);ob=calloc(no,sizeof(Obs));for(int i=0;i<no;i++){Obs*o=&ob[i];scanf("%d %d %d",&o->net,&o->mask,&o->kind);if(o->kind==3||o->kind==5||o->kind==6){scanf("%d",&o->np);for(int k=0;k<o->np;k++)scanf("%f %f",&o->px[k],&o->py[k]);}else scanf("%f %f %f %f %f",&o->x,&o->y,&o->hx,&o->hy,&o->a);}

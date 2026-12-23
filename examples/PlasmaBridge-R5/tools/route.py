@@ -10,6 +10,7 @@ def dom_of(n):
     pr={'PGND','+12V_DRV','GH1','GH2','GL1','GL2','OH1','OH2','OL1','OL2','BST1','BST2','BR1','BR2','LX1','LX2'}
     iso={'GND_ISO','+5V_ISO','RS_A','RS_B','RS_Y','RS_Z'}
     return 0 if n in pr else 2 if n in iso else 1
+PLN=('SGND','PGND','GND_ISO','+3V3#')
 SKIP={'+120V','IN_P','VFUSE','XF_P1','OUT_RTN','SH_P','SH_N'}
 WID={'+12V':0.6,'+12V_SAFE':0.5,'+12V_DRV':0.5,'+5V':0.5,'+3V3':0.4,'VSYS':0.6,'+5V_ISO':0.4,'FAN_N':0.6,'K_DRV':0.4,'GH1':0.5,'GH2':0.5,'GL1':0.5,'GL2':0.5,'OH1':0.5,'OH2':0.5,'OL1':0.5,'OL2':0.5,'BST1':0.5,'BST2':0.5,'BR1':0.4,'BR2':0.4,'LX1':0.5,'LX2':0.5,'SGND':0.4,'PGND':0.5,'GND_ISO':0.4}
 import parts
@@ -26,43 +27,44 @@ for p in b.pads:
     d=dom_of(n)
     if not P[d].buffer(0.3).contains(Point(p['x'],p['y'])): continue
     thru=p['kind']=='thru_hole'
-    if n in('SGND','PGND','GND_ISO') and thru: continue
+    if n in PLN and thru: continue
     if (p['ref'],p['num']) in(('U6','57'),('U6','19')) or p['ref']=='J8' and n=='SGND': continue
     if n in('LX1','LX2') and p['ref'] in('T1','T2'): continue
     if n in('LX1','LX2') and p['ref'].startswith('Q') and p['num']!='5': continue
     if n in('LX1','LX2') and p['ref'] in('Q1','Q3'): continue
     if p['ref'].startswith('Q') and n=='PGND' : continue
     if n in('LX1','LX2') and p['ref'] in('Q2','Q4') and any(t[3]==p['ref'] for t in nets.get(n,[])): continue
+    if n=='+3V3' and pcb.FX0<p['x']<pcb.FX1 and pcb.FY0<p['y']<134: n='+3V3#'      # drops straight to the 3.3 V plane
     nets.setdefault(n,[]).append((-1 if thru else 0,p['x'],p['y'],p['ref'],p['num']))
-for net,l,x,y in pcb.EXTRA: nets[INV.get(net,net)].append((LM[l],x,y,'x',''))
-order=sorted([n for n in nets if len(nets[n])>1 or n in('SGND','PGND','GND_ISO')],key=lambda n:(n in('SGND','GND_ISO','PGND'),-WID.get(n,0.25),len(nets[n])))
+for net,l,x,y in pcb.EXTRA: nets[INV.get(net,net)].append((-1 if l is None else LM[l],x,y,'x',''))
+order=sorted([n for n in nets if len(nets[n])>1 or n in PLN],key=lambda n:(n in PLN,-WID.get(n,0.25),len(nets[n])))
 idx={n:i for i,n in enumerate(order)}
 nid=lambda net: idx.get(INV.get(net),-1) if net else -1
 out=[f'{W} {H} 3']
 for k in('PRI','SEC','ISO'): out.append(f'{len(DOM[k])} '+' '.join(f'{x} {y}' for x,y in DOM[k]))
 out.append(str(len(order)))
 for i,n in enumerate(order):
-    pl=n in('SGND','PGND','GND_ISO');ts=nets[n]
+    pl=n in PLN;ts=nets[n]
     if len(ts)>60: # C side holds 64 terminals: split planes into chunks
         pass
     out.append((n[:15],))
 N2=[];chunks=[]
 for n in order:
-    ts=nets[n];pl=int(n in('SGND','PGND','GND_ISO'))
+    ts=nets[n];pl=int(n in PLN)
     for k in range(0,len(ts),1 if pl else 1000):
         t=ts[k:k+1] if pl else ts
         chunks.append((n,pl,t))
 cid={}
-for i,(n,_,_) in enumerate(chunks): cid.setdefault(n,i)
+for i,(n,_,_) in enumerate(chunks): cid.setdefault(n.rstrip('#'),i)
 out=out[:4]+[str(len(chunks))]
-for n,pl,t in chunks: out.append(f"{n[:15]} {WID.get(n,0.25)} {0.35 if dom_of(n)==0 else 0.199} {dom_of(n)} {pl} {len(t)} "+' '.join(f'{l} {x:.4f} {y:.4f}' for l,x,y,*_ in t))
+for n,pl,t in chunks: out.append(f"{n[:15]} {(0.2 if n=='+3V3#' else WID.get(n,0.25))} {0.35 if dom_of(n)==0 else 0.199} {dom_of(n)} {pl} {len(t)} "+' '.join(f'{l} {x:.4f} {y:.4f}' for l,x,y,*_ in t))
 obs=[]
 G={}
 def O(net,mask,kind,*v):
     n=INV.get(net) if net else None
     if n in cid:
         for i,(m,_,_) in enumerate(chunks):
-            if m==n: G.setdefault(n,[]).append(i)
+            if m.rstrip('#')==n: G.setdefault(n,[]).append(i)
         G[n]=sorted(set(G[n]))
     obs.append((n,mask,kind,v))
 for p in b.pads:
@@ -86,24 +88,24 @@ for x0,y0,x1,y1 in((66,14,138,63),): O(None,15,3,(x0,y0),(x1,y0),(x1,y1),(x0,y1)
 lines=[]
 for n,m,k,v in obs:
     ids=[-1]
-    if n in cid: ids=[i for i,(q,_,_) in enumerate(chunks) if q==n]
+    if n in cid: ids=[i for i,(q,_,_) in enumerate(chunks) if q.rstrip('#')==n]
     # same-net chunks must not block each other: give the obstacle the net's first id and compare through alias
     body=(f'{len(v)} '+' '.join(f'{x:.4f} {y:.4f}' for x,y in v)) if k in(3,5,6) else ' '.join(f'{x:.5f}' for x in v)
     lines.append((ids,m,k,body))
 flat=[]
 al={}
-for i,(q,_,_) in enumerate(chunks): al[i]=cid[q]
+for i,(q,_,_) in enumerate(chunks): al[i]=cid[q.rstrip('#')]
 for ids,m,k,body in lines: flat.append(f'{al.get(ids[0],-1) if ids[0]>=0 else -1} {m} {k} {body}')
 out.append(str(len(flat)));out+=flat;out.append(' '.join(str(al[i]) for i in range(len(chunks))))
 open('/tmp/r5_route.in','w').write('\n'.join(out)+'\n')
 subprocess.run(['gcc','-O3','-march=native','-ffast-math','-w','-o','/tmp/r5_route',pcb.HERE+'/route.c','-lm'],check=True)
-r=subprocess.run(['timeout','400','/tmp/r5_route',os.environ.get('IT','1500')],stdin=open('/tmp/r5_route.in'),capture_output=True,text=True)
+r=subprocess.run(['timeout','400','/tmp/r5_route',os.environ.get('IT','1500'),os.environ.get('BAN','1')],stdin=open('/tmp/r5_route.in'),capture_output=True,text=True)
 print(r.stderr[-3000:])
 S={};V=[]
 for ln in r.stdout.splitlines():
     f=ln.split()
-    if f[0]=='V': V.append([IN[chunks[int(f[1])][0]],float(f[2]),float(f[3]),0.6,0.3])
-    else: S.setdefault((IN[chunks[int(f[1])][0]],LY[int(f[2])],float(f[3])),[]).append(tuple(map(float,f[4:])))
+    if f[0]=='V': V.append([IN[chunks[int(f[1])][0].rstrip('#')],float(f[2]),float(f[3]),0.6,0.3])
+    else: S.setdefault((IN[chunks[int(f[1])][0].rstrip('#')],LY[int(f[2])],float(f[3])),[]).append(tuple(map(float,f[4:])))
 seg=[]
 for (net,l,w),L in S.items():
     # merge collinear unit steps

@@ -23,6 +23,11 @@ for(const t of r.art.tracks){
   for(let i=0;i<t.pts.length;i+=3)for(let j=1;j<t.pts.length;j++)if(Math.min(Math.abs(s[i]-s[j]),Math.abs(s[i]-s[j-1]))>4*t.width+6)gap=Math.min(gap,seg(t.pts[j-1],t.pts[j],t.pts[i])-t.width);
   assert.ok(gap>=cfg.traceS-.01,`${t.layer} turn-to-turn gap ${gap.toFixed(3)} mm`);
 }
+// High-voltage secondary vias keep their own distance from the ferrite.
+const far=compute({...cfg,viaCoreSpacing:2.6}),slot=28.5/2+.3;
+const inner=far.art.vias.filter(v=>v.net.endsWith('SEC')&&Math.abs(v.y)<25);
+assert.equal(inner.length,2);inner.forEach(v=>assert.ok(Math.abs(v.y)-.5-slot>=2.6-1e-6,'via to core slot'));
+assert.ok(far.isolation>=3.7-1e-6);
 assert.throws(()=>compute({...cfg,windingIsolation:6}),/spacing|intersects|isolation/i);
 assert.throws(()=>compute({...cfg,windingOptions:{P:{width:3.4,connection:'parallel'},S:{width:1,connection:'series'}}}),/series/);
 console.log(`ELP 43 film gap, 6:32 series windings, ${r.isolation.toFixed(2)} mm winding spacing and turn gaps passed.`);

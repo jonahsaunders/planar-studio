@@ -93,7 +93,7 @@ s.w((44,12),(93,12),c='hv');s.lab('RECT_P',(60,12));s.w((44,50),(93,50),c='hv');
 s.box(66,5,126,56,'Ringing clamp and split choke')
 s.p('D12',71,16,180);s.p('D13',71,21,180);s.w('D12.2','v',(71,12),c='hv');s.w('D12.1','D13.2',c='hv');s.w('D13.1','v',(71,26),c='hv')
 s.w((71,26),(94,26),c='hv')
-s.p('C28',71,32);s.p('C29',71,40);s.w('C28.1','v',(71,26),c='hv');s.w('C28.2','C29.1',c='hv');s.w('C29.2','v',(71,50),c='hv');s.note(76,33,'Two 2 kV parts in series: 715 V each,');s.note(76,35.2,'and twice the pad spacing.')
+s.p('C28',71,32);s.p('C29',71,40);s.w('C28.1','v',(71,26),c='hv');s.w('C28.2','C29.1',c='hv');s.w('C29.2','v',(71,50),c='hv');s.note(76,33,'Two 2 kV parts in series: 805 V each,');s.note(76,35.2,'and twice the pad spacing.')
 s.lab('VCLAMP',(74,26))
 for i in range(5): s.p(f'R{13+i}',98+5.5*i,26,90)
 s.w((94,26),'R13.1',c='hv')
@@ -113,10 +113,10 @@ for i in range(5): s.p(f'R{21+i}',161,16+5*i);s.w(prev,f'R{21+i}.1',c='sense');p
 s.w('R25.2','v',(161,42),c='sense');s.p('R26',161,46);s.w((161,42),'R26.1',c='sense');s.down('R26.2');s.p('C36',167,46);s.w('C36.1','v',(167,42),c='sense');s.down('C36.2');s.w((161,42),(168,42),c='sense');s.hl('VX_SENSE',(168,42),'r','output')
 s.box(176,5,229,83,'Transformer, rectifier and choke calculations')
 s.notes(178,9,['# Core','TDK ELP 43/10/28 + I 43/4/28, N87 or N97. AE = 225 mm2, lE = 50.8 mm.','User fits the core. One 0.05 mm polyimide film on each mating face.','LM = 76 uH with that film.',
- '# Winding, from magnetics/T1.planar.json','Primary 6 turns: 3 on F.Cu, 3 on B.Cu, 3.4 mm wide.','Secondary 32 turns: 8 on each of In1 to In4, 1.0 mm wide.','Copper of the two windings stays 3.7 mm apart on every layer.','6:32 loses 2.8 W at 300 W. 8:44 loses 3.8 W, 4:24 runs at 126 mT.',
+ '# Winding, from magnetics/T1.planar.json','Primary 6 turns: 3 on F.Cu, 3 on B.Cu, 3.3 mm wide.','Secondary 32 turns: 8 on each of In1 to In4, 1.0 mm wide.','Copper of the two windings stays 3.9 mm apart on every layer.','6:32 loses 2.9 W at 300 W. 8:44 loses 3.9 W, 4:24 runs at 126 mT.',
  '# Flux','dB = 125 V x 4.5 us / (6 x 225 mm2) = 417 mT peak to peak at full duty.','B = 208 mT peak against 390 mT saturation at 100 C.','300 W at 285 V: B = 94 mT, core loss 1.1 W.',
  '# Voltage available for the spark','VSEC = 5.33 x 120 V = 640 V; 570 V sustained at the output, 1 A.','C32-C34 sit near 1.2 kV before breakdown and discharge first.',
- '# Rectifier stress','Open circuit: 1.45 kV across two series 1.2 kV SiC diodes. No recovery.','D12, D13 and C28, C29 catch the leakage ring. R13-R17 return it to VX.',
+ '# Rectifier stress','Unloaded strike: 1.6 kV peak across two series 1.2 kV SiC diodes. No recovery.','D12, D13 and C28, C29 catch the leakage ring. R13-R17 return it to VX.',
  '# Choke','L = 6 x 220 uH = 1.32 mH at zero bias, 0.8 mH at 3 A.','dI = VO (1 - D) / (L x 220 kHz) = 0.61 A pp at 285 V, 1 A.','Half sits in each output leg, so T1 sees no common-mode swing.',
  '# Voltage sense','R21-R25 + R26 = 501 kR. VX_SENSE = VX / 501.','1400 V reads 2.79 V. 285 V reads 0.57 V.'])
 # ------------------------------------------------------------------ 5 strike
@@ -282,11 +282,11 @@ s.notes(178,9,['# 3.3 V supply','U5 0.3 mA, U8 0.3 mA, sense pullups 1.4 mA.','#
 # ------------------------------------------------------------------ 8 processor
 s=mc;Y=lambda r,k:s.pins[r][str(k)][1]/2.54;Xp=lambda r,k:s.pins[r][str(k)][0]/2.54
 s.box(4,4,80,74,'RP2040');s.p('U6',40,42)
-for k,n in {2:'TX',3:'RX',4:'K_EN',7:'LED_A',8:'LED_B',9:'LED_C',11:'SDA',12:'SCL',13:'ENABLE',30:'ISET_PWM',31:'RUN',32:'GATE_EN',34:'ESTOP_OK',35:'FAN_PWM'}.items():
+for k,n in {2:'TX',3:'RX',7:'LED_A',8:'LED_B',9:'LED_C',11:'SDA',12:'SCL',15:'K_EN',29:'RUN',30:'GATE_EN',31:'ESTOP_OK',32:'ISET_PWM',35:'FAN_PWM',37:'ENABLE'}.items():
     y=Y('U6',k);s.w((16,y),f'U6.{k}',c='ctl');s.hl(n,(16,y),'l','input' if n in INP else 'bidirectional' if n in('SDA','SCL') else 'output')
 y=Y('U6',36);s.w((22,y),'U6.36',c='ctl');s.lab('USB_ON',(22,y))
 for k,n in {38:'IMON',39:'VX_SENSE',40:'HV_SENSE'}.items(): y=Y('U6',k);s.w((16,y),f'U6.{k}',c='sense');s.hl(n,(16,y),'l','input')
-for k in(5,6,14,15,16,17,18,27,28,29,37,41): s.nc(f'U6.{k}')
+for k in(4,5,6,13,14,16,17,18,27,28,34,41): s.nc(f'U6.{k}')
 x=Xp('U6',1)+2
 for k in(1,10,22,33,42,49,48,44): s.w(f'U6.{k}',(x,Y('U6',k)),c='rail')
 s.w((x,Y('U6',1)),(x,Y('U6',44)),c='rail');s.up((x,Y('U6',1)),'+3V3',2)
