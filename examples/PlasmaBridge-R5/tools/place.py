@@ -17,9 +17,11 @@ P('C12',41.5,41.5);P('C13',51.0,44.0,90);P('C14',27.5,41.5);P('C15',25.3,55.0,90
 for n,x in LEG.items():
     c=16 if n==1 else 22;r=1 if n==1 else 7
     P(f'U{n}',x,79,90)
-    P(f'C{c+4}',x-4.6,70.9);P(f'C{c+5}',x-4.6,69.0);P(f'C{c+2}',x+2.9,70.9);P(f'C{c+3}',x+2.9,69.0)
-    P(f'R{r+2}',x-1.6,70.1,90);P(f'R{r+4}',x-0.1,70.1,90);P(f'R{r+5}',x+3.4,65.4);P(f'R{r+3}',x+4.3,50.6)
-    P('D2' if n==1 else 'D3',x-6.9,64.0,90);P(f'R{r+1}',x-4.2,62.0,90)
+    # high side: bootstrap capacitors across pins 16 and 14, diode beside them, gate resistor at the gate
+    P(f'C{c+4}',x-3.175,71.2);P(f'C{c+5}',x-3.175,69.4);P('D2' if n==1 else 'D3',x-6.7,68.9,270);P(f'R{r+1}',x-7.0,73.95,270)
+    P(f'R{r+2}',x+3.6,51.6,90);P(f'R{r+3}',x+5.1,51.6,270)
+    # low side: supply capacitors across pins 11 and 9, gate resistor in line with pin 10 and the gate
+    P(f'C{c+2}',x+3.175,71.2);P(f'C{c+3}',x+1.45,69.4,180);P(f'R{r+4}',x+3.2,66.9,90);P(f'R{r+5}',x+4.3,64.6)
     P(f'C{c}',x-1.5,87.0);P(f'R{r}',x+1.91,87.1,270);P(f'C{c+1}',x+4.45,87.1,270)
 P('PS2',20.0,85.5,180);P('C6',12.6,77.6,90);P('C5',20.0,89.6)
 P('PS1',17,H-28,270);P('C9',24.2,78.9,270)

@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-22T21:19:02",
+    "date": "2026-12-22T21:35:55",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -97,7 +97,7 @@
                         "x": 48.4,
                         "y": 141.6
                     },
-                    "uuid": "5b78b73d-a80c-5695-96f9-1718709e2ee7"
+                    "uuid": "eb5c3698-4b98-5b09-9c9b-c4405394f51f"
                 },
                 {
                     "description": "Pad 2 [SGND] of R116 on F.Cu",
@@ -105,7 +105,7 @@
                         "x": 45.525,
                         "y": 141.6
                     },
-                    "uuid": "cbcb1604-6a52-4f92-abe6-16d3ca3802f8"
+                    "uuid": "f06311ef-b8ea-44d1-b657-d1606e6afe0e"
                 }
             ],
             "layer": "F.Mask",
@@ -133,7 +133,7 @@
                         "x": 71.5,
                         "y": 97.4
                     },
-                    "uuid": "fe710cb8-5618-5409-8881-28f248adfddf"
+                    "uuid": "6c442553-e664-53b3-96e2-feda56dc9c48"
                 }
             ],
             "layer": "F.Mask",
@@ -153,7 +153,7 @@
                         "x": 103.3,
                         "y": 123.6
                     },
-                    "uuid": "b7922433-f521-52ac-b9fa-4b4d72cdd193"
+                    "uuid": "e8e39122-e5a7-5d53-ad38-cfbcca8fe9b4"
                 },
                 {
                     "description": "Segment on F.Mask",
@@ -161,7 +161,7 @@
                         "x": 106.4,
                         "y": 97.4
                     },
-                    "uuid": "76a5ce9f-c428-5a83-840b-3066ad5c1f0a"
+                    "uuid": "d69f7309-ae2f-5cca-9da1-86cdd62e8f49"
                 }
             ],
             "layer": "F.Mask",
@@ -512,26 +512,26 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
+                    "description": "PCB text '+' on F.Silkscreen",
+                    "pos": {
+                        "x": 2.0,
+                        "y": 16.0
+                    },
+                    "uuid": "56257287-8f23-5df5-b291-a89d5f1a8045"
+                },
+                {
                     "description": "Segment of J1 on F.Silkscreen",
                     "pos": {
                         "x": 2.68,
                         "y": 18.66
                     },
-                    "uuid": "05009bbc-d55e-4b2c-9a65-d00fa0295e25"
-                },
-                {
-                    "description": "PCB text '-' on F.Silkscreen",
-                    "pos": {
-                        "x": 2.0,
-                        "y": 10.9
-                    },
-                    "uuid": "eeca5d5f-247e-5309-9417-5cb5b992d82b"
+                    "uuid": "9d43e610-f3d4-46d2-83f6-4d943090398e"
                 }
             ],
             "layer": "F.Silkscreen",
             "pos": {
-                "x": 2.68,
-                "y": 11.003413
+                "x": 2.533334,
+                "y": 16.103413
             },
             "severity": "warning",
             "type": "silk_overlap"
@@ -545,21 +545,21 @@
                         "x": 2.68,
                         "y": 18.66
                     },
-                    "uuid": "05009bbc-d55e-4b2c-9a65-d00fa0295e25"
+                    "uuid": "9d43e610-f3d4-46d2-83f6-4d943090398e"
                 },
                 {
-                    "description": "PCB text '+' on F.Silkscreen",
+                    "description": "PCB text '-' on F.Silkscreen",
                     "pos": {
                         "x": 2.0,
-                        "y": 16.0
+                        "y": 10.9
                     },
-                    "uuid": "74ceee7f-89c2-5083-8d6f-af77c84e4232"
+                    "uuid": "f58472b5-9fde-5075-8cce-f66b634b8089"
                 }
             ],
             "layer": "F.Silkscreen",
             "pos": {
                 "x": 2.68,
-                "y": 16.103413
+                "y": 11.003413
             },
             "severity": "warning",
             "type": "silk_overlap"
@@ -601,7 +601,7 @@
                         "x": 20.0,
                         "y": 87.98
                     },
-                    "uuid": "48e9a056-5847-490f-b4b0-426f3ed745b5"
+                    "uuid": "4997477f-9957-46d0-913a-c9a1fca65f30"
                 },
                 {
                     "description": "Segment of PS2 on F.Silkscreen",
@@ -629,7 +629,7 @@
                         "x": 20.0,
                         "y": 87.98
                     },
-                    "uuid": "48e9a056-5847-490f-b4b0-426f3ed745b5"
+                    "uuid": "4997477f-9957-46d0-913a-c9a1fca65f30"
                 },
                 {
                     "description": "Segment of PS2 on F.Silkscreen",
@@ -654,52 +654,24 @@
                 {
                     "description": "Segment of D3 on F.Silkscreen",
                     "pos": {
-                        "x": 23.45,
-                        "y": 67.51
+                        "x": 26.95,
+                        "y": 65.39
                     },
                     "uuid": "6d86654f-c678-5250-bee3-d61e16e57ed8"
                 },
                 {
-                    "description": "Reference field of C27",
+                    "description": "Reference field of D3",
                     "pos": {
-                        "x": 27.4,
-                        "y": 67.8
+                        "x": 25.3,
+                        "y": 64.93
                     },
-                    "uuid": "892eca6b-5cc6-4c38-a6e3-3420f78d9314"
+                    "uuid": "d39dd6e3-77f7-5062-bfa7-c3f590504612"
                 }
             ],
             "layer": "F.Silkscreen",
             "pos": {
-                "x": 26.542856,
-                "y": 67.51
-            },
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Segment of D3 on F.Silkscreen",
-                    "pos": {
-                        "x": 26.75,
-                        "y": 67.51
-                    },
-                    "uuid": "08f0615a-f1e4-5b8f-a6c9-d304372e2319"
-                },
-                {
-                    "description": "Reference field of C27",
-                    "pos": {
-                        "x": 27.4,
-                        "y": 67.8
-                    },
-                    "uuid": "892eca6b-5cc6-4c38-a6e3-3420f78d9314"
-                }
-            ],
-            "layer": "F.Silkscreen",
-            "pos": {
-                "x": 26.75,
-                "y": 67.369411
+                "x": 25.547619,
+                "y": 65.39
             },
             "severity": "warning",
             "type": "silk_overlap"
@@ -713,7 +685,7 @@
                         "x": 30.64,
                         "y": 129.97
                     },
-                    "uuid": "1beaae96-25d5-4e4a-ab7d-6d0e45667ad0"
+                    "uuid": "ab1f442a-1ddb-41a4-a831-0869a04a4fba"
                 },
                 {
                     "description": "Reference field of PS3",
@@ -721,7 +693,7 @@
                         "x": 31.95,
                         "y": 124.115
                     },
-                    "uuid": "95984b4b-7ca7-4e87-a619-8d65bd214c2c"
+                    "uuid": "de2ba1e9-a024-4d20-996d-a272eb9c32ae"
                 }
             ],
             "layer": "F.Silkscreen",
@@ -741,7 +713,7 @@
                         "x": 37.26,
                         "y": 75.14
                     },
-                    "uuid": "34345cf4-14b2-4f1a-b8f8-6455dc4ad809"
+                    "uuid": "28817e7c-bec5-47de-833c-7a8c76e62158"
                 },
                 {
                     "description": "Segment on F.Silkscreen",
@@ -749,7 +721,7 @@
                         "x": 37.15,
                         "y": 78.6
                     },
-                    "uuid": "871a3c41-85ae-5540-bfbf-eb147bd4379e"
+                    "uuid": "edbaa291-61bd-561d-9887-f07d7156b538"
                 }
             ],
             "layer": "F.Silkscreen",
@@ -766,24 +738,24 @@
                 {
                     "description": "Segment of D2 on F.Silkscreen",
                     "pos": {
-                        "x": 37.45,
-                        "y": 67.51
+                        "x": 40.95,
+                        "y": 65.39
                     },
                     "uuid": "57b08d8d-e9b2-5454-af49-e94a54aee71c"
                 },
                 {
-                    "description": "Reference field of C21",
+                    "description": "Reference field of D2",
                     "pos": {
-                        "x": 41.4,
-                        "y": 67.8
+                        "x": 39.3,
+                        "y": 64.93
                     },
-                    "uuid": "c29e0164-c018-45fa-a26c-b441a554e804"
+                    "uuid": "e697033c-de94-5163-a941-5e9d93409477"
                 }
             ],
             "layer": "F.Silkscreen",
             "pos": {
-                "x": 40.466666,
-                "y": 67.51
+                "x": 38.709524,
+                "y": 65.39
             },
             "severity": "warning",
             "type": "silk_overlap"
@@ -792,25 +764,25 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Segment of U1 on F.Silkscreen",
-                    "pos": {
-                        "x": 40.74,
-                        "y": 82.86
-                    },
-                    "uuid": "2aeda11c-ef24-4636-be91-d5707c65f8b2"
-                },
-                {
                     "description": "Segment on F.Silkscreen",
                     "pos": {
                         "x": 42.35,
                         "y": 78.6
                     },
-                    "uuid": "71617989-04a9-5cd7-a38b-51d643c76b05"
+                    "uuid": "0af0d095-82e6-56cf-809c-5db57f2141ef"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.74,
+                        "y": 82.86
+                    },
+                    "uuid": "2f8a97bb-ac2d-4be7-9218-43be42ced86e"
                 }
             ],
             "layer": "F.Silkscreen",
             "pos": {
-                "x": 40.74,
+                "x": 40.75,
                 "y": 78.6
             },
             "severity": "warning",
@@ -820,26 +792,26 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Segment of D2 on F.Silkscreen",
+                    "description": "Segment of U3 on F.Silkscreen",
                     "pos": {
-                        "x": 40.75,
-                        "y": 67.51
+                        "x": 51.86,
+                        "y": 117.26
                     },
-                    "uuid": "67bbe195-ba53-5649-a26c-15703c545ab4"
+                    "uuid": "0a3b786c-9fd5-4a46-a8d7-6c57fae3a2b4"
                 },
                 {
-                    "description": "Reference field of C21",
+                    "description": "Reference field of Q6",
                     "pos": {
-                        "x": 41.4,
-                        "y": 67.8
+                        "x": 43.6,
+                        "y": 117.8
                     },
-                    "uuid": "c29e0164-c018-45fa-a26c-b441a554e804"
+                    "uuid": "8400884a-bc16-4d98-8261-05212c151c30"
                 }
             ],
             "layer": "F.Silkscreen",
             "pos": {
-                "x": 40.75,
-                "y": 67.40195
+                "x": 44.14,
+                "y": 117.26
             },
             "severity": "warning",
             "type": "silk_overlap"
@@ -847,55 +819,27 @@
         {
             "description": "Silkscreen clearance",
             "items": [
-                {
-                    "description": "Reference field of Q6",
-                    "pos": {
-                        "x": 43.6,
-                        "y": 117.8
-                    },
-                    "uuid": "5dd066d7-c2e0-466e-a800-9d4d2d813cb4"
-                },
                 {
                     "description": "Segment of U3 on F.Silkscreen",
                     "pos": {
                         "x": 44.14,
                         "y": 117.26
                     },
-                    "uuid": "afaee620-9c48-43d0-9cc0-3524685f312d"
-                }
-            ],
-            "layer": "F.Silkscreen",
-            "pos": {
-                "x": 44.14,
-                "y": 117.363855
-            },
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
+                    "uuid": "56c4c75c-02a3-430b-bc44-c7103d66cc81"
+                },
                 {
                     "description": "Reference field of Q6",
                     "pos": {
                         "x": 43.6,
                         "y": 117.8
                     },
-                    "uuid": "5dd066d7-c2e0-466e-a800-9d4d2d813cb4"
-                },
-                {
-                    "description": "Segment of U3 on F.Silkscreen",
-                    "pos": {
-                        "x": 51.86,
-                        "y": 117.26
-                    },
-                    "uuid": "c33556a1-7a61-4b2e-bac2-3e18272e320a"
+                    "uuid": "8400884a-bc16-4d98-8261-05212c151c30"
                 }
             ],
             "layer": "F.Silkscreen",
             "pos": {
-                "x": 44.171428,
-                "y": 117.363855
+                "x": 44.14,
+                "y": 117.26
             },
             "severity": "warning",
             "type": "silk_overlap"
@@ -904,20 +848,20 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Segment of U1 on F.Silkscreen",
-                    "pos": {
-                        "x": 51.26,
-                        "y": 75.14
-                    },
-                    "uuid": "4d305f5d-96dd-402a-bf98-923a7159969c"
-                },
-                {
                     "description": "Segment on F.Silkscreen",
                     "pos": {
                         "x": 52.75,
                         "y": 78.6
                     },
-                    "uuid": "ba98c7e4-01fb-54b9-9a63-3c7e936173a5"
+                    "uuid": "92a7e10b-4091-594d-9fbc-e29bf8108726"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 51.26,
+                        "y": 75.14
+                    },
+                    "uuid": "e2c93a40-209e-4462-ad89-bcb1fd7073f0"
                 }
             ],
             "layer": "F.Silkscreen",
@@ -932,26 +876,26 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Polygon of U4 on F.Silkscreen",
-                    "pos": {
-                        "x": 59.05,
-                        "y": 117.09
-                    },
-                    "uuid": "9dd51a1f-101c-47c5-b321-16210c1520a0"
-                },
-                {
                     "description": "Reference field of C55",
                     "pos": {
                         "x": 58.47,
                         "y": 115.75
                     },
-                    "uuid": "a59f7709-a5ae-413e-a1fc-d7a9150980ff"
+                    "uuid": "506c8d36-0db5-4b45-8ae2-308c6a25ce78"
+                },
+                {
+                    "description": "Polygon of U4 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.05,
+                        "y": 117.09
+                    },
+                    "uuid": "beec9d4d-5756-4fb2-b364-519ca2eb8764"
                 }
             ],
             "layer": "F.Silkscreen",
             "pos": {
-                "x": 58.81,
-                "y": 116.76
+                "x": 58.726452,
+                "y": 116.67645
             },
             "severity": "warning",
             "type": "silk_overlap"
@@ -993,7 +937,7 @@
                         "x": 100.6,
                         "y": 127.4
                     },
-                    "uuid": "3a92f620-e92a-4179-9248-1c37ef4f69b9"
+                    "uuid": "5a2ec3e0-b49e-4704-b58e-87e156e19faf"
                 },
                 {
                     "description": "Reference field of R120",
@@ -1001,7 +945,7 @@
                         "x": 98.6,
                         "y": 126.5
                     },
-                    "uuid": "4c2d2815-301f-4e89-9396-f301f9bda80d"
+                    "uuid": "be115622-551e-46e0-a423-56c23c5993d2"
                 }
             ],
             "layer": "F.Silkscreen",
@@ -1021,7 +965,7 @@
                         "x": 100.8,
                         "y": 126.035
                     },
-                    "uuid": "4760b64b-f04c-45f8-b51f-d1ff13d32d53"
+                    "uuid": "b931aa9b-8242-41be-abb3-8397be7d4815"
                 },
                 {
                     "description": "Reference field of D43",
@@ -1029,7 +973,7 @@
                         "x": 101.6,
                         "y": 126.5
                     },
-                    "uuid": "c51cbd97-8931-4ff7-959a-ce552c472874"
+                    "uuid": "f4e3e199-bb3d-427f-993f-1f80691b37ba"
                 }
             ],
             "layer": "F.Silkscreen",
@@ -1044,26 +988,26 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Reference field of D45",
-                    "pos": {
-                        "x": 101.6,
-                        "y": 120.7
-                    },
-                    "uuid": "af174c1a-d874-4c86-8898-160ea7786c25"
-                },
-                {
                     "description": "Segment of D45 on F.Silkscreen",
                     "pos": {
                         "x": 103.085,
                         "y": 121.165
                     },
-                    "uuid": "b0509166-b7a7-453b-a4cd-eff8650f0e01"
+                    "uuid": "59fee6ca-156f-489a-92bc-1248b8bc79f3"
+                },
+                {
+                    "description": "Reference field of D45",
+                    "pos": {
+                        "x": 101.6,
+                        "y": 120.7
+                    },
+                    "uuid": "e4ed2ede-b337-44b6-b712-066e0eb5fa05"
                 }
             ],
             "layer": "F.Silkscreen",
             "pos": {
                 "x": 100.819047,
-                "y": 121.063855
+                "y": 121.165
             },
             "severity": "warning",
             "type": "silk_overlap"
@@ -1077,7 +1021,7 @@
                         "x": 100.6,
                         "y": 127.4
                     },
-                    "uuid": "3a92f620-e92a-4179-9248-1c37ef4f69b9"
+                    "uuid": "5a2ec3e0-b49e-4704-b58e-87e156e19faf"
                 },
                 {
                     "description": "Reference field of D43",
@@ -1085,7 +1029,7 @@
                         "x": 101.6,
                         "y": 126.5
                     },
-                    "uuid": "c51cbd97-8931-4ff7-959a-ce552c472874"
+                    "uuid": "f4e3e199-bb3d-427f-993f-1f80691b37ba"
                 }
             ],
             "layer": "F.Silkscreen",

@@ -1,4 +1,4 @@
-# PlasmaBridge R5, revision E
+# PlasmaBridge R5, revision F
 
 One board that strikes and runs a plasma arc from 120 V dc. The transformer windings are copper in the board, drawn by Planar Studio. JLCPCB builds and assembles everything except the ferrite core, which you slide in and tape.
 
@@ -6,7 +6,7 @@ One board that strikes and runs a plasma arc from 120 V dc. The transformer wind
 
 **Not built or powered yet.** Every number is simulation, calculation or a check of the files unless a line says otherwise.
 
-| | R5 rev E |
+| | R5 rev F |
 |---|---|
 | Input | 110 to 125 V dc, isolated and current-limited source |
 | Arc output | 0.3 to 3 A regulated, 500 W ceiling, 285 V nominal |
@@ -66,7 +66,11 @@ This depends on the stackup. JLCPCB's default 2 oz build has only 0.1375 mm betw
 
 ![Top and routing layers of the control section](review/control-layers.png)
 
-Flash, USB, crystal and reset stay on the top layer without a via. Control signals leave to the left as one bus, link and sensor signals to the right, passing under the rail between the fence vias. The processor pins were assigned to match, so use the firmware from the same revision as the board. On the output side, In3 carries three sense lines and their 3.3 V feed, and In2 carries the output return. In the control area the UC3846 has its analog pins toward the processor and its outputs toward the gate drivers, with each filter, timing and feedback part beside its pin. 12 V, 5 V and the E-stop supply run as straight trunks on In2. Each connector has its own parts directly above it. In the full bridge the gate-drive tracks still use the bottom layer.
+Flash, USB, crystal and reset stay on the top layer without a via. Control signals leave to the left as one bus, link and sensor signals to the right, passing under the rail between the fence vias. The processor pins were assigned to match, so use matching firmware. Revisions E and F share one firmware. On the output side, In3 carries three sense lines and their 3.3 V feed, and In2 carries the output return. In the control area the UC3846 has its analog pins toward the processor and its outputs toward the gate drivers, with each filter, timing and feedback part beside its pin. 12 V, 5 V and the E-stop supply run as straight trunks on In2. Each connector has its own parts directly above it.
+
+**Gate drive.** Both legs use the same layout. The bootstrap capacitors sit across driver pins 16 and 14, the supply capacitors across pins 11 and 9, and each gate resistor is at its gate. The low-side gate runs straight up the top layer. The high-side gate runs on In2 under its return, a wide track from the switch node to the driver on the top layer. The bottom layer carries no gate signal; it still carries the LX2 connection to the transformer and the heat spreaders under Q2 and Q4.
+
+![Top, routing and bottom layers of the gate drive](review/gate-layers.png)
 
 **The large module at the lower left** is PS1, a 20 W isolated converter (`URB1D12LD-20WR3`, 51 x 25 x 12 mm). It makes the 12 V control supply from the 120 V input.
 
@@ -123,7 +127,7 @@ Host commands, 115200 8N1: `SET 1.2`, `START`, `STOP`, `STAT`, `CLR`.
 |---|---|
 | Schematic against the parts table | 831 pins, 0 differences |
 | ERC | 0 errors, 0 warnings |
-| DRC with schematic parity | 0 errors, 0 unconnected; 51 warnings, all silkscreen |
+| DRC with schematic parity | 0 errors, 0 unconnected; 49 warnings, all silkscreen |
 | Nets rebuilt from the Gerbers and drills | match the schematic |
 | Transformer turns measured from the Gerber copper | 6.00 and 32.00; 64 mR and 1.09 R at 25 C |
 | 3D models | every footprint has one |
@@ -146,4 +150,4 @@ Revision B had two faults here that this revision fixes. It assumed 0.20 mm of p
 
 ## Rebuilding
 
-`tools/` draws everything. `fps.py` makes the land patterns and 3D models, `build_sch.sh` draws and checks the schematic, `pcb.py` places parts and draws the power copper, `digital.py` and `control.py` hold the tracks laid by hand around the processor and the controller, `kiroute.py` routes the remaining small signals with KiStack Backplane's `SketchRoute`, `fill.py` fills the zones and `export.sh` writes `production/`. Files are in KiCad 10.0 format.
+`tools/` draws everything. `fps.py` makes the land patterns and 3D models, `build_sch.sh` draws and checks the schematic, `pcb.py` places parts and draws the power copper, `digital.py`, `control.py` and `gate.py` hold the tracks laid by hand around the processor, the controller and the gate drivers, `kiroute.py` routes the remaining small signals with KiStack Backplane's `SketchRoute`, `fill.py` fills the zones and `export.sh` writes `production/`. Files are in KiCad 10.0 format.

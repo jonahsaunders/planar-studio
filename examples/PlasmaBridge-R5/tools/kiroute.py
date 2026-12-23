@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Routes the low-voltage nets with KiStack Backplane's own router (SketchRoute, KiCad's collision rules) over KiCad IPC.
 Tracks are allowed on F.Cu and In2.Cu only, inside the control and link areas. Hand-laid tracks come from digital.py,
-gate-drive tracks from routes-primary.json. The result goes to routes.json."""
+control.py and gate.py. The result goes to routes.json."""
 import json,math,os,subprocess,sys,tempfile,time,shutil,random
 import pynng
 from google.protobuf import descriptor_pb2,descriptor_pool,message_factory
@@ -10,14 +10,15 @@ from shapely.affinity import rotate
 from shapely.strtree import STRtree
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE);N='PlasmaBridge_R5'
 KB=os.environ['KB']
-prim=json.load(open(HERE+'/routes-primary.json'));OUT=json.load(open(HERE+'/routes-primary.json'))
+OUT={'seg':[],'via':[]}
 def stage(path): json.dump(OUT,open(HERE+'/routes.json','w'));subprocess.run([sys.executable,HERE+'/pcb.py','--stage',path],check=True,cwd=HERE)
 t=tempfile.mkdtemp();pcbf=f'{t}/{N}.kicad_pcb';stage(pcbf)
 _a=sys.argv;sys.argv=[_a[0],'--bare'];import pcb;sys.argv=_a
 from sx import parse,dump,find,one,Q
 import parts
 INV,IN,DOM=pcb.INV,pcb.IN,pcb.DOM
-SEC,ISO=Polygon(DOM['SEC']),Polygon(DOM['ISO'])
+SEC,ISO,PRI=(Polygon(DOM[k]) for k in('SEC','ISO','PRI'))
+POW=[(l,IN.get(n,n),Polygon(p)) for n,l,p in pcb.POUR if l!='F.Cu']      # power copper that a ground via must not cut
 WID={'+12V':0.6,'+12V_SAFE':0.5,'+5V':0.6,'VSYS':0.6,'+5V_ISO':0.4,'FAN_N':0.5,'K_DRV':0.4}
 # ---- a via beside every ground and 3.3 V pad
 def padpoly(p):
@@ -34,7 +35,7 @@ def shapes(s):
     return o
 skipref=set()
 S=shapes(parse(open(pcbf).read()))
-PLANE={'SGND':SEC,'+3V3':SEC,'GND_ISO':ISO}
+PLANE={'SGND':SEC,'+3V3':SEC,'GND_ISO':ISO,'PGND':PRI}
 pads=[p for p in pcb.b.pads if INV.get(p['net']) in PLANE and p['kind']=='smd' and PLANE[INV[p['net']]].buffer(.3).contains(Point(p['x'],p['y'])) and p['ref']!='J8' and not(p['ref']=='U6' and p['num'] in('57','19'))]
 viapads=[];miss=[]
 body={}
@@ -57,20 +58,21 @@ for p in sorted(pads,key=lambda p:(p['ref'][0]!='U',p['ref'],p['num'])):
     if hit: continue
     if p['ref']=='U6': continue                  # reaches the plane at its capacitor
     cx=sum(x for x,_ in body[p['ref']])/len(body[p['ref']]);cy=sum(y for _,y in body[p['ref']])/len(body[p['ref']])
-    best=None;w=min(.4,p['sx'],p['sy'])
+    best=None;w=min(.4,p['sx'],p['sy']);g0=.42 if INV[net]=='PGND' else .22
     near=[(g,n,l,k) for g,n,l,k in S if g.distance(Point(p['x'],p['y']))<5]
     for r in [x*.1 for x in range(5,34)]:
         for a in range(0,360,15):
             x,y=p['x']+r*math.cos(math.radians(a)),p['y']+r*math.sin(math.radians(a));x,y=round(x,2),round(y,2);c=Point(x,y);v=c.buffer(.3)
             if v.distance(me)<.1 or not dom.buffer(-.45).contains(c): continue
             tr=LineString([(p['x'],p['y']),(x,y)]).buffer(w/2)
-            if any((n!=net and (g.distance(v)<.22 or (l in(True,False,'F.Cu') and g.distance(tr)<.22))) or (n==net and k=='via' and g.distance(v)<.25) or (n==net and k=='pad' and g is not me and not g.equals(me) and l is False and g.distance(v)<.1) for g,n,l,k in near): continue
+            if any((n!=net and (g.distance(v)<g0 or (l in(True,False,'F.Cu') and g.distance(tr)<g0))) or (n==net and k=='via' and g.distance(v)<.25) or (n==net and k=='pad' and g is not me and not g.equals(me) and l is False and g.distance(v)<.1) for g,n,l,k in near): continue
+            if INV[net]=='PGND' and any(q.distance(v)<.5 for l,m,q in POW if m!=net): continue
             out=((x-p['x'])*(p['x']-cx)+(y-p['y'])*(p['y']-cy))/(r*(math.hypot(p['x']-cx,p['y']-cy) or 1))
             sc=r-.35*out+(0 if a%90==0 else .12 if a%45==0 else .4)
             if best is None or sc<best[0]: best=(sc,x,y,tr,v)
     if not best: miss.append((p['ref'],p['num'],INV[net]));continue
     _,x,y,tr,v=best;OUT['seg'].append([net,'F.Cu',round(w,3),[p['x'],p['y']],[x,y]]);OUT['via'].append([net,x,y,.6,.3]);S+=[(tr,net,'F.Cu','seg'),(v,net,True,'via')]
-print(len(OUT['via'])-len(prim['via']),'plane vias; no site for',miss)
+print(len(OUT['via']),'plane vias; no site for',miss)
 stage(pcbf)
 # ---- staging board: no pours, tracks only on F.Cu and In2.Cu inside the two areas
 s=parse(open(pcbf).read());s[:]=[i for i in s if not(isinstance(i,list) and i[0]=='zone')]
@@ -128,9 +130,10 @@ try:
             for a in k.req(g,'kiapi.common.commands.GetItemsResponse').items:
                 it=M('kiapi.board.types.'+msg).FromString(a.value);o.setdefault(it.net.name,[]).append(it.id)
         return o
+    PRIM={'+12V_DRV'}|{f'{a}{k}' for a in('GH','GL','OH','OL','BST','BR','LX') for k in(1,2)}
     I=ids();todo=[]
     for n,ps in parts.NET.items():
-        if n in PLANE or IN[n] in {x[0] for x in prim['seg']} or n in('+120V','PGND','IN_P','VFUSE','XF_P1','OUT_RTN','SH_P','SH_N'): continue
+        if n in PLANE or n in PRIM or n in('+120V','PGND','IN_P','VFUSE','XF_P1','OUT_RTN','SH_P','SH_N'): continue
         P=[p for p in pcb.b.pads if p['net']==IN[n] and (SEC.buffer(.3).contains(Point(p['x'],p['y'])) or ISO.buffer(.3).contains(Point(p['x'],p['y'])))]
         if len(P)<2 and n not in('IMON','VX_SENSE','HV_SENSE'): continue
         xs=[p['x'] for p in P];ys=[p['y'] for p in P];todo.append((max(xs)-min(xs)+max(ys)-min(ys),n))
