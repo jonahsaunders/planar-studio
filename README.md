@@ -112,27 +112,50 @@ Under **Artifacts**, download `planar-studio-demo-<commit SHA>`. Extract it and 
 
 ## Hardware examples
 
-**[PlasmaBridge 600 W research](examples/PlasmaBridge-600W/README.md)** · A proposed DC supply for one lab prototype, with a planar winding comparison, a power budget and seven papers coauthored by David J. Perreault. Concept only.
+The repository includes these KiCad 10 projects separately from the plugin installer.
 
-These KiCad 10 projects live in the repository, separately from the plugin installer.
-For PlasmaBridge, [get the complete project tree](examples/PlasmaBridge-R4/README.md#get-the-project) and select the **R4M** subdirectory in KiStack Backplane.
+### [PlasmaBridge R5 revision B](examples/PlasmaBridge-R5/README.md)
+
+This single-board plasma power supply uses one planar transformer to strike and sustain the arc.
+The gold outline surrounds the RP2040 and USB-C port. The row of eight ultrafast diodes above the strike ladder
+replaces revision A’s blocking bridges.
 
 > [!CAUTION]
-> **[PlasmaBridge R4M is on engineering hold](examples/PlasmaBridge-R4/READINESS.md).** Do not order, fabricate, assemble, connect USB or mains, program or energize the board or its fit witness. The OSCAR work covers offline data review only.
+> **High voltage.** R5 has not been built or powered. The electrical values below are design targets.
+> See the [simulation results](examples/PlasmaBridge-R5/sim/results.txt) and [open questions](examples/PlasmaBridge-R5/README.md#what-was-checked).
+
+| DC input | Arc output | Strike | PCB |
+| --- | --- | --- | --- |
+| 110–125 V, isolated and current-limited | 285 V nominal, 0.3–3 A with a 500 W limit | 6 kV | 254 × 152 mm, 6 layers, 2 oz copper per layer |
+
+[![KiCad 3D render of PlasmaBridge R5 revision B with the planar transformer in the center and six copper output chokes at the right](examples/PlasmaBridge-R5/review/board-3d.png)](examples/PlasmaBridge-R5/review/board-3d.png)
 
 <table>
 <tr>
 <td width="50%" align="center" valign="top">
-<h3><a href="examples/PlasmaBridge-R4/R4M/README.md">PlasmaBridge R4M</a></h3>
-<a href="examples/PlasmaBridge-R4/R4M/README.md"><img src="examples/PlasmaBridge-R4/R4M/review/assembly.png" alt="PlasmaBridge R4M with five planar transformers, the Renco choke and the split capacitor bank" width="100%"></a>
-<p><strong>Inhibited power converter</strong><br>390 × 370 mm · 4 layers · 2 oz copper</p>
-<p><a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_pro">KiCad project</a> · <a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_pcb">PCB</a> · <a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_sch">Schematic</a></p>
-<p><a href="examples/PlasmaBridge-R4/R4M/review/index.html?raw=true">Offline report</a> · <a href="examples/PlasmaBridge-R4/R4M/fit/README.md">Fit study</a> · <a href="examples/PlasmaBridge-R4/R4M/oscar/README.md">OSCAR reference</a></p>
-<p><strong><a href="examples/PlasmaBridge-R4/R4M/review/PlasmaBridge-R4M-3D-HOLD.zip?raw=true">KiCad 3D model (ZIP)</a></strong> · <a href="examples/PlasmaBridge-R4/R4M/review/registration.png">Controller detail</a></p>
+<a href="examples/PlasmaBridge-R5/review/board-top.png"><img src="examples/PlasmaBridge-R5/review/board-top.png" alt="R5 revision B top view with the RP2040 and USB-C inside the gold outline and eight blocking diodes above the strike ladder" width="100%"></a>
+<strong>Top</strong> · Controller and strike circuit
 </td>
 <td width="50%" align="center" valign="top">
-<h3><a href="examples/planar-flyback-5w/README.md">5 W planar flyback · A11</a></h3>
+<a href="examples/PlasmaBridge-R5/review/board-bottom.png"><img src="examples/PlasmaBridge-R5/review/board-bottom.png" alt="R5 revision B underside showing the winding around the ferrite core and the via fence around the controller" width="100%"></a>
+<strong>Underside</strong> · Transformer and via fence
+</td>
+</tr>
+</table>
+
+Open [T1.planar.json](examples/PlasmaBridge-R5/magnetics/T1.planar.json) in Planar Studio to explore the
+[6:32 winding layout](examples/PlasmaBridge-R5/magnetics/T1-windings.svg). The two outer layers carry the six primary turns.
+The four inner layers carry eight secondary turns each.
+
+[KiCad project](examples/PlasmaBridge-R5/PlasmaBridge_R5.kicad_pro) · [PCB](examples/PlasmaBridge-R5/PlasmaBridge_R5.kicad_pcb) · [Schematic](examples/PlasmaBridge-R5/PlasmaBridge_R5.kicad_sch) · [Schematic PDF](examples/PlasmaBridge-R5/review/schematic.pdf) · [Design notes](examples/PlasmaBridge-R5/README.md#how-it-works)
+
+<table>
+<tr>
+<td width="40%" align="center">
 <a href="examples/planar-flyback-5w/README.md"><img src="examples/planar-flyback-5w/evidence/audit/board-3d-assembled.png" alt="A11 flyback with an ELP22 ferrite core between the input and output terminals" width="85%"></a>
+</td>
+<td width="60%" align="center">
+<h3><a href="examples/planar-flyback-5w/README.md">5 W planar flyback · A11</a></h3>
 <p><strong>18–36 V DC to 5 V at 1 A</strong><br>44 × 94 mm · 6 layers</p>
 <p><a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_pcb">PCB</a> · <a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_sch">Schematic</a> · <a href="examples/planar-flyback-5w/PS-FLYBACK-5W-A11-review.pdf">Review PDF</a></p>
 <p><strong><a href="examples/PS-FLYBACK-5W-A11-review-package.zip?raw=true">A11 review package (ZIP)</a></strong></p>
@@ -141,7 +164,25 @@ For PlasmaBridge, [get the complete project tree](examples/PlasmaBridge-R4/READM
 </tr>
 </table>
 
-### PlasmaBridge R4M cost and sourcing
+### PlasmaBridge research and earlier designs
+
+**[PlasmaBridge 600 W research](examples/PlasmaBridge-600W/README.md)** · A proposed DC supply for one lab prototype, with a planar winding comparison, a power budget and seven papers coauthored by David J. Perreault. Concept only.
+
+The cost estimates below cover earlier boards only.
+
+> [!CAUTION]
+> **[PlasmaBridge R4 and R4M remain on engineering hold](examples/PlasmaBridge-R4/READINESS.md).** Do not order, fabricate, assemble, connect USB or mains, program or energize these boards or the R4M fit witness. The OSCAR work covers offline data review only.
+
+<a id="plasmabridge-r4m-cost-and-sourcing"></a>
+
+<details>
+<summary>PlasmaBridge R4M · project, cost and sourcing</summary>
+
+For the [R4M converter](examples/PlasmaBridge-R4/R4M/README.md), [get the complete project tree](examples/PlasmaBridge-R4/README.md#get-the-project) and select the **R4M** subdirectory in KiStack Backplane.
+
+<p><a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_pro">KiCad project</a> · <a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_pcb">PCB</a> · <a href="examples/PlasmaBridge-R4/R4M/PlasmaBridge_R4M.kicad_sch">Schematic</a></p>
+<p><a href="examples/PlasmaBridge-R4/R4M/review/index.html?raw=true">Offline report</a> · <a href="examples/PlasmaBridge-R4/R4M/fit/README.md">Fit study</a> · <a href="examples/PlasmaBridge-R4/R4M/oscar/README.md">OSCAR reference</a></p>
+<p><strong><a href="examples/PlasmaBridge-R4/R4M/review/PlasmaBridge-R4M-3D-HOLD.zip?raw=true">KiCad 3D model (ZIP)</a></strong> · <a href="examples/PlasmaBridge-R4/R4M/review/registration.png">Controller detail</a></p>
 
 **No complete price is available.** The [inquiry](examples/PlasmaBridge-R4/R4M/review/tier-inquiry.csv) has 102 component groups and 11 additional cost lines per lot size. All 452 lines are unpriced. The table compares exact demand against archived observations. Unknown quantities are excluded from the shortfall. No inventory is reserved.
 
@@ -154,14 +195,15 @@ For PlasmaBridge, [get the complete project tree](examples/PlasmaBridge-R4/READM
 
 [Supply gaps by volume](examples/PlasmaBridge-R4/R4M/review/source-actions.csv) · [Supplier brief](examples/PlasmaBridge-R4/RFQ.md) · [Factory questions](examples/PlasmaBridge-R4/R4M/review/factory-review.csv) · [Readiness review](examples/PlasmaBridge-R4/READINESS.md)
 
+</details>
+
 <a id="plasmabridge-r4-cost-for-five-boards"></a>
-
-### Original R4 cost archive
-
-The [original R4 ZIP](examples/PlasmaBridge-R4-HOLD.zip?raw=true), [95-group catalog study](examples/plasmabridge-sourcing/README.md) and [follow-up sourcing review](examples/plasmabridge-sourcing/STOCK-REVIEW.md) predate R4M. They remain available for historical comparisons.
+<a id="original-r4-cost-archive"></a>
 
 <details>
 <summary>Original R4 only · archived five-board estimate</summary>
+
+The [original R4 ZIP](examples/PlasmaBridge-R4-HOLD.zip?raw=true), [95-group catalog study](examples/plasmabridge-sourcing/README.md) and [follow-up sourcing review](examples/plasmabridge-sourcing/STOCK-REVIEW.md) predate R4M. They remain available for historical comparisons.
 
 The USD 2,317.71 subtotal (USD 463.54 per board) covers the original design and excludes open costs. The R4M population and manufacturing scope have changed. Do not use this estimate for R4M.
 

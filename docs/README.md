@@ -21,8 +21,9 @@ For a first design, open **Starter projects → Square impedance coupon**. Follo
 
 | Project | Where to start | Scope |
 | --- | --- | --- |
+| [PlasmaBridge R5 revision B](../examples/PlasmaBridge-R5/README.md) | [Board views](../README.md#plasmabridge-r5-revision-b) · [Winding layout](../examples/PlasmaBridge-R5/magnetics/T1-windings.svg) · [Simulation](../examples/PlasmaBridge-R5/sim/README.md) | Single-board plasma supply with a 6:32 planar transformer and RP2040 control. Simulated only. |
 | [PlasmaBridge 600 W research](../examples/PlasmaBridge-600W/README.md) | [Perreault papers and applications](../examples/PlasmaBridge-600W/README.md#what-david-j-perreault-and-colleagues-established) · [Calculation checks](../examples/PlasmaBridge-600W/screen.py) | Proposed DC sustain architecture, winding losses and the cost of one prototype. No hardware release. |
-| [PlasmaBridge R4M](../examples/PlasmaBridge-R4/README.md) | [KiStack Backplane](../examples/PlasmaBridge-R4/BACKPLANE.md) · [Open work](../examples/PlasmaBridge-R4/READINESS.md) | Inhibited converter. Select the R4M subdirectory. The parent project is the earlier R4. |
+| [PlasmaBridge R4M](../examples/PlasmaBridge-R4/R4M/README.md) | [KiStack Backplane](../examples/PlasmaBridge-R4/BACKPLANE.md) · [Open work](../examples/PlasmaBridge-R4/READINESS.md) | Inhibited converter. Select the R4M subdirectory. The parent project is the earlier R4. |
 | [R4M mechanical witness](../examples/PlasmaBridge-R4/R4M/fit/README.md) | [Fit comparison](../examples/PlasmaBridge-R4/PROTOTYPE.md) · [Factory review](../examples/PlasmaBridge-R4/R4M/review/factory-review.csv) | Separate unconnected board. Its 126 front paste openings differ from the converter's FIT-HOLD export. |
 | [OSCAR ground reference](../examples/PlasmaBridge-R4/R4M/oscar/README.md) | [Synthetic input](../examples/PlasmaBridge-R4/R4M/oscar/synthetic.csv) · [Open interfaces](../examples/PlasmaBridge-R4/R4M/oscar/interface-review.csv) | Offline comparison of recorded signals. No heater control, direct NASA interface or flight qualification. |
 | [R4M pricing](../examples/PlasmaBridge-R4/PURCHASE.md) | [Supplier brief](../examples/PlasmaBridge-R4/RFQ.md) · [Volume inquiry](../examples/PlasmaBridge-R4/R4M/review/tier-inquiry.csv) | Four alternative lot sizes, all unpriced. The archived 95-group estimate covers the original R4. |
@@ -34,5 +35,5 @@ For a first design, open **Starter projects → Square impedance coupon**. Follo
 
 - [Development](development.md) covers the packaged installer, local demo, test matrix and source layout.
 - [Motor gallery maintenance](publishing-motor-update.md) covers refreshing captures. The [transformer interface audit](transformer-gui-audit.md) records the earlier design review.
-- [PlasmaBridge reproduction](../examples/PlasmaBridge-R4/source/README.md) covers separate KiCad, simulation and data checks. The plugin workflow does not run this hardware review.
+- [PlasmaBridge R4 reproduction](../examples/PlasmaBridge-R4/source/README.md) covers separate KiCad, simulation and data checks. The plugin workflow does not run this hardware review.
 - [Published installers](https://github.com/jonahsaunders/planar-studio/releases) identify downloadable versions. [Versioned notes](releases/) describe each development snapshot at the time it was written. For the current preview, use the [installation guide](../README.md#install).
