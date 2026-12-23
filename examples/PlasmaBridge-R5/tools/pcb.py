@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PlasmaBridge R5 board: placement, power and high-voltage copper by hand, small signals by route.py."""
+"""PlasmaBridge R5 board: placement, power and high-voltage copper by hand, digital tracks in digital.py, small signals by kiroute.py."""
 import sys,json
 from board import *
 from place import W,H,PL,LX0,LP,LYT,LYB
@@ -22,10 +22,10 @@ DOM={'PRI':PRI,'SEC':SEC,'ISO':ISO}
 def plane(net,layers,pts,clr=0.25,prio=0):
     b.items_zone_start=len(b.items)
     for l in layers:
-        b.zone(N[net],l,pts,clr=clr,prio=prio,solid=False,name=net+' plane',mw=0.25,isl=0)
+        b.zone(N[net],l,pts,clr=clr,prio=prio,solid=False,name=net+' plane',mw=0.5 if l==F else 0.25,isl=0)
         z=b.items[-1];c=one(z,'connect_pads');c.insert(1,'thru_hole_only')
         f=one(z,'fill');one(f,'thermal_gap')[1]=0.35;one(f,'thermal_bridge_width')[1]=1.0
-plane('PGND',[F,I1,I3,I4,B],PRI,clr=0.4);plane('SGND',[F,I1,I2,I3,I4,B],SEC);plane('GND_ISO',[F,I1,I4,B],ISO)
+plane('PGND',[F,I1,I3,I4,B],PRI,clr=0.4);plane('SGND',[F,I1,I4,B],SEC);plane('+3V3',[I3],SEC);plane('GND_ISO',[F,I1,I4,B],ISO)
 P120=[(5.2,24),(34,7.5),(39,7.5),(54,18),(54,45.8),(50,49.4),(26.8,49.4),(26.8,60),(16,60),(11.5,66),(11.5,103),(12,107.5),(5.2,107.5)]
 b.zone(N['+120V'],I2,P120,clr=0.4,prio=3,solid=False,name='+120V',mw=0.3,isl=0);z=b.items[-1];one(z,'connect_pads').insert(1,'thru_hole_only');one(one(z,'fill'),'thermal_bridge_width')[1]=1.2
 # ------------------------------------------------------------------ input
@@ -88,7 +88,7 @@ pour('OUT_RTN',F,[(229.2,15.2),(246,12),(246,16),(232.8,18.8),(229.2,18.8)],clr=
 tr('OUT_RTN',I2,3.0,(237.1,15.6),(240,18),(236,24))
 tr('OUT_RTN',F,1.8,'C34.2',(223.4,30.4));vias('OUT_RTN',[(222.8,29.6),(224.0,29.6),(222.8,30.7),(224.0,30.7)])
 for n,x,y in(('OUT_RTN',154.96,76.2),('SGND',149.04,75.4)): vias(n,grid(x-.36,y,2,3,.72,.8),0.6,0.3)
-b.zone(N['SGND'],I3,[(135.2,72.6),(152.0,72.6),(152.0,81.0),(141.0,81.0),(139.6,83.4),(139.6,87.6),(137.2,90.0),(137.2,99.0),(132.4,103.8),(132.4,107.2),(127,107.2),(127,98),(135.2,90)],clr=0.35,prio=2,name='SGND link',isl=0)
+b.zone(N['SGND'],I3,[(135.2,72.6),(152.0,72.6),(152.0,81.0),(141.0,81.0),(139.6,83.4),(139.6,87.6),(137.2,90.0),(137.2,99.0),(132.4,103.8),(132.4,107.2),(127.4,107.2),(127.4,103.9),(135.2,90)],clr=0.35,prio=2,name='SGND link',isl=0)
 tr('SGND',I3,2.6,(152,73.0),(149,76.0))
 for l in(F,B): b.zone(N['SGND'],l,[(135.5,71.4),(145.4,71.4),(148.6,74.4),(150.0,74.6),(150.0,78.2),(146.0,79.4),(140.6,79.8),(135.5,80.8)],clr=0.3,prio=1,name='SGND at the shunt',isl=0)
 vias('SGND',[(136.2,73),(136.2,74.8),(136.2,78.6),(138,73),(140,73),(142,73),(144,73)],0.6,0.3)
@@ -151,19 +151,17 @@ def rail(P,w=1.4,pitch=2.0):
         L=math.dist(p,q);n=round(L/pitch)
         for i in range(n+(q==P[-1])): b.via(N['SGND'],p[0]+(q[0]-p[0])*i/n,p[1]+(q[1]-p[1])*i/n,0.7,0.35)
 for P_ in FENCE: rail(P_)
-b.zone(N['+3V3'],I3,[(FX0+1.2,FY0+1.2),(FX1-1.2,FY0+1.2),(FX1-1.2,134),(FX0+1.2,134)],clr=0.2,prio=4,solid=False,name='+3V3 plane',mw=0.2,isl=0);one(b.items[-1],'connect_pads').insert(1,'thru_hole_only')
-V33=[(FX1-2.0,FY0+12.6),(FX0+2.0,FY0+33)];vias('+3V3',V33,0.6,0.3)
+import digital;digital.draw(b,N)
 ux,uy=PL['U6'][:2];vias('SGND',grid(ux-1.05,uy-1.05,3,3,1.05,1.05),0.6,0.3)
 tr('SGND',F,0.2,'U6.19',(PL['U6'][0]+1.0,PL['U6'][1]-1.4))
 jx,jy=PL['J8'][:2]
 for k in(-1,1): tr('SGND',F,0.4,(jx+3.25*k,jy-3.4),(jx+4.32*k,jy-2.95))      # USB ground pads to the shell
 tr('SGND',F,0.4,'R87.2','C52.2',(136.5,79.6));tr('SGND',F,0.4,'R26.2','C36.2')
 tr('CT_A',F,0.5,'T2.1',(56.2,53.4),(57.24,54.7),'D38.3');tr('CT_B',F,0.5,'T2.3',(60.1,53.4),(61.34,54.9),'D39.3')
-vias('SGND',[(127.8,106.3),(129.2,106.3),(129.9,107.3)])
+vias('SGND',[(128.5,106.9),(129.4,106.2),(129.9,107.2)])
 EXTRA=[]
-for n,P_ in(('VX_SENSE',[(147.62,69.6),(134.3,69.6),(132.9,71.0),(132.9,98.2),(129.4,101.7)]),('+3V3',[(137.3,76.38),(134.4,76.38),(133.5,77.28),(133.5,98.6),(129.4,102.7)]),('IMON',[(139.5,80.4),(134.8,80.4),(134.1,81.1),(134.1,99.0),(129.4,103.7)]),('HV_SENSE',[(136.35,84.3),(135.1,84.3),(134.7,84.7),(134.7,99.4),(129.4,104.7)])):
-    tr(n,I3,0.3,*P_);vias(n,[P_[-1]],0.6,0.3);EXTRA.append((N[n],None,*P_[-1]))
-for x_,y_ in V33: EXTRA.append((N['+3V3'],None,x_,y_))
+for n,P_ in(('VX_SENSE',[(147.62,69.6),(134.3,69.6),(132.9,71.0),(132.9,98.2),(129.4,101.7)]),('+3V3',[(137.3,76.38),(134.4,76.38),(133.5,77.28),(133.5,98.6),(129.4,102.7),(125.0,102.7)]),('IMON',[(139.5,80.4),(134.8,80.4),(134.1,81.1),(134.1,99.0),(129.4,103.7)]),('HV_SENSE',[(136.35,84.3),(135.1,84.3),(134.7,84.7),(134.7,99.4),(129.4,104.7)])):
+    tr(n,I3,0.3,*P_);P_[-1][0]>129 and vias(n,[P_[-1]],0.6,0.3)
 json.dump(dict(extra=EXTRA,pour=[(N[n],l,p) for n,l,p in POUR],dom=DOM),open('/tmp/r5_pour.json','w'))
 if __name__=='__main__':
     import os
@@ -180,11 +178,12 @@ if __name__=='__main__':
         for p,q in zip(P_,P_[1:]):
             n=int(math.dist(p,q)/.2);run=None
             for i in range(n+1):
-                c=(p[0]+(q[0]-p[0])*i/n,p[1]+(q[1]-p[1])*i/n);ok=all(seg_d(c,a_,q_)>w_+1.25 for a_,q_,w_ in cross) and all(math.dist(c,v)>r_+1.25 for v,r_ in othervia)
+                c=(p[0]+(q[0]-p[0])*i/n,p[1]+(q[1]-p[1])*i/n);ok=all(seg_d(c,a_,q_)>w_+1.0 for a_,q_,w_ in cross) and all(math.dist(c,v)>r_+1.0 for v,r_ in othervia)
                 if ok and run is None: run=c
                 if run is not None and (not ok or i==n):
                     if math.dist(run,c)>3.5: tr('SGND',B,1.4,run,c);b.line('B.Mask',1.1,run,c)
                     run=None
+    if '--stage' in sys.argv: b.write(sys.argv[-1]);sys.exit()
     # ground stitching: a via wherever a 4 mm grid point is clear on every layer
     def inside(P_,x,y):
         c=False

@@ -1525,32 +1525,32 @@
 			(pin bidirectional line
 				(at -19.05 43.18 0)
 				(length 2.54)
-				(name "GPIO0 TX" (effects (font (size 1.1 1.1))))
+				(name "GPIO0" (effects (font (size 1.1 1.1))))
 				(number "2" (effects (font (size 1.0 1.0))))
 			)
 			(pin bidirectional line
 				(at -19.05 40.64 0)
 				(length 2.54)
-				(name "GPIO1 RX" (effects (font (size 1.1 1.1))))
+				(name "GPIO1" (effects (font (size 1.1 1.1))))
 				(number "3" (effects (font (size 1.0 1.0))))
 			)
 			(pin bidirectional line
 				(at -19.05 38.1 0)
 				(length 2.54)
-				(name "GPIO5" (effects (font (size 1.1 1.1))))
-				(number "7" (effects (font (size 1.0 1.0))))
+				(name "GPIO2" (effects (font (size 1.1 1.1))))
+				(number "4" (effects (font (size 1.0 1.0))))
 			)
 			(pin bidirectional line
 				(at -19.05 35.56 0)
 				(length 2.54)
-				(name "GPIO6" (effects (font (size 1.1 1.1))))
-				(number "8" (effects (font (size 1.0 1.0))))
+				(name "GPIO4 TX" (effects (font (size 1.1 1.1))))
+				(number "6" (effects (font (size 1.0 1.0))))
 			)
 			(pin bidirectional line
 				(at -19.05 33.02 0)
 				(length 2.54)
-				(name "GPIO7" (effects (font (size 1.1 1.1))))
-				(number "9" (effects (font (size 1.0 1.0))))
+				(name "GPIO5 RX" (effects (font (size 1.1 1.1))))
+				(number "7" (effects (font (size 1.0 1.0))))
 			)
 			(pin bidirectional line
 				(at -19.05 30.48 0)
@@ -1609,8 +1609,8 @@
 			(pin bidirectional line
 				(at -19.05 5.08 0)
 				(length 2.54)
-				(name "GPIO25" (effects (font (size 1.1 1.1))))
-				(number "37" (effects (font (size 1.0 1.0))))
+				(name "GPIO29" (effects (font (size 1.1 1.1))))
+				(number "41" (effects (font (size 1.0 1.0))))
 			)
 			(pin bidirectional line
 				(at -19.05 0.0 0)
@@ -1633,20 +1633,20 @@
 			(pin no_connect line
 				(at -19.05 -10.16 0)
 				(length 2.54)
-				(name "GPIO2" (effects (font (size 1.1 1.1))))
-				(number "4" (effects (font (size 1.0 1.0))))
-			)
-			(pin no_connect line
-				(at -19.05 -12.7 0)
-				(length 2.54)
 				(name "GPIO3" (effects (font (size 1.1 1.1))))
 				(number "5" (effects (font (size 1.0 1.0))))
 			)
 			(pin no_connect line
+				(at -19.05 -12.7 0)
+				(length 2.54)
+				(name "GPIO6" (effects (font (size 1.1 1.1))))
+				(number "8" (effects (font (size 1.0 1.0))))
+			)
+			(pin no_connect line
 				(at -19.05 -15.24 0)
 				(length 2.54)
-				(name "GPIO4" (effects (font (size 1.1 1.1))))
-				(number "6" (effects (font (size 1.0 1.0))))
+				(name "GPIO7" (effects (font (size 1.1 1.1))))
+				(number "9" (effects (font (size 1.0 1.0))))
 			)
 			(pin no_connect line
 				(at -19.05 -17.78 0)
@@ -1699,8 +1699,8 @@
 			(pin no_connect line
 				(at -19.05 -38.1 0)
 				(length 2.54)
-				(name "ADC3" (effects (font (size 1.1 1.1))))
-				(number "41" (effects (font (size 1.0 1.0))))
+				(name "GPIO25" (effects (font (size 1.1 1.1))))
+				(number "37" (effects (font (size 1.0 1.0))))
 			)
 			(pin power_in line
 				(at 19.05 43.18 180)

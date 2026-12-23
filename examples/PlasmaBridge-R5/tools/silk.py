@@ -25,13 +25,13 @@ def draw(b):
     def lab(t,x,y,s=1.0,just=None,a=0):
         b.text(t,x,y,s,just=just,a=a);w=len(t)*s*0.9;x0=x if just=='left' else x-w if just=='right' else x-w/2;labels.append((x0,y-s*.7,x0+w,y+s*.7) if not a else (x-s*.7,y-w/2,x+s*.7,y+w/2))
     S='F.SilkS'
-    lab('PLASMABRIDGE R5',98,4.4,2.2);lab('120 V DC IN    285 V 1 A ARC    6 kV STRIKE',98,7.9,1.0);lab('REV C   2026-12   6 LAYER   2.0 MM   2 OZ',98,10.1,0.9)
+    lab('PLASMABRIDGE R5',98,4.4,2.2);lab('120 V DC IN    285 V 1 A ARC    6 kV STRIKE',98,7.9,1.0);lab('REV D   2026-12   6 LAYER   2.0 MM   2 OZ',98,10.1,0.9)
     lab('T1  6:32   TDK B66291G + B66291K',99.4,62.4,1.0)
     lab('+',2.0,16.0,1.4);lab('-',2.0,10.9,1.4)
     lab('HV OUT 7.6 kV',240,55.6,1.3);lab('ARC RETURN',242,21.0,1.2)
     for t,x,y,s_ in(('RECTIFIER',157,13.8,1.1),('OUTPUT CHOKES',199.6,3.8,1.1),('OUTPUT DIVIDER',186,79.4,1.0),('BLOCKING STRING',189,113.6,1.1),('STRIKE LADDER',184,150.7,1.0),('CONTROL',58,99.6,1.1),('DIGITAL',101.4,99.6,1.0),('ISOLATED LINK',122,117.2,0.8),
-        ('E-STOP',39.8,143.2,0.8),('FAN 12 V',50.8,143.2,0.8),('ENABLE',61.8,143.2,0.8),('Y  Z  A  B  G  G',119.9,143.6,0.8),('BOOT',101.8,143.6,0.8),('RESET',101.4,108.0,0.8),('NYLON SCREW',240.5,150.9,0.8),('PRIMARY',57,8,1.1),('120 V TO 12 V SUPPLY',14.6,95.6,0.9)): lab(t,x,y,s_)
-    for i,t in enumerate(('ARC','STRIKE','FAULT')): lab(t,102.3,120.6-1.9*i,0.7,just='left')
+        ('E-STOP',39.8,143.2,0.8),('FAN 12 V',50.8,143.2,0.8),('ENABLE',61.8,143.2,0.8),('Y  Z  A  B  G  G',119.9,143.6,0.8),('BOOT',101.8,143.8,0.8),('RESET',101.4,108.0,0.8),('NYLON SCREW',240.5,150.9,0.8),('PRIMARY',57,8,1.1),('120 V TO 12 V SUPPLY',14.6,95.6,0.9)): lab(t,x,y,s_)
+    for i,t in enumerate(('ARC','STRK','FLT')): lab(t,103.3,125.3-1.7*i,0.7,just='left')
     # isolation barriers, dashed
     def dash(*P,on=1.6,off=1.0):
         for p,q in zip(P,P[1:]):

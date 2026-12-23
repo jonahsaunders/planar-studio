@@ -333,32 +333,32 @@
 				(pin bidirectional line
 					(at -19.05 43.18 0)
 					(length 2.54)
-					(name "GPIO0 TX" (effects (font (size 1.1 1.1))))
+					(name "GPIO0" (effects (font (size 1.1 1.1))))
 					(number "2" (effects (font (size 1.0 1.0))))
 				)
 				(pin bidirectional line
 					(at -19.05 40.64 0)
 					(length 2.54)
-					(name "GPIO1 RX" (effects (font (size 1.1 1.1))))
+					(name "GPIO1" (effects (font (size 1.1 1.1))))
 					(number "3" (effects (font (size 1.0 1.0))))
 				)
 				(pin bidirectional line
 					(at -19.05 38.1 0)
 					(length 2.54)
-					(name "GPIO5" (effects (font (size 1.1 1.1))))
-					(number "7" (effects (font (size 1.0 1.0))))
+					(name "GPIO2" (effects (font (size 1.1 1.1))))
+					(number "4" (effects (font (size 1.0 1.0))))
 				)
 				(pin bidirectional line
 					(at -19.05 35.56 0)
 					(length 2.54)
-					(name "GPIO6" (effects (font (size 1.1 1.1))))
-					(number "8" (effects (font (size 1.0 1.0))))
+					(name "GPIO4 TX" (effects (font (size 1.1 1.1))))
+					(number "6" (effects (font (size 1.0 1.0))))
 				)
 				(pin bidirectional line
 					(at -19.05 33.02 0)
 					(length 2.54)
-					(name "GPIO7" (effects (font (size 1.1 1.1))))
-					(number "9" (effects (font (size 1.0 1.0))))
+					(name "GPIO5 RX" (effects (font (size 1.1 1.1))))
+					(number "7" (effects (font (size 1.0 1.0))))
 				)
 				(pin bidirectional line
 					(at -19.05 30.48 0)
@@ -417,8 +417,8 @@
 				(pin bidirectional line
 					(at -19.05 5.08 0)
 					(length 2.54)
-					(name "GPIO25" (effects (font (size 1.1 1.1))))
-					(number "37" (effects (font (size 1.0 1.0))))
+					(name "GPIO29" (effects (font (size 1.1 1.1))))
+					(number "41" (effects (font (size 1.0 1.0))))
 				)
 				(pin bidirectional line
 					(at -19.05 0.0 0)
@@ -441,20 +441,20 @@
 				(pin no_connect line
 					(at -19.05 -10.16 0)
 					(length 2.54)
-					(name "GPIO2" (effects (font (size 1.1 1.1))))
-					(number "4" (effects (font (size 1.0 1.0))))
-				)
-				(pin no_connect line
-					(at -19.05 -12.7 0)
-					(length 2.54)
 					(name "GPIO3" (effects (font (size 1.1 1.1))))
 					(number "5" (effects (font (size 1.0 1.0))))
 				)
 				(pin no_connect line
+					(at -19.05 -12.7 0)
+					(length 2.54)
+					(name "GPIO6" (effects (font (size 1.1 1.1))))
+					(number "8" (effects (font (size 1.0 1.0))))
+				)
+				(pin no_connect line
 					(at -19.05 -15.24 0)
 					(length 2.54)
-					(name "GPIO4" (effects (font (size 1.1 1.1))))
-					(number "6" (effects (font (size 1.0 1.0))))
+					(name "GPIO7" (effects (font (size 1.1 1.1))))
+					(number "9" (effects (font (size 1.0 1.0))))
 				)
 				(pin no_connect line
 					(at -19.05 -17.78 0)
@@ -507,8 +507,8 @@
 				(pin no_connect line
 					(at -19.05 -38.1 0)
 					(length 2.54)
-					(name "ADC3" (effects (font (size 1.1 1.1))))
-					(number "41" (effects (font (size 1.0 1.0))))
+					(name "GPIO25" (effects (font (size 1.1 1.1))))
+					(number "37" (effects (font (size 1.0 1.0))))
 				)
 				(pin power_in line
 					(at 19.05 43.18 180)
@@ -1158,12 +1158,12 @@
 		(uuid "90ac1e8c-d02f-52fa-844b-5211c29642bc")
 	)
 	(wire
-		(pts (xy 40.64 101.6) (xy 82.55 101.6))
+		(pts (xy 40.64 99.06) (xy 82.55 99.06))
 		(stroke (width 0.2) (type default) (color 36 92 112 1))
 		(uuid "7a120b49-564b-5b6c-9252-a97ea24ce790")
 	)
 	(wire
-		(pts (xy 55.88 99.06) (xy 82.55 99.06))
+		(pts (xy 55.88 101.6) (xy 82.55 101.6))
 		(stroke (width 0.2) (type default) (color 36 92 112 1))
 		(uuid "75efa11c-e96e-58d6-acdf-cba275800f43")
 	)
@@ -2016,9 +2016,9 @@
 		(property "MPN" "RP2040" (at 101.6 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "2" (uuid "b5b06e56-bf15-5720-a80f-28bd2ff069c5"))
 		(pin "3" (uuid "0931c293-13d8-501d-ae86-8b3b550cc832"))
+		(pin "4" (uuid "5624e771-5f5c-5b3c-aa5c-44a495271402"))
+		(pin "6" (uuid "013839fa-05f6-56a0-9091-7771ada8c8ee"))
 		(pin "7" (uuid "d5b545d5-cfa8-5fa9-89c8-6bd95922e179"))
-		(pin "8" (uuid "882fad24-4a17-5879-a5b9-091feecb3beb"))
-		(pin "9" (uuid "d5de76a9-514e-5213-af02-bfec8116e84b"))
 		(pin "11" (uuid "be10e0e6-2b4a-576a-b816-2af3012d3bba"))
 		(pin "12" (uuid "3ab1f4f9-2b43-50aa-9606-38878fe5e288"))
 		(pin "15" (uuid "26f3c136-4d23-5ff5-b99f-3d3b0216cb45"))
@@ -2028,13 +2028,13 @@
 		(pin "32" (uuid "9a74066e-44a2-54dc-aacf-7f4b77ca42b6"))
 		(pin "35" (uuid "2f3467e2-c2e5-5a3c-8561-6324a566ec77"))
 		(pin "36" (uuid "21b476cf-caf5-5dcd-98ac-9de73bf4a6f4"))
-		(pin "37" (uuid "4e5d7c6b-8c28-5a8d-8f1b-eeb8835dc590"))
+		(pin "41" (uuid "540de60a-d780-5f86-b0ee-5bf862eaa25b"))
 		(pin "38" (uuid "016c7796-e43f-55cf-8414-b05b19831897"))
 		(pin "39" (uuid "07d40694-ebe3-5fd9-b9f8-42c9924cc6cc"))
 		(pin "40" (uuid "2dc4f231-ab85-58cd-8a40-1ce130de2385"))
-		(pin "4" (uuid "5624e771-5f5c-5b3c-aa5c-44a495271402"))
 		(pin "5" (uuid "5cce5a4c-523f-589d-bf79-da3986d4b98c"))
-		(pin "6" (uuid "013839fa-05f6-56a0-9091-7771ada8c8ee"))
+		(pin "8" (uuid "882fad24-4a17-5879-a5b9-091feecb3beb"))
+		(pin "9" (uuid "d5de76a9-514e-5213-af02-bfec8116e84b"))
 		(pin "13" (uuid "76312fe5-b676-5ea1-9c5c-7dd87eb91627"))
 		(pin "14" (uuid "6e82d599-4675-5a4b-aa80-facf009f1396"))
 		(pin "16" (uuid "6bfc4d32-e4cd-53a6-b208-284093ab48ce"))
@@ -2043,7 +2043,7 @@
 		(pin "27" (uuid "ed0abc2b-3194-54b6-95ae-25a6c8d54ee9"))
 		(pin "28" (uuid "245d66f1-1813-51dc-8f36-039a7257d92b"))
 		(pin "34" (uuid "8e2ff568-894f-584c-b4d1-032a6a68fd26"))
-		(pin "41" (uuid "540de60a-d780-5f86-b0ee-5bf862eaa25b"))
+		(pin "37" (uuid "4e5d7c6b-8c28-5a8d-8f1b-eeb8835dc590"))
 		(pin "1" (uuid "2ae67705-23e2-57ce-83fa-ba3ce43f3379"))
 		(pin "10" (uuid "3cbd0a52-0e41-55c7-99e3-25c9e99959a2"))
 		(pin "22" (uuid "1540b30d-fec9-5ae0-913b-00b68ca4445e"))
@@ -2080,32 +2080,32 @@
 			)
 		)
 	)
-	(hierarchical_label "TX"
+	(hierarchical_label "LED_A"
 		(shape output)
 		(at 40.64 63.5 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "6e427fae-ea71-5284-91e3-ccedd69f865f")
 	)
-	(hierarchical_label "RX"
-		(shape input)
+	(hierarchical_label "LED_B"
+		(shape output)
 		(at 40.64 66.04 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "7a637df2-afbb-5813-97f6-e61891058bb1")
 	)
-	(hierarchical_label "LED_A"
+	(hierarchical_label "LED_C"
 		(shape output)
 		(at 40.64 68.58 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "58681ae8-de39-538c-89a4-ad0c22d5e541")
 	)
-	(hierarchical_label "LED_B"
+	(hierarchical_label "TX"
 		(shape output)
 		(at 40.64 71.12 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "dfcb5f37-f887-5f7d-8e11-8ff5ceff14e1")
 	)
-	(hierarchical_label "LED_C"
-		(shape output)
+	(hierarchical_label "RX"
+		(shape input)
 		(at 40.64 73.66 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "239f0404-7ecc-590e-92d2-6597d83df7c2")
@@ -2160,12 +2160,12 @@
 	)
 	(hierarchical_label "ENABLE"
 		(shape input)
-		(at 40.64 101.6 180)
+		(at 40.64 99.06 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "01485f0a-356e-51e0-9931-aa2460d352e9")
 	)
 	(label "USB_ON"
-		(at 55.88 99.06 0)
+		(at 55.88 101.6 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "b09b8bd3-8742-5ecf-930d-dce18fa3cf2d")
 	)
@@ -4095,12 +4095,12 @@
 			)
 		)
 	)
-	(label "UD_P"
+	(label "UD_N"
 		(at 198.12 233.68 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "e9669a40-8c8e-5ff1-b9af-157bd4846a65")
 	)
-	(label "UD_N"
+	(label "UD_P"
 		(at 198.12 238.76 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "969161d3-d91e-5092-a1d3-560e200c2d28")
@@ -4129,12 +4129,12 @@
 			)
 		)
 	)
-	(label "UD_P"
+	(label "UD_N"
 		(at 248.92 233.68 0)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "65305264-51df-5ff3-8997-e4babd623332")
 	)
-	(label "UD_N"
+	(label "UD_P"
 		(at 248.92 238.76 0)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "87c8fd94-3acd-52cc-8291-dc73afde14a5")

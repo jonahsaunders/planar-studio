@@ -7,11 +7,11 @@ from supervisor import Supervisor
 RUN,GATE,RLY=(Pin(n,Pin.OUT,value=0) for n in(18,19,12))
 FAN=PWM(Pin(23));FAN.freq(25000);FAN.duty_u16(0)
 ISET=PWM(Pin(21));ISET.freq(61000);ISET.duty_u16(0)
-ESTOP,EN,USB=Pin(20,Pin.IN),Pin(25,Pin.IN),Pin(24,Pin.IN)
-LED=[Pin(n,Pin.OUT,value=0) for n in(5,6,7)]
+ESTOP,EN,USB=Pin(20,Pin.IN),Pin(24,Pin.IN),Pin(29,Pin.IN)
+LED=[Pin(n,Pin.OUT,value=0) for n in(0,1,2)]
 A_I,A_VX,A_HV=ADC(26),ADC(27),ADC(28)
 I2=I2C(0,sda=Pin(8),scl=Pin(9),freq=100000)
-U=UART(0,115200,tx=Pin(0),rx=Pin(1),invert=UART.INV_TX)      # Q10 inverts TX
+U=UART(1,115200,tx=Pin(4),rx=Pin(5),invert=UART.INV_TX)      # Q10 inverts TX
 VREF=3.3;K=VREF/65535
 R_VX=501.0;R_HV=(240e6+68e3)/68e3
 

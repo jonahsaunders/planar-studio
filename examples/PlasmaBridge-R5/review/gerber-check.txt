@@ -1,5 +1,5 @@
-drill hits Counter({'PTH': 2164, 'NPTH': 8})
-copper islands {'F_Cu': 427, 'In1_Cu': 633, 'In2_Cu': 819, 'In3_Cu': 668, 'In4_Cu': 623, 'B_Cu': 267}
+drill hits Counter({'PTH': 2105, 'NPTH': 8})
+copper islands {'F_Cu': 405, 'In1_Cu': 582, 'In2_Cu': 1207, 'In3_Cu': 1057, 'In4_Cu': 572, 'B_Cu': 285}
 907 pads located; 247 copper groups
   joined: {'XF_P1': 5, 'LX2': 16}
   joined: {'SEC_A': 6, 'SEC_B': 6}

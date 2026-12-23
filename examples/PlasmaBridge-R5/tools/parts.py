@@ -109,7 +109,7 @@ two('R103','R10k','SHDN','VREF');add('Q6','NFET',p1='RUN',p2=S,p3='SHDN');two('R
 two('R105','R10','AOUT','PWM_A');two('R106','R10','BOUT','PWM_B');two('R107','R10k','PWM_A',S);two('R108','R10k','PWM_B',S)
 two('R109','R10','OUT_RTN','SH_P');two('R110','R10',S,'SH_N');two('C63','C10n','SH_P','SH_N');add('U5','INA',p1='IMON',p2=S,p3='SH_P',p4='SH_N',p5='+3V3');two('C64','C100n','+3V3',S)
 # --- supervisor
-gp={2:'TX',3:'RX',7:'LED_A',8:'LED_B',9:'LED_C',11:'SDA',12:'SCL',15:'K_EN',29:'RUN',30:'GATE_EN',31:'ESTOP_OK',32:'ISET_PWM',35:'FAN_PWM',36:'USB_ON',37:'ENABLE',38:'IMON',39:'VX_SENSE',40:'HV_SENSE',
+gp={2:'LED_A',3:'LED_B',4:'LED_C',6:'TX',7:'RX',11:'SDA',12:'SCL',15:'K_EN',29:'RUN',30:'GATE_EN',31:'ESTOP_OK',32:'ISET_PWM',35:'FAN_PWM',36:'ENABLE',38:'IMON',39:'VX_SENSE',40:'HV_SENSE',41:'USB_ON',
  19:S,20:'XIN',21:'XOUT',23:'+1V1',50:'+1V1',45:'+1V1',24:'SWCLK',25:'SWDIO',26:'RST_N',43:'ADC_AVDD',44:'+3V3',48:'+3V3',46:'USB_DM',47:'USB_DP',51:'SD3',52:'SCLK',53:'SD0',54:'SD2',55:'SD1',56:'SS_N',57:S}
 for k in(1,10,22,33,42,49): gp[k]='+3V3'
 add('U6','RP2040',**{f'p{k}':gp.get(k) for k in range(1,58)})
@@ -121,7 +121,7 @@ two('R137','R10','+3V3','ADC_AVDD');two('C86','C100n','ADC_AVDD',S);two('C87','C
 two('R136','R10k','+3V3','SS_N');two('R134','R1k','SS_N','BOOT');two('SW1','SW','BOOT',S);two('R133','R10k','+3V3','RST_N');two('SW2','SW','RST_N',S);two('C90','C100n','RST_N',S)
 usb={'A1':S,'A12':S,'B1':S,'B12':S,'A4':'VBUS','A9':'VBUS','B4':'VBUS','B9':'VBUS','A5':'CC1','B5':'CC2','A6':'UD_P','B6':'UD_P','A7':'UD_N','B7':'UD_N','A8':None,'B8':None,'SH':S}
 add('J8','USBC',**{f'p{k}':v for k,v in usb.items()});two('R131','R5k1','CC1',S);two('R132','R5k1','CC2',S)
-add('U10','ESD',p1='UD_P',p2=S,p3='UD_N',p4='UD_N',p5='VBUS',p6='UD_P');two('R129','R27','UD_P','USB_DP');two('R130','R27','UD_N','USB_DM')
+add('U10','ESD',p1='UD_N',p2=S,p3='UD_P',p4='UD_P',p5='VBUS',p6='UD_N');two('R129','R27','UD_P','USB_DP');two('R130','R27','UD_N','USB_DM')
 two('R138','R10k','VBUS','USB_ON');two('R139','R10k','USB_ON',S);dio('D54','SS14','VBUS','VSYS');dio('D40','SS14','+5V','VSYS')
 add('U9','LDO',p1='VSYS',p2=S,p3='VSYS',p4=None,p5='+3V3');two('C65','C10u','VSYS',S);two('C66','C10u','+3V3',S)
 add('Q7','NFET',p1='GATE_EN',p2=S,p3='GATE_DIS');two('R111','R10k','+5V','GATE_DIS');two('R112','R10k','GATE_EN',S)

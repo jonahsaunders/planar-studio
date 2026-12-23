@@ -282,11 +282,11 @@ s.notes(178,9,['# 3.3 V supply','U5 0.3 mA, U8 0.3 mA, sense pullups 1.4 mA.','#
 # ------------------------------------------------------------------ 8 processor
 s=mc;Y=lambda r,k:s.pins[r][str(k)][1]/2.54;Xp=lambda r,k:s.pins[r][str(k)][0]/2.54
 s.box(4,4,80,74,'RP2040');s.p('U6',40,42)
-for k,n in {2:'TX',3:'RX',7:'LED_A',8:'LED_B',9:'LED_C',11:'SDA',12:'SCL',15:'K_EN',29:'RUN',30:'GATE_EN',31:'ESTOP_OK',32:'ISET_PWM',35:'FAN_PWM',37:'ENABLE'}.items():
+for k,n in {2:'LED_A',3:'LED_B',4:'LED_C',6:'TX',7:'RX',11:'SDA',12:'SCL',15:'K_EN',29:'RUN',30:'GATE_EN',31:'ESTOP_OK',32:'ISET_PWM',35:'FAN_PWM',36:'ENABLE'}.items():
     y=Y('U6',k);s.w((16,y),f'U6.{k}',c='ctl');s.hl(n,(16,y),'l','input' if n in INP else 'bidirectional' if n in('SDA','SCL') else 'output')
-y=Y('U6',36);s.w((22,y),'U6.36',c='ctl');s.lab('USB_ON',(22,y))
+y=Y('U6',41);s.w((22,y),'U6.41',c='ctl');s.lab('USB_ON',(22,y))
 for k,n in {38:'IMON',39:'VX_SENSE',40:'HV_SENSE'}.items(): y=Y('U6',k);s.w((16,y),f'U6.{k}',c='sense');s.hl(n,(16,y),'l','input')
-for k in(4,5,6,13,14,16,17,18,27,28,34,41): s.nc(f'U6.{k}')
+for k in(5,8,9,13,14,16,17,18,27,28,34,37): s.nc(f'U6.{k}')
 x=Xp('U6',1)+2
 for k in(1,10,22,33,42,49,48,44): s.w(f'U6.{k}',(x,Y('U6',k)),c='rail')
 s.w((x,Y('U6',1)),(x,Y('U6',44)),c='rail');s.up((x,Y('U6',1)),'+3V3',2)
@@ -324,8 +324,8 @@ s.p('R129',60,yp,90,refat=(0,-3.4),valat=(5.5,-1.2)) if False else None
 s.w((56,yp),(58,yp),(58,yp-2),(60,yp-2));s.p('R129',61,yp-2,90);s.w((62,yp-2),(74,yp-2));s.lab('USB_DP',(74,yp-2),just='right bottom')
 s.w((56,yn),(58,yn),(58,yn+2),(60,yn+2));s.p('R130',61,yn+2,90,refat=(0,3.0),valat=(0,5.0));s.w((62,yn+2),(74,yn+2));s.lab('USB_DM',(74,yn+2),just='right bottom')
 yg=Y('J8','A1');s.w('J8.A1',(26,yg),c='gnd');s.w('J8.SH',(26,Y('J8','SH')),c='gnd');s.w((26,yg),(26,Y('J8','SH')),c='gnd');s.down((26,Y('J8','SH')),'SGND',1);s.nc('J8.A8','J8.B8')
-s.p('U10',88,94);s.w((78,Y('U10',1)),'U10.1');s.lab('UD_P',(78,Y('U10',1)));s.w((78,Y('U10',3)),'U10.3');s.lab('UD_N',(78,Y('U10',3)));s.w('U10.2',(80,Y('U10',2)),c='gnd');s.down((80,Y('U10',2)),'SGND',1)
-s.w('U10.6',(98,Y('U10',6)));s.lab('UD_P',(98,Y('U10',6)),just='right bottom');s.w('U10.4',(98,Y('U10',4)));s.lab('UD_N',(98,Y('U10',4)),just='right bottom');s.w('U10.5',(98,Y('U10',5)),c='rail');s.lab('VBUS',(98,Y('U10',5)),just='right bottom')
+s.p('U10',88,94);s.w((78,Y('U10',1)),'U10.1');s.lab('UD_N',(78,Y('U10',1)));s.w((78,Y('U10',3)),'U10.3');s.lab('UD_P',(78,Y('U10',3)));s.w('U10.2',(80,Y('U10',2)),c='gnd');s.down((80,Y('U10',2)),'SGND',1)
+s.w('U10.6',(98,Y('U10',6)));s.lab('UD_N',(98,Y('U10',6)),just='right bottom');s.w('U10.4',(98,Y('U10',4)));s.lab('UD_P',(98,Y('U10',4)),just='right bottom');s.w('U10.5',(98,Y('U10',5)),c='rail');s.lab('VBUS',(98,Y('U10',5)),just='right bottom')
 s.lab('VBUS',(56,104)) if False else None
 s.lab('VBUS',(78,103));s.w((78,103),(84,103),c='rail');s.p('R138',84,105);s.w((84,103),'R138.1',c='rail');s.p('R139',84,109);s.w('R138.2','R139.1',c='ctl');s.w((84,107),(92,107),c='ctl');s.lab('USB_ON',(92,107),just='right bottom');s.down('R139.2','SGND',0.5)
 s.box(106,58,160,84,'3.3 V supply, from the board or from USB')

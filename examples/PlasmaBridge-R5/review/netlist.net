@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/claude/planar-studio/examples/PlasmaBridge-R5/PlasmaBridge_R5.kicad_sch")
-		(date "2026-12-22T20:14:49")
+		(date "2026-12-22T20:35:08")
 		(tool "Eeschema 10.99.0-bp.17.3")
 		(sheet
 			(number "1")
@@ -20172,13 +20172,13 @@
 							(num "3")
 						)
 						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
 							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
 						)
 						(pin
 							(num "11")
@@ -20208,7 +20208,7 @@
 							(num "36")
 						)
 						(pin
-							(num "37")
+							(num "41")
 						)
 						(pin
 							(num "38")
@@ -20220,13 +20220,13 @@
 							(num "40")
 						)
 						(pin
-							(num "4")
-						)
-						(pin
 							(num "5")
 						)
 						(pin
-							(num "6")
+							(num "8")
+						)
+						(pin
+							(num "9")
 						)
 						(pin
 							(num "13")
@@ -20253,7 +20253,7 @@
 							(num "34")
 						)
 						(pin
-							(num "41")
+							(num "37")
 						)
 						(pin
 							(num "1")
@@ -21736,18 +21736,18 @@
 				)
 				(pin
 					(num "2")
-					(name "GPIO0_TX")
+					(name "GPIO0")
 					(type "bidirectional")
 				)
 				(pin
 					(num "3")
-					(name "GPIO1_RX")
+					(name "GPIO1")
 					(type "bidirectional")
 				)
 				(pin
 					(num "4")
 					(name "GPIO2")
-					(type "no_connect")
+					(type "bidirectional")
 				)
 				(pin
 					(num "5")
@@ -21756,23 +21756,23 @@
 				)
 				(pin
 					(num "6")
-					(name "GPIO4")
-					(type "no_connect")
+					(name "GPIO4_TX")
+					(type "bidirectional")
 				)
 				(pin
 					(num "7")
-					(name "GPIO5")
+					(name "GPIO5_RX")
 					(type "bidirectional")
 				)
 				(pin
 					(num "8")
 					(name "GPIO6")
-					(type "bidirectional")
+					(type "no_connect")
 				)
 				(pin
 					(num "9")
 					(name "GPIO7")
-					(type "bidirectional")
+					(type "no_connect")
 				)
 				(pin
 					(num "10")
@@ -21912,7 +21912,7 @@
 				(pin
 					(num "37")
 					(name "GPIO25")
-					(type "bidirectional")
+					(type "no_connect")
 				)
 				(pin
 					(num "38")
@@ -21931,8 +21931,8 @@
 				)
 				(pin
 					(num "41")
-					(name "ADC3")
-					(type "no_connect")
+					(name "GPIO29")
+					(type "bidirectional")
 				)
 				(pin
 					(num "42")
@@ -23780,8 +23780,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "37")
-				(pinfunction "GPIO25_37")
+				(pin "36")
+				(pinfunction "GPIO24_36")
 				(pintype "bidirectional")
 			)
 		)
@@ -23935,8 +23935,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "7")
-				(pinfunction "GPIO5_7")
+				(pin "2")
+				(pinfunction "GPIO0_2")
 				(pintype "bidirectional")
 			)
 		)
@@ -23951,8 +23951,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "8")
-				(pinfunction "GPIO6_8")
+				(pin "3")
+				(pinfunction "GPIO1_3")
 				(pintype "bidirectional")
 			)
 		)
@@ -23967,8 +23967,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "9")
-				(pinfunction "GPIO7_9")
+				(pin "4")
+				(pinfunction "GPIO2_4")
 				(pintype "bidirectional")
 			)
 		)
@@ -24225,14 +24225,14 @@
 			)
 			(node
 				(ref "U10")
-				(pin "3")
-				(pinfunction "IO2_3")
+				(pin "1")
+				(pinfunction "IO1_1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U10")
-				(pin "4")
-				(pinfunction "IO2_4")
+				(pin "6")
+				(pinfunction "IO1_6")
 				(pintype "bidirectional")
 			)
 		)
@@ -24259,14 +24259,14 @@
 			)
 			(node
 				(ref "U10")
-				(pin "1")
-				(pinfunction "IO1_1")
+				(pin "3")
+				(pinfunction "IO2_3")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U10")
-				(pin "6")
-				(pinfunction "IO1_6")
+				(pin "4")
+				(pinfunction "IO2_4")
 				(pintype "bidirectional")
 			)
 		)
@@ -24318,8 +24318,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "36")
-				(pinfunction "GPIO24_36")
+				(pin "41")
+				(pinfunction "GPIO29_41")
 				(pintype "bidirectional")
 			)
 		)
@@ -24531,8 +24531,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "3")
-				(pinfunction "GPIO1_RX_3")
+				(pin "7")
+				(pinfunction "GPIO5_RX_7")
 				(pintype "bidirectional")
 			)
 		)
@@ -24592,8 +24592,8 @@
 			)
 			(node
 				(ref "U6")
-				(pin "2")
-				(pinfunction "GPIO0_TX_2")
+				(pin "6")
+				(pinfunction "GPIO4_TX_6")
 				(pintype "bidirectional")
 			)
 		)
@@ -28350,28 +28350,6 @@
 		)
 		(net
 			(code "236")
-			(name "unconnected-(U6-ADC3-Pad41)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "41")
-				(pinfunction "ADC3_41")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "237")
-			(name "unconnected-(U6-GPIO2-Pad4)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "4")
-				(pinfunction "GPIO2_4")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "238")
 			(name "unconnected-(U6-GPIO3-Pad5)")
 			(class "Default")
 			(node
@@ -28382,18 +28360,29 @@
 			)
 		)
 		(net
-			(code "239")
-			(name "unconnected-(U6-GPIO4-Pad6)")
+			(code "237")
+			(name "unconnected-(U6-GPIO6-Pad8)")
 			(class "Default")
 			(node
 				(ref "U6")
-				(pin "6")
-				(pinfunction "GPIO4_6")
+				(pin "8")
+				(pinfunction "GPIO6_8")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "240")
+			(code "238")
+			(name "unconnected-(U6-GPIO7-Pad9)")
+			(class "Default")
+			(node
+				(ref "U6")
+				(pin "9")
+				(pinfunction "GPIO7_9")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "239")
 			(name "unconnected-(U6-GPIO10-Pad13)")
 			(class "Default")
 			(node
@@ -28404,7 +28393,7 @@
 			)
 		)
 		(net
-			(code "241")
+			(code "240")
 			(name "unconnected-(U6-GPIO11-Pad14)")
 			(class "Default")
 			(node
@@ -28415,7 +28404,7 @@
 			)
 		)
 		(net
-			(code "242")
+			(code "241")
 			(name "unconnected-(U6-GPIO13-Pad16)")
 			(class "Default")
 			(node
@@ -28426,7 +28415,7 @@
 			)
 		)
 		(net
-			(code "243")
+			(code "242")
 			(name "unconnected-(U6-GPIO14-Pad17)")
 			(class "Default")
 			(node
@@ -28437,7 +28426,7 @@
 			)
 		)
 		(net
-			(code "244")
+			(code "243")
 			(name "unconnected-(U6-GPIO15-Pad18)")
 			(class "Default")
 			(node
@@ -28448,7 +28437,7 @@
 			)
 		)
 		(net
-			(code "245")
+			(code "244")
 			(name "unconnected-(U6-GPIO16-Pad27)")
 			(class "Default")
 			(node
@@ -28459,7 +28448,7 @@
 			)
 		)
 		(net
-			(code "246")
+			(code "245")
 			(name "unconnected-(U6-GPIO17-Pad28)")
 			(class "Default")
 			(node
@@ -28470,13 +28459,24 @@
 			)
 		)
 		(net
-			(code "247")
+			(code "246")
 			(name "unconnected-(U6-GPIO22-Pad34)")
 			(class "Default")
 			(node
 				(ref "U6")
 				(pin "34")
 				(pinfunction "GPIO22_34")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "247")
+			(name "unconnected-(U6-GPIO25-Pad37)")
+			(class "Default")
+			(node
+				(ref "U6")
+				(pin "37")
+				(pinfunction "GPIO25_37")
 				(pintype "no_connect")
 			)
 		)
