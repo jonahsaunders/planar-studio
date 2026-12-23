@@ -103,7 +103,8 @@ try {
     await settled();
     const canvas = side.locator('canvas.chart');
     await expect(canvas, label).toHaveCount(3);
-    assert.deepEqual(await canvas.evaluateAll(list => list.map(node => {
+    // Charts paint on the next animation frame, which can come after the status text settles.
+    await expect.poll(() => canvas.evaluateAll(list => list.map(node => {
       const { width, height } = node;
       const pixels = node.getContext('2d').getImageData(0, 0, width, height).data;
       const colors = new Set();
@@ -111,7 +112,7 @@ try {
         if (pixels[i + 3] > 0) colors.add(pixels[i] * 65536 + pixels[i + 1] * 256 + pixels[i + 2]);
       }
       return width > 100 && height > 30 && colors.size === 5;
-    })), [true, true, true], label + ' painted response charts');
+    })), { message: label + ' painted response charts', timeout: 20000 }).toEqual([true, true, true]);
     await expect(tiles, label).not.toContainText(/\b(?:NaN|Infinity|undefined)\b/);
     await expect(side.getByText('Transmission and reflection', { exact: true }), label).toBeVisible();
     await expect(side.getByText('Group delay', { exact: true }), label).toBeVisible();
