@@ -3,6 +3,7 @@ IDLE,STRIKE,ARC,RAMP,WAIT,FAULT='IDLE','STRIKE','ARC','RAMP','WAIT','FAULT'
 
 I_MIN,I_MAX=0.3,3.0        # A, regulated range
 P_MAX=500.0                # W, output power ceiling
+PI_MAX=900.0               # W*A, power times current. Loss in the T1 winding follows it, about 11 mW per W*A: 500 W to 1.8 A, 300 W at 3 A
 I_STRIKE=1.5               # A, setpoint while the arc forms
 VX_ARC,I_ARC=450.0,0.3     # arc present below this voltage and above this current
 T_ARC=5                    # ms of both before K1 opens
@@ -60,7 +61,8 @@ class Supervisor:
         io=self.io;self.i,self.v,self.h=io.imon(),io.vx(),io.hv();self.t+=1;tc=io.temp();en=io.enable()
         start=self.host or (en and not self.last_en)
         if not en: self.last_en=False
-        io.fan(min(1.0,max(0.35 if self.state not in(IDLE,FAULT) else 0.0,(tc-TEMP_FAN)/25.0)))
+        load=self.v*self.i*self.i/PI_MAX if self.state in(ARC,RAMP) else 0.0      # the sensor is far from T1, so the load drives the fan too
+        io.fan(min(1.0,max(0.35 if self.state not in(IDLE,FAULT) else 0.0,(tc-TEMP_FAN)/25.0,load)))
         io.leds(self.state in(ARC,RAMP),self.state in(STRIKE,WAIT),self.state==FAULT)
         if self.state==FAULT: return
         if not io.estop(): return self.trip('ESTOP')
@@ -85,7 +87,7 @@ class Supervisor:
         else:
             self.n_lost=self.n_lost+1 if self.i<I_LOST else 0
             if self.n_lost>=T_LOST: return self.strike()
-            goal=min(self.req,P_MAX/max(self.v,1.0));d=goal-self.set
+            v=max(self.v,1.0);goal=min(self.req,P_MAX/v,(PI_MAX/v)**.5);d=goal-self.set
             if abs(d)>RAMP: self.set+=RAMP if d>0 else -RAMP
             else: self.set=goal;self.state=ARC
             if self.state==ARC and abs(goal-self.set)>RAMP: self.state=RAMP

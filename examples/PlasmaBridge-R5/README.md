@@ -9,7 +9,7 @@ One board that strikes and runs a plasma arc from 120 V dc. The transformer wind
 | | R5 rev H |
 |---|---|
 | Input | 110 to 125 V dc, isolated and current-limited source |
-| Arc output | 0.3 to 3 A regulated, 500 W ceiling, 285 V nominal |
+| Arc output | 0.3 to 3 A regulated, 285 V nominal; 500 W up to 1.8 A, falling to 300 W at 3 A |
 | Strike | 6 kV about 1 ms after soft start; 7.4 kV with no spark at 120 V in, 6.8 kV at 110 V, 7.8 kV at 125 V |
 | Efficiency at 300 W, 285 V | 91.7 % in the switching simulation; expect 88 to 89 % with core, choke, switching and bias losses |
 | Efficiency at 300 W, 100 V, 3 A | about 80 %; needs the fan |
@@ -70,7 +70,7 @@ This depends on the stackup. JLCPCB's default 2 oz build has only 0.1375 mm betw
 
 ![Top and routing layers of the control section](review/control-layers.png)
 
-Flash, USB, crystal and reset stay on the top layer without a via. Control signals leave to the left as one bus, link and sensor signals to the right, passing under the rail between the fence vias. The processor pins were assigned to match, so use matching firmware. Revisions E to H share one firmware. On the output side, In3 carries three sense lines and their 3.3 V feed, and In2 carries the output return. In the control area the UC3846 has its analog pins toward the processor and its outputs toward the gate drivers, with each filter, timing and feedback part beside its pin. 12 V, 5 V and the E-stop supply run as straight trunks on In2. Each connector has its own parts directly above it.
+Flash, USB, crystal and reset stay on the top layer without a via. Control signals leave to the left as one bus, link and sensor signals to the right, passing under the rail between the fence vias. The processor pins were assigned to match, so use matching firmware. Revisions E to H share one firmware; its winding limit applies to all of them. On the output side, In3 carries three sense lines and their 3.3 V feed, and In2 carries the output return. In the control area the UC3846 has its analog pins toward the processor and its outputs toward the gate drivers, with each filter, timing and feedback part beside its pin. 12 V, 5 V and the E-stop supply run as straight trunks on In2. Each connector has its own parts directly above it.
 
 **Gate drive.** Both legs use the same layout. The bootstrap capacitors sit across driver pins 16 and 14, the supply capacitors across pins 11 and 9, and each gate resistor is at its gate. The low-side gate runs straight up the top layer. The high-side gate runs on In2 under its return, a wide track from the switch node to the driver on the top layer. The bottom layer carries no gate signal; it still carries the LX2 connection to the transformer and the heat spreaders under Q2 and Q4.
 
@@ -143,7 +143,7 @@ Host commands, 115200 8N1: `SET 1.2`, `START`, `STOP`, `STAT`, `CLR`.
 | Regulation, 0.3 to 3 A | holds at 285 V and 100 V |
 | Short from 1 A, from 3 A | 2.7 A and 6.2 A choke peak, then back to the setpoint |
 | Arc handoff | at 120 V in, 318 of 324 modeled arcs held at 1.0 A and at 1.5 A; at 110 V in, 298 of 324. The losses are all at the highest cathode voltage. Revision A held only 169 of 324 at 0.5 A, so the firmware always strikes at 1.5 A or more |
-| Firmware | 14 tests against a plant model, not run on hardware |
+| Firmware | 16 tests against a plant model, not run on hardware |
 
 **Spacing.** `tools/hv_check.py` measures every copper gap on every layer. The voltage between each pair of nets is the highest the simulator recorded in seven runs at up to 125 V in: an unloaded strike, a spark, a running arc and a lost arc (`sim/run_pairs.py`). It applies two limits. Voltages that last use IPC-2221B for coated outer layers and for inner layers. Microsecond surges use the IEC 60664-1 clearance in air. Every gap drawn on the board passes. Nine pairs of pads inside single parts (D4, D5, D8, D9, C28, C29, C32, C33, C34) sit 1 to 21 % under the coated IPC figure; the part sets those. The limits assume the conformal coating, so do not skip it.
 
@@ -167,7 +167,7 @@ Through the board, the worst stress outside the transformer is 3.0 kV/mm. Primar
 | 300 W, 100 V, 3 A | 10 W | +143 C | +60 C |
 | 500 W, 167 V, 3 A | 16.3 W | +234 C | +97 C |
 
-Run the fan for anything above 300 W or 1 A, and treat 500 W at 3 A as short-term until a thermocouple on T1 says otherwise. The board's temperature sensor, U8, is 48 mm from the winding and does not protect it.
+The firmware keeps output power times current under 900 W*A (`PI_MAX` in `supervisor.py`), which holds the winding loss near 10 W: 500 W up to 1.8 A, 390 W at 2.3 A, 300 W at 3 A. The last row is therefore out of reach. It also runs the fan harder as that product rises, because the temperature sensor, U8, is 48 mm from the winding and does not protect it. Fit the fan. The limit rests on the estimates above, so check it with a thermocouple on T1 before changing it.
 
 Revision B had two faults here that this revision fixes. It assumed 0.20 mm of prepreg that JLCPCB's default stackup does not provide, and its secondary vias sat 0.8 mm from the ferrite, which the spacing check did not cover.
 

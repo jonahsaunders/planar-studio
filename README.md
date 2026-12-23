@@ -126,7 +126,7 @@ replaces revision A’s blocking bridges.
 
 | DC input | Arc output | Strike | PCB |
 | --- | --- | --- | --- |
-| 110–125 V, isolated and current-limited | 285 V nominal, 0.3–3 A with a 500 W limit | 6 kV | 254 × 152 mm, 6 layers, 2.0 mm thick, 2 oz copper per layer |
+| 110–125 V, isolated and current-limited | 285 V nominal, 0.3–3 A; 500 W up to 1.8 A, 300 W at 3 A | 6 kV | 254 × 152 mm, 6 layers, 2.0 mm thick, 2 oz copper per layer |
 
 [![KiCad 3D render of PlasmaBridge R5 revision H with the planar transformer in the center and six copper output chokes at the right](examples/PlasmaBridge-R5/review/board-3d.png)](examples/PlasmaBridge-R5/review/board-3d.png)
 

@@ -42,6 +42,11 @@ class T(unittest.TestCase):
     def test_over_current(t): t.s.command('START');t.go(1500);t.p.over=3.5;t.go(2);t.assertEqual(t.s.fault,'CURRENT')
     def test_over_voltage(t): t.s.command('START');t.go(1500);t.p.varc=1700;t.go(3);t.assertEqual(t.s.fault,'VX')
     def test_power_ceiling(t): t.p.varc=400;t.s.command('SET 3');t.s.command('START');t.go(3000);t.assertAlmostEqual(t.p.set,1.25,2)
+    def test_winding_limit(t):
+        for v,a in((100,3.0),(167,2.32),(250,1.90),(285,1.754)):
+            t.setUp();t.p.varc=v;t.s.command('SET 3');t.s.command('START');t.go(3000);t.assertAlmostEqual(t.p.set,a,2);t.assertLessEqual(t.p.set*t.p.varc*t.p.set,S.PI_MAX*1.005);t.assertLessEqual(t.p.set*t.p.varc,S.P_MAX*1.005)
+    def test_fan_follows_load(t):
+        t.p.varc=100;t.s.command('SET 3');t.s.command('START');t.go(3000);t.assertGreater(t.p.f,.98);t.s.command('SET 1');t.go(3000);t.assertAlmostEqual(t.p.f,.35,2);t.s.command('STOP');t.go(2);t.assertEqual(t.p.f,0)
     def test_enable_input(t):
         t.p.en=True;t.go(1500);t.assertEqual(t.s.state,S.ARC);t.p.en=False;t.go(2);t.assertEqual(t.s.state,S.IDLE);t.assertFalse(t.p.r);t.p.en=True;t.go(1500);t.assertEqual(t.s.state,S.ARC)
     def test_held_enable_does_not_restart_after_clear(t):
