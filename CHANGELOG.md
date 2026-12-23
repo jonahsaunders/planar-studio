@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — experimental
+## Unreleased
 
 - Add TDK EELP and EILP 43/10/28 core sets.
 - Add film-spaced core gaps: one insulating film on every mating face.

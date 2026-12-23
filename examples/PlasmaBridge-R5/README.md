@@ -53,6 +53,10 @@ A 110 kHz full bridge drives a 6:32 planar transformer. SiC diodes rectify it in
 
 This depends on the stackup. JLCPCB's default 2 oz build has only 0.1375 mm between layers 1-2 and 5-6, which would raise the stress to 10.8 kV/mm. **Order `JLC062022-7628`.**
 
+**Layer by layer.** Every view is seen from the top. Full-size images are in [`review/layers`](review/layers).
+
+![The six copper layers of the board](review/layers/all-layers.png)
+
 **Digital section.** The RP2040, flash, crystal and USB port sit inside a fence of ground vias every 2 mm, under a gold-plated rail. Each layer in the control and digital areas has one job:
 
 | Layer | Job |

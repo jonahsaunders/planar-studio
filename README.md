@@ -143,6 +143,8 @@ replaces revision A’s blocking bridges.
 </tr>
 </table>
 
+[![The six copper layers of PlasmaBridge R5 revision F, seen from the top](examples/PlasmaBridge-R5/review/layers/all-layers.png)](examples/PlasmaBridge-R5/review/layers/all-layers.png)
+
 Open [T1.planar.json](examples/PlasmaBridge-R5/magnetics/T1.planar.json) in Planar Studio to explore the
 [6:32 winding layout](examples/PlasmaBridge-R5/magnetics/T1-windings.svg). The two outer layers carry the six primary turns.
 The four inner layers carry eight secondary turns each.
