@@ -456,7 +456,7 @@ export function compute(cfg, env, opt = {}) {
   const buildable = Math.min(cfg.minGap, 0.1), gap = narrowestGap(design);
   if (gap < buildable - 1e-6) {
     art.meta.routingError ||= `The narrowest coupling gap is ${gap.toFixed(3)} mm. Etched copper is likely to join below ${buildable.toFixed(2)} mm. `
-      + 'Use a narrower band, a thicker dielectric or a different filter type.';
+      + 'Use a narrower band, a thicker dielectric, or a different response or filter type.';
   }
   const res = { design, nominal, art, ctx, rfStack, layers, bounds: bounds(art), review };
   if (opt.quick) return res;
