@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "AC120")(type "KiCad")(uri "${KIPRJMOD}/AC120.kicad_sym")(options "")(descr "AC120 project symbols"))
+)

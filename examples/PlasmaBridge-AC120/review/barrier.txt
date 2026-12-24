@@ -1,0 +1,27 @@
+unclassified copper: none
+Mains side to output side, along the board
+  F.Cu                                          5.50 mm, target 5.0  ok  T1P t1 T1 - T1S t1 T1
+  In1.Cu                                        5.50 mm, target 5.0  ok  T1P t1 T1 - T1S t1 T1
+  In2.Cu                                        5.08 mm, target 5.0  ok  nc:T1.PM pad T1 - T1S t1 T1
+  B.Cu                                          5.08 mm, target 5.0  ok  nc:T1.PM pad T1 - T1S t1 T1
+Mains side to output side, through the board
+  F.Cu over In2.Cu: 605 mm2 through 1.28 mm
+  F.Cu over B.Cu: 606 mm2 through 1.49 mm
+  In1.Cu over In2.Cu: 606 mm2 through 1.06 mm
+  In1.Cu over B.Cu: 605 mm2 through 1.28 mm
+  thinnest board material between the two sides  1.06 mm, target 0.4  ok  
+Earth
+  PE to mains side                              3.15 mm, target 2.5  ok  
+  PE to output side                            81.47 mm, target 2.5  ok  
+T1 core. It touches nothing, so each side needs basic insulation to it
+  slot walls to mains side copper               2.50 mm, target 2.5  ok  
+  core outline to other mains side copper, outer faces  3.40 mm, target 2.5  ok  
+  slot walls to output side copper              2.50 mm, target 2.5  ok  
+  core outline to other output side copper, outer faces  3.40 mm, target 2.5  ok  
+Screws and edge
+  H1, 7 mm screw head                           2.57 mm, target 2.5  ok  PGND zone
+  H2, 7 mm screw head                           2.61 mm, target 2.5  ok  RECT_N zone
+  H3, 7 mm screw head                           3.02 mm, target 2.5  ok  N_IN zone
+  H4, 7 mm screw head                           2.57 mm, target 2.5  ok  SGND zone
+  mains-side copper to the board edge 0.80 mm (PGND zone); keep metal 5 mm away from the edge
+below target: 0

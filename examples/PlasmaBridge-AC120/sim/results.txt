@@ -1,0 +1,66 @@
+3 A, 120 V line
+  Rl=40
+  Vo 119.60 (max 119.86, min after step 115.57, ripple 0.52) Io 2.992 Pin 396 eff 0.905 | bus 152-163 Iac_rms 5.60 Icap 5.69 | Ip_pk 11.8 rms 3.51 Is_rms 2.71 im_pk 2.82 iL_pk 5.05 duty 0.60 | rect_pk 394 clamp 362 V 0.27 W | snub 1.61 W | trip -1000.000 ms
+5 A, 120 V line
+  Rl=24 Iset=5.2
+  Vo 119.60 (max 119.88, min after step 115.56, ripple 0.57) Io 4.986 Pin 681 eff 0.876 | bus 143-161 Iac_rms 8.86 Icap 8.67 | Ip_pk 11.8 rms 5.58 Is_rms 4.20 im_pk 2.83 iL_pk 5.69 duty 0.63 | rect_pk 394 clamp 355 V 0.24 W | snub 1.48 W | trip -1000.000 ms
+5 A, 108 V line
+  Rl=24 Iset=5.2 Vac=108
+  Vo 119.60 (max 119.84, min after step 115.60, ripple 0.50) Io 4.986 Pin 692 eff 0.861 | bus 124-144 Iac_rms 9.67 Icap 9.17 | Ip_pk 10.6 rms 5.92 Is_rms 4.40 im_pk 2.83 iL_pk 5.57 duty 0.72 | rect_pk 354 clamp 317 V 0.16 W | snub 1.15 W | trip -1000.000 ms
+5 A, 108 V line, weakest UC3846: gain 3.0, offset 0.55 V, optocoupler ratio 1.0
+  Rl=24 Iset=5.2 Vac=108 Voff=.55 Gcs=3 CTR=1
+  Vo 119.60 (max 119.84, min after step 115.60, ripple 0.50) Io 4.986 Pin 692 eff 0.861 | bus 124-144 Iac_rms 9.67 Icap 9.17 | Ip_pk 10.6 rms 5.92 Is_rms 4.40 im_pk 2.83 iL_pk 5.57 duty 0.72 | rect_pk 354 clamp 317 V 0.16 W | snub 1.15 W | trip -1000.000 ms
+3 A, 132 V line
+  Rl=40 Vac=132
+  Vo 119.60 (max 119.88, min after step 115.55, ripple 0.56) Io 2.992 Pin 393 eff 0.911 | bus 170-180 Iac_rms 5.22 Icap 5.42 | Ip_pk 13.1 rms 3.36 Is_rms 2.67 im_pk 2.82 iL_pk 4.87 duty 0.54 | rect_pk 434 clamp 399 V 0.37 W | snub 1.97 W | trip -1000.000 ms
+5 A, 132 V line
+  Rl=24 Iset=5.2 Vac=132
+  Vo 119.60 (max 119.90, min after step 115.54, ripple 0.61) Io 4.986 Pin 673 eff 0.887 | bus 161-178 Iac_rms 8.21 Icap 8.25 | Ip_pk 13.1 rms 5.29 Is_rms 4.03 im_pk 2.83 iL_pk 5.80 duty 0.56 | rect_pk 434 clamp 392 V 0.33 W | snub 1.84 W | trip -1000.000 ms
+No load
+  Rl=1e6
+  Vo 119.60 (max 119.77, min after step 115.71, ripple 0.29) Io 0.003 Pin 1 eff 0.215 | bus 168-168 Iac_rms 0.05 Icap 0.13 | Ip_pk 11.8 rms 0.11 Is_rms 0.09 im_pk 0.64 iL_pk 4.91 duty 0.01 | rect_pk 394 clamp 289 V 0.16 W | snub 0.07 W | trip -1000.000 ms
+No load, high optocoupler gain
+  Rl=1e6 CTR=3
+  Vo 119.60 (max 119.77, min after step 115.71, ripple 0.29) Io 0.003 Pin 1 eff 0.215 | bus 168-168 Iac_rms 0.05 Icap 0.12 | Ip_pk 11.8 rms 0.11 Is_rms 0.09 im_pk 0.64 iL_pk 4.76 duty 0.01 | rect_pk 394 clamp 288 V 0.16 W | snub 0.07 W | trip -1000.000 ms
+30 V setting, 1 A
+  Vset=30 Rl=30
+  Vo 29.90 (max 30.00, min after step 28.86, ripple 0.20) Io 0.997 Pin 35 eff 0.857 | bus 165-166 Iac_rms 0.74 Icap 0.97 | Ip_pk 11.8 rms 0.70 Is_rms 0.73 im_pk 0.74 iL_pk 1.97 duty 0.14 | rect_pk 394 clamp 364 V 0.56 W | snub 1.66 W | trip -1000.000 ms
+100 mA limit into 100 R
+  Iset=.1 Rl=100
+  Vo 10.13 (max 10.21, min after step 9.98, ripple 0.11) Io 0.101 Pin 2 eff 0.545 | bus 168-168 Iac_rms 0.06 Icap 0.19 | Ip_pk 11.8 rms 0.17 Is_rms 0.18 im_pk 0.60 iL_pk 0.53 duty 0.01 | rect_pk 394 clamp 315 V 0.46 W | snub 0.18 W | trip -1000.000 ms
+Load step 60 mA to 5 A
+  Rl=2000 Rl2=24 Iset=5.2
+  Vo 119.60 (max 119.88, min after step 113.42, ripple 0.56) Io 4.986 Pin 681 eff 0.876 | bus 143-161 Iac_rms 8.86 Icap 8.67 | Ip_pk 12.2 rms 5.58 Is_rms 4.20 im_pk 2.83 iL_pk 7.12 duty 0.63 | rect_pk 500 clamp 355 V 0.24 W | snub 1.48 W | trip -1000.000 ms
+Load step 60 mA to 5 A, high optocoupler gain
+  Rl=2000 Rl2=24 Iset=5.2 CTR=3
+  Vo 119.60 (max 119.88, min after step 114.20, ripple 0.57) Io 4.986 Pin 681 eff 0.876 | bus 143-161 Iac_rms 8.86 Icap 8.67 | Ip_pk 11.8 rms 5.58 Is_rms 4.20 im_pk 2.83 iL_pk 6.63 duty 0.63 | rect_pk 494 clamp 355 V 0.24 W | snub 1.48 W | trip -1000.000 ms
+Load dump 5 A to 60 mA
+  Rl=24 Rl2=2000 Iset=5.2
+  Vo 119.60 (max 119.80, min after step 115.36, ripple 0.34) Io 0.062 Pin 10 eff 0.775 | bus 167-167 Iac_rms 0.25 Icap 0.48 | Ip_pk 11.8 rms 0.42 Is_rms 0.32 im_pk 0.93 iL_pk 5.54 duty 0.06 | rect_pk 632 clamp 373 V 0.32 W | snub 1.03 W | trip -1000.000 ms
+Load dump 5 A to 60 mA, 132 V line
+  Rl=24 Rl2=2000 Iset=5.2 Vac=132
+  Vo 119.60 (max 119.78, min after step 115.37, ripple 0.31) Io 0.062 Pin 10 eff 0.757 | bus 184-184 Iac_rms 0.24 Icap 0.50 | Ip_pk 13.1 rms 0.45 Is_rms 0.35 im_pk 0.74 iL_pk 5.63 duty 0.05 | rect_pk 589 clamp 407 V 0.42 W | snub 1.17 W | trip -1000.000 ms
+Short circuit from 3 A
+  Rl=40 Rl2=.05
+  Vo 0.16 (max 115.86, min after step 0.01, ripple 0.03) Io 3.202 Pin 10 eff 0.052 | bus 167-167 Iac_rms 0.26 Icap 0.64 | Ip_pk 19.4 rms 0.59 Is_rms 1.13 im_pk 3.91 iL_pk 12.88 duty 0.01 | rect_pk 394 clamp 314 V 0.48 W | snub 0.31 W | trip -1000.000 ms
+Short circuit from 5 A, 132 V line
+  Rl=24 Rl2=.05 Iset=5.2 Vac=132
+  Vo 0.26 (max 115.91, min after step 0.14, ripple 0.03) Io 5.202 Pin 18 eff 0.074 | bus 183-184 Iac_rms 0.40 Icap 0.98 | Ip_pk 21.0 rms 0.91 Is_rms 0.76 im_pk 1.69 iL_pk 13.82 duty 0.01 | rect_pk 434 clamp 337 V 0.59 W | snub 0.45 W | trip -1000.000 ms
+PlasmaBridge R5 at 300 W: 341 W constant power, 200 uF behind 5 R
+  Rl=1e6 Pcp=341 Cload=200e-6 Iset=5.2
+  Vo 119.60 (max 119.85, min after step 115.13, ripple 0.52) Io 3.315 Pin 441 eff 0.900 | bus 150-163 Iac_rms 6.14 Icap 6.18 | Ip_pk 11.8 rms 3.83 Is_rms 2.94 im_pk 2.82 iL_pk 5.52 duty 0.60 | rect_pk 606 clamp 361 V 0.26 W | snub 1.58 W | trip -1000.000 ms
+PlasmaBridge R5 strike, 490 W, its input thermistor cold (5 R)
+  Rl=1e6 Pcp=490 Cload=200e-6 Iset=5.2
+  Vo 66.00 (max 116.87, min after step 65.85, ripple 0.32) Io 5.201 Pin 391 eff 0.877 | bus 152-163 Iac_rms 5.55 Icap 6.11 | Ip_pk 11.8 rms 4.19 Is_rms 3.24 im_pk 1.60 iL_pk 6.25 duty 0.35 | rect_pk 596 clamp 352 V 0.38 W | snub 1.53 W | trip -1000.000 ms
+PlasmaBridge R5 strike, 490 W, its input thermistor warm (1 R)
+  Rl=1e6 Pcp=490 Cload=200e-6 Iset=5.2 Rth=1
+  Vo 119.60 (max 119.84, min after step 114.38, ripple 0.48) Io 4.253 Pin 574 eff 0.886 | bus 146-162 Iac_rms 7.67 Icap 7.59 | Ip_pk 12.6 rms 4.79 Is_rms 3.63 im_pk 2.83 iL_pk 7.24 duty 0.62 | rect_pk 570 clamp 357 V 0.25 W | snub 1.52 W | trip -1000.000 ms
+Fault: voltage feedback opens at 100 ms, 3 A
+  Rl=40 fault=1 tfault=.1 Iset=5.2
+  Vo 0.02 (max 123.24, min after step 0.01, ripple 0.04) Io 0.001 Pin 1 eff 0.000 | bus 168-168 Iac_rms 0.03 Icap 0.03 | Ip_pk 14.7 rms 0.00 Is_rms 0.00 im_pk 0.00 iL_pk 9.22 duty 0.00 | rect_pk 394 clamp 0 V 0.00 W | snub 0.00 W | trip 100.251 ms
+Fault: voltage feedback opens, strongest UC3846: gain 2.5, offset 0.45 V
+  Rl=1e6 fault=1 tfault=.1 Vac=132 Iset=5.2 Voff=.45 Gcs=2.5 CTR=3
+  Vo 120.03 (max 123.21, min after step 115.71, ripple 0.21) Io 0.003 Pin 1 eff 0.578 | bus 185-185 Iac_rms 0.02 Icap 0.02 | Ip_pk 16.7 rms 0.00 Is_rms 0.03 im_pk 0.06 iL_pk 11.63 duty 0.00 | rect_pk 434 clamp 120 V 0.00 W | snub 0.00 W | trip 100.120 ms
+Fault: voltage feedback opens at 100 ms, no load, 132 V line
+  Rl=1e6 fault=1 tfault=.1 Vac=132 Iset=5.2
+  Vo 120.44 (max 123.27, min after step 115.71, ripple 0.21) Io 0.003 Pin 1 eff 0.574 | bus 185-185 Iac_rms 0.02 Icap 0.02 | Ip_pk 14.9 rms 0.00 Is_rms 0.05 im_pk 0.10 iL_pk 9.65 duty 0.00 | rect_pk 434 clamp 120 V 0.00 W | snub 0.00 W | trip 100.148 ms

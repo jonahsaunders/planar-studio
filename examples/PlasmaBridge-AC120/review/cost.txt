@@ -1,0 +1,60 @@
+-- SMT, per board, at the 2-board quantity
+   7.29   4 x 1.8218  HC3D05120E  D4,D5,D6,D7
+   5.54   4 x 1.3855  FDB33N25TM  Q1,Q2,Q3,Q4
+   2.12   1 x 2.1214  UC3846DWTR  U3
+   1.98   2 x 0.9915  UCC21520DWR  U1,U2
+   0.99   7 x 0.0828  100 kR / 2 W  R1,R2,R3,R18,R19,R20,R57
+   0.80   1 x 0.8011  1:100 / 20 A  T2
+   0.64   2 x 0.0915  510 R / 2 W  R16,R17
+   0.57   3 x 0.0715  10 uF / 50 V  C7,C9,C39
+   0.52   2 x 0.0745  LTV-817S-C  U4,U5
+   0.49   1 x 0.4917  INA180A1  U8
+   0.48   1 x 0.0795  20 mR / 2 W  R23
+   0.46   1 x 0.0771  78L05  U6
+   0.31   1 x 0.0510  LM358  U9
+   0.27  10 x 0.0181  1 uF / 50 V  C12,C13,C20,C21,C22,C23,C24,C25,C34,C35
+   0.23   2 x 0.0329  CJ431 0.5 %  U7,U10
+   0.22   1 x 0.0367  2.2 nF C0G  C33
+   0.18   4 x 0.0204  22 nF / 250 V  C16,C17,C18,C19
+   0.17   9 x 0.0122  1N4148W  D10,D11,D12,D13,D14,D15,D16,D17,D18
+   0.12   3 x 0.0155  1 nF / 2 kV  C27,C47,C48
+   0.10   3 x 0.0129  US1M  D2,D3,D8
+   0.10   1 x 0.0171  100 pF / 2 kV  C26
+   0.05   2 x 0.0076  Red  D1,D9
+   0.05   7 x 0.0044  100 nF / 50 V  C8,C10,C36,C41,C43,C44,C45
+   0.04   7 x 0.0035  10 kR  R7,R9,R13,R15,R30,R31,R42
+   0.04   2 x 0.0055  1 nF  C37,C46
+   0.04   6 x 0.0035  10 R  R24,R25,R28,R29,R45,R46
+   0.04   6 x 0.0035  33 kR  R38,R39,R40,R50,R51,R52
+   0.04   5 x 0.0035  1 kR  R26,R32,R33,R34,R56
+   0.03   2 x 0.0049  100 pF C0G  C31,C32
+   0.03   4 x 0.0035  4.7 R  R6,R8,R12,R14
+   0.03   2 x 0.0043  10 nF  C38,C42
+   0.03   3 x 0.0035  3.6 kR  R35,R48,R55
+   0.03   3 x 0.0035  2 kR  R41,R44,R53
+   0.03   1 x 0.0043  2.2 nF  C40
+   0.02   2 x 0.0035  22 kR  R4,R10
+   0.02   2 x 0.0035  2.2 R  R5,R11
+   0.02   2 x 0.0035  4.7 kR  R27,R47
+   0.02   2 x 0.0035  560 R  R36,R49
+   0.02   1 x 0.0035  2.2 kR  R37
+   0.02   1 x 0.0035  47 kR  R43
+   0.02   1 x 0.0035  47 R  R54
+-- HAND, per board, at the 2-board quantity
+   6.95   3 x 2.3168  470 uF / 250 V  C4,C5,C6
+   5.86   2 x 2.9306  HLK-5M12  PS1,PS2
+   1.23   2 x 0.6138  100 uF / 200 V  C28,C29
+   1.12   1 x 1.1185  220 uH / 5.5 A  L1
+   0.59   1 x 0.5900  GBJ2510  BR1
+   0.40   1 x 0.4038  5 R / 7 A  RT1
+   0.37   2 x 0.1826  10 kR  RV2,RV3
+   0.32   2 x 0.1596  KF7.62-3P  J1,J2
+   0.26   3 x 0.0875  1 uF / 250 V  C14,C15,C30
+   0.16   1 x 0.1641  T10A 250 V  F1
+   0.16   1 x 0.1581  150 Vac / 14D241K  RV1
+   0.15   1 x 0.1502  470 nF X2  C1
+   0.11   3 x 0.0381  2.2 nF Y1  C2,C3,C11
+   0.07   2 x 0.0370  XH-2  J3,J4
+2 assembled: bare boards 56.79 | assembly fees 44.92 (Setup 8.18, Stencil 1.53, 11 Extended part types at 3.07 33.77, Joints, about 450 per board at 0.0016 1.44) | SMT parts 48.49 (24.24 each) | hand parts 35.52 (17.76) | core 26.92 | estimated extras 41.50 | total 254.13, 127.07 each
+2 assembled (the minimum), 1 finished with hand parts, core and extras: 202.17; 101.71 of it is spent before the first part
+5 assembled: bare boards 56.79 | assembly fees 47.08 (Setup 8.18, Stencil 1.53, 11 Extended part types at 3.07 33.77, Joints, about 450 per board at 0.0016 3.60) | SMT parts 100.59 (20.12 each) | hand parts 78.02 (15.60) | core 67.30 | estimated extras 103.75 | total 453.54, 90.71 each

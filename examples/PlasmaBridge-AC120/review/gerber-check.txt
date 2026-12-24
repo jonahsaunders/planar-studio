@@ -1,0 +1,10 @@
+drill hits Counter({'PTH': 968, 'NPTH': 5})
+copper islands {'F_Cu': 143, 'In1_Cu': 386, 'In2_Cu': 277, 'B_Cu': 155}
+415 pads located; 92 copper groups
+  joined: {'XF_P1': 7, 'LX2': 11}
+  joined: {'SEC_A': 9, 'SEC_B': 9}
+nets split: none
+nets seen 94 of 82
+copper with no pad on it: none
+primary: 6.00 turns through one window, 6.00 through the other, per layer [-3.0, -3.0, 0.0, 0.0], 190 mOhm at 25 C with 35 um outer and 30 um inner copper
+secondary: 8.00 turns through one window, 8.00 through the other, per layer [0.0, 0.0, -4.0, -4.0], 374 mOhm at 25 C with 35 um outer and 30 um inner copper

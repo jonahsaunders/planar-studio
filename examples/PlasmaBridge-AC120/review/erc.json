@@ -1,0 +1,58 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-23T21:11:03",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.99.0",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/4506ddbb-fd13-56dc-b10c-fcc5619297de",
+            "violations": []
+        },
+        {
+            "path": "/AC input and bias/",
+            "uuid_path": "/4506ddbb-fd13-56dc-b10c-fcc5619297de/1ccea13f-aa8d-5c1f-a769-586d4198e050",
+            "violations": []
+        },
+        {
+            "path": "/Full bridge/",
+            "uuid_path": "/4506ddbb-fd13-56dc-b10c-fcc5619297de/e9243f13-3d2a-5d49-9508-4d752e95d177",
+            "violations": []
+        },
+        {
+            "path": "/Transformer and output/",
+            "uuid_path": "/4506ddbb-fd13-56dc-b10c-fcc5619297de/db50885b-ff0d-503b-9b8d-d75bd6cddce6",
+            "violations": []
+        },
+        {
+            "path": "/Primary control/",
+            "uuid_path": "/4506ddbb-fd13-56dc-b10c-fcc5619297de/6811a52b-4be3-5576-9921-dab00916c04e",
+            "violations": []
+        },
+        {
+            "path": "/Voltage and current control/",
+            "uuid_path": "/4506ddbb-fd13-56dc-b10c-fcc5619297de/d13bdc37-e18c-5673-a481-2d2a6dde1954",
+            "violations": []
+        }
+    ],
+    "source": "PlasmaBridge_AC120.kicad_sch"
+}

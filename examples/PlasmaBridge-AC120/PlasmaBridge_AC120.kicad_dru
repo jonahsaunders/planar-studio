@@ -1,0 +1,12 @@
+(version 1)
+# Gate, driver and bootstrap nodes ride on their own switch node: 12 V between them.
+(rule "high side to its switch node"
+  (constraint clearance (min 0.2mm))
+  (condition "A.NetClass == 'HIGH_SIDE' && (B.NetClass == 'HIGH_SIDE' || B.NetName == '*LX1' || B.NetName == '*LX2')"))
+# Mains barrier. T1, PS2, U4, U5 and C11 are the only parts that cross it. The T1 windings carry no net name; tools/barrier.py checks them.
+(rule "mains barrier"
+  (constraint clearance (min 6.4mm))
+  (condition "(A.NetClass == 'MAINS' || A.NetClass == 'PRI_170V' || A.NetClass == 'HIGH_SIDE' || A.NetClass == 'PRIMARY') && (B.NetClass == 'SECONDARY' || B.NetClass == 'SEC_600V' || B.NetClass == 'OUTPUT') && A.NetName != '' && B.NetName != ''"))
+(rule "170 V to primary ground pours"
+  (constraint clearance (min 0.5mm))
+  (condition "A.NetClass == 'PRI_170V' && B.NetClass == 'PRIMARY' && A.Type == 'Zone'"))

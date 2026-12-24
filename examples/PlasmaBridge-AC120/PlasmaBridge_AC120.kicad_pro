@@ -1,0 +1,534 @@
+{
+  "meta": {
+    "filename": "PlasmaBridge_AC120.kicad_pro",
+    "version": 3
+  },
+  "erc": {
+    "rule_severities": {
+      "four_way_junction": "error"
+    }
+  },
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "rules": {
+        "min_clearance": 0.2,
+        "min_track_width": 0.2,
+        "min_via_diameter": 0.5,
+        "min_through_hole_diameter": 0.3,
+        "min_via_annular_width": 0.13,
+        "min_copper_edge_clearance": 0.5,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_text_height": 0.7,
+        "min_text_thickness": 0.08,
+        "solder_mask_to_copper_clearance": 0.0
+      },
+      "rule_severities": {
+        "lib_footprint_mismatch": "warning",
+        "starved_thermal": "warning"
+      }
+    }
+  },
+  "net_settings": {
+    "meta": {
+      "version": 4
+    },
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 2147483647
+      },
+      {
+        "name": "MAINS",
+        "clearance": 2.5,
+        "track_width": 4.0,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 0
+      },
+      {
+        "name": "EARTH",
+        "clearance": 2.5,
+        "track_width": 3.0,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 1
+      },
+      {
+        "name": "PRI_170V",
+        "clearance": 0.4,
+        "track_width": 0.5,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 2
+      },
+      {
+        "name": "HIGH_SIDE",
+        "clearance": 0.4,
+        "track_width": 0.5,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 7
+      },
+      {
+        "name": "PRIMARY",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 3
+      },
+      {
+        "name": "SEC_600V",
+        "clearance": 1.3,
+        "track_width": 2.0,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 4
+      },
+      {
+        "name": "OUTPUT",
+        "clearance": 0.4,
+        "track_width": 2.0,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 5
+      },
+      {
+        "name": "SECONDARY",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "bus_width": 12,
+        "priority": 6
+      }
+    ],
+    "net_colors": null,
+    "netclass_assignments": null,
+    "netclass_patterns": [
+      {
+        "netclass": "OUTPUT",
+        "pattern": "+120V_OUT"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "+12V"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "+12V_P"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "+12V_SAFE"
+      },
+      {
+        "netclass": "PRI_170V",
+        "pattern": "+170V"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U3-A_OUT)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U3-B_OUT)"
+      },
+      {
+        "netclass": "HIGH_SIDE",
+        "pattern": "Net-(D2-A)"
+      },
+      {
+        "netclass": "HIGH_SIDE",
+        "pattern": "Net-(D3-A)"
+      },
+      {
+        "netclass": "HIGH_SIDE",
+        "pattern": "Net-(D2-K)"
+      },
+      {
+        "netclass": "HIGH_SIDE",
+        "pattern": "Net-(D3-K)"
+      },
+      {
+        "netclass": "PRI_170V",
+        "pattern": "Net-(D1-A)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(U9B--)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Voltage and current control/CC_O"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U3-COMP)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Primary control/CS_P"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(D10-K)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Full bridge/CT_A"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Full bridge/CT_B"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U3-CT)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(U9A--)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Voltage and current control/CV_O"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(C40-Pad1)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Voltage and current control/DRV"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U1-DT)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U2-DT)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Primary control/FB_A"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U4-C)"
+      },
+      {
+        "netclass": "HIGH_SIDE",
+        "pattern": "Net-(Q1-G)"
+      },
+      {
+        "netclass": "HIGH_SIDE",
+        "pattern": "Net-(Q3-G)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(Q2-G)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(Q4-G)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Voltage and current control/IMON"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Voltage and current control/ISET"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(RV3-CW)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(D17-A)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(D17-K)"
+      },
+      {
+        "netclass": "PRI_170V",
+        "pattern": "/Full bridge/LX1"
+      },
+      {
+        "netclass": "PRI_170V",
+        "pattern": "/Full bridge/LX2"
+      },
+      {
+        "netclass": "MAINS",
+        "pattern": "Net-(C1-Pad1)"
+      },
+      {
+        "netclass": "MAINS",
+        "pattern": "/AC input and bias/L_IN"
+      },
+      {
+        "netclass": "MAINS",
+        "pattern": "Net-(BR1-~-Pad3)"
+      },
+      {
+        "netclass": "MAINS",
+        "pattern": "/AC input and bias/N_IN"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(R50-Pad2)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(R51-Pad2)"
+      },
+      {
+        "netclass": "HIGH_SIDE",
+        "pattern": "Net-(U1-OUTA)"
+      },
+      {
+        "netclass": "HIGH_SIDE",
+        "pattern": "Net-(U2-OUTA)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U1-OUTB)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U2-OUTB)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(D9-A)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Primary control/OV_A"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Primary control/OV_K"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Voltage and current control/OV_REF"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(R53-Pad2)"
+      },
+      {
+        "netclass": "EARTH",
+        "pattern": "PE"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "PGND"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Full bridge/PWM_A"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Full bridge/PWM_B"
+      },
+      {
+        "netclass": "OUTPUT",
+        "pattern": "/Transformer and output/RECT_N"
+      },
+      {
+        "netclass": "SEC_600V",
+        "pattern": "/Transformer and output/RECT_P"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Voltage and current control/REF2V5"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "Net-(U3-RT)"
+      },
+      {
+        "netclass": "SEC_600V",
+        "pattern": "/Transformer and output/SEC_A"
+      },
+      {
+        "netclass": "SEC_600V",
+        "pattern": "/Transformer and output/SEC_B"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "SGND"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Primary control/SHDN"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(U8--)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(U8-+)"
+      },
+      {
+        "netclass": "SEC_600V",
+        "pattern": "Net-(C26-Pad2)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(R38-Pad2)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(R39-Pad2)"
+      },
+      {
+        "netclass": "SEC_600V",
+        "pattern": "/Transformer and output/VCLAMP"
+      },
+      {
+        "netclass": "SEC_600V",
+        "pattern": "Net-(R18-Pad2)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Voltage and current control/VFB"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Primary control/VREF"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "/Voltage and current control/VSET"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(RV2-CW)"
+      },
+      {
+        "netclass": "SECONDARY",
+        "pattern": "Net-(RV2-CCW)"
+      },
+      {
+        "netclass": "PRIMARY",
+        "pattern": "/Primary control/V_CTL"
+      },
+      {
+        "netclass": "MAINS",
+        "pattern": "Net-(R1-Pad2)"
+      },
+      {
+        "netclass": "PRI_170V",
+        "pattern": "/Full bridge/XF_P1"
+      }
+    ]
+  }
+}
