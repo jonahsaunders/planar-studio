@@ -22,8 +22,10 @@
    ========================================================================= */
 
 import { C, ABCD, dB, groupDelay } from './complex.js';
-import { microstrip, microstripWidth, coupledMicrostrip, synthCoupled, guidedWavelength } from './microstrip.js';
-import { hairpinBendLength, hairpinGapFor, evaluateHairpin } from './hairpin-model.js';
+import { microstrip, microstripWidth, guidedWavelength } from './microstrip.js';
+import { openEnd, stripLines, synthPair } from './coupled-strips.js';
+import { hairpinArmFor, hairpinBendLength, hairpinCoupling, hairpinGapFor, hairpinLength, hairpinMode, hairpinTapFor,
+  evaluateHairpin } from './hairpin-model.js';
 
 const TAU = Math.PI * 2;
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -596,7 +598,8 @@ export function steppedImpedance(spec, sub) {
  *
  * n resonators need n+1 coupled sections. The J-inverter values come from the
  * prototype and the fractional bandwidth; each J becomes an even/odd impedance
- * pair, and synthCoupled finds the width and gap that realise it.
+ * pair, and synthPair finds the width and gap that realise it. `openEnd` is the
+ * electrical length an open strip end adds; the layout shortens the copper by it.
  */
 export function edgeCoupled(spec, sub) {
   const g = prototype(spec.response, spec.order, spec.ripple);
@@ -620,7 +623,7 @@ export function edgeCoupled(spec, sub) {
     if (Z0o <= 2) {
       warnings.push(`Section ${k + 1} wants Z0o = ${Z0o.toFixed(1)} Ω — the bandwidth is too wide for edge coupling.`);
     }
-    const sol = synthCoupled(Z0e, Z0o, sub.h, sub.er, { t: sub.t, f: f0 });
+    const sol = synthPair(Z0e, Z0o, sub, f0);
     const len = sol.quarterWave;
     if (!sol.converged) {
       warnings.push(`Section ${k + 1} coupling is out of reach on this substrate (gap ${sol.s.toFixed(3)} mm).`);
@@ -631,6 +634,7 @@ export function edgeCoupled(spec, sub) {
     const lossModel = microstrip(sol.w, sub.h, sub.er, { t: sub.t, f: f0, tanD: sub.tanD });
     sections.push({
       index: k, J: jz, Z0e, Z0o, w: sol.w, s: sol.s, length: len,
+      openEnd: openEnd(sol.w, sub, lossModel.epsEff),
       coupled: sol, alpha: lossModel.alpha, Qu: lossModel.alpha > 0
         ? (2 * Math.PI / (lossModel.lambda * 1e-3)) / (2 * lossModel.alpha) : 0,
     });
@@ -666,35 +670,73 @@ export function hairpin(spec, sub) {
   const opt = { t: sub.t, f: f0, tanD: sub.tanD };
   const w = microstripWidth(spec.zRes || 60, sub.h, sub.er, opt);
   const ms = microstrip(w, sub.h, sub.er, opt);
-  const armGap = spec.hairpinGap ?? Math.max(sub.minGap || 0.15, 0.3);
-  if (!(armGap > 0 && Number.isFinite(armGap))) throw new Error('Hairpin arm gap must be positive.');
-  const armLen = (ms.lambda / 2 - hairpinBendLength({ armGap, w })) / 2;
+  const minGap = sub.minGap || 0.15;
+  if (spec.hairpinGap && !(spec.hairpinGap > 0 && Number.isFinite(spec.hairpinGap))) throw new Error('Hairpin arm gap must be positive.');
   const wFeed = microstripWidth(Z0, sub.h, sub.er, opt);
-  if (!(armLen > wFeed)) throw new Error('Hairpin resonator is too short to fold and attach the feed on this substrate.');
+  const targetQe = [g[0] * g[1] / fbw, g[n] * g[n + 1] / fbw];
+  const build = (armGap) => {
+    const r = { w, armGap, armLen: 1 };
+    r.armLen = hairpinArmFor(f0, r, sub, f0);
+    return r;
+  };
+  const folds = (r) => r.armLen > wFeed;
+  /* A wide slot stops the two arms of a U from cancelling each other's
+     coupling. It also lengthens the bend, and the feed has to stay on the
+     straight arm. Unless a slot is given, use one line width, or the widest
+     slot that still leaves room for both feeds. */
+  const narrowest = Math.max(minGap, 0.3);
+  let armGap = spec.hairpinGap || Math.max(narrowest, w);
+  if (!spec.hairpinGap) {
+    const fits = (gap) => {
+      const r = build(gap);
+      if (!folds(r)) return false;
+      const mode = hairpinMode(r, sub, f0);
+      return targetQe.every((q) => hairpinTapFor(q, r, mode, Z0).length >= hairpinBendLength(r) / 2 + 0.02 * r.armLen);
+    };
+    if (!fits(armGap)) {
+      let lo = narrowest, hi = armGap;
+      for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+      armGap = lo;
+    }
+  }
+  const start = build(armGap);
+  if (!folds(start)) throw new Error('Hairpin resonator is too short to fold and attach the feed on this substrate.');
   const warnings = [];
   if (fbw > 0.2) warnings.push('Hairpin fractional bandwidth exceeds 20%; the narrowband model is outside its intended range.');
   const resonators = Array.from({ length: n }, (_, index) => ({
-    index, w, armLen, armGap, model: ms, flipped: index % 2 === 1,
-    span: 2 * w + armGap, gapLeft: sub.minGap || 0.15, gapRight: sub.minGap || 0.15,
+    index, w, armLen: start.armLen, armGap, model: ms, flipped: index % 2 === 1,
+    span: 2 * w + armGap, gapLeft: minGap, gapRight: minGap,
   }));
-  const targetCouplings = [];
-  for (let i = 0; i < n - 1; i++) {
-    const k = fbw / Math.sqrt(g[i + 1] * g[i + 2]);
-    targetCouplings.push(k);
-    const gap = hairpinGapFor(k, resonators[i], resonators[i + 1], sub, f0);
-    resonators[i].gapRight = resonators[i + 1].gapLeft = gap.s;
-    if (!gap.achievable) warnings.push(`Hairpin gap ${i + 1}–${i + 2} cannot reach the requested coupling within the process limits.`);
+  const targetCouplings = Array.from({ length: n - 1 }, (_, i) => fbw / Math.sqrt(g[i + 1] * g[i + 2]));
+  /* Gaps set the coupling and also detune the resonators, which the arm length
+     then takes out. The detuning is small, so two passes settle it. */
+  let gaps = [];
+  for (let pass = 0; pass < 2; pass++) {
+    const solved = new Map();
+    gaps = targetCouplings.map((k, i) => {
+      const pair = [resonators[i], resonators[i + 1]], key = [k, ...pair.map((r) => r.armLen).sort()].map((v) => v.toPrecision(9)).join();
+      if (!solved.has(key)) solved.set(key, hairpinGapFor(k, ...pair, sub, f0));
+      return solved.get(key);
+    });
+    const shift = resonators.map(() => 0);
+    gaps.forEach(({ s }, i) => {
+      resonators[i].gapRight = resonators[i + 1].gapLeft = s;
+      const c = hairpinCoupling(resonators[i], resonators[i + 1], s, sub, f0);
+      shift[i] += c.shiftA; shift[i + 1] += c.shiftB;
+    });
+    resonators.forEach((r, i) => { r.armLen = hairpinArmFor(f0 / (1 + shift[i]), r, sub, f0); });
   }
-  const targetQe = [g[0] * g[1] / fbw, g[n] * g[n + 1] / fbw];
-  const tapFor = (q) => {
-    const argument = Math.PI * Z0 / (2 * q * ms.Z0);
-    if (argument > 1) warnings.push('Requested external Q is below the tapped-line model limit.');
-    const ratio = Math.asin(Math.sqrt(Math.min(1, argument))) / (Math.PI / 2);
-    return { ratio, length: ratio * ms.lambda / 4 };
-  };
+  gaps.forEach((gap, i) => {
+    if (!gap.achievable) warnings.push(`Hairpin gap ${i + 1}–${i + 2} cannot reach the requested coupling within the process limits.`);
+  });
+  const taps = [resonators[0], resonators[n - 1]].map((r, i) => {
+    const tap = hairpinTapFor(targetQe[i], r, hairpinMode(r, sub, f0), Z0);
+    if (!(hairpinMode(r, sub, f0).w * hairpinMode(r, sub, f0).cap * Z0 < targetQe[i])) warnings.push('Requested external Q is below the tapped-line model limit.');
+    return { ratio: 2 * tap.length / hairpinLength(r), length: tap.length };
+  });
   return evaluateHairpin({
     kind: 'hairpin', spec, g, f0, fbw, Z0, zLoad: Z0, resonators,
-    targetQe, targetCouplings, tap: tapFor(targetQe[0]), tapOut: tapFor(targetQe[1]),
+    targetQe, targetCouplings, tap: taps[0], tapOut: taps[1],
     feed: { w: wFeed, model: microstrip(wFeed, sub.h, sub.er, opt) }, warnings,
   }, sub);
 }
@@ -718,7 +760,6 @@ export function interdigitalFilter(spec, sub) {
 
   const wRes = microstripWidth(Zr, sub.h, sub.er, { t: sub.t, f: f0 });
   const msRes = microstrip(wRes, sub.h, sub.er, { t: sub.t, f: f0, tanD: sub.tanD });
-  const quarter = msRes.lambda / 4;
 
   // Coupling coefficients between adjacent resonators, and the external Q at
   // each end. This is the standard coupling-matrix route, which is what makes
@@ -729,83 +770,121 @@ export function interdigitalFilter(spec, sub) {
   const Qen = g[n] * g[n + 1] / D;
 
   const warnings = [];
-  const resonators = [];
-  for (let i = 0; i < n; i++) {
-    resonators.push({
-      index: i, w: wRes, length: quarter,
-      groundedAt: i % 2 === 0 ? 'bottom' : 'top',
-      model: msRes,
-    });
-  }
+  const wFeed = microstripWidth(Z0, sub.h, sub.er, { t: sub.t, f: f0 });
+  // Distance from the resonator's ground via to the stitched rail behind it.
+  const groundStub = Math.max(2, (1.2 + Math.max(wFeed, wRes)) / 2 + (spec.clearance ?? 0.2));
+  const viaDrill = spec.viaDrill || 0.3;
 
-  // Gaps from the coupling coefficients: solve each adjacent pair for the
-  // even/odd split that produces k = (Z0e - Z0o)/(Z0e + Z0o).
+  // Gaps from the coupling coefficients.
   const gaps = kCouple.map((k, i) => {
-    const s = gapForCoupling(k, wRes, sub, f0);
+    const s = interdigitalGapFor(k, wRes, sub, f0);
     if (s < (sub.minGap || 0.15)) {
       warnings.push(`Gap ${i + 1}–${i + 2} is ${s.toFixed(3)} mm, under the process limit.`);
     }
     return { index: i, k, s };
   });
 
-  const wFeed = microstripWidth(Z0, sub.h, sub.er, { t: sub.t, f: f0 });
-  const tapFor = Qe => {
+  // Shorten the copper by what the open end, the ground via and the neighbors
+  // add electrically.
+  const ends = interdigitalEnds({ w: wRes, model: msRes }, { viaDrill, groundStub }, sub, f0);
+  const pull = gaps.map(({ s }) => interdigitalPair(wRes, wRes, s, sub, f0).shift);
+  const resonators = [];
+  for (let i = 0; i < n; i++) {
+    const shift = (pull[i - 1] || 0) + (pull[i] || 0);
+    const length = msRes.lambda / 4 * (1 + shift) - ends.open - ends.ground;
+    if (!(length > wFeed)) throw new Error('Interdigital resonator is too short to attach the feed on this substrate.');
+    resonators.push({
+      index: i, w: wRes, length,
+      groundedAt: i % 2 === 0 ? 'bottom' : 'top',
+      model: msRes,
+    });
+  }
+  const quarter = Math.max(...resonators.map((r) => r.length));
+
+  const tapFor = (Qe, r) => {
     const argument = Math.PI * Z0 / (2 * Qe * msRes.Z0);
     if (argument > 1) warnings.push('A requested external Q is outside the interdigital tap model range.');
-    const ratio = clamp(Math.asin(Math.sqrt(Math.min(1, argument))) * 2 / Math.PI, 0.02, 0.95);
-    return { ratio, length: ratio * quarter };
+    const whole = r.length + ends.open + ends.ground;
+    const length = Math.asin(Math.sqrt(Math.min(1, argument))) * 2 / Math.PI * whole - ends.ground;
+    return { ratio: length / r.length, length: clamp(length, 0.02 * r.length, 0.95 * r.length) };
   };
 
   return evaluateInterdigital({
     kind: 'interdigital', spec,
     g, f0, fbw: D, Z0, zLoad: Z0,
-    resonators, gaps, kCouple, Qe1, Qen,
+    resonators, gaps, kCouple, Qe1, Qen, viaDrill, groundStub,
     quarter, wRes, msRes,
-    tap: tapFor(Qe1), tapOut: tapFor(Qen),
+    tap: tapFor(Qe1, resonators[0]), tapOut: tapFor(Qen, resonators[n - 1]),
     feed: { w: wFeed, model: microstrip(wFeed, sub.h, sub.er, { t: sub.t, f: f0, tanD: sub.tanD }) },
     warnings,
     totalLength: n * wRes + gaps.reduce((a, x) => a + x.s, 0),
   }, sub);
 }
 
-/* Coupling coefficient -> physical gap, by bisection on the coupled model. */
-function gapForCoupling(kTarget, w, sub, f0) {
-  let lo = (sub.minGap || 0.1) * 0.3, hi = Math.max(lo, sub.h * 15);
-  for (let i = 0; i < 46; i++) {
+/* Neighboring quarter-wave lines grounded at opposite ends. Voltage and current
+   overlap as sin*cos along the length, which integrates to 2/pi of the per-
+   length coupling, and the electric and magnetic parts add. `shift` is the
+   fractional detuning each line gives the other. */
+function interdigitalPair(wa, wb, s, sub, f) {
+  const { C, L } = stripLines([0, (wa + wb) / 2 + s], [wa, wb], sub, f), one = stripLines([0], [wa], sub, f);
+  return {
+    k: (2 / Math.PI) * (-C[0][1] / Math.sqrt(C[0][0] * C[1][1]) + L[0][1] / Math.sqrt(L[0][0] * L[1][1])),
+    shift: -((C[0][0] / one.C[0][0] - 1) + (L[0][0] / one.L[0][0] - 1)) / 2,
+  };
+}
+
+/* Coupling coefficient -> physical gap, by bisection on the pair model. */
+function interdigitalGapFor(kTarget, w, sub, f0) {
+  let lo = (sub.minGap || 0.1) * 0.3, hi = Math.max(lo * 2, sub.h * 12);
+  for (let i = 0; i < 26; i++) {
     const s = Math.sqrt(lo * hi);
-    const r = coupledMicrostrip(w, s, sub.h, sub.er, { t: sub.t, f: f0 });
-    if (r.coupling > kTarget) lo = s; else hi = s;
+    if (interdigitalPair(w, w, s, sub, f0).k > kTarget) lo = s; else hi = s;
   }
   return Math.sqrt(lo * hi);
 }
 
-function physicalTap(resonator, tap, Z0) {
+/* Extra electrical length at each end of a grounded resonator, mm. The ground
+   end is a via (Goldfarb and Pucel) in parallel with the stub that runs on to
+   the stitched rail. */
+function interdigitalEnds(r, d, sub, f0) {
+  const radius = d.viaDrill / 2, slant = Math.hypot(radius, sub.h);
+  const via = 2e-10 * (sub.h * Math.log((sub.h + slant) / radius) + 1.5 * (radius - slant));
+  const stub = r.model.Z0 * Math.sqrt(r.model.epsEff) / 299792458 * d.groundStub * 1e-3 + via;
+  const inductance = via * stub / (via + stub);
+  return {
+    open: openEnd(r.w, sub, r.model.epsEff),
+    ground: Math.atan(TAU * f0 * inductance / r.model.Z0) * r.model.lambda / TAU,
+  };
+}
+
+function physicalTap(resonator, tap, Z0, ends) {
   const length = resonator.length;
   const margin = Math.min(0.5, length / 4);
   const distance = clamp(tap.length, margin, length - margin);
-  const ratio = distance / length;
-  const Qe = Math.PI * Z0 / (2 * resonator.model.Z0 * Math.sin(Math.PI * ratio / 2) ** 2);
-  return { length: distance, ratio, Qe };
+  const angle = Math.PI / 2 * (distance + ends.ground) / (length + ends.ground + ends.open);
+  const Qe = Math.PI * Z0 / (2 * resonator.model.Z0 * Math.sin(angle) ** 2);
+  return { length: distance, ratio: distance / length, Qe };
 }
 
 /* The tapped-line equivalent is narrowband. Its tank frequencies and
    inverter strengths are always evaluated from the drawn lengths and gaps. */
 export function evaluateInterdigital(d, sub) {
   const R = d.resonators;
-  const tap = physicalTap(R[0], d.tap, d.Z0);
-  const tapOut = physicalTap(R.at(-1), d.tapOut ?? d.tap, d.Z0);
+  // Designs saved before the ground path was modeled used these dimensions.
+  const ground = { viaDrill: d.viaDrill || 0.3, groundStub: d.groundStub || 2 };
+  const ends = R.map((r) => interdigitalEnds(r, ground, sub, d.f0));
+  const pairs = d.gaps.map((gap, i) => interdigitalPair(R[i].w, R[i + 1].w, gap.s, sub, d.f0));
+  const tap = physicalTap(R[0], d.tap, d.Z0, ends[0]);
+  const tapOut = physicalTap(R.at(-1), d.tapOut ?? d.tap, d.Z0, ends.at(-1));
   const tanks = R.map((r, i) => {
-    const w0 = TAU * d.f0 * r.model.lambda / (4 * r.length);
+    const shift = (pairs[i - 1]?.shift || 0) + (pairs[i]?.shift || 0);
+    const w0 = TAU * d.f0 * r.model.lambda / (4 * (r.length + ends[i].open + ends[i].ground)) * (1 + shift);
     const b = Math.PI / (4 * r.model.Z0);
     const cap = b / w0;
     const qu = r.model.alpha > 0 ? Math.PI / (r.model.lambda * 1e-3 * r.model.alpha) : 0;
     return { kind: 'shunt', type: 'LC-parallel', L: 1 / (w0 * w0 * cap), C: cap, b, qu, resonator: i };
   });
-  const gaps = d.gaps.map((gap, i) => {
-    const w = (R[i].w + R[i + 1].w) / 2;
-    const actualK = coupledMicrostrip(w, gap.s, sub.h, sub.er, { t: sub.t, f: d.f0 }).coupling;
-    return { ...gap, actualK };
-  });
+  const gaps = d.gaps.map((gap, i) => ({ ...gap, actualK: pairs[i].k }));
   const modelWarnings = gaps.flatMap((gap, i) => Math.abs(gap.actualK - gap.k) > Math.max(0.002, 0.1 * gap.k)
     ? [`Gap ${i + 1}–${i + 2} gives k = ${gap.actualK.toFixed(4)} against the target ${gap.k.toFixed(4)}.`] : []);
   const elements = [];
@@ -816,7 +895,7 @@ export function evaluateInterdigital(d, sub) {
   }
   elements.push({ kind: 'inverter', J: Math.sqrt(tanks.at(-1).b / (d.Z0 * tapOut.Qe)) });
   return { ...d, tap, tapOut, gaps, elements, Qu: tanks[0].qu, modelWarnings,
-    tuningModel: 'Narrowband estimate from physical gaps and taps. Full-wave validation is needed for spurious passbands and final response.' };
+    tuningModel: 'Narrowband estimate from physical lengths, open ends, ground vias, gaps and taps. Full-wave validation is needed for spurious passbands and final response.' };
 }
 
 /* ---------------------------------------------------------------------------
@@ -968,5 +1047,5 @@ export function reviewDesign(design, sub, opt = {}) {
   return notes;
 }
 
-export { microstrip, microstripWidth, coupledMicrostrip, synthCoupled };
+export { microstrip, microstripWidth };
 

@@ -22,12 +22,11 @@
    ========================================================================= */
 
 import {
-  artwork, track, via, pad, label, run, fillRect, uBend,
+  artwork, track, via, pad, label, run, rect, fillRect, uBend,
   merge, transform, defaultNet, boundsCopper,
 } from './artwork.js';
 import { buildCoil, analyse, solveCoilForL, narrowGapNote } from './coil.js';
 import { interdigitalCap, interdigitalFingersFor, plateAreaFor, microstrip } from './microstrip.js';
-import { hairpinTap } from './hairpin-model.js';
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
@@ -75,6 +74,22 @@ function lroute(x0, y0, x1, y1, vertFirst) {
     : [[x0, y0], [x1, y0], [x1, y1]];
 }
 
+/* Tapped feed ending on a resonator arm's centreline.
+   Track ends are round, so a feed wider than the arm would bulge out of its
+   far side: into a hairpin's own slot, or the gap to the next resonator. Stop
+   the wide copper flush with that edge and finish on a neck of the arm width. */
+function tappedFeed(A, ctx, { x, y, sign, armW, feedW, length, port, padDrill = 0, net = null, referenceSignal = false }) {
+  const L = ctx.signalLayer;
+  const opt = { port, net, ...(referenceSignal ? { referenceSignal } : {}) };
+  const neck = Math.max(0, (feedW - armW) / 2);
+  const offset = Math.max(length, neck > 0 ? neck + 0.1 : 0, (ctx.padSize - armW) / 2);
+  const portX = x + sign * offset;
+  if (neck > 0) A.tracks.push(track(L, armW, run(x + sign * neck, y, x, y), { role: 'feed-transition', ...opt }));
+  A.tracks.push(track(L, feedW, run(portX, y, x + sign * neck, y), { role: 'feed', ...opt }));
+  A.ports.push({ x: portX, y, name: `P${port}`, angle: sign < 0 ? Math.PI : 0, net: net || ctx.gndNet });
+  A.pads.push(pad(portX, y, { w: ctx.padSize, drill: padDrill, layer: L, number: String(port), role: 'port', net }));
+}
+
 /* --------------------------------------------------------------------------
    1.  STEPPED-IMPEDANCE LOW-PASS
    ----------------------------------------------------------------------- */
@@ -84,19 +99,32 @@ export function layoutStepped(design, ctx) {
   const L = ctx.signalLayer;
   const feedW = design.feed.w;
   let x = 0;
+  /* A single wide track would end in half circles that cover most of the narrow
+     sections beside it. Outline each wide section with a narrower track, fill
+     it, and run a thin track down the middle to overlap both neighbors. */
+  const joinW = Math.min(feedW, ...design.sections.map((s) => s.w));
+  const solid = (x0, x1, w, role) => {
+    A.tracks.push(track(L, joinW, run(x0, 0, x1, 0), { role }));
+    if (w <= joinW * 1.01 || !(x1 > x0)) return;
+    const pen = Math.min(w, x1 - x0) / 8, l = x0 + pen / 2, r = x1 - pen / 2, top = (w - pen) / 2;
+    A.tracks.push(track(L, pen, rect(l, -top, r, top), { role }));
+    const rows = Math.ceil(2 * top / (0.8 * pen));
+    for (let i = 1; i < rows; i++) A.tracks.push(track(L, pen, run(l, -top + 2 * top * i / rows, r, -top + 2 * top * i / rows), { role }));
+  };
 
-  A.tracks.push(track(L, feedW, run(x, 0, x + ctx.feedLength, 0), { role: 'feed' }));
+  solid(x, x + ctx.feedLength, feedW, 'feed');
   A.ports.push({ x, y: 0, name: 'P1', angle: Math.PI });
   A.pads.push(pad(x, 0, { w: ctx.padSize, drill: ctx.padDrill, layer: L, number: '1', role: 'port' }));
   x += ctx.feedLength;
 
   design.sections.forEach((s, i) => {
-    A.tracks.push(track(L, s.w, run(x, 0, x + s.length, 0), { role: s.role === 'L' ? 'high-Z' : 'low-Z' }));
+    if (s.role === 'L') A.tracks.push(track(L, s.w, run(x, 0, x + s.length, 0), { role: 'high-Z' }));
+    else solid(x, x + s.length, s.w, 'low-Z');
     A.labels.push(label(x + s.length / 2, s.w / 2 + 0.6, `${s.role}${i + 1} ${s.Z.toFixed(0)}Ω`, { size: 0.7 }));
     x += s.length;
   });
 
-  A.tracks.push(track(L, feedW, run(x, 0, x + ctx.feedLength, 0), { role: 'feed' }));
+  solid(x, x + ctx.feedLength, feedW, 'feed');
   x += ctx.feedLength;
   A.ports.push({ x, y: 0, name: 'P2', angle: 0 });
   A.pads.push(pad(x, 0, { w: ctx.padSize, drill: ctx.padDrill, layer: L, number: '2', role: 'port' }));
@@ -146,8 +174,9 @@ export function layoutEdgeCoupled(design, ctx) {
   // Conductor 0 is the input feed line, conductors 1..n the resonators,
   // conductor n+1 the output feed line.
   for (let i = 0; i <= n + 1; i++) {
-    const xStart = i === 0 ? X[0] : X[i - 1];
-    const xEnd = i === n + 1 ? X[n] + S[n].length : X[i] + S[i].length;
+    // Open ends stop short by the length their fringing adds electrically.
+    const xStart = i === 0 ? X[0] : X[i - 1] + (S[i - 1].openEnd || 0);
+    const xEnd = i === n + 1 ? X[n] + S[n].length : X[i] + S[i].length - (S[i].openEnd || 0);
     const role = (i === 0 || i === n + 1) ? 'feed-coupled' : 'resonator';
     const net = i === 0 ? `${ctx.net}_IN` : i === n + 1 ? `${ctx.net}_OUT` : null;
     if (role === 'resonator') {
@@ -232,18 +261,15 @@ export function layoutHairpin(design, ctx) {
 
   // Tapped feeds on the outer arms of the first and last resonators.
   const first = R[0], last = R[R.length - 1];
-  const inTap = hairpinTap(first, design.tap, design.feed.w, design.Z0);
-  const outTap = hairpinTap(last, design.tapOut || design.tap, design.feed.w, design.Z0);
+  const inTap = design.tapPositions[0];
+  const outTap = design.tapPositions[1];
   const xIn = centres[0] - (first.armGap + first.w) / 2;
   const xOut = centres[centres.length - 1] + (last.armGap + last.w) / 2;
 
-  A.tracks.push(track(L, design.feed.w, run(xIn - ctx.feedLength, inTap.y, xIn, inTap.y), { role: 'feed', net: inputNet }));
-  A.ports.push({ x: xIn - ctx.feedLength, y: inTap.y, name: 'P1', angle: Math.PI, net: inputNet });
-  A.pads.push(pad(xIn - ctx.feedLength, inTap.y, { w: ctx.padSize, drill: ctx.padDrill, layer: L, number: '1', role: 'port', net: inputNet }));
-
-  A.tracks.push(track(L, design.feed.w, run(xOut, outTap.y, xOut + ctx.feedLength, outTap.y), { role: 'feed', net: outputNet }));
-  A.ports.push({ x: xOut + ctx.feedLength, y: outTap.y, name: 'P2', angle: 0, net: outputNet });
-  A.pads.push(pad(xOut + ctx.feedLength, outTap.y, { w: ctx.padSize, drill: ctx.padDrill, layer: L, number: '2', role: 'port', net: outputNet }));
+  tappedFeed(A, ctx, { x: xIn, y: inTap.y, sign: -1, armW: first.w, feedW: design.feed.w,
+    length: ctx.feedLength, port: 1, padDrill: ctx.padDrill, net: inputNet });
+  tappedFeed(A, ctx, { x: xOut, y: outTap.y, sign: 1, armW: last.w, feedW: design.feed.w,
+    length: ctx.feedLength, port: 2, padDrill: ctx.padDrill, net: outputNet });
 
   A.notes.push({
     level: 'info',
@@ -267,7 +293,7 @@ export function layoutInterdigital(design, ctx) {
   const R = design.resonators;
   const len = design.quarter;
   const railW = ctx.railWidth;
-  const railGap = Math.max(ctx.railGap, (railW + Math.max(design.feed.w, ...R.map(r => r.w))) / 2 + ctx.clearance);
+  const railGap = Math.max(ctx.railGap, design.groundStub || 0, (railW + Math.max(design.feed.w, ...R.map(r => r.w))) / 2 + ctx.clearance);
   const railLeft = -ctx.feedLength - 1 - (ctx.padSize + railW) / 2 - ctx.clearance;
 
   let x = 0;
@@ -316,14 +342,10 @@ export function layoutInterdigital(design, ctx) {
   const tapIn = design.tap?.length ?? len * 0.25;
   const tapOut = design.tapOut?.length ?? tapIn;
   const inY = tapIn, outY = R.length % 2 === 0 ? (R.at(-1).length || len) - tapOut : tapOut;
-  A.tracks.push(track(L, design.feed.w, run(centres[0] - ctx.feedLength - 1, inY, centres[0], inY), { role: 'feed', referenceSignal: true }));
-  A.ports.push({ x: centres[0] - ctx.feedLength - 1, y: inY, name: 'P1', angle: Math.PI, net: ctx.gndNet });
-  A.pads.push(pad(centres[0] - ctx.feedLength - 1, inY, { w: ctx.padSize, layer: L, number: '1', role: 'port' }));
-
-  const lastX = centres[centres.length - 1];
-  A.tracks.push(track(L, design.feed.w, run(lastX, outY, lastX + ctx.feedLength + 1, outY), { role: 'feed', referenceSignal: true }));
-  A.ports.push({ x: lastX + ctx.feedLength + 1, y: outY, name: 'P2', angle: 0, net: ctx.gndNet });
-  A.pads.push(pad(lastX + ctx.feedLength + 1, outY, { w: ctx.padSize, layer: L, number: '2', role: 'port' }));
+  tappedFeed(A, ctx, { x: centres[0], y: inY, sign: -1, armW: R[0].w, feedW: design.feed.w,
+    length: ctx.feedLength + 1, port: 1, referenceSignal: true });
+  tappedFeed(A, ctx, { x: centres[centres.length - 1], y: outY, sign: 1, armW: R.at(-1).w, feedW: design.feed.w,
+    length: ctx.feedLength + 1, port: 2, referenceSignal: true });
 
   defaultNet(A, ctx.gndNet);
 

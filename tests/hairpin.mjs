@@ -3,8 +3,8 @@
 import assert from 'node:assert/strict';
 import { defaults, compute, synth, spec, charts, handles, filterStudyConfig } from '../web/js/ws/filter.js';
 import { hairpin, respond } from '../web/js/engine/filter.js';
-import { coupledMicrostrip } from '../web/js/engine/microstrip.js';
-import { hairpinCoupling } from '../web/js/engine/hairpin-model.js';
+import { hairpinBendExtension, hairpinCoupling, hairpinMode, hairpinTapQ } from '../web/js/engine/hairpin-model.js';
+import { coupledPair, openEnd, stripCapacitance } from '../web/js/engine/coupled-strips.js';
 import { tuneDistributed } from '../web/js/engine/filtertune.js';
 import { reviewBoardPlacement, segmentDistance } from '../web/js/engine/boardcheck.js';
 import { exportKicadPcb, exportSvg } from '../web/js/engine/exporters.js';
@@ -56,21 +56,25 @@ for (const order of [1, 2, 3, 4, 5, 10, 12]) {
     const lengths = byResonator.map((ts) => ts.reduce((s, t) => s + pathLength(t.pts), 0));
     lengths.forEach((length, i) => {
       const resonator = d.resonators[i];
-      // Sum the generated polylines, independently of the model's length helper.
-      near(length, 299792458 / (2 * d.f0 * Math.sqrt(resonator.model.epsEff)) * 1e3, 1e-4);
       const tank = d.elements.find((e) => e.resonator === i);
-      near(1 / (2 * Math.PI * Math.sqrt(tank.L * tank.C)), d.f0);
+      near(1 / (2 * Math.PI * Math.sqrt(tank.L * tank.C)), d.f0, 1e-4);
+      // Read the arm from the generated polyline. Each arm is a quarter wave of
+      // the odd mode from the bend's midpoint to the open end.
+      const arm = pathLength(byResonator[i].find((t) => t.role === 'hairpin-arm').pts);
+      const pair = coupledPair(resonator.w, resonator.armGap, r.ctx, d.f0);
+      const quarter = 299792458e3 / (4 * d.f0 / (1 + tank.loading) * Math.sqrt(pair.epsEffOdd));
+      near(arm + openEnd(resonator.w, r.ctx, resonator.model.epsEff) + hairpinBendExtension(resonator, r.ctx.h), quarter, 1e-4);
+      assert.ok(length > 2 * arm);
     });
     for (const [port, index] of [[0, 0], [1, order - 1]]) {
       const resonator = d.resonators[index], y = r.art.ports[port].y;
       // Read the feed position from the artwork, not the stored tap distance.
       const fromOpen = resonator.flipped ? resonator.armLen - y : y;
-      const voltage = Math.cos(Math.PI * fromOpen / lengths[index]);
-      const qe = Math.PI * d.Z0 / (2 * resonator.model.Z0 * voltage ** 2);
+      const qe = hairpinTapQ(hairpinMode(resonator, r.ctx, d.f0), fromOpen, d.Z0);
       const actual = port ? d.Qen : d.Qe1;
       near(qe, actual, 5e-4);
       if (!d.tapPositions[port].clamped) near(actual, d.targetQe[port]);
-      assert.ok(fromOpen >= d.feed.w / 2 && fromOpen <= resonator.armLen - d.feed.w / 2);
+      assert.ok(fromOpen >= d.feed.w / 2 && fromOpen <= resonator.armLen);
     }
     // Distinct resonators must remain separated even at the curved bends.
     for (let i = 0; i < order - 1; i++) {
@@ -87,6 +91,34 @@ for (const order of [1, 2, 3, 4, 5, 10, 12]) {
     assert.ok(r.response.s21db.every(Number.isFinite));
   });
 }
+
+check('Round feed ends stay out of the hairpin slot and the interdigital gap', () => {
+  const spacing = (a, b) => {
+    let d = Infinity;
+    for (let j = 1; j < a.pts.length; j++) for (let k = 1; k < b.pts.length; k++) {
+      d = Math.min(d, segmentDistance(a.pts[j - 1], a.pts[j], b.pts[k - 1], b.pts[k]));
+    }
+    return d - (a.width + b.width) / 2;
+  };
+  for (const family of ['hairpin', 'interdigital']) for (const order of [3, 4]) {
+    for (const subH of [0.2, 0.8, 1.6]) for (const zRes of [40, 60, 80]) for (const feedLength of [3, 0]) {
+      const r = compute({ ...cfg, family, order, subH, zRes, feedLength }, {}, { quick: true });
+      const { tracks, pads } = r.art, R = r.design.resonators;
+      for (const [port, index] of [[1, 0], [2, order - 1]]) {
+        const feed = tracks.filter(t => t.role.startsWith('feed'));
+        const p = pads.find(item => item.number === String(port));
+        feed.push({ width: p.w, pts: [[p.x, p.y], [p.x, p.y]] });
+        const arms = tracks.filter(t => t.role === 'hairpin-arm' && t.index === index);
+        // The input taps the left arm of its U and the output the right one.
+        const other = family === 'hairpin' ? arms[port === 1 ? 1 : 0]
+          : tracks.find(t => t.role === 'resonator' && t.index === (port === 1 ? 1 : order - 2));
+        const gap = family === 'hairpin' ? R[index].armGap : r.design.gaps[port === 1 ? 0 : order - 2].s;
+        const got = Math.min(...feed.map(t => spacing(t, other)));
+        assert.ok(got >= gap - 1e-6, `${family} order ${order} h ${subH} Zr ${zRes} port ${port}: ${got} < ${gap}`);
+      }
+    }
+  }
+});
 
 const base = compute(cfg, {});
 check('Tapped resonators and pad nets follow their physical DC connection', () => {
@@ -147,11 +179,10 @@ check('Actual nominal gaps determine coupling, including the disconnected limit'
   const fixed = clone(base.nominal);
   fixed.resonators.forEach((r) => { r.gapLeft = 20; r.gapRight = 20; });
   const wide = compute({ ...cfg, fixedDesign: fixed }, {});
-  assert.ok(wide.design.kCouple.every((k) => Math.abs(k) < 1e-6));
+  assert.ok(wide.design.kCouple.every((k) => Math.abs(k) < 1e-3));
   assert.ok(wide.response.s21db.every(Number.isFinite));
-  assert.ok(Math.max(...wide.response.s21db) < -100);
+  assert.ok(Math.max(...wide.response.s21db) < -60);
   assert.ok(difference(base, wide) > 50);
-  assert.ok(wide.review.some((n) => n.text.includes('model range')));
 });
 
 check('Retuned and reloaded identical copper have identical response', () => {
@@ -187,15 +218,41 @@ check('Length and material studies use frozen copper and do not mutate the base'
   assert.ok(longer.response.metrics.centreF < base.response.metrics.centreF);
 });
 
-check('Absolute overlap estimate has the homogeneous-line limiting values', () => {
-  // In a homogeneous medium capacitive and inductive coupling are equal.
-  // Negligible bends: opposite U's -> 2*k_line/pi; same U's -> cancellation.
-  const a = { w: 1, armGap: 1, armLen: 1e6 }, b = { ...a, flipped: true };
-  const air = { h: 1, er: 1, t: 0 }, gap = 1, f = 1e9;
-  const k = coupledMicrostrip(a.w, gap, air.h, air.er, { f }).coupling;
-  near(hairpinCoupling(a, b, gap, air, f).k, 2 * k / Math.PI, 1e-5);
-  assert.ok(Math.abs(hairpinCoupling(a, a, gap, air, f).k) < 1e-5);
+check('Coupling has the homogeneous-line limits when the arms are far apart', () => {
+  // In a homogeneous medium capacitive and inductive coupling are equal. With
+  // far arms and negligible bends: opposite U's -> 2*k_line/pi, same U's -> 0.
+  const a = { w: 1, armGap: 1000, armLen: 1e7 }, b = { ...a, flipped: true };
+  const air = { h: 1, er: 1, t: 0 }, gap = 1, f = 1e6;
+  const k = coupledPair(a.w, gap, air, f).coupling;
+  near(hairpinCoupling(a, b, gap, air, f).k, 2 * k / Math.PI, 1e-2);
+  assert.ok(Math.abs(hairpinCoupling(a, a, gap, air, f).k) < 3e-3);
   near(hairpinCoupling(a, b, gap, air, f).k, hairpinCoupling(b, a, gap, air, f).k);
+});
+
+check('Strip solver matches an independent spectral-domain solution', () => {
+  // References from a separate spectral Galerkin code, pF/m.
+  const close = (got, want) => got.forEach((v, i) => near(v * 1e12, want[i], 4e-3));
+  close(stripCapacitance([0, 3], [2.137, 2.137], 1.6, 4.4)[0], [102.0901, -16.8966]);
+  close(stripCapacitance([0, 4.294], [2.137, 2.137], 1.6, 4.4)[0], [98.4148, -6.1604]);
+  close(stripCapacitance([0, 2.437, 6.7, 9.137], Array(4).fill(2.137), 1.6, 10.5)[0], [245.7648, -65.0012, -0.6628, -0.2829]);
+  assert.throws(() => stripCapacitance([0, 1], [2, 2], 1.6, 4.4), /gaps/);
+});
+
+check('Bend extension follows the magnetostatic reference', () => {
+  // [w/h, slot/h, extension/h] from a separate stream-function solution.
+  for (const [w, armGap, want] of [[0.25, 0.5, 0.462], [1, 0.2, 0.440], [1, 1, 1.136], [1.5, 0.5, 0.894], [2.5, 2, 2.684], [4, 0.5, 1.811]]) {
+    near(hairpinBendExtension({ w: w * 1.6, armGap: armGap * 1.6 }, 1.6), want * 1.6, 0.05);
+  }
+});
+
+check('The far arm of a narrow U cancels coupling, and synthesis closes the gaps to make up for it', () => {
+  const u = (armGap) => ({ w: 2.137, armGap, armLen: 13 });
+  const k = (armGap) => hairpinCoupling(u(armGap), { ...u(armGap), flipped: true }, 2.157, sub, 2.4e9).k;
+  assert.ok(k(0.3) < 0.75 * k(8), `${k(0.3)} against ${k(8)}`);
+  const narrow = compute({ ...cfg, hairpinGap: 0.3 }, {}).design, wide = compute({ ...cfg, hairpinGap: 1.5 }, {}).design;
+  assert.equal(narrow.resonators[0].armGap, 0.3);
+  for (const d of [narrow, wide]) d.kCouple.forEach((v, i) => near(v, d.targetCouplings[i], 1e-3));
+  assert.ok(narrow.resonators[1].gapLeft < wide.resonators[1].gapLeft);
 });
 
 check('Lossless response conserves power and removes per-resonator loss', () => {

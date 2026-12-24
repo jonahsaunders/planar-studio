@@ -175,39 +175,80 @@ The resonator impedance control sets the width; gaps are solved within the
 minimum-gap constraint. Unreachable gaps and taps produce warnings rather than
 an assumed match to the requested bandwidth.
 
-Tap distance `t` is measured along the centerline from the resonator midpoint.
-With `L = length / 2`, the uniform-line approximation is
-`Qe = π Z0 / (2 Zr sin²(π t / (2 L)))`. Feed placement converts this to a
-distance from the open end, mirrors alternate resonators, and restricts the
-feed to the straight arm. The response uses the Q of that actual placement,
-including any restriction. Input and output tap handles can be dragged
-independently, including for even-order and asymmetric prototypes.
+**Slot inside each U** sets `armGap`. At 0 the app uses one line width, or the
+widest slot that still leaves room for both feeds on the straight arms. A narrow
+slot is compact, but the far arm of each U then cancels more of the coupling and
+the gaps between resonators have to close up.
 
-The narrowband equivalent uses shunt tanks and admittance inverters. Tank
-resonance comes from centerline length and effective permittivity. Adjacent
-coupling is an **unvalidated first-order estimate**, not a full-wave extraction:
+The two arms of a U carry opposite voltages, so they form an odd-mode coupled
+pair. Each arm is a quarter wave of that mode, from zero volts in the middle of
+the bend to the open end:
 
-- Even/odd modal line parameters give normalized mutual capacitance `kc` and
-  inductance `kl`.
-- Integrate `kc cos(θa) cos(θb) ± kl sin(θa) sin(θb)` over the facing straight
-  arms and normalize by `sqrt(lengthA × lengthB) / 2`. Here each phase is the
-  distance from its open end times `π / length`. The magnetic term adds for
-  opposite U orientations and subtracts for identical orientations.
-- In the homogeneous, negligible-bend limit this gives `2 k_line / π` for
-  alternating U's and cancellation for equal orientations. Absolute geometry
-  is evaluated on every solve; the original gap is not a calibration reference.
-- At very wide spacing the underlying modal fit can predict negative mutual
-  parameters. These are clipped to zero and reported as outside the model's
-  range, rather than predicting increasing coupling at large separation.
+`armLen + openEnd + bend = λodd / 4`
 
-Open-end fringing, coupling between the two arms of one U, electrical bend
-loading, feed/pad discontinuities and nonadjacent coupling are omitted. The
-curve cannot establish passband accuracy or predict harmonics. For fabrication,
+- `openEnd` is the copper in the round track end, `π w / 8`, plus Hammerstad's
+  fringing length.
+- `bend = 0.75 slot + w (0.2 + 0.2 √(slot / h))`. Current cuts the inside of the
+  bend, so it acts much shorter than its centerline. This is a fit to a
+  magnetostatic solution of a U over ground, within 7 % for `w/h` from 0.25 to 4
+  and `slot/h` from 0.1 to 4.
+
+Tap distance is measured along the centerline from the resonator midpoint and
+converted to a distance from the open end. External Q is
+`Qe = ω C Z0 / V²`, where `V` is the mode voltage at the tap relative to the open
+end and `C` is the resonator's total capacitance weighted by the mode. The feed's
+center is kept on the straight arm. The response uses the Q of that actual
+placement, including any restriction. Input and output tap handles can be
+dragged independently, including for even-order and asymmetric prototypes.
+
+The narrowband equivalent uses shunt tanks and admittance inverters. Coupling is
+the energy two neighboring modes share, from the capacitance and inductance
+matrices of **all four arms**. The magnetic part adds for opposite U
+orientations and subtracts for identical ones. The same matrices give the small
+detuning each neighbor causes, which synthesis takes out of the arm length.
+
+The strip matrices come from a static integral-equation solution
+(`coupled-strips.js`), checked against a separate spectral-domain code to 0.1 %.
+Edge-coupled and interdigital filters use it too.
+
+Default 2.3–2.5 GHz designs were compared with an independent finite-difference
+time-domain (FDTD) simulation of their drawn copper, without conductor or
+dielectric loss. The grid was 0.15 mm, or 0.1 mm where noted. No hardware has
+been measured.
+
+| Design | −3 dB band in the app, lossless | FDTD |
+|---|---|---|
+| Hairpin, 5 resonators | 2287–2514 MHz | 2295–2525 MHz |
+| Hairpin, 3 resonators, 0.1 mm grid | 2263–2541 MHz | 2260–2550 MHz |
+| Edge-coupled, 3 resonators | 2247–2519 MHz | 2250–2500 MHz |
+| Interdigital, 3 resonators | 2263–2541 MHz | 2190–2475 MHz |
+
+Passband match was worse in FDTD than in the app: 6 to 8 dB of return loss at
+the worst point of the hairpin passbands. The interdigital still runs about 3 %
+low and falls off toward its upper edge. Tune the taps and lengths of a final
+design against EM or a test board.
+
+Versions up to 2.0.1 counted only the two facing arms and left out the open ends
+and the bend. The same FDTD code puts their default hairpin at 2550–2605 MHz,
+with its feed short removed, and their interdigital at 1930–2120 MHz.
+**Resynthesize hairpins saved from those versions before ordering boards.**
+Loading one keeps its dimensions and shows the corrected response.
+
+Coupling between resonators that are not neighbors, the feed junction and
+radiation are omitted, and harmonics are not predicted. For fabrication,
 extract single-resonator frequency and external Q and paired-resonator coupling
 from a full-wave model, then validate the assembled filter with measurements.
-Older saved fixed geometry keeps its resonator orientation and dimensions when
-loaded, but the corrected tap convention changes feed placement and the
-response is recalculated; resynthesize to obtain the corrected alternating layout.
+
+### Other distributed families
+
+- **Edge-coupled.** Open ends are drawn short by `openEnd` at each end. Section
+  lengths in the readout are electrical.
+- **Interdigital.** Lines grounded at opposite ends couple by `2/π (kc + kl)`.
+  Resonators are shortened for the open end and for the ground via, taken in
+  parallel with the stub to the stitched rail.
+- **Stepped impedance.** Wide sections are drawn as filled rectangles, because a
+  single wide track ends in half circles that cover the narrow sections. Step
+  discontinuities are not modeled, so the corner and ripple remain approximate.
 
 References: [NTU microwave filter notes, hairpin example and external-Q
 derivation, pp. 9–12](https://www.ntuemc.tw/upload/file/2011062010032057680.pdf);

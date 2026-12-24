@@ -168,6 +168,56 @@ check('Interdigital draws and models different taps on an asymmetric fixed desig
   assert.ok(art.pads.every(p => p.drill === 0), 'Tap pads must not connect directly to the reference plane');
   assert.ok(art.tracks.some(t => t.role === 'rail-return' && t.layer === 'B.Cu'));
 });
+check('Stepped sections keep their modelled width along their whole length', () => {
+  for (const cfg of [{}, { subH: 0.2 }, { fc: 5e9, subH: 0.8 }, { seriesFirst: false }, { feedLength: 0 }]) {
+    const { art, design, ctx } = compute({ ...defaults(), family: 'stepped', fc: 2e9, ...cfg }, {}, { quick: true });
+    // Half height of the copper at one x, counting every round track end.
+    const reach = x => Math.max(...art.tracks.flatMap(t => t.pts.slice(1).map((q, i) => {
+      const p = t.pts[i], r = t.width / 2, lo = Math.min(p[0], q[0]), hi = Math.max(p[0], q[0]);
+      const off = Math.max(lo - x, x - hi, 0);
+      return off < r ? Math.max(p[1], q[1]) + Math.sqrt(r * r - off * off) : 0;
+    })));
+    let x = ctx.feedLength;
+    design.sections.forEach((s, i) => {
+      const margin = s.role === 'L' ? s.w : 0.13 * s.length;
+      for (const at of [x + margin, x + s.length / 2, x + s.length - margin]) {
+        assert.ok(Math.abs(2 * reach(at) - s.w) < 0.02 * s.w, `section ${i + 1} at ${at}: ${2 * reach(at)} against ${s.w}`);
+      }
+      x += s.length;
+    });
+    // Every track must touch the rest, or the line is broken.
+    const joined = new Set([0]);
+    for (let grew = true; grew;) {
+      grew = false;
+      art.tracks.forEach((t, i) => {
+        if (joined.has(i) || ![...joined].some(j => gap(t, art.tracks[j]) < -1e-3)) return;
+        joined.add(i); grew = true;
+      });
+    }
+    assert.equal(joined.size, art.tracks.length);
+  }
+});
+check('Open ends are shortened in copper and counted in the response', () => {
+  const base = { ...defaults(), family: 'edgeCoupled', band: 'bandpass', order: 3 };
+  const { art, design, ideal } = compute(base, {});
+  const strips = art.tracks.filter(t => t.role === 'resonator' && t.index === 2);
+  const drawn = Math.max(...strips.flatMap(t => t.pts.map(p => p[0]))) - Math.min(...strips.flatMap(t => t.pts.map(p => p[0])));
+  const [a, b] = design.sections.slice(1, 3);
+  assert.ok(a.openEnd > 1 && Math.abs(drawn - (a.length + b.length - a.openEnd - b.openEnd)) < eps);
+  // A design saved without the correction was drawn too long, so it runs low.
+  const fixedDesign = JSON.parse(JSON.stringify(compute(base, {}).nominal));
+  fixedDesign.sections.forEach(s => { delete s.openEnd; });
+  assert.ok(compute({ ...base, fixedDesign }, {}).ideal.metrics.centreF < 0.95 * ideal.metrics.centreF);
+});
+check('Interdigital resonators allow for the ground via and open end', () => {
+  const base = { ...defaults(), family: 'interdigital', band: 'bandpass', order: 3 };
+  const thin = compute({ ...base, viaDrill: 0.2 }, {}), wide = compute({ ...base, viaDrill: 0.8 }, {});
+  assert.ok(thin.design.quarter < wide.design.quarter && wide.design.quarter < thin.design.msRes.lambda / 4 - 1);
+  for (const r of [thin, wide]) {
+    assert.ok(Math.abs(r.ideal.metrics.centreF / r.design.f0 - 1) < 2e-3);
+    r.design.gaps.forEach(g => assert.ok(Math.abs(g.actualK / g.k - 1) < 1e-3));
+  }
+});
 check('Edge-coupled section copper uses the two widths assumed by the response', () => {
   const { art, design, ctx } = compute({ ...defaults(), family: 'edgeCoupled', band: 'bandpass', order: 5 }, {}, { quick: true });
   for (const [i, section] of design.sections.entries()) {

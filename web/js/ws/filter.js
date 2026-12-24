@@ -82,7 +82,7 @@ export function defaults() {
     minGap: 0.15, minTrace: 0.15,
 
     // Distributed
-    zHigh: 100, zLow: 25, zRes: 60,
+    zHigh: 100, zLow: 25, zRes: 60, hairpinGap: 0,
 
     // Lumped realisation
     capStyle: 'interdigital',
@@ -278,6 +278,9 @@ export function rail(panel, app) {
       { key: 'zHigh', type: 'range', label: 'High impedance', unit: 'Ω', min: 60, max: 160, step: 1, when: (c) => c.family === 'stepped' },
       { key: 'zLow', type: 'range', label: 'Low impedance', unit: 'Ω', min: 8, max: 60, step: 1, when: (c) => c.family === 'stepped' },
       { key: 'zRes', type: 'range', label: 'Resonator impedance', unit: 'Ω', min: 25, max: 110, step: 1, when: (c) => ['hairpin', 'interdigital'].includes(c.family) },
+      { key: 'hairpinGap', type: 'range', label: 'Slot inside each U', unit: 'mm', min: 0, max: 10, step: 0.05,
+        when: (c) => c.family === 'hairpin',
+        hint: '0 picks a slot: one line width, or less if the feeds need the room. A narrow slot is compact but weakens coupling, so the gaps between resonators get smaller.' },
       {
         key: 'capStyle', type: 'seg', label: 'Capacitors',
         options: [
@@ -345,8 +348,8 @@ export function synth(cfg) {
   switch (cfg.family) {
     case 'stepped': return steppedImpedance({ ...base, zHigh: cfg.zHigh, zLow: cfg.zLow }, sub);
     case 'edgeCoupled': return edgeCoupled(base, sub);
-    case 'hairpin': return hairpin({ ...base, zRes: cfg.zRes }, sub);
-    case 'interdigital': return interdigitalFilter({ ...base, zRes: cfg.zRes }, sub);
+    case 'hairpin': return hairpin({ ...base, zRes: cfg.zRes, hairpinGap: cfg.hairpinGap }, sub);
+    case 'interdigital': return interdigitalFilter({ ...base, zRes: cfg.zRes, viaDrill: cfg.viaDrill, clearance: cfg.clearance }, sub);
     case 'emi': return emiFilter({
       topology: cfg.emiTopology, zSource: cfg.zSource, zLoad: cfg.zLoad,
       fTarget: cfg.fTarget, attnDb: cfg.attnDb, response: cfg.response, ripple: cfg.ripple,
@@ -503,7 +506,7 @@ const FAMILY_RANGE = {
 export function reconcile(cfg, key) {
   if (key === 'rfSignalLayer' && cfg.rfSignalLayer === cfg.rfReferenceLayer) cfg.rfReferenceLayer = '';
   if (key === 'rfSignalLayer' || key === 'rfReferenceLayer') cfg.fixedDesign = null;
-  if (['family', 'order', 'response', 'band', 'fc', 'f1', 'f2', 'ripple', 'z0', 'zRes', 'zHigh', 'zLow', 'seriesFirst'].includes(key)) {
+  if (['family', 'order', 'response', 'band', 'fc', 'f1', 'f2', 'ripple', 'z0', 'zRes', 'hairpinGap', 'zHigh', 'zLow', 'seriesFirst'].includes(key)) {
     cfg.tuning = {};
     cfg.fixedDesign = null;
   }
@@ -618,7 +621,7 @@ export function spec(cfg, res) {
       note: 'J is the admittance inverter value the section has to realise.',
       rows: d.sections.map((s, i) => [
         `Section ${i + 1}`,
-        `w ${num(s.w, 3)} · s ${num(s.s, 3)} · ℓ ${num(s.length, 2)} mm`,
+        `w ${num(s.w, 3)} · s ${num(s.s, 3)} · ℓ ${num(s.length, 2)} mm · open ends −${num(s.openEnd || 0, 2)} mm`,
       ]),
     });
     sections.push({
@@ -632,7 +635,7 @@ export function spec(cfg, res) {
       title: 'Hairpin resonators',
       note: 'Physical dimensions and first-order estimates. Tap distances are measured along the centerline from the midpoint.',
       rows: [
-        ...d.resonators.map((r, i) => [`R${i + 1}`, `w ${num(r.w, 3)} · arm ${num(r.armLen, 2)} · inner gap ${num(r.armGap, 3)} mm`]),
+        ...d.resonators.map((r, i) => [`R${i + 1}`, `w ${num(r.w, 3)} · arm ${num(r.armLen, 2)} · slot ${num(r.armGap, 3)} mm`]),
         ['External Q (in / out)', `${num(d.Qe1, 2)} / ${num(d.Qen, 2)}`],
         ['Tap distance (in / out)', d.tapPositions.map((p) => `${num(p.distance, 2)} mm`).join(' / ')],
         ...d.kCouple.map((k, i) => [`Gap ${i + 1}–${i + 2}`, `${num(d.resonators[i + 1].gapLeft, 3)} mm (estimated k = ${num(k, 4)})`]),
@@ -646,7 +649,7 @@ export function spec(cfg, res) {
       rows: [
         ['Line impedance', `${num(cfg.zRes, 0)} Ω`],
         ['Line width', `${num(d.wRes, 3)} mm`],
-        ['Quarter wave', `${num(d.quarter, 2)} mm`],
+        ['Resonator length', `${num(d.quarter, 2)} mm`],
         ['Estimated external Q (in / out)', `${num(d.tap.Qe, 1)} / ${num(d.tapOut.Qe, 1)}`],
         ['Tap distance from short (in / out)', `${num(d.tap.length, 2)} / ${num(d.tapOut.length, 2)} mm`],
         ...d.gaps.map((g, i) => [`Gap ${i + 1}–${i + 2}`, `${num(g.s, 3)} mm  (k = ${num(g.actualK, 4)})`]),

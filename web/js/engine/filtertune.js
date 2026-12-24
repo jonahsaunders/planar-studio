@@ -1,7 +1,8 @@
 /* Re-evaluate fixed distributed geometry. Material studies must not synthesize
    a new layout for each sample: doing so would tune away manufacturing error.
    Hairpin/interdigital use a narrowband resonator equivalent; no full-wave EM. */
-import { microstrip, coupledMicrostrip } from './microstrip.js';
+import { microstrip } from './microstrip.js';
+import { coupledPair, openEnd } from './coupled-strips.js';
 import { evaluateHairpin, hairpinLength, hairpinTap } from './hairpin-model.js';
 import { evaluateInterdigital } from './filter.js';
 
@@ -14,7 +15,7 @@ export function tuneDistributed(base, cfg, tuning = {}, variation = {}) {
   const sub = { h: cfg.subH, er: cfg.subEr, t: cfg.subT, tanD: cfg.tanD, ...variation };
   const f = d.f0 || d.spec.fc, dw = variation.etch || 0;
   const model = (w) => microstrip(w, sub.h, sub.er, { t: sub.t, f, tanD: sub.tanD });
-  const cp = (w, s) => coupledMicrostrip(w, s, sub.h, sub.er, { t: sub.t, f });
+  const cp = (w, s) => coupledPair(w, s, sub, f);
   const length = (i, v) => v * (tuning.lengthScale || 1) * (tuning.lengths?.[i] || 1);
   const gap = (i, v) => v * (tuning.gapScale || 1) * (tuning.gaps?.[i] || 1) - dw;
   const positive = (x) => { if (!(x > 0) || !Number.isFinite(x)) throw new Error('Variation closes a gap or produces invalid geometry.'); return x; };
@@ -23,12 +24,12 @@ export function tuneDistributed(base, cfg, tuning = {}, variation = {}) {
     d.sections = d.sections.map((s, i) => {
       s.length = positive(length(i, s.length)); s.w = positive(s.w + dw);
       if (d.kind === 'stepped') { s.model = model(s.w); s.Z = s.model.Z0; }
-      else { s.s = positive(gap(i, s.s)); s.coupled = cp(s.w, s.s); s.alpha = model(s.w).alpha; }
+      else { s.s = positive(gap(i, s.s)); s.coupled = cp(s.w, s.s); s.alpha = model(s.w).alpha; s.endError = openEnd(s.w, sub, model(s.w).epsEff) - (s.openEnd || 0); }
       return s;
     });
     d.elements = d.sections.map((s) => d.kind === 'stepped'
       ? { kind: 'line', length: s.length, model: s.model, role: s.role }
-      : { kind: 'coupledSection', length: s.length, coupled: s.coupled, alpha: s.alpha });
+      : { kind: 'coupledSection', length: s.length + s.endError, coupled: s.coupled, alpha: s.alpha });
     d.totalLength = d.sections.reduce((sum, s) => sum + s.length, 0);
     return d;
   }
@@ -87,7 +88,7 @@ export function tuningHandles(cfg, res, app) {
       const width = d.resonators.reduce((sum, r, i) => sum + r.span + (i ? r.gapLeft : 0), 0);
       [d.resonators[0], d.resonators.at(-1)].forEach((r, i) => {
         const tap = i ? d.tapOut || d.tap : d.tap;
-        const p = hairpinTap(r, tap, d.feed.w, d.Z0);
+        const p = hairpinTap(r, tap, d.feed.w);
         out.push({ id: `tap-${i}`, x: i ? width - r.w / 2 : r.w / 2, y: p.y,
           cursor: 'ns-resize', hint: `${i ? 'Output' : 'Input'} tap: ${p.distance.toFixed(2)} mm from midpoint`,
           drag: (_wx, wy) => {

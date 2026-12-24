@@ -8,6 +8,17 @@
 - Add a winding-to-winding copper spacing rule for two series windings on a catalog core. Windings leave at opposite ends with rounded turns, and the measured spacing is reported.
 - Add [PlasmaBridge R5](examples/PlasmaBridge-R5/README.md), a 300 W arc supply whose transformer was designed with these options.
 
+### Fixed: filters
+
+**Resynthesize hairpin, edge-coupled and interdigital filters from 2.0.1 or earlier before ordering boards.** Files with frozen copper keep their dimensions and show the corrected response.
+
+- Stop the round end of a tapped filter feed at the edge of its resonator arm. On a default hairpin it crossed the slot and shorted the first and last resonators; on an interdigital filter it narrowed the first and last gaps. KiCad does not report this because the copper shares one net.
+- Rebuild the hairpin model. It now includes all four arms of each neighboring pair, the open ends and the bend's real inductance. In a full-wave simulation the old default 2.3–2.5 GHz design passed 2550–2605 MHz. The new one passes 2295–2525 MHz.
+- Add **Slot inside each U** to hairpin filters.
+- Use an accurate strip solver for edge-coupled and interdigital gaps. The old formula read 15 to 35 % too much coupling at gaps wider than the substrate height, so filters came out narrow.
+- Shorten edge-coupled and interdigital resonators for their open ends, and interdigital ones for their ground vias. They were tuned low.
+- Draw wide stepped-impedance sections as rectangles. Their round ends covered most of the narrow sections.
+
 ## 2.0.1 — Development preview
 
 [Published preview and installer](https://github.com/jonahsaunders/planar-studio/releases/tag/v2.0.1)

@@ -33,7 +33,7 @@ export function hairpinFixtures(result, name) {
     const fixture = artwork({ name: id, exactPaths: true, boardLayers: [stack.signal, stack.reference] });
     fixture.tracks = art.tracks.filter(t => indices.includes(t.index));
     if (feedIndex !== null) {
-      fixture.tracks = [...fixture.tracks, art.tracks.filter(t => t.role === 'feed')[feedIndex]];
+      fixture.tracks = [...fixture.tracks, ...art.tracks.filter(t => ['feed', 'feed-transition'].includes(t.role) && t.port === feedIndex + 1)];
       fixture.pads = [art.pads[feedIndex]];
       fixture.ports = [art.ports[feedIndex]];
     } else fixture.tracks = fixture.tracks.map(track => ({ ...track, net: null }));
