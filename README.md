@@ -138,7 +138,19 @@ These KiCad 10 projects come with the repository and are separate from the plugi
 
 To run them together, start R5 at reduced power. In simulation, a [full-power strike with R5 cold](examples/PlasmaBridge-AC120/README.md#simulation) stalls AC120 at its current limit.
 
-**[5 W planar flyback](examples/planar-flyback-5w/README.md)** · A smaller 18–36 V DC to 5 V converter on a 44 × 94 mm board. [Review package](examples/PS-FLYBACK-5W-A11-review-package.zip?raw=true) · [3D model](examples/planar-flyback-5w/mech/PS-FLYBACK-5W.glb?raw=true)
+<table>
+<tr>
+<td width="50%" align="center">
+<a href="examples/planar-flyback-5w/README.md"><img src="examples/planar-flyback-5w/evidence/audit/board-3d-assembled.png" alt="3D render of the 5 W flyback with its ferrite core between the blue input and output terminals" width="85%"></a>
+</td>
+<td width="50%" align="center">
+<h3><a href="examples/planar-flyback-5w/README.md">5 W planar flyback · A11</a></h3>
+<p>A small converter with an isolated 5 V output for low-voltage DC.</p>
+<p><strong>18–36 V DC to 5 V at 1 A</strong><br>44 × 94 mm · 6 layers</p>
+<p><a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_pcb">PCB</a> · <a href="examples/planar-flyback-5w/kicad/PS-FLYBACK-5W.kicad_sch">Schematic</a> · <a href="examples/planar-flyback-5w/mech/PS-FLYBACK-5W.glb?raw=true">3D model</a> · <a href="examples/PS-FLYBACK-5W-A11-review-package.zip?raw=true">Review package</a></p>
+</td>
+</tr>
+</table>
 
 **[All examples](examples/README.md)** · Coils, sensors, converters and earlier PlasmaBridge revisions. R1 to R4M are [on engineering hold](examples/README.md#power-converters) and must not be built. · [Measured results](examples/validation/README.md)
 
