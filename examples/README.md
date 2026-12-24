@@ -2,6 +2,12 @@
 
 [Back to the app](../README.md) · [Validation data](validation/README.md) · [Compare a prototype](../docs/verification.md#compare-with-a-prototype)
 
+## PCB motors
+
+[Haptic Dial](haptic-dial/README.md) · [Project ZIP](Haptic-Dial-A.zip?raw=true)
+
+The dial pairs a six-layer dual-rotor stator with a two-layer angle sensor. In **Projects → Example projects → Haptic Dial**, open the motor winding. Open the example folder in Backplane for the [KiCad stator](haptic-dial/stator/), [encoder](haptic-dial/encoder/), [mechanics](haptic-dial/mechanical/) and [firmware](haptic-dial/firmware/). Revision A has passed design checks and awaits a physical build.
+
 ## Coils and sensors
 
 | Project | What to explore | Files |

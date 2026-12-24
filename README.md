@@ -112,7 +112,15 @@ Under **Artifacts**, download `planar-studio-demo-<commit SHA>`. Extract it and 
 
 ## Hardware examples
 
-These KiCad 10 projects come with the repository and are separate from the plugin installer. None of these power supplies has been built or powered, so their ratings are design targets.
+These KiCad 10 projects come with the repository and are separate from the plugin installer.
+
+### [Haptic Dial](examples/haptic-dial/README.md)
+
+Try a dual-rotor, six-layer PCB motor with programmable detents. Choose **Projects → Example projects → Haptic Dial → Open motor winding**. The [Backplane folder](examples/haptic-dial/) and [project ZIP](examples/Haptic-Dial-A.zip?raw=true) include the KiCad boards, mechanical assembly, firmware and JLCPCB files. This first revision awaits a physical build.
+
+### Power supplies
+
+None of these power supplies has been built or powered, so their ratings are design targets.
 
 > [!CAUTION]
 > **Both PlasmaBridge boards can kill.** AC120 connects directly to the mains and holds a dangerous charge after unplugging. R5 strikes at 6 kV. Read each project's safety notes before building or powering one.

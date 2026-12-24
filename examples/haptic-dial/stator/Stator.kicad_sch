@@ -1,0 +1,153 @@
+(kicad_sch (version 20251024) (generator "eeschema") (uuid "27819a00-9782-56e9-b390-9846406b5560") (paper "A4")
+    (title_block (title "Haptic Dial  /  Stator") (rev "A") (company "Planar Studio  •  Engineering example"))
+    (lib_symbols (symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)))
+    (text "01    /    Copper continuity     •     12 coils in three series branches" (at 22.860 27.940 0) (effects (font (size 2.15 2.15)) (justify left bottom)) (uuid "9d0f947e-0eaf-5fd1-bbea-3333746eb204"))
+(polyline (pts (xy 22.860 30.480) (xy 274.320 30.480)) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "078abe53-0013-5889-8db0-a4a121ecb9f5"))
+(symbol (lib_id "Connector:TestPoint") (at 63.500 66.040 0) (unit 1) (in_bom yes) (on_board yes)
+      (uuid "bcef1131-e78f-51c2-8730-167995ff2420") (property "Reference" "TP1" (at 63.500 54.610 0)  (effects (font (size 1.27 1.27)) ))(property "Value" "PHASE_A" (at 63.500 57.150 0)  (effects (font (size 1.27 1.27)) ))(property "Footprint" "Dial:Phase" (at 63.500 66.040 0) (hide yes) (effects (font (size 1.27 1.27)) )) (pin "1" (uuid "f35fdf3e-34b3-50ef-b8f2-70c7e7d5adfc"))
+      (instances (project "Stator" (path "/27819a00-9782-56e9-b390-9846406b5560" (reference "TP1") (unit 1)))))
+(wire (pts (xy 63.500 66.040) (xy 63.500 82.550)) (stroke (width 0) (type default)) (uuid "651b4b10-2ea5-50eb-a918-23e5219b24ae"))
+(symbol (lib_id "Connector:TestPoint") (at 132.080 66.040 0) (unit 1) (in_bom yes) (on_board yes)
+      (uuid "4afe6434-34b7-5a5a-8d4c-502805ea52f6") (property "Reference" "TP2" (at 132.080 54.610 0)  (effects (font (size 1.27 1.27)) ))(property "Value" "PHASE_B" (at 132.080 57.150 0)  (effects (font (size 1.27 1.27)) ))(property "Footprint" "Dial:Phase" (at 132.080 66.040 0) (hide yes) (effects (font (size 1.27 1.27)) )) (pin "1" (uuid "19843527-1eb2-5cc3-9bc0-d43b15a22511"))
+      (instances (project "Stator" (path "/27819a00-9782-56e9-b390-9846406b5560" (reference "TP2") (unit 1)))))
+(wire (pts (xy 132.080 66.040) (xy 132.080 82.550)) (stroke (width 0) (type default)) (uuid "1d18468e-0964-5397-9326-57b1a1d0e236"))
+(symbol (lib_id "Connector:TestPoint") (at 200.660 66.040 0) (unit 1) (in_bom yes) (on_board yes)
+      (uuid "e5ad8764-2ed5-50e4-9a3d-8c422b95055e") (property "Reference" "TP3" (at 200.660 54.610 0)  (effects (font (size 1.27 1.27)) ))(property "Value" "PHASE_C" (at 200.660 57.150 0)  (effects (font (size 1.27 1.27)) ))(property "Footprint" "Dial:Phase" (at 200.660 66.040 0) (hide yes) (effects (font (size 1.27 1.27)) )) (pin "1" (uuid "1b784e26-213f-5395-9616-7fa1f3d49b5a"))
+      (instances (project "Stator" (path "/27819a00-9782-56e9-b390-9846406b5560" (reference "TP3") (unit 1)))))
+(wire (pts (xy 200.660 66.040) (xy 200.660 82.550)) (stroke (width 0) (type default)) (uuid "38c3d918-4078-53df-b3b0-ad6807607e22"))
+(wire (pts (xy 63.500 82.550) (xy 132.080 82.550)) (stroke (width 0) (type default)) (uuid "991ecb39-c395-5fd6-bbd7-3706a6dd8794"))
+(wire (pts (xy 132.080 82.550) (xy 200.660 82.550)) (stroke (width 0) (type default)) (uuid "4a89faab-0e4e-520a-8162-30ee55a74250"))
+(junction (at 132.080 82.550) (diameter 0) (color 0 0 0 0) (uuid "ded4a4e4-3538-5dd4-b4b2-2e8d0ccad442"))
+(label "WINDING" (at 86.360 82.550 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "897aae0a-990d-5dc3-a8a8-6da9fe0bb055"))
+(text "The PCB traces form the motor itself. All three terminals share a DC path through the windings. Do not add a copper pour or a direct link." (at 22.860 99.060 0) (effects (font (size 1.55 1.55)) (justify left bottom)) (uuid "af1af072-19bc-5fff-81f5-dd26e8640106"))
+(text "02    /    Electrical paths     •     four coils per phase, five turns on each of six layers" (at 22.860 118.110 0) (effects (font (size 2.15 2.15)) (justify left bottom)) (uuid "fde31435-b0a4-5547-adff-423fc691d5cb"))
+(polyline (pts (xy 22.860 120.650) (xy 274.320 120.650)) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "ea885f2c-f4c3-5d87-88f7-71cea0e9188e"))
+(text "J7   A      →      TP1      →      01     04     07     10      →      internal star" (at 27.940 133.350 0) (effects (font (size 1.8 1.8)) (justify left bottom)) (uuid "45d98631-08e2-5c12-89b5-8e0c9f7b0fc5"))
+(text "J7   B      →      TP2      →      02     05     08     11      →      internal star" (at 27.940 143.510 0) (effects (font (size 1.8 1.8)) (justify left bottom)) (uuid "d78cb5cf-991d-5bdc-be16-7f79eaec9f73"))
+(text "J7   C      →      TP3      →      03     06     09     12      →      internal star" (at 27.940 153.670 0) (effects (font (size 1.8 1.8)) (justify left bottom)) (uuid "a9530b74-eca0-5bda-ac0b-821af415723f"))
+(text "Connect the three leads separately to J7 on the ESC." (at 160.020 133.350 0) (effects (font (size 1.55 1.55)) (justify left bottom)) (uuid "c2b7948a-565e-5425-b155-04024e1f4648"))
+(text "The centre of the star has no external terminal." (at 160.020 143.510 0) (effects (font (size 1.55 1.55)) (justify left bottom)) (uuid "cdfd693d-37fd-5e0c-837f-850acc7770aa"))
+(text "Check all three pairs for approximately 32 Ω at 20 °C." (at 160.020 153.670 0) (effects (font (size 1.55 1.55)) (justify left bottom)) (uuid "33f85253-aee7-5ec9-907b-01ae3edb4c4b"))
+(text "The single KiCad net describes DC connectivity. Use the winding graph check to detect bypassed turns and verify phase order." (at 22.860 170.180 0) (effects (font (size 1.55 1.55)) (justify left bottom)) (uuid "88ae18ce-2ab1-554d-bfc6-a9f5cd355cc7"))
+    (sheet_instances (path "/" (page "1"))))

@@ -1,0 +1,17 @@
+{
+  "Stator": {
+    "plated": 99,
+    "unplated": 4,
+    "F.Cu": 1200,
+    "In1.Cu": 1176,
+    "In2.Cu": 1176,
+    "In3.Cu": 1176,
+    "In4.Cu": 1176,
+    "B.Cu": 1894
+  },
+  "Encoder": {
+    "plated": 10,
+    "unplated": 4,
+    "verified_CPL_centers": 5
+  }
+}

@@ -38,3 +38,25 @@ export const starterProjects = [
     setup: defaults => ({ ...defaults, family: 'nfc', freq: 13.56e6 }),
   },
 ];
+
+// The project also has a mechanical assembly and two KiCad boards under examples/.
+// Keep its identity separate from the generic three-phase starter.
+export const hardwareExamples = [{
+  id: 'haptic-dial', kind: 'motor', name: 'Haptic Dial', folder: 'examples/haptic-dial',
+  target: 'Explore a six-layer stator between two rings of 16 magnets.',
+  edit: 'Vary both air gaps or the peak phase current. Compare torque and copper loss.',
+  expected: 'The model estimates torque. Open examples/haptic-dial in Backplane for the actual boards, mount and firmware.',
+  setup: defaults => ({
+    ...defaults, motorFamily: 'dual-rotor', dOuter: 60, dInner: 26,
+    spanDeg: 26, coilCount: 12, phases: 3, polePairs: 8, layers: 6,
+    turns: 5, traceW: 0.30, traceS: 0.30, viaDrill: 0.30, viaPad: 0.70,
+    padDrill: 1, padSize: 2, terminalBreakout: 'phases', boardT: 1.6,
+    magnetDiameter: 8, magnetThickness: 3, magnetBr: 1.42,
+    topGap: 1.3, bottomGap: 1.3, current: 0.15, vdc: 12, rpm: 30,
+    // JLC06161H-7628E, depths from the outside of the first copper foil.
+    physicalStack: ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'B.Cu'].map((name, i) => ({
+      name, thicknessMm: i === 0 || i === 5 ? 0.035 : 0.0152,
+      centerHeightMm: [0.0175, 0.253, 0.3682, 1.1662, 1.2814, 1.5169][i],
+    })),
+  }),
+}];

@@ -32,7 +32,7 @@ import { openDesignTools, withMeasurements } from './ui/design-tools.js';
 import { DesignHistory, checkpoint } from './engine/design-history.js';
 import { buildPlacementReview } from './engine/placement-review.js';
 import { enforceFabrication, fabricationFindings, fabricationPatch } from './engine/fabrication.js';
-import { starterProjects } from './engine/starter-projects.js';
+import { starterProjects, hardwareExamples } from './engine/starter-projects.js';
 import { windingSetup } from './engine/winding-stack.js';
 import { openPlacementReview } from './ui/transformer-review.js';
 import { transformerDossier } from './engine/transformer-handoff.js';
@@ -352,7 +352,8 @@ function renderRail() {
     scheduleQuick();
   });
   app.panel.clear();
-  const starter = starterProjects.find(entry => entry.kind === cfg().starterProject);
+  const starter = hardwareExamples.find(entry => entry.id === cfg().starterProject)
+    ?? starterProjects.find(entry => entry.kind === cfg().starterProject);
   if (starter) app.panel.group({
     key: 'starter', title: starter.name, open: true,
     fields: [starter.target, starter.edit, starter.expected].map(text => ({ type: 'note', text })),
@@ -853,21 +854,33 @@ function openFabrication() {
 }
 
 function openStarterProjects() {
+  openProjectTemplates(starterProjects, 'Starter projects');
+}
+
+function openProjectTemplates(entries, title) {
   const list = el('div', { class: 'export-grid starter-projects' });
-  for (const starter of starterProjects) {
+  for (const starter of entries) {
     const row = el('button', { type: 'button', class: 'export-card' },
-      el('span', { class: 't', text: starter.name }),
+      el('span', { class: 't', text: starter.folder ? 'Open motor winding' : starter.name }),
       el('span', { class: 'd', text: starter.target }));
     row.addEventListener('click', () => {
       const { kind, name } = starter;
       if (!canReplaceDesign(kind)) return;
       close();
-      activateDesign({ kind, name, config: { ...starter.setup(WORKSPACES[kind].defaults()), starterProject: kind } },
+      activateDesign({ kind, name, config: { ...starter.setup(WORKSPACES[kind].defaults()), starterProject: starter.id ?? kind } },
         newDesignId(), false);
     });
-    list.append(row);
+    if (starter.folder) {
+      const folder = el('details', { class: 'example-folder', open: true },
+        el('summary', { text: starter.name }),
+        el('p', { text: 'Backplane project in the repository' }),
+        el('code', { text: starter.folder }),
+        el('p', { text: 'KiCad boards · JLCPCB order files · STEP and STL · Firmware' }),
+        row);
+      list.append(folder);
+    } else list.append(row);
   }
-  const { close } = modal('Starter projects', list, [{ label: 'Close', onClick: close => close() }]);
+  const { close } = modal(title, list, [{ label: 'Close', onClick: close => close() }]);
 }
 
 function saveDesign() {
@@ -1045,8 +1058,13 @@ async function openDesignPicker(dashboard=false) {
     });
   }
   const {close,box}=modal(dashboard?'Projects':'Open a design',list,[
-    ...(dashboard?[{label:'Recover drafts',onClick:c=>{c();drafts.open();}},{label:'Starter projects',onClick:c=>{c();openStarterProjects();}},{label:'Import…',onClick:c=>{c();importDesignJson();}},
-      {label:'Save current',onClick:c=>{c();saveDesign();}}]:[]),{label:'Close',onClick:c=>c()}]);
+    ...(dashboard ? [
+      {label:'Recover drafts',onClick:c=>{c();drafts.open();}},
+      {label:'Starter projects',onClick:c=>{c();openStarterProjects();}},
+      {label:'Example projects',onClick:c=>{c();openProjectTemplates(hardwareExamples, 'Example projects');}},
+      {label:'Import…',onClick:c=>{c();importDesignJson();}},
+      {label:'Save current',onClick:c=>{c();saveDesign();}},
+    ] : []),{label:'Close',onClick:c=>c()}]);
   if(dashboard)box.classList.add('studio-modal');
 }
 

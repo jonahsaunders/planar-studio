@@ -1,0 +1,92 @@
+"""Compare all six finished Gerber coordinate sets to the checked artwork."""
+from collections import Counter
+from pathlib import Path
+import json,csv,zipfile,re,math
+d=json.load(open('build/checked.json'))
+def pair(x,y):return round(1e6*(100+x)),round(1e6*(y-100))
+def gerber(t):
+    assert '%FSLAX46Y46*%' in t and '%MOMM*%' in t
+    sizes={int(k):float(s) for k,s in re.findall(r'%ADD(\d+)C,([0-9.]+)\*%',t)}
+    strokes=Counter();pads=Counter()
+    for line in t.splitlines():
+        if m:=re.fullmatch(r'D(\d+)\*',line):size=sizes[int(m[1])]
+        if m:=re.fullmatch(r'X(-?\d+)Y(-?\d+)D0([123])\*',line):
+            p=(int(m[1]),int(m[2]))
+            if m[3]=='1':
+                assert size==.30
+                strokes[tuple(sorted((prev,p)))]+=1
+            if m[3]=='3':pads[p,size]+=1
+            prev=p
+    return strokes,pads
+summary={}
+for project in ['Stator','Encoder']:
+    with zipfile.ZipFile('order/'+project+'-Gerbers.zip') as z:
+        assert z.testzip() is None
+        def drills(kind):
+            txt=z.read(project+'-'+kind+'.drl').decode()
+            assert 'METRIC' in txt
+            sizes=dict(re.findall(r'^T(\d+)C([\d.]+)',txt,re.M))
+            points=Counter()
+            for line in txt.splitlines():
+                if re.fullmatch(r'T\d+',line):diameter=float(sizes[line[1:]])
+                if m:=re.fullmatch(r'X(-?[\d.]+)Y(-?[\d.]+)',line):
+                    points[(round(float(m[1]),3),round(float(m[2]),3)),diameter]+=1
+            return points
+        drill=drills('PTH');holes=drills('NPTH')
+        r=40 if project=='Stator' else 16
+        cx,cy=(20,20) if project=='Encoder' else (100,-100)
+        assert holes==Counter(((cx+a*r,cy+b*r),3.2) for a in (-1,1) for b in (-1,1))
+        summary[project]={'plated':sum(drill.values()),'unplated':sum(holes.values())}
+        if project=='Encoder':
+            assert sum(drill.values())==10
+            # Unlike a simple centroid, the pad bounds also work for the
+            # three-pad SOT-23. Check pin 1 orientation on both active parts.
+            gtl=z.read('Encoder-F_Cu.gtl').decode()
+            centers={}
+            selected=None
+            for line in gtl.splitlines():
+                if line.startswith('%TO.P,'):selected=line.split(',')[1]
+                if selected and (m:=re.fullmatch(r'X(-?\d+)Y(-?\d+)D03\*',line)):
+                    centers.setdefault(selected,[]).append((int(m[1])/1e6,int(m[2])/1e6))
+                    selected=None
+            placements=list(csv.DictReader(open('order/Encoder-CPL.csv')))
+            assert len(placements)==5
+            for row in placements:
+                ref=row['Designator']
+                x,y=float(row['Mid X']),float(row['Mid Y'])
+                xs,ys=zip(*centers[ref])
+                assert abs((max(xs)+min(xs))/2-x)<1e-5
+                assert abs((max(ys)+min(ys))/2-y)<1e-5
+                if ref.startswith('U'):assert xs[0]<x and ys[0]>y
+            for pin in centers['J1']:assert drill[pin,1.0]==1
+            summary[project]['verified_CPL_centers']=len(placements)
+            continue
+        pads=Counter()
+        for p in d['pads']+d['vias']:
+            n=p.get('number','')
+            if n.endswith('.1'):continue # F.Cu to F.Cu, no layer change
+            pads[pair(p['x'],p['y']),2 if n in ('A','B','C') else .7]+=1
+        assert drill==Counter(((round(x/1e6,3),round(y/1e6,3)),1 if s==2 else .3) for (x,y),s in pads)
+        for layer,ext in zip(d['cfg']['physicalStack'],['gtl','g1','g2','g3','g4','gbl']):
+            name=layer['name']
+            path=next(s for s in z.namelist() if s.endswith('.'+ext))
+            lines,flashes=gerber(z.read(path).decode())
+            expected=Counter()
+            for t in d['tracks']:
+                if t['layer']==name:
+                    pts=[pair(*p) for p in t['pts']]
+                    expected.update(tuple(sorted((a,b))) for a,b in zip(pts,pts[1:]) if a!=b)
+            assert lines==expected,(name,len(lines),len(expected),list((lines-expected).items())[:1])
+            assert flashes==pads,(name,len(flashes),len(pads))
+            summary[project][name]=sum(lines.values())
+for name in ['Encoder','Stator']:
+    cfg=json.load(open(name.lower()+'/.backplane.json'))
+    assert all((Path(name.lower())/p).is_file() for p in cfg.values())
+    for cat in ['drc','erc']:
+        rpt=json.load(open('review/'+name+'-'+cat+'.json'))
+        for field in ['violations','unconnected_items','schematic_parity']:
+            assert not rpt.get(field)
+        assert not any(s['violations'] for s in rpt.get('sheets',[]))
+assert all(Path(p).is_file() for p in json.load(open('.backplane.json')).values())
+print(summary)
+Path('review/gerbers.json').write_text(json.dumps(summary,indent=2)+'\n')

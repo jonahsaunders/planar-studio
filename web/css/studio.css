@@ -167,3 +167,8 @@ button.note:hover {border-color:var(--accent)}
 @media(min-width:1321px){
   #extras :is(#focus-layout,#drafts) {display:none}
 }
+
+.example-folder { grid-column:1/-1; padding:14px; border:1px solid var(--line-soft); border-radius:10px; }
+.example-folder summary { cursor:pointer; font-weight:600; }
+.example-folder p { margin:12px 0 5px; }
+.example-folder .export-card { width:100%; margin-top:10px; }

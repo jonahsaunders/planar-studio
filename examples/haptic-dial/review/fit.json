@@ -1,0 +1,9 @@
+{
+  "solids": 57,
+  "nominal_intersections": {},
+  "rotor_to_mask_mm": 0.8,
+  "magnet_to_mask_mm": 1.3,
+  "pickup_to_package_mm": 1.35,
+  "axial_float_mm": 0.2,
+  "scope": "Nominal rigid envelopes. No wires, external ESC, mounting hardware, sensor passives, adhesive, flex or tolerance stack."
+}
