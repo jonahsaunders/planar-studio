@@ -73,7 +73,7 @@ try {
     const input = field(label);
     await change(async () => { await input.fill(value); await input.press('Tab'); });
   };
-  let checks = 0, exports = 0;
+  let checks = 0, exports = 0, refusals = 0;
   const exportFile = async title => {
     await page.getByRole('button', { name: 'Export', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Export', exact: true });
@@ -99,6 +99,20 @@ try {
     exports++;
     return body;
   };
+  // This prototype needs a 0.045 mm gap at the default band. The app must say
+  // so and refuse the board instead of exporting copper that etches together.
+  const unbuildable = 'interdigital / bessel';
+  const checkRefusal = async label => {
+    await expect(side, label).toContainText('The narrowest coupling gap is');
+    await page.getByRole('button', { name: 'Export', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Export', exact: true });
+    const board = dialog.getByRole('button', { name: /^KiCad board/ });
+    await expect(board, label).toBeDisabled();
+    await expect(board, label).toContainText('The narrowest coupling gap is');
+    await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(dialog).toBeHidden();
+    refusals++;
+  };
   const assertResponse = async (label, band, distributed, downloadBoard) => {
     await settled();
     const canvas = side.locator('canvas.chart');
@@ -117,7 +131,8 @@ try {
     await expect(side.getByText('Transmission and reflection', { exact: true }), label).toBeVisible();
     await expect(side.getByText('Group delay', { exact: true }), label).toBeVisible();
     if (band === 'Band-stop') await expect(tiles.getByText('Notch frequency', { exact: true }), label).toBeVisible();
-    if (downloadBoard) await checkBoard(label, distributed);
+    if (label === unbuildable) await checkRefusal(label);
+    else if (downloadBoard) await checkBoard(label, distributed);
     assert.deepEqual(errors, [], label + ' browser errors');
     checks++;
   };
@@ -194,6 +209,7 @@ try {
   await page.setViewportSize({ width: 760, height: 600 });
   await checkBoard('Compact viewport', false);
   assert.deepEqual(errors, []);
+  assert.equal(refusals, 1, 'The unbuildable design must be refused');
   console.log(checks + ' filter configurations and ' + exports + ' KiCad exports passed in Chromium.');
 } finally {
   if (browser) await browser.close();

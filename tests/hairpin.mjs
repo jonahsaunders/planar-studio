@@ -120,6 +120,17 @@ check('Round feed ends stay out of the hairpin slot and the interdigital gap', (
   }
 });
 
+check('A coupling gap too narrow to etch blocks placement', () => {
+  const edge = { ...cfg, family: 'edgeCoupled' };
+  assert.ok(!compute(edge, {}, { quick: true }).art.meta.routingError);
+  const thin = compute({ ...edge, subH: 0.1, subEr: 2.2 }, {}, { quick: true });
+  assert.ok(Math.min(...thin.design.sections.map(s => s.s)) < 0.1);
+  assert.throws(() => exportKicadPcb(thin.art), /narrowest coupling gap/);
+  // A process that etches finer than 0.1 mm keeps its own limit.
+  const fine = compute({ ...edge, subH: 0.2, minGap: 0.05 }, {}, { quick: true });
+  assert.ok(!fine.art.meta.routingError);
+});
+
 check('Interdigital ground vias clear the next resonator or block placement', () => {
   let blocked = 0, clear = 0;
   for (const order of [2, 3, 5]) for (const subH of [0.1, 0.2, 0.8, 1.6]) for (const viaPad of [0.45, 0.6, 0.9]) {

@@ -405,6 +405,11 @@ function realisedNetwork(design, art) {
   return { ...design, elements };
 }
 
+const narrowestGap = design => Math.min(Infinity,
+  ...(design.kind === 'edgeCoupled' ? design.sections.map(section => section.s) : []),
+  ...(design.kind === 'interdigital' ? design.gaps.map(gap => gap.s) : []),
+  ...(design.kind === 'hairpin' ? design.resonators.flatMap((r, i) => i ? [r.armGap, r.gapLeft] : [r.armGap]) : []));
+
 export function compute(cfg, env, opt = {}) {
   const rfStack = isDistributed(cfg) ? resolveRfStack(cfg, env.board) : null;
   if (rfStack) cfg = { ...cfg, subH: rfStack.h, subT: rfStack.t };
@@ -446,6 +451,13 @@ export function compute(cfg, env, opt = {}) {
   const review = reviewDesign(design, substrateOf(cfg), { minTrace: cfg.minTrace });
   const processError = cfg.fabricationProfile && review.find(item => item.level === 'error');
   if (processError) art.meta.routingError ||= processError.text;
+  // Coils block copper gaps under 0.1 mm. DRC reports a narrow gap only when
+  // the two sides have different nets, so hold coupled lines to the same limit.
+  const buildable = Math.min(cfg.minGap, 0.1), gap = narrowestGap(design);
+  if (gap < buildable - 1e-6) {
+    art.meta.routingError ||= `The narrowest coupling gap is ${gap.toFixed(3)} mm. Etched copper is likely to join below ${buildable.toFixed(2)} mm. `
+      + 'Use a narrower band, a thicker dielectric, or a different response or filter type.';
+  }
   const res = { design, nominal, art, ctx, rfStack, layers, bounds: bounds(art), review };
   if (opt.quick) return res;
 

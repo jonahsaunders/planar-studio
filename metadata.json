@@ -30,7 +30,7 @@
   ],
   "versions": [
     {
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "development",
       "kicad_version": "9.0.1",
       "platforms": [

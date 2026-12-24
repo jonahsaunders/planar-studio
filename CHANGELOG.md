@@ -1,12 +1,15 @@
 # Changelog
 
-## Unreleased
+## 2.0.2 — Development preview
+
+[Published preview and installer](https://github.com/jonahsaunders/planar-studio/releases/tag/v2.0.2)
 
 - Add TDK EELP and EILP 43/10/28 core sets.
 - Add film-spaced core gaps: one insulating film on every mating face.
 - Add a minimum distance from high-voltage secondary vias to the ferrite.
 - Add a winding-to-winding copper spacing rule for two series windings on a catalog core. Windings leave at opposite ends with rounded turns, and the measured spacing is reported.
 - Add [PlasmaBridge R5](examples/PlasmaBridge-R5/README.md), a 300 W arc supply whose transformer was designed with these options.
+- Add [PlasmaBridge AC120](examples/PlasmaBridge-AC120/README.md), an isolated 120 V supply for R5 that runs from a wall outlet.
 
 ### Fixed: filters
 
@@ -19,6 +22,7 @@
 - Shorten edge-coupled and interdigital resonators for their open ends, and interdigital ones for their ground vias. They were tuned low.
 - Route wires straight onto their own coil terminal in lumped filters. In a default high-pass filter, the wire into each inductor to ground ran 0.025 mm from the via at its grounded end. Larger vias or wider traces touched it and bypassed the inductor, in band-stop filters too. KiCad does not report this either.
 - Keep small single-turn coils clear of their own via. Lumped band-pass and band-stop filters from about 180 MHz could wrap a loop 0.008 mm from it without a warning. The spacing check now catches this in every coil. Filters use the smallest loop that clears and report its inductance.
+- Stop placement and export when the coupling gap in an edge-coupled, hairpin or interdigital filter is under 0.1 mm, or under your minimum gap if that is smaller. Thin dielectrics could ask for 0.005 mm.
 - Stop placement and export when an interdigital ground via touches or crowds the next resonator. This happened on thin dielectrics.
 - Draw wide stepped-impedance sections as rectangles. Their round ends covered most of the narrow sections.
 
