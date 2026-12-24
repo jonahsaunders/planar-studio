@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-12-24T18:04:08.240Z",
+  "applicationVersion": "2.0.1",
+  "applicationCommit": "5643e2cf55ef8e22afb4cb8bbbb4489b98ef1a74",
+  "viewport": {
+    "width": 1600,
+    "height": 1000,
+    "deviceScaleFactor": 1.5
+  },
+  "scope": "Real browser application, isolated settings, no live KiCad connection; numerical results are model predictions.",
+  "captures": {
+    "screenshot-filter.png": "7ccfbc2186c6abd02d86b1896b15db5fe3fe6c24c41c5ea8878d60d4c70a0354"
+  }
+}

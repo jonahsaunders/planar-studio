@@ -120,6 +120,26 @@ check('Round feed ends stay out of the hairpin slot and the interdigital gap', (
   }
 });
 
+check('Interdigital ground vias clear the next resonator or block placement', () => {
+  let blocked = 0, clear = 0;
+  for (const order of [2, 3, 5]) for (const subH of [0.1, 0.2, 0.8, 1.6]) for (const viaPad of [0.45, 0.6, 0.9]) {
+    const c = { ...cfg, family: 'interdigital', order, subH, viaPad };
+    const { art } = compute(c, {}, { quick: true });
+    const lines = art.tracks.filter(t => t.role === 'resonator');
+    let gap = Infinity;
+    for (const v of art.vias.filter(item => item.role === 'resonator-ground')) for (const t of lines) {
+      if (Math.abs(t.pts[0][0] - v.x) < 1e-9) continue;
+      gap = Math.min(gap, segmentDistance(...t.pts, [v.x, v.y], [v.x, v.y]) - (t.width + v.diameter) / 2);
+    }
+    if (gap < cfg.minGap - 1e-6) {
+      blocked++;
+      assert.match(art.meta.routingError, /ground vias/);
+      assert.throws(() => exportKicadPcb(art), /ground vias/);
+    } else { clear++; assert.ok(!art.meta.routingError); }
+  }
+  assert.ok(blocked && clear);
+});
+
 const base = compute(cfg, {});
 check('Tapped resonators and pad nets follow their physical DC connection', () => {
   assert.deepEqual(base.art.pads.map(p => p.net), ['RF_IN', 'RF_OUT']);

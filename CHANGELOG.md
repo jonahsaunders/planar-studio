@@ -10,13 +10,16 @@
 
 ### Fixed: filters
 
-**Resynthesize hairpin, edge-coupled and interdigital filters from 2.0.1 or earlier before ordering boards.** Files with frozen copper keep their dimensions and show the corrected response.
+**Resynthesize hairpin, edge-coupled, interdigital and lumped filters from 2.0.1 or earlier before ordering boards.** Files with frozen copper keep their dimensions and show the corrected response.
 
 - Stop the round end of a tapped filter feed at the edge of its resonator arm. On a default hairpin it crossed the slot and shorted the first and last resonators; on an interdigital filter it narrowed the first and last gaps. KiCad does not report this because the copper shares one net.
 - Rebuild the hairpin model. It now includes all four arms of each neighboring pair, the open ends and the bend's real inductance. In a full-wave simulation the old default 2.3–2.5 GHz design passed 2550–2605 MHz. The new one passes 2295–2525 MHz.
 - Add **Slot inside each U** to hairpin filters.
 - Use an accurate strip solver for edge-coupled and interdigital gaps. The old formula read 15 to 35 % too much coupling at gaps wider than the substrate height, so filters came out narrow.
 - Shorten edge-coupled and interdigital resonators for their open ends, and interdigital ones for their ground vias. They were tuned low.
+- Route wires straight onto their own coil terminal in lumped filters. In a default high-pass filter, the wire into each inductor to ground ran 0.025 mm from the via at its grounded end. Larger vias or wider traces touched it and bypassed the inductor, in band-stop filters too. KiCad does not report this either.
+- Keep small single-turn coils clear of their own via. Lumped band-pass and band-stop filters from about 180 MHz could wrap a loop 0.008 mm from it without a warning. The spacing check now catches this in every coil. Filters use the smallest loop that clears and report its inductance.
+- Stop placement and export when an interdigital ground via touches or crowds the next resonator. This happened on thin dielectrics.
 - Draw wide stepped-impedance sections as rectangles. Their round ends covered most of the narrow sections.
 
 ## 2.0.1 — Development preview

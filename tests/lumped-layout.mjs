@@ -2,7 +2,7 @@
    Run: node tests/lumped-layout.mjs (no third-party packages required). */
 import assert from 'node:assert/strict';
 import { defaults, compute } from '../web/js/ws/filter.js';
-import { defaultContext, interdigitalGeom, plateGeom } from '../web/js/engine/filtergeom.js';
+import { coilGeom, defaultContext, interdigitalGeom, plateGeom } from '../web/js/engine/filtergeom.js';
 import { segmentDistance } from '../web/js/engine/boardcheck.js';
 import { toKicad, boundsCopper } from '../web/js/engine/artwork.js';
 import { exportKicadPcb } from '../web/js/engine/exporters.js';
@@ -80,6 +80,47 @@ for (const capStyle of ['interdigital', 'plate']) {
 
 for (const order of [3, 7]) check(`Narrow band-pass, order ${order}: oversized capacitors stay in their slots`, () => {
   assertRouting(compute({ ...defaults(), order, band: 'bandpass', response: 'chebyshev', f1: 95e6, f2: 105e6 }, {}, { quick: true }).art);
+});
+
+check('Wires into a coil stay clear of the via at its other end', () => {
+  // Both ends of a shunt inductor share the ground net, so DRC cannot see a
+  // wire that touches the far via and bypasses the winding.
+  let pairs = 0;
+  for (const band of ['lowpass', 'highpass', 'bandpass', 'bandstop']) for (const capStyle of ['interdigital', 'plate']) {
+    for (const seriesFirst of [true, false]) for (const [traceW, viaPad, padSize] of [[0.3, 0.6, 1.4], [0.6, 0.9, 0.8], [0.15, 0.9, 0.8]]) {
+      const cfg = { ...defaults(), band, capStyle, seriesFirst, order: 3, f1: 90e6, f2: 110e6, coilDiameter: 20, traceW, viaPad, padSize };
+      const { art } = compute(cfg, {}, { quick: true });
+      if (art.meta.routingError) continue;
+      for (const v of art.vias.filter(item => item.role === 'coil-return-via')) {
+        const hole = { pts: [[v.x, v.y], [v.x, v.y]], width: v.diameter };
+        for (const t of art.tracks.filter(item => routeRoles.has(item.role) && item.layer === cfg.rfSignalLayer)) {
+          if (t.pts.some(p => samePoint(p, [v.x, v.y]))) continue;
+          pairs++;
+          assert.ok(gap(hole, t) >= 0.15 - eps, `${band} ${capStyle}: ${t.role} is ${gap(hole, t).toFixed(3)} mm from a coil via`);
+        }
+      }
+    }
+  }
+  assert.ok(pairs > 100);
+});
+
+check('A single small loop clears its own via and reports the inductance it reaches', () => {
+  for (const nH of [0.5, 2, 5, 7, 20]) {
+    const g = coilGeom(defaultContext({ traceW: 0.3, coilDiameter: 10 }), nH * 1e-9);
+    assert.ok(!g.coil.routingError && !g.coil.narrowGap);
+    const [hole] = g.art.vias.filter(v => v.role === 'coil-via');
+    for (const { pts, width } of g.art.tracks.filter(t => t.role === 'coil')) {
+      const path = samePoint(pts[0], [hole.x, hole.y]) ? pts : pts.slice().reverse();
+      let run = 0;
+      for (let i = 1; i < path.length; i++) {
+        run += Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]);
+        if (run < 1.5) continue;
+        const space = segmentDistance(path[i - 1], path[i], [hole.x, hole.y], [hole.x, hole.y]) - (width + hole.diameter) / 2;
+        assert.ok(space >= 0.1 - 1e-6, `${nH} nH loop is ${space.toFixed(3)} mm from its own via`);
+      }
+    }
+    assert.equal(g.art.notes.some(n => /smallest coil/.test(n.text)), g.analysis.L > 1.05e-9 * nH);
+  }
 });
 
 check('IDC physical end gaps include round trace caps', () => {

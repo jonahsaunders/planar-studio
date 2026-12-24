@@ -211,7 +211,7 @@ python source/cost.py
 python source/budget.py
 ```
 
-Use the KiCad Python interpreter with pcbnew for `verify.py`. The budget check compares the price ledger, BOM quantities, supplier minimums and fee subtotals with both READMEs. Use `python source/budget.py --write` in a full checkout to refresh the marked sections, then run the check again. The ZIP contains the review outputs. Regeneration needs the full repository.
+Use the KiCad Python interpreter with pcbnew for `verify.py`. The budget check compares the price ledger, BOM quantities, supplier minimums and fee subtotals with the [R4 README](../README.md#five-board-planning-budget). Use `python source/budget.py --write` in a full checkout to refresh the marked section, then run the check again. The ZIP contains the review outputs. Regeneration needs the full repository.
 
 Run `python source/envelope.py` followed by `python source/bank_check.py` with NumPy installed. The transfer replay checks R2 against all 648 inherited reference cases before changing L1 and using the R3 nominal T2 factor. It does not operate hardware. Prices and availability are offline snapshots.
 
