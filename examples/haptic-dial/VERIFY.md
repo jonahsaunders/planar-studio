@@ -1,6 +1,6 @@
 # Revision A checks
 
-The design uses the [KiStack workflow distributed with Backplane](https://github.com/BackplaneWorks/Backplane/tree/c9aa198272be05a911fd107133e557bd2b91ede2/deploy/kistack/skills). The placement converter and its [license](tools/KiStack-LICENSE) are included. Verification ran with KiCad CLI 10.0.8, CadQuery 2.7 and Node 24. The Backplane desktop application and the STM32 toolchain were unavailable in the build environment.
+The design uses the [KiStack workflow distributed with Backplane](https://github.com/BackplaneWorks/Backplane/tree/c9aa198272be05a911fd107133e557bd2b91ede2/deploy/kistack/skills). The placement converter and its [license](tools/KiStack-LICENSE) are included. Verification ran with KiCad CLI 10.0.8, CadQuery 2.7 Blender 4.3 and Node 24. The Backplane desktop application and the STM32 toolchain were unavailable in the build environment.
 
 | Check | Evidence and result |
 |---|---|
@@ -9,9 +9,15 @@ The design uses the [KiStack workflow distributed with Backplane](https://github
 | Motor path | [Winding report](review/winding.json) records 72 winding paths and three branches meeting at one star. At 20 °C the track estimates exclude barrel resistance |
 | Fabrication | [Gerber audit](review/gerbers.json) matched all 7,798 stator segments, pad flashes and plated drill locations. Both boards have four NPTH fixing holes |
 | Placement | The five encoder CPL designators match the schematic BOM. U1 is at (20,20) mm. The final assembly preview needs manufacturer rotation confirmation |
-| Mechanical | [Fit report](review/fit.json) covers 57 solids in the nominal STEP assembly. No positive-volume interference was found. Wire routing, bearing preload, bolt clearance in the finished print and magnet attraction require bench checks |
+| Mechanical | [Fit report](review/fit.json) covers 170 named items with 618 solids in the nominal STEP assembly. No positive-volume interference was found. Wire routing, bearing preload, bolt clearance in the finished print and magnet attraction require bench checks |
 | Firmware | Host C++ tests exercise six modes, wrap, calibration and fault cutoffs. The sketch simulation uses an ideal rotor. No target build, electrical test or measured torque is asserted |
 | Planar Studio | Motor regression tests and the portable-file test pass. The menu callbacks were exercised with a simulated DOM. A full desktop session has yet to be tested |
+
+## Model scope
+
+The [assembly](mechanical/HapticDial.step) has nine subassemblies in one coordinate system. The stator centre plane is Z = 0. KiCad places the top surface at zero, so its eight auxiliary models use a −0.8 mm offset. The native board supplies the actual routed copper in KiCad. The STEP board bodies are clearance envelopes without etched traces. The [GLB](mechanical/HapticDial.glb?raw=true) shows the six checked copper paths as thin surfaces. Outer traces are raised slightly for visibility. For fabrication, use only the KiCad files and [order package](order/).
+
+The encoder's local SOIC-8, SOT-23 and 0603 STEP files need no global 3D library. J1 gets wires instead of a header. The ST board is a reference based on [UM2516, figures 6–10](https://www.st.com/resource/en/user_manual/dm00564746-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf). The CAD check uses nominal part volumes. The real module may differ in component positions and heights. Check the cradle before gluing. The cable paths illustrate connections and omit stripped-end detail and strain relief.
 
 ## Why a separate winding test matters
 
@@ -31,11 +37,14 @@ node tools/winding.mjs
 python3 tools/check_copper.py
 python3 tools/schematic.py
 /usr/bin/python3 tools/layout.py
-python3 tools/mechanics.py
+python3 tools/mechanics.py --print
 python3 tools/section.py
 python3 tools/export.py
 python3 tools/audit.py
+blender -b --factory-startup --python-exit-code 1 --python tools/render.py -- Hero Motor Controller Sensor GLB Section
 sh firmware/check.sh
 ```
+
+The Blender script uses DejaVu Sans Bold from the standard Linux font directory. It builds the renders from the STEP generator’s mesh output, the checked winding study and the exported front legends. The section and exploded views omit selected parts for clarity.
 
 For the standalone project ZIP, open the checked KiCad files directly. The winding generator requires the surrounding Planar Studio repository. Run the export script to generate fresh ERC and DRC reports before plotting. It stops if KiCad reports a violation. Do not use earlier order files after a failed rebuild. Plot timestamps, generated IDs and renderer output can vary between rebuilds.

@@ -43,7 +43,15 @@ def make(proj):
             assert t.endswith('M30') if f.suffix=='.drl' else t.endswith('M02*')
             z.write(f,f.name)
     run('sch export pdf','-o',review/(proj+'.pdf'),sch)
-    run('pcb render --quality basic --width 1100 --height 1000 --side top','-o',review/(proj+'.png'),pcb)
+    render_pcb=pcb
+    if proj=='Stator':
+        # Only remove MECH1 from the temporary preview. Plot the original file.
+        src=Path(pcb).read_text()
+        start=src.index('	(footprint "Dial:Assembly"')
+        end=src.index('	(footprint ',start+1)
+        render_pcb=tmp/'BareStator.kicad_pcb'
+        render_pcb.write_text(src[:start]+src[end:])
+    run('pcb render --quality basic --width 1100 --height 1000 --side top','-o',review/(proj+'.png'),render_pcb)
     if proj=='Encoder':
         run('pcb export pos --format csv --units mm --side front --smd-only --use-drill-file-origin','-o',tmp/'raw.csv',pcb)
         convert_positions(tmp/'raw.csv',order/'Encoder-CPL.csv')

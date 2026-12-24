@@ -116,7 +116,9 @@ These KiCad 10 projects come with the repository and are separate from the plugi
 
 ### [Haptic Dial](examples/haptic-dial/README.md)
 
-Try a dual-rotor, six-layer PCB motor with programmable detents. Choose **Projects → Example projects → Haptic Dial → Open motor winding**. The [Backplane folder](examples/haptic-dial/) and [project ZIP](examples/Haptic-Dial-A.zip?raw=true) include the KiCad boards, mechanical assembly, firmware and JLCPCB files. This first revision awaits a physical build.
+[![Haptic Dial with wired STM32 controller](examples/haptic-dial/review/Hero.jpg)](examples/haptic-dial/README.md)
+
+Try a dual-rotor, six-layer PCB motor with programmable detents. Choose **Projects → Example projects → Haptic Dial → Open motor winding**. The [Backplane folder](examples/haptic-dial/) and [project ZIP](examples/Haptic-Dial-A.zip?raw=true) include the KiCad boards, [STEP assembly](examples/haptic-dial/mechanical/HapticDial.step?raw=true), [3D model with windings](examples/haptic-dial/mechanical/HapticDial.glb?raw=true), firmware and JLCPCB files. This first revision awaits a physical build.
 
 ### Power supplies
 

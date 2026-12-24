@@ -8,7 +8,10 @@ const build = entry => execFileSync(process.env.ESBUILD || 'esbuild',
   [entry,'--bundle','--define:globalThis.PLANAR_KERNEL='+JSON.stringify(binary),entry.endsWith('study-worker.js')?'--format=iife':'--format=esm','--target=es2022','--legal-comments=inline'],
   {encoding:'utf8', maxBuffer:16*1024*1024});
 const worker = Buffer.from(build('web/js/study-worker.js')).toString('base64');
-const js=build('web/js/app.js').replace(/new URL\(["']\.\.\/study-worker\.js["'],\s*import\.meta\.url\)/g,'studyUrl')
+// The single-file demo also works when opened without a web server.
+const js=build('web/js/app.js')
+  .replace(/images\/haptic-dial-[a-z]+\.jpg/g, path => 'data:image/jpeg;base64,' + readFileSync('web/' + path).toString('base64'))
+  .replace(/new URL\(["']\.\.\/study-worker\.js["'],\s*import\.meta\.url\)/g,'studyUrl')
   .replace(/new Worker\(studyUrl,\s*\{\s*type: "module"\s*\}\)/g,'new Worker(studyUrl)');
 if (!js.includes('new Worker(studyUrl') || /new URL\(.{0,40}study-worker/.test(js))
   throw new Error('Verify all worker URLs in the offline build.');

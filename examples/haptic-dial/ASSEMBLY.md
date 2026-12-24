@@ -1,6 +1,10 @@
 # Mechanical assembly and wiring
 
-Use [Parts.csv](Parts.csv) for quantities and sources. The [STEP model](mechanical/HapticDial.step) locates the motor, bearings, encoder and magnets. The external ESC, small sensor passives, screws, cables, adhesive and feet are outside the solid model. Print each STL in millimetres and place its flat face on the print bed. Use a tough nonmagnetic material. Fit-test a pocket and bearing seat first. A service that offers PA12 or tough resin can supply the printed pieces.
+Use [Parts.csv](Parts.csv) for quantities and sources. The [STEP model](mechanical/HapticDial.step) contains both PCB bodies, the populated encoder, both magnet rotors, grip, spindle, frame, fasteners, seven leads and a two-sided reference model of the purchased controller. The [GLB](mechanical/HapticDial.glb?raw=true) adds the coil paths and markings. The bench power equipment, external USB and supply cables, strain relief and adhesives are outside this model.
+
+![Motor coupling and encoder cutaway](review/Section.jpg)
+
+Print each STL in millimetres and place its flat face on the print bed. Use a tough nonmagnetic material. Fit-test a pocket and bearing seat first. A service that offers PA12 or tough resin can supply the printed pieces.
 
 ![Nominal dimensions](review/section.svg)
 
@@ -17,13 +21,21 @@ Use [Parts.csv](Parts.csv) for quantities and sources. The [STEP model](mechanic
 3. The flat, thin pocket floors face the stator. Bond magnets against the floors using a thin film of epoxy. Bond a retainer over each ring on its outer side. Wipe excess from the centre bores. Cure fully using flat fixtures. Verify both dowels fit the hub holes before closing the assembly.
 4. Slide the shaft through the bearings. Place the 2 mm thrust spacer against the upper inner race, followed by the lower carrier with its hub nose up. Place the two nylon dowels in its hub. The lower carrier rests on the spacer. The upper end of the shaft should project 9 mm above the stator midplane after fitting.
 5. Solder phase wires from below the stator and pass them through the opening near the A/B/C end of the frame. Put the four 7.8 mm spacers on the 80 mm square pattern. Fit the stator with the labels up and the A/B/C terminals over the cable opening. Secure it with M3 × 30 hardware. Keep wires outside the Ø58 mm rotor sweep. Check the lower rotor turns freely.
-6. With the lower assembly restrained, use temporary plastic gap shims to guide the upper rotor down the shaft. Keep fingertips out of the gap. Align the dowels and close both hub noses through the Ø24 opening. Centre the shaft and bond it to the two hubs. Keep both rotors parallel and keep epoxy away from the board and bearings. Remove the shims after curing. Bond the knob to the top retainer with the shaft end in its recess.
+6. With the lower assembly restrained, use temporary plastic gap shims to guide the upper rotor down the shaft. Keep fingertips out of the gap. Align the dowels and close both hub noses through the Ø24 opening. Centre the shaft and bond it to the two hubs. Keep both rotors parallel and keep epoxy away from the board and bearings. Remove the shims after curing. Bond the knob to the top retainer with the shaft end in its recess. A dab of orange paint in the index recess makes the grip position easier to see.
 7. Fit the printed pickup cup to the bottom end of the shaft. Use a removable 0.20 mm shim between the lower bearing inner race and the small end of the cup to set axial play. The shaft end sits 3.4 mm below the lower bearing. Bond the **diametrically** magnetized pickup magnet flush against the shaft end in the cup. Allow approximately 1.35 mm between magnet face and U1 package. Temporarily remove the encoder for access, then reinstall it. Confirm one clean angle wrap per turn before committing the cup position.
 8. Check axial and radial runout through a complete revolution at both extremes of shaft travel. Nominal carrier clearance is 0.8 mm each side. Aim to retain at least 0.4 mm after tolerance and float. Adjust spacers or remake warped parts if needed. If the rotor binds or any magnet is loose, leave motor power disconnected.
 
+## Fit the controller
+
+![Controller reference, MCU side up on the left and power side up on the right](review/Controller.jpg)
+
+The [controller module](mechanical/modules/Controller.step) uses the board envelope and component groups in ST’s UM2516 drawings. Small parts, solder geometry, pad locations and package markings are representative. Use the actual silkscreen and schematic for wiring. The module is purchased complete. Its internals stay off the JLCPCB assembly order.
+
+Print one [insulating cradle](mechanical/controller-cradle.stl) for the illustrated desktop arrangement. Dry-fit it with the STM32G431 side up and the three phase connections toward the dial. Confirm the four small posts support bare board edges, clear copper joints and avoid the potentiometer and USB connector underneath. Adjust the posts to your revision before attaching the board with insulating adhesive. Secure the cradle and cables separately. Leave the underside ventilated.
+
 ## Wire the controller
 
-Keep the ST-LINK daughterboard fitted. Identify the silk labels on the actual board and compare the [ST manual](https://www.st.com/resource/en/user_manual/dm00564746-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf) and [MB1419 B01 schematic](https://www.st.com/resource/en/schematic_pack/mb1419-g431cbu6-b01_schematic.pdf). The encoder uses the pull-ups on J8. Keep the harness under 100 mm and physically separate from phase leads. Check the assembled 3.3 V rail and I²C waveform before relying on the sensor.
+Keep the ST-LINK daughterboard fitted. Identify the silk labels on the actual board and compare the [ST manual](https://www.st.com/resource/en/user_manual/dm00564746-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf) and [MB1419 B01 schematic](https://www.st.com/resource/en/schematic_pack/mb1419-g431cbu6-b01_schematic.pdf). The encoder uses the pull-ups on J8. Route the encoder bundle separately from the phases. The illustrated paths use about 119–135 mm for the encoder and 108–110 mm for the three phases, before stripping and service allowance. Start with 160 mm sensor leads and 150 mm phase leads. Trim to the shortest practical length after positioning the controller. Check the assembled 3.3 V rail and I²C waveform before relying on the sensor.
 
 | From | To | Function |
 |---|---|---|

@@ -226,7 +226,7 @@
 			(uuid "fe28f247-d121-54d0-8780-54ab2e70e76f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+		(model "${KIPRJMOD}/Packages.3dshapes/MLCC0603.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -704,7 +704,7 @@
 			(uuid "e0f6fd7f-30bf-5b2a-8fbc-6ef524269e41")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+		(model "${KIPRJMOD}/Packages.3dshapes/XC6206.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1060,17 +1060,6 @@
 			(uuid "37357f02-c02f-5cfc-b8a1-ba22d83cdd84")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 		(layer "F.Cu")
@@ -1420,7 +1409,7 @@
 			(uuid "11886891-58fe-5b8f-ab74-e32fe3a38411")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.step"
+		(model "${KIPRJMOD}/Packages.3dshapes/AS5600.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1678,7 +1667,7 @@
 			(uuid "d14cf30d-8751-518d-a219-5d6632c33907")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+		(model "${KIPRJMOD}/Packages.3dshapes/MLCC0603.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1828,7 +1817,7 @@
 			(uuid "2903908e-11e8-57ae-ae68-2698e465d513")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+		(model "${KIPRJMOD}/Packages.3dshapes/MLCC0603.step"
 			(offset
 				(xyz 0 0 0)
 			)

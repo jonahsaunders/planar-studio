@@ -3,6 +3,7 @@ import json, math, uuid, re
 from pathlib import Path
 import pcbnew as k
 from parts import *
+from link_models import link_models
 mm=k.FromMM
 def p(x,y):return k.VECTOR2I(round(1e6*(100+x)),round(1e6*(100+y)))
 def add(thing): board.Add(thing);return thing
@@ -105,7 +106,7 @@ for project,components in boards.items():
         if code:
             tag='(property "Reference" "'+ref+'"'
             src=src.replace(tag,'(property "LCSC" "'+code+'" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))\n\t\t'+tag)
-    Path(filename).write_text(src)
+    Path(filename).write_text(link_models(project,src))
     settings=json.load(open('/usr/share/kicad/template/kicad.kicad_pro'))
     settings['meta']['filename']=project+'.kicad_pro'
     settings['board']['design_settings']['rules'].update(min_clearance=.2,min_track_width=.2,

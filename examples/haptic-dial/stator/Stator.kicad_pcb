@@ -92,6 +92,27 @@
 			(outputdirectory "")
 		)
 	)
+	(footprint "Dial:Assembly" (layer "F.Cu") (uuid "88edb64b-0509-50cd-bdcf-d900f33d4906") (at 100 100)
+  (property "Reference" "MECH1" (at 0 0) (layer "F.Fab") (hide yes) (uuid "70e5bff1-b196-5a70-b9c5-a58141a41349") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "Haptic Dial A" (at 0 0) (layer "F.Fab") (hide yes) (uuid "a2d1de42-1912-535a-ac0a-1bdbe7c4b287") (effects (font (size 1 1) (thickness 0.15))))
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (model "${KIPRJMOD}/../mechanical/modules/Encoder.step"
+    (offset (xyz 0 0 -0.8)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+  (model "${KIPRJMOD}/../mechanical/modules/Controller.step"
+    (offset (xyz 0 0 -0.8)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+  (model "${KIPRJMOD}/../mechanical/modules/Harness.step"
+    (offset (xyz 0 0 -0.8)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+  (model "${KIPRJMOD}/../mechanical/modules/Mount.step"
+    (offset (xyz 0 0 -0.8)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+  (model "${KIPRJMOD}/../mechanical/modules/Knob.step"
+    (offset (xyz 0 0 -0.8)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+  (model "${KIPRJMOD}/../mechanical/modules/UpperRotor.step"
+    (offset (xyz 0 0 -0.8)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+  (model "${KIPRJMOD}/../mechanical/modules/LowerRotor.step"
+    (offset (xyz 0 0 -0.8)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+  (model "${KIPRJMOD}/../mechanical/modules/Spindle.step"
+    (offset (xyz 0 0 -0.8)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+	)
 	(footprint "Dial:Phase"
 		(layer "F.Cu")
 		(uuid "16423cba-bb9a-5adb-bd9a-82fcea8a7e7c")

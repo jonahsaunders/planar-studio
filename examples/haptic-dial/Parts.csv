@@ -12,7 +12,7 @@ Power,Source,1,Regulated 12 V current-limited bench supply,Lab equipment,For nor
 Power,Protection,1,Inline fuse holder with 0.5 A time-delay fuse and accessible DC switch rated at least 24 V DC 1 A,Electronic distributor,Install in positive lead and check startup current before PD use
 Power,Data cable,1,USB Micro-B data cable to host,Standard ST-LINK compatible,Must carry data
 Wiring,Phases,3,26 AWG stranded insulated copper leads about 150 mm each,Electronics distributor,Use distinct colours
-Wiring,J1,4,28 AWG flexible leads 60-90 mm each,Electronics distributor,Solder directly with no header
+Wiring,J1,4,28 AWG flexible leads about 160 mm each,Electronics distributor,Solder directly with no header
 Wiring,Supply,2,22 AWG insulated red and black leads plus heat shrink,Electronics distributor,Strain-relieve all connections
 Magnets,Rotor,32,8 x 3 mm axial N52 neodymium discs,https://www.jc-magnetics.com/8x3mm-Epoxy-Coated-Neodymium-Magnets,Buy spares and measure fit in 8.28 mm pockets
 Magnets,Pickup,1,AS-MA-GS-D6x2.5DNiSm diametric SmCo 6 x 2.5 mm,https://as-electronic.net/en/AS-MA-GS-D6x2.5DNiSm,Check sensor field before final bonding
@@ -22,6 +22,7 @@ Mechanics,Index pins,2,2 mm nylon rod cut to 10 mm,Model or plastics supplier,No
 Fasteners,Outer,4,M3 x 30 mm stainless socket screw with nut and washer,Standard metric hardware,Stator corners through frame
 Fasteners,Inner,4,M3 x 25 mm socket head screw with nut and washer,Standard metric hardware,Recess head at frame top before fitting motor
 Fasteners,Feet,4,20 mm high x 10 mm diameter adhesive feet,Standard hardware,Clear encoder board and solder joints
+Printing,Controller cradle,1,controller-cradle.stl,mechanical/,Dry-fit posts against your board revision
 Printing,Carrier,2,rotor.stl,mechanical/,Tough resin or PA12
 Printing,Lids,2,retainer.stl,mechanical/,Bond over pockets
 Printing,Grip,1,knob.stl,mechanical/,Knurled edge and index dot
@@ -31,5 +32,5 @@ Printing,Cup,1,encoder-cup.stl,mechanical/,Captures sensor magnet
 Printing,Outer spacers,4,stator-spacer.stl,mechanical/,7.8 mm
 Printing,Inner spacers,4,encoder-spacer.stl,mechanical/,9 mm
 Consumables,Adhesive,1,Two-part structural epoxy compatible with print material and coated magnets,Hardware supplier,Keep adhesive off bearing races
-Consumables,Mounting,1,Insulated ESC support and harness strain relief,Electronics distributor,Mount outside rotating assembly
+Consumables,Mounting,1,Insulating adhesive pads and harness strain relief,Electronics distributor,Mount outside rotating assembly
 Consumables,Bench,1,Solder and flux plus insulating tape and temporary nonmagnetic shims,Electronics distributor,Use calipers and a DMM for acceptance

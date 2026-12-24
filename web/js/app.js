@@ -857,6 +857,24 @@ function openStarterProjects() {
   openProjectTemplates(starterProjects, 'Starter projects');
 }
 
+function exampleGallery(views) {
+  const image = el('img', { decoding: 'async' });
+  const caption = el('figcaption', { 'aria-live': 'polite' });
+  const controls = el('div', { class: 'view-switch', role: 'group', 'aria-label': 'Hardware view' });
+  function select(view) {
+    image.src = view.image;
+    image.alt = view.title + ' render';
+    caption.textContent = view.caption;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(views[i] === view)));
+  }
+  const buttons = views.map(view => el('button', {
+    type: 'button', text: view.title, onClick: () => select(view)
+  }));
+  for (const button of buttons) controls.append(button);
+  select(views[0]);
+  return el('figure', { class: 'example-gallery' }, controls, image, caption);
+}
+
 function openProjectTemplates(entries, title) {
   const list = el('div', { class: 'export-grid starter-projects' });
   for (const starter of entries) {
@@ -873,9 +891,10 @@ function openProjectTemplates(entries, title) {
     if (starter.folder) {
       const folder = el('details', { class: 'example-folder', open: true },
         el('summary', { text: starter.name }),
-        el('p', { text: 'Backplane project in the repository' }),
-        el('code', { text: starter.folder }),
-        el('p', { text: 'KiCad boards · JLCPCB order files · STEP and STL · Firmware' }),
+        starter.views?.length ? exampleGallery(starter.views) : null,
+        el('a', { href: 'https://github.com/jonahsaunders/planar-studio/tree/main/' + starter.folder + '#readme',
+          target: '_blank', rel: 'noopener noreferrer', text: 'View project and 3D files on GitHub ↗' }),
+        el('p', {}, 'Backplane folder ', el('code', { text: starter.folder })),
         row);
       list.append(folder);
     } else list.append(row);

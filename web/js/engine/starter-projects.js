@@ -44,6 +44,11 @@ export const starterProjects = [
 export const hardwareExamples = [{
   id: 'haptic-dial', kind: 'motor', name: 'Haptic Dial', folder: 'examples/haptic-dial',
   target: 'Explore a six-layer stator between two rings of 16 magnets.',
+  views: [
+    { title: 'Assembly', image: 'images/haptic-dial-hero.jpg', caption: 'The 60 mm knob drives both magnet carriers. The STM32 controller sits on the right.' },
+    { title: 'Cutaway', image: 'images/haptic-dial-section.jpg', caption: 'The brass shaft joins the two rotors through the centre of the fixed PCB. The AS5600 reads its angle below.' },
+    { title: 'Controller', image: 'images/haptic-dial-controller.jpg', caption: 'B-G431B-ESC1 reference model. The STM32G431 is on the left view. The reverse shows the six power switches.' },
+  ],
   edit: 'Vary both air gaps or the peak phase current. Compare torque and copper loss.',
   expected: 'The model estimates torque. Open examples/haptic-dial in Backplane for the actual boards, mount and firmware.',
   setup: defaults => ({

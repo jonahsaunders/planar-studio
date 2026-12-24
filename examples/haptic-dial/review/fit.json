@@ -1,9 +1,30 @@
 {
-  "solids": 57,
+  "solids": 618,
+  "items": 170,
+  "modules": [
+    "Stator",
+    "Encoder",
+    "Controller",
+    "Harness",
+    "Mount",
+    "Spindle",
+    "UpperRotor",
+    "LowerRotor",
+    "Knob"
+  ],
   "nominal_intersections": {},
+  "lead_lengths_mm": {
+    "Phase_A": 109.82,
+    "Phase_B": 108.99,
+    "Phase_C": 108.48,
+    "J1_5V": 127.64,
+    "J1_GND": 118.91,
+    "J1_SCL": 129.31,
+    "J1_SDA": 134.82
+  },
   "rotor_to_mask_mm": 0.8,
   "magnet_to_mask_mm": 1.3,
   "pickup_to_package_mm": 1.35,
   "axial_float_mm": 0.2,
-  "scope": "Nominal rigid envelopes. No wires, external ESC, mounting hardware, sensor passives, adhesive, flex or tolerance stack."
+  "scope": "Nominal rigid geometry and illustrative harness. Controller layout and cradle are approximate. No threads, adhesive, cable flex, tolerance stack, external power source or USB cable."
 }

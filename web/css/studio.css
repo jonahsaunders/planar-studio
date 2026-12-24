@@ -170,5 +170,10 @@ button.note:hover {border-color:var(--accent)}
 
 .example-folder { grid-column:1/-1; padding:14px; border:1px solid var(--line-soft); border-radius:10px; }
 .example-folder summary { cursor:pointer; font-weight:600; }
+.example-folder a { color:var(--accent); text-underline-offset:3px; }
+.example-gallery { margin:12px 0; display:grid; gap:8px; justify-items:center; }
+.example-gallery .view-switch { flex-wrap:wrap; justify-content:center; }
+.example-gallery img { display:block; max-width:100%; width:100%; height:clamp(130px,30vh,265px); object-fit:contain; }
+.example-gallery figcaption { line-height:1.45; color:var(--text-dim); }
 .example-folder p { margin:12px 0 5px; }
 .example-folder .export-card { width:100%; margin-top:10px; }
