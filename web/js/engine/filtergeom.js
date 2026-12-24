@@ -316,6 +316,16 @@ export function layoutInterdigital(design, ctx) {
     x += r.w + gap;
   });
 
+  /* Every resonator is grounded, so DRC sees one net and allows its via to
+     touch the open end of the next resonator. That shorts both of them. */
+  const viaGap = Math.min(...R.slice(1).map((r, i) =>
+    centres[i + 1] - centres[i] - ctx.viaPad / 2 - Math.max(r.w, R[i].w) / 2));
+  const viaLimit = Math.min(ctx.clearance, ctx.minGap);
+  if (viaGap < viaLimit - 1e-6) {
+    A.meta.routingError = `The ground vias ${viaGap > 0 ? `are only ${viaGap.toFixed(3)} mm from` : 'touch'} the next resonator. `
+      + `Use a via pad under ${Math.max(0, ctx.viaPad - 2 * (viaLimit - viaGap)).toFixed(2)} mm, a thicker dielectric or a lower resonator impedance.`;
+  }
+
   const xEnd = centres[centres.length - 1] + R[R.length - 1].w / 2;
 
   // Ground rails top and bottom, stitched.
@@ -508,7 +518,8 @@ export function coilGeom(ctx, targetL, opt = {}) {
     sfM: 4, sfN1: 1, sfN2: 1, sfN3: 1,
     boardT: ctx.boardT, epsR: ctx.er, copperOz: ctx.copperOz,
     viaDrill: ctx.viaDrill, viaPad: ctx.viaPad,
-    padSize: ctx.padSize, padDrill: ctx.padDrill, externalTerminals: true,
+    // The return terminal gets a via, so space the pair for whichever is wider.
+    padSize: Math.max(ctx.padSize, ctx.viaPad), padDrill: ctx.padDrill, externalTerminals: true,
     freq: opt.freq || 1e8, current: 0.5, tempC: 25, cExtra: 0,
     layerNames: (opt.layers || ctx.coilLayers) <= ctx.layers.length ? ctx.layers.slice(0, opt.layers || ctx.coilLayers) : null,
   };
@@ -527,6 +538,20 @@ export function coilGeom(ctx, targetL, opt = {}) {
     if (!fewer.coil || fewer.coil.spiral.turnsUsed >= sol.coil.spiral.turnsUsed) break;
     sol = fewer;
   }
+  // A single small loop can close on its own via. Use the smallest that clears.
+  let floorNote = null;
+  if ((sol.coil?.routingError || sol.coil?.narrowGap) && sol.coil.spiral.turnsUsed < 2) {
+    const step = base.traceW / 4;
+    for (let d = sol.cfg.dOuter + step; d <= dOuter + 1e-9; d += step) {
+      const wider = { ...sol.cfg, dOuter: d, dInner: d * 0.35 };
+      const loop = buildCoil(wider);
+      if (loop.routingError || loop.narrowGap) continue;
+      const measured = analyse(wider, loop, { segmentCap: 1200 });
+      sol = { ...sol, cfg: wider, coil: loop, a: measured, L: measured.L, dOuter: d, converged: false };
+      if (measured.L > 1.05 * targetL) floorNote = { level: 'warn', text: `The smallest coil that clears its own via gives ${(measured.L * 1e9).toFixed(1)} nH instead of ${(targetL * 1e9).toFixed(1)} nH. The response uses the larger value. Use a smaller via or a lower frequency, or a distributed filter.` };
+      break;
+    }
+  }
   const cfg = sol.cfg || base;
   const coil = sol.coil || buildCoil(cfg);
   const a = sol.a || analyse(cfg, coil, { segmentCap: 1200 });
@@ -535,6 +560,7 @@ export function coilGeom(ctx, targetL, opt = {}) {
   const A = artwork({ name: 'spiral', kind: 'component' });
   if (coil.exactPaths) A.meta.exactPaths = true;
   A.notes.push(...narrowGapNote(coil));
+  if (floorNote) A.notes.push(floorNote);
   const ang = -Math.PI / 2;
   const rot = (p) => [p[0] * Math.cos(ang) - p[1] * Math.sin(ang), p[0] * Math.sin(ang) + p[1] * Math.cos(ang)];
 
@@ -684,9 +710,10 @@ export function layoutLumped(design, ctx) {
       const dx = x + built.span / 2;
       merge(A, transform(built.art, { dx, dy: built.dy || 0 }));
       const aX = dx + built.portA[0], aY = built.portA[1] + (built.dy || 0);
-      // Reach a multilayer coil from above its terminal. A horizontal leg
-      // across the terminal row would touch an intervening transition via.
-      A.tracks.push(track(L, ctx.traceW, lroute(dx, 0, aX, aY, !built.art.meta.exactPaths), { role: 'route', net: netIn }));
+      // Run along the spine, then drop straight onto the terminal. A horizontal
+      // leg in the terminal row passes the via at the coil's grounded end, and
+      // touching it bypasses the inductor on a single net, unseen by DRC.
+      A.tracks.push(track(L, ctx.traceW, lroute(dx, 0, aX, aY, false), { role: 'route', net: netIn }));
       built.groundPoints.forEach((gp) => {
         placed.push({ ground: [dx + gp[0], gp[1] + (built.dy || 0)] });
       });
@@ -870,7 +897,7 @@ function buildShunt(el, ctx, warn, netIn) {
     merge(A, transform(flipped, { dx: 0, dy: dyL }));
     const a = [-gl.portA[0], -gl.portA[1] + dyL];
     const b = [-gl.portB[0], -gl.portB[1] + dyL];
-    A.tracks.push(track(L, ctx.traceW, lroute(gc.portB[0], gc.portB[1] + dyC, a[0], a[1], !gl.coil.exactPaths), { role: 'link' }));
+    A.tracks.push(track(L, ctx.traceW, lroute(gc.portB[0], gc.portB[1] + dyC, a[0], a[1], false), { role: 'link' }));
     const side = -boundsCopper(gl.art).x1 - Math.max(ctx.clearance * 2, 0.5);
     A.tracks.push(track(L, ctx.traceW, [b, [side, b[1]], [side, dyL - gl.radius - 0.4]], { role: 'coil-return' }));
     groundPoints.push([side, dyL - gl.radius - 0.4]);

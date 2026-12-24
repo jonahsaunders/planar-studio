@@ -821,7 +821,8 @@ function moveInnerVia(coil, cfg) {
 
 /* Does a terminal or via reach a turn that it is not the end of? Follow each
    conductor away from the node: once it has cleared the copper, coming back
-   within the gap means a different turn. Callers that place their own terminals
+   within the gap means a different turn. A conductor that has run well past the
+   keepout and is still inside it is a small loop wrapped around the node. Callers that place their own terminals
    set externalTerminals. */
 function nodesTouchTurns(coil, cfg, required = fabricationGap(cfg)) {
   const drilled = cfg.padDrill > 0, last = coil.layers.length - 1;
@@ -841,8 +842,11 @@ function nodesTouchTurns(coil, cfg, required = fabricationGap(cfg)) {
       const near = path.slice(1).map((b, i) => pointSegment(at, path[i], b) < keepout);
       const attached = p => Math.hypot(p[0] - at[0], p[1] - at[1]) < radius;
       let from = 0, to = near.length;
-      if (attached(path[0])) while (from < to && near[from]) from++;
-      if (attached(path.at(-1))) while (to > from && near[to - 1]) to--;
+      const step = i => Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]);
+      let reach = 2.5 * keepout;
+      if (attached(path[0])) while (from < to && near[from] && (reach -= step(from)) > 0) from++;
+      reach = 2.5 * keepout;
+      if (attached(path.at(-1))) while (to > from && near[to - 1] && (reach -= step(to - 1)) > 0) to--;
       return near.slice(from, to).some(Boolean);
     });
   });
