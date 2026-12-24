@@ -843,10 +843,11 @@ function nodesTouchTurns(coil, cfg, required = fabricationGap(cfg)) {
       const attached = p => Math.hypot(p[0] - at[0], p[1] - at[1]) < radius;
       let from = 0, to = near.length;
       const step = i => Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]);
-      let reach = 2.5 * keepout;
-      if (attached(path[0])) while (from < to && near[from] && (reach -= step(from)) > 0) from++;
-      reach = 2.5 * keepout;
-      if (attached(path.at(-1))) while (to > from && near[to - 1] && (reach -= step(to - 1)) > 0) to--;
+      const reach = 2.5 * keepout;
+      let run = 0;
+      if (attached(path[0])) while (from < to && near[from] && run < reach) run += step(from++);
+      run = 0;
+      if (attached(path.at(-1))) while (to > from && near[to - 1] && run < reach) run += step(--to);
       return near.slice(from, to).some(Boolean);
     });
   });
