@@ -169,16 +169,15 @@ An optional sourcing reserve of USD {usd(reserve)} brings the subtotal to **USD 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--write',action='store_true',help='Update the two marked sections')
-    parser.add_argument('--root-readme',type=Path,default=R4.parents[1]/'README.md')
+    parser.add_argument('--write',action='store_true',help='Update the marked section')
     args=parser.parse_args()
     start,end='<!-- R4-BUDGET:START -->','<!-- R4-BUDGET:END -->'
-    for path,prefix in [(R4/'README.md',''),(args.root_readme,'examples/PlasmaBridge-R4/')]:
-        original=path.read_text(encoding='utf-8')
-        assert original.count(start)==original.count(end)==1 and original.index(start)<original.index(end),path
-        result=original.split(start)[0]+start+'\n\n'+render(prefix)+'\n\n'+end+original.split(end)[1]
-        if args.write:
-            path.write_bytes(result.encode('utf-8'))
-        elif result!=original:
-            raise SystemExit('Stale price section in '+str(path))
+    path=R4/'README.md'
+    original=path.read_text(encoding='utf-8')
+    assert original.count(start)==original.count(end)==1 and original.index(start)<original.index(end),path
+    result=original.split(start)[0]+start+'\n\n'+render('')+'\n\n'+end+original.split(end)[1]
+    if args.write:
+        path.write_bytes(result.encode('utf-8'))
+    elif result!=original:
+        raise SystemExit('Stale price section in '+str(path))
     print(f"Verified {len(refs)} placements, {len(regular)} ordinary part groups, 6 RFQs and USD {grand} before rounding.")
