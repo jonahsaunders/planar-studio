@@ -1,19 +1,33 @@
 Group,Reference,Quantity,Part or specification,Sourcing reference,Assembly note
 PCB,Stator,1,96 x 115 x 1.6 mm 6-layer FR4,https://jlcpcb.com/,Use order/Stator-Gerbers.zip
 PCB,Encoder,1,40 x 40 x 1.6 mm 2-layer FR4,https://jlcpcb.com/,Use order/Encoder-Gerbers.zip
-SMT,U1,1,ams AS5600-ASOM SOIC-8 C79815,https://jlcpcb.com/partdetail/AMS-AS5600ASOM/C79815,Alternate https://www.newark.com/ams-osram-group/as5600-asom/magnetic-pos-sensor-12bit-soic/dp/69AK3797RL
-SMT,U2,1,Torex XC6206P332MR-G SOT-23 C5446,https://jlcpcb.com/partdetail/XC6206P332MR-G/C5446,Pin 1 GND / 2 OUT / 3 IN
-SMT,C1 C2,2,Samsung CL10A105KB8NNNC 1uF X5R 0603 C15849,https://jlcpcb.com/partdetail/C15849,Nonpolar
-SMT,C3,1,Yageo CC0603KRX7R9BB104 100nF 50V X7R 0603 C14663,https://jlcpcb.com/partdetail/Yageo-CC0603KRX7R9BB104/C14663,Nonpolar
-Controller,ESC,1,ST B-G431B-ESC1 with ST-LINK daughterboard,https://www.newark.com/stmicroelectronics/b-g431b-esc1/discovery-board-32bit-arm-cortex/dp/39AH4955,Alternate DigiKey 10321670 or Mouser 511-B-G431B-ESC1
-Power,PD cable,1,Adafruit 5450 USB-C PD to 12V DC barrel plug,https://www.adafruit.com/product/5450,Optional after current-limited bench tests
-Power,DC adapter,1,Adafruit 368 female jack to screw terminal,https://www.adafruit.com/product/368,Verify centre positive and fit with spring tip on 5450
-Power,Source,1,Regulated 12 V current-limited bench supply,Lab equipment,For normal PD use a USB-C supply explicitly listing 12 V output
-Power,Protection,1,Inline fuse holder with 0.5 A time-delay fuse and accessible DC switch rated at least 24 V DC 1 A,Electronic distributor,Install in positive lead and check startup current before PD use
-Power,Data cable,1,USB Micro-B data cable to host,Standard ST-LINK compatible,Must carry data
-Wiring,Phases,3,26 AWG stranded insulated copper leads about 60 mm each,Electronics distributor,Use distinct colours
-Wiring,J1,4,28 AWG flexible leads about 170 mm each,Electronics distributor,Solder directly with no header
-Wiring,Supply,2,22 AWG insulated red and black leads plus heat shrink,Electronics distributor,Strain-relieve all connections
+Stator SMT,C1 C2 C3 C4 C7 C11 C12 C18,8,100nF C_0603_1608Metric C14663,https://www.lcsc.com/product-detail/C14663.html,Stator top side
+Stator SMT,C5 C13 C15 C16 C17,5,1uF C_0603_1608Metric C15849,https://www.lcsc.com/product-detail/C15849.html,Stator top side
+Stator SMT,C6 C9,2,4.7uF C_0603_1608Metric C19666,https://www.lcsc.com/product-detail/C19666.html,Stator top side
+Stator SMT,C8,1,10nF C_0603_1608Metric C57112,https://www.lcsc.com/product-detail/C57112.html,Stator top side
+Stator SMT,C10,1,22uF C_0805_2012Metric C45783,https://www.lcsc.com/product-detail/C45783.html,Stator top side
+Stator SMT,C14,1,1nF C_0603_1608Metric C1588,https://www.lcsc.com/product-detail/C1588.html,Stator top side
+Stator SMT,D1,1,USBLC6-2SC6 SOT-23-6 C7519,https://www.lcsc.com/product-detail/C7519.html,Stator top side
+Stator SMT,F1,1,ASMD1206-050 Fuse_1206_3216Metric C135338,https://www.lcsc.com/product-detail/C135338.html,Stator top side
+Stator SMT,J1,1,TYPE-C-31-M-12 USB_C_Receptacle_HRO_TYPE-C-31-M-12 C165948,https://www.lcsc.com/product-detail/C165948.html,Stator top side
+Stator SMT,R1 R2 R3,3,0 R_0603_1608Metric C21189,https://www.lcsc.com/product-detail/C21189.html,Stator top side
+Stator SMT,R4 R5,2,5k1 R_0603_1608Metric C23186,https://www.lcsc.com/product-detail/C23186.html,Stator top side
+Stator SMT,R6 R7 R11,3,10k R_0603_1608Metric C25804,https://www.lcsc.com/product-detail/C25804.html,Stator top side
+Stator SMT,R8 R9,2,4k7 R_0603_1608Metric C23162,https://www.lcsc.com/product-detail/C23162.html,Stator top side
+Stator SMT,R10,1,18k R_0603_1608Metric C25810,https://www.lcsc.com/product-detail/C25810.html,Stator top side
+Stator SMT,U1,1,STM32G431CBT6 LQFP-48_7x7mm_P0.5mm C529355,https://www.lcsc.com/product-detail/C529355.html,Stator top side
+Stator SMT,U2,1,STSPIN233 QFN-16-1EP_3x3mm_P0.5mm_EP1.75x1.75mm C2653468,https://www.lcsc.com/product-detail/C2653468.html,Stator top side
+Stator SMT,U3,1,CH340N SOIC-8_3.9x4.9mm_P1.27mm C2977777,https://www.lcsc.com/product-detail/C2977777.html,Stator top side
+Stator SMT,U4,1,TPS22918DBVR SOT-23-6 C131941,https://www.lcsc.com/product-detail/C131941.html,Stator top side
+Stator SMT,U5,1,AP2112K-3.3TRG1 SOT-23-5 C51118,https://www.lcsc.com/product-detail/C51118.html,Stator top side
+Encoder SMT,C1 C2,2,1uF C_0603_1608Metric C15849,https://www.lcsc.com/product-detail/C15849.html,Encoder top side
+Encoder SMT,C3,1,100nF C_0603_1608Metric C14663,https://www.lcsc.com/product-detail/C14663.html,Encoder top side
+Encoder SMT,U1,1,AS5600-ASOM SOIC-8_3.9x4.9mm_P1.27mm C79815,https://www.lcsc.com/product-detail/C79815.html,Encoder top side
+Encoder SMT,U2,1,XC6206P332MR-G SOT-23 C5446,https://www.lcsc.com/product-detail/C5446.html,Encoder top side
+Power,USB-C,1,5 V powered USB data connection rated at least 500 mA,USB host or powered hub,Use a data cable and accessible disconnect
+Programming,J3,1,ST-LINK SWD probe and 5-wire 2.54 mm pogo adapter,https://www.st.com/en/development-tools/stlink-v3minie.html,Use target voltage sense. Match signals before connecting
+Wiring,J2 to J1,4,28 AWG flexible stranded wire cut initially to 140 mm each,Electronics distributor,Trim to fit and strain-relieve below board
+Bring-up,USB tester,1,Current-limited 5 V source and USB-C breakout,Lab equipment,Check rails before connecting a host
 Magnets,Rotor,32,8 x 3 mm axial N52 neodymium discs,https://www.jc-magnetics.com/8x3mm-Epoxy-Coated-Neodymium-Magnets,Buy spares and measure fit in 8.28 mm pockets
 Magnets,Pickup,1,AS-MA-GS-D6x2.5DNiSm diametric SmCo 6 x 2.5 mm,https://as-electronic.net/en/AS-MA-GS-D6x2.5DNiSm,Check sensor field before final bonding
 Mechanics,Bearings,2,626ZZ shielded 6 x 19 x 6 mm,https://vxb.com/products/626zz-bearing-6x19x6-shielded-miniature,Select low-friction bearings
@@ -21,9 +35,7 @@ Mechanics,Shaft,1,6 mm brass rod cut to 35 mm RS PRO 682630,https://us.rs-online
 Mechanics,Index pins,2,2 mm nylon rod cut to 10 mm,Model or plastics supplier,Nonmagnetic
 Fasteners,Outer,4,M3 x 30 mm stainless socket screw with nut and washer,Standard metric hardware,Stator corners through frame
 Fasteners,Inner,4,M3 x 25 mm socket head screw with nut and washer,Standard metric hardware,Recess head at frame top before fitting motor
-Fasteners,Controller mount,4,M3 x 8 mm stainless socket screw with nut and washer,Standard metric hardware,H5 to H8 - bolt bracket to stator before fitting frame
 Fasteners,Feet,4,20 mm high x 10 mm diameter adhesive feet,Standard hardware,Clear encoder board and solder joints
-Printing,Controller cradle,1,controller-cradle.stl,mechanical/,A2 bracket - check contact tips against actual module
 Printing,Carrier,2,rotor.stl,mechanical/,Tough resin or PA12
 Printing,Lids,2,retainer.stl,mechanical/,Bond over pockets
 Printing,Grip,1,knob.stl,mechanical/,Knurled edge and index dot

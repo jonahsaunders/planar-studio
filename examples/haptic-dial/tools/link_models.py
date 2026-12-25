@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from parts import uid
 
-MODULES=('Encoder','Controller','Harness','Mount','Knob','UpperRotor','LowerRotor','Spindle')
+MODULES=('Encoder','Harness','Mount','Knob','UpperRotor','LowerRotor','Spindle')
 
 def link_models(project,src):
     if project=='Encoder':
@@ -25,7 +25,7 @@ def link_models(project,src):
     Path('stator/Dial.pretty/Assembly.kicad_mod').write_text(
         '(footprint "Assembly" (version 20240108) (generator "pcbnew") (layer "F.Cu")\n'+body+')\n')
     instance='\t(footprint "Dial:Assembly" (layer "F.Cu") (uuid "'+uid('dial-assembly')+'") (at 100 100)\n'
-    for prop,value in [('Reference','MECH1'),('Value','Haptic Dial A2')]:
+    for prop,value in [('Reference','MECH1'),('Value','Haptic Dial B')]:
         instance+=f'  (property "{prop}" "{value}" (at 0 0) (layer "F.Fab") (hide yes) (uuid "{uid(prop)}") (effects (font (size 1 1) (thickness 0.15))))\n'
     i=src.index('\t(footprint ')
     return src[:i]+instance+body+'\t)\n'+src[i:]

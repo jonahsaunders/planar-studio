@@ -1,5 +1,5 @@
 """Parametric package, controller and harness models for Haptic Dial. Units are mm.
-The purchased controller is a fit model based on ST UM2516 figs 6–8 and 10.
+Envelope models use nominal bodies and simplified leads.
 Board-local +Y is up in the drawing. +Z points out of the component face.
 """
 from pathlib import Path
@@ -66,117 +66,75 @@ colors={
 def color(key):
     rgb=colors[key];return cq.Color(*[int(rgb[i:i+2],16)/255 for i in [0,2,4]],1.,True)
 
-# The main board and ST-LINK section remain joined. Controller is MCU side up.
-from dimensions import EX,EY,EZ,SUPPORTS,PORT
-J7=[(EX-19.2,EY-y) for y in [.95,6.35,11.75]]
-J8=[(EX+13.9,EY-y) for y in [1.65,3.6,5.55,7.5,9.45]]
-def controller(add):
-    def put(name,part,mat):
-        add(name,part.translate((EX,EY,EZ)),mat)
-    board=box(0,0,-1.6,41,30,1.6,.24)
-    for x,w in [(-11.25,18.5),(9.2,9.8),(18.25,4.5)]:
-        board=board.cut(box(x,3.35,-2,w,1.,3))
-    put('MB1419',board,'BluePCB')
-    # Gold pads, castellations represented as surface lands.
-    lands=[]
-    for x,y in J7:
-        for z in [0,-1.64]:lands.append(box(x-EX,y-EY,z,2.45,4.05,.04,.08))
-    for x,y in J8:lands.append(box(x-EX,y-EY,0,1.45,1.5,.04,.08))
-    for y in [1.20,-13.25]:
-        for z in [0,-1.64]:lands.append(box(18.5,y,z,3.8,2.95,.04))
-    for i in range(4):lands.append(box(6.1+1.9*i,-14.,0,1.55,1.82,.04,.18))
-    for i in range(3):lands.append(box(14.5+2.35*i,13.96,0,1.68,1.74,.04,.13))
-    for i in range(5):lands.append(box(19.75,-2.05-i*1.88,-1.64,1.4,1.4,.04))
-    put('SolderLands',bundle(lands),'Gold')
-    # 7 mm UFQFPN48 with a 0.5 mm lead pitch on the motor-control side.
-    x,y=1.7,-6.25
-    mcu=box(x,y,.10,7,7,.80,.09).edges('>Z').chamfer(.05)
-    dot=disk(x-2.84,y+2.83,.86,.225,.04)
-    put('STM32G431CBU6',mcu.cut(dot),'IC')
-    put('STM32G431_pin1',dot,'Index')
-    pins=[]
-    for j in range(12):
-        v=(j-5.5)*.5
-        for sign in [-1,1]:
-            pins.extend([box(x+v,y+sign*3.44,0,.25,.60,.10),box(x+sign*3.44,y+v,0,.60,.25,.10)])
-    put('UFQFPN48',bundle(pins),'Tin')
-    for i in range(3):
-        y=-.98-5.38*i
-        put('Shunt'+str(i+1),box(-10.4,y,0,5.15,3.1,.65),'Seal')
-        put('ShuntEnds'+str(i+1),bundle([box(u,y,0,.9,3.1,.7) for u in [-13.425,-7.375]]),'Terminal')
-    # Ceramic input bank, current-sense passives and small support packages.
-    caps=[];ends=[];rs=[]
-    def chip(x,y,w,h,t,cap=True):
-        (caps if cap else rs).append(box(x,y,.04,w*.64,h*.95,t-.04))
-        for i in [-1,1]:ends.append(box(x+i*w*.41,y,0,w*.18,h,t))
-    for k in range(7):
-        for x in [16.05,18.35]:chip(x,-1.06-1.54*k,2.04,1.26,1.2)
-    for k in range(12):
-        for x in [-5.35,-3.55,6.27,11.85]:chip(x,1.3-1.23*k,1.44,.72,.61,k%3!=0)
-    for k in range(5):
-        for x in [-16.7,-15.35]:chip(x,-.65-2.83*k,1.,.64,.51,k%2==0)
-        for x in [x0*1.52-1.4 for x0 in range(5)]:
-            if k<2:chip(x,.85-1.4*k,1.35,.75,.57,k!=0)
-            elif k==2:chip(x,-11.12,1.35,.75,.57)
-    for i in range(6):chip(12.1,4.95+i*1.49,1.72,.82,.72,i%2==0)
-    for y in [5,6.4,8]:chip(17.7,y,1.63,.8,.6)
-    for y in [-3,-7.1,-11.2]:put('Support'+str(abs(y)),box(9.1,y,0,2.72,2.64,.9,.08),'IC')
-    put('Bypass',bundle(caps),'Ceramic');put('Resistors',bundle(rs),'IC')
-    put('Terminations',bundle(ends),'Tin')
-    put('LDO',box(-.6,8.7,0,4.3,6.55,1.65,.13),'IC')
-    put('Tab',box(-3.97,8.7,0,2.43,3.8,.23),'Tin')
-    put('LDO_pins',bundle([box(2.6,y,0,2.1,.78,.3) for y in (6.41,8.7,10.99)]),'Tin')
-    put('STLinkSupport',box(7.05,9.4,0,3.36,3.4,.89,.06),'IC')
-    # Reverse face. Six power MOSFETs and three SO-8 gate drivers.
-    for j in range(3):
-        y=-1.02-j*5.35
-        for i,x in enumerate([-14.74,-7.59]):
-            put('STL180N6F7_'+str(2*j+i+1),box(x,y,-2.66,5.91,4.84,.96,.14),'IC')
-            put('FetLand'+str(2*j+i+1),box(x,y,-1.7,6.30,4.75,.10),'Tin')
-        for part,solid,mat in package_models_cached():
-            component=solid.rotate((0,0,0),(1,0,0),180)
-            put('L6387_'+str(j+1)+part,component.translate((4.95,y,-1.6)),mat)
-    put('PowerInductor',box(13.9,-2.45,-4.8,5.25,5.25,3.2,.34),'Seal')
-    put('PowerSupply',box(13.7,-8.78,-2.68,4.7,4.6,1.08,.18),'IC')
-    put('STM32F103',box(2.7,9.55,-3.0,7,7,1.22,.12),'IC')
-    p=[]
-    for j in range(12):
-        v=(j-5.5)*.5
-        for side in [-1,1]:
-            p.extend([box(2.7+v,9.55+side*4,-2.17,.22,1,.57),box(2.7+side*4,9.55+v,-2.17,1,.22,.57)])
-    put('STLinkLeads',bundle(p),'Tin')
-    put('Crystal',box(-5.6,7.2,-2.66,3.6,3.7,1.06,.28),'Terminal')
-    put('Button',box(-5.7,12.55,-3.8,4.2,3.5,2.2,.20),'Tin')
-    put('ButtonTop',disk(-5.7,12.55,-4.5,1.12,.7),'Black')
-    put('PotBase',box(-14.72,9.52,-4.2,10.1,9.6,2.6,.3),'Cyan')
-    put('Pot',disk(-14.72,9.52,-7.6,4.15,3.4).cut(box(-14.72,9.52,-7.7,6.6,1.06,1.5)),'Blue')
-    shell=box(18.5,8.22,-4.34,6,7.64,2.74).cut(box(19.6,8.22,-4.04,4.2,7.04,2.14))
-    put('MicroB',shell,'Tin')
-    put('MicroB_tongue',box(19.15,8.22,-3.42,3.3,5.3,.51),'Black')
-    put('MicroB_contacts',bundle([box(19.15,8.22+i*.65,-3.47,3.15,.28,.05) for i in range(-2,3)]),'Gold')
-    # One printed frame. Four M3 lugs clamp it to the stator, with an open
-    # centre for the top-entry phase wires. No screws go through the ST module.
-    tray=box(EX,EY+.5,.8,44,33,2.4,2.1).cut(box(EX,EY,0,36,26,4,2.6))
-    # Clearance around the TP1 land at the back of the cable window.
-    tray=tray.cut(disk(0,-36.033018,0,2.15,4))
-    for x,y in SUPPORTS:
-        tab=box(x*.87,y,.8,7.,8.,2.4).union(disk(x,y,.8,4.,2.4))
-        tray=tray.union(tab).cut(disk(x,y,0,1.7,4))
-    # Wide uprights with narrow contact tips at the four unused edge strips.
-    for x,y,width in [(-19.6,4.25,.66),(-19.6,-3.67,1.1),
-                      (19.6,13.5,.65),(19.6,-11.32,.65)]:
-        tray=tray.union(box(EX+x,EY+y,3.2,2.25,width,EZ-4.8))
-    return tray
 
-from functools import lru_cache
-@lru_cache(None)
-def package_models_cached():
-    return package_models()['AS5600']
+from parts import models as package_names
+def main_packages():
+    lib=package_models()
+    lib['CH340N']=lib['AS5600']
+    for name,side,thick in [('SOT235',(.95,-.95),1.15),('SOT236',(.95,0,-.95),1.15),
+                            ('STM32G431',tuple(2.75-.5*i for i in range(12)),1.6)]:
+        qfp=name=='STM32G431'
+        w,h,toe,b=(7.,7.,4.5,.22) if qfp else (1.6,2.9,1.45,.34)
+        body=box(0,0,.11,w,h,thick-.11,.11).edges('>Z').chamfer(.08)
+        dot=disk(-w/2+.37,h/2-.4,thick-.05,.17,.05)
+        legs=[]
+        for turn in (range(4) if qfp else [0,2]):
+            for y in (side if turn else (side if qfp else (.95,0,-.95))):
+                x=-w/2
+                edge=[(x,.69),(x-.14,.69),(-toe+.23,.13),(-toe,.13),
+                      (-toe,0),(-toe+.32,0),(x-.065,.55),(x,.55)]
+                lead=cq.Workplane('XZ',origin=(0,y+b/2,0)).polyline(edge).close().extrude(b)
+                legs.append(lead.rotate((0,0,0),(0,0,1),90*turn))
+        lib[name]=[('Body',body.cut(dot),'IC'),('Pin1',dot,'Index'),('Leads',bundle(legs),'Tin')]
+    q=box(0,0,.12,3,3,.88,.08)
+    mark=disk(-1.03,1.03,.96,.14,.04)
+    pads=[box(0,0,0,1.8,1.8,.12)]
+    for a in range(4):
+        for y in [-.75,-.25,.25,.75]:
+            pads.append(box(1.29,y,0,.42,.23,.12).rotate((0,0,0),(0,0,1),a*90))
+    lib['STSPIN233']=[('Body',q.cut(mark),'IC'),('Pin1',mark,'Index'),('Leads',bundle(pads),'Tin')]
+    for n,w,h,t,end,mat in [('R0603',1.6,.8,.45,.27,'IC'),('MLCC0805',2.,1.25,1.25,.31,'Ceramic'),
+                             ('PTC1206',3.2,1.6,.85,.50,'Yellow')]:
+        lib[n]=[('Centre',box(0,0,.025,w-2*end,h-.04,t-.05),mat),
+                ('Caps',bundle([box(i*(w-end)/2,0,0,end,h,t) for i in [-1,1]]),'Tin')]
+    # USB-C receptacle with mounting tangs, locating pins and contact tongue.
+    shell=box(0,0,.06,8.94,7.3,3.2).edges('|Y').fillet(1.41)
+    inside=box(0,-.55,.29,8.48,7.2,2.74).edges('|Y').fillet(1.23)
+    tongue=box(0,-.08,1.34,6.65,6.26,.64,.22)
+    tails=[];gold=[]
+    for i in range(12):
+        x=.5*(i-5.5)
+        for z in [1.308,1.98]:gold.append(box(x,-.6,z,.21,4.6,.032,.045))
+    for x in [-3.25,-2.45,-1.75,-1.25,-.75,-.25,.25,.75,1.25,2.45,3.25]:
+        tails.append(box(x,4.06,0,.4 if abs(x)>2 else .24,.82,.12))
+    for sign in [-1,1]:
+        for y,d in [(3.13,1.22),(-1.05,.8)]:tails.append(box(4.32*sign,y,-1.86,.27,d,1.92))
+        tails.append(disk(sign*2.89,2.6,-.7,.29,.76))
+    lib['USB_C']=[('Shell',shell.cut(inside),'Tin'),('Tongue',tongue,'IC'),
+                  ('Contacts',bundle(gold),'Gold'),('Pins',bundle(tails),'Tin')]
+    return {n:lib[n] for n in sorted(set(package_names.values()))}
+
+def controller(add):
+    import csv
+    from dimensions import FRONT,WIDTH
+    path=Path('stator/Packages.3dshapes')
+    path.mkdir(exist_ok=True)
+    library=main_packages()
+    for model,parts in library.items():
+        a=cq.Assembly(name=model)
+        for key,shape,mat in parts:a.add(shape,name=key,color=color(mat))
+        a.export(str(path/(model+'.step')),write_pcurves=False)
+    for row in csv.DictReader(open('order/Stator-CPL.csv')):
+        ref=row['Designator']
+        name=package_names[ref]
+        for key,shape,mat in library[name]:
+            body=shape.rotate((0,0,0),(0,0,1),float(row['Rotation']))
+            add('Main_'+ref+'_'+name+'_'+key,
+                body.translate((float(row['Mid X'])-WIDTH/2,float(row['Mid Y'])+FRONT,.8)),mat)
 
 def fasteners(add):
-    for which,span,z,length,bottom in [('Outer',40,.8,30,-22.6),('Inner',16,-12.1,25,-33.2),
-                                      ('Tray',None,3.2,8,-.8)]:
-        locations=SUPPORTS if span is None else [(x,y) for x in [-span,span] for y in [-span,span]]
+    for which,span,z,length,bottom in [('Outer',40,.8,30,-22.6),('Inner',16,-12.1,25,-33.2)]:
+        locations=[(x,y) for x in [-span,span] for y in [-span,span]]
         for i,(x,y) in enumerate(locations):
             head=disk(x,y,z,2.75,3).edges('>Z').fillet(.25)
             recess=cq.Workplane('XY',origin=(x,y,z+1.5)).polygon(6,2.5/math.cos(math.pi/6)).extrude(2)
@@ -208,29 +166,18 @@ def lead(path,r):
     profile=cq.Workplane(cq.Plane(origin=pts[0],normal=pts[1]-pts[0])).circle(r)
     return profile.sweep(path),round(path.Length(),2)
 
+
 def harness(add):
     lengths={}
-    for i,(x,y) in enumerate(J7):
-        sy=-36.033018-2.6*i
-        # The central cutout exposes all three stator terminals. Terminate
-        # directly on the power-side faces of J7 before seating the controller.
-        points=[(0,sy,1.03),(0,sy,4.55),(x,y,4.55),(x,y,EZ-1.64)]
-        name='Phase_'+'ABC'[i];part,lengths[name]=lead(points,.56)
-        add(name,part,['Orange','Yellow','Blue'][i])
-        joint=disk(0,sy,.8,1,.23).edges('>Z').fillet(.16).union(disk(0,sy,-.8,.23,1.6))
-        add('TP'+str(i+1),joint,'Solder')
-    for i,j in enumerate([1,0,2,3]):
-        x,y=J8[j];sy=3.81-i*2.54
-        # Fan apart at J1 below the sensor, then rise together through
-        # the dedicated unplated hole outside the frame and across to J8.
-        low=[-38.5,-35.7,-37.4,-36.1][i]
-        u,v=PORT[0]+(1.5-j)*1.1,PORT[1]+(1.5-j)
-        high=EZ+3.25+.55*j
-        route=[(16,sy,-33.2),(16,sy,low),(27-2*j,sy,low),
-               (u,-28,low),(u,v,low),(u,v,high),(x,y,high),(x,y,EZ+.04)]
-        name=['J1_5V','J1_GND','J1_SCL','J1_SDA'][i]
-        part,lengths[name]=lead(route,.39)
-        add(name,part,['Red','Black','Yellow','Lime'][i])
-        joint=disk(16,sy,-31.6,.81,.38).edges('>Z').fillet(.3).union(disk(16,sy,-33.2,.18,1.6))
-        add('J1_Solder'+str(i+1),joint,'Solder')
+    for i,name in enumerate(['5V','GND','SCL','SDA']):
+        y=3.81-2.54*i
+        end=-51-2.54*i
+        low=-36.8
+        u=35-2.1*i
+        path=[(16,y,-33.2),(16,y,low),(u,y,low),(u,-44,low),(u,end,-24),(43,end,-8),(43,end,-.8)]
+        part,lengths[name]=lead(path,.39)
+        add('J1_'+name,part,['Red','Black','Yellow','Lime'][i])
+        for tag,x,v,z in [('Sensor',16,y,-31.6),('Main',43,end,.8)]:
+            joint=disk(x,v,z,.78,.38).edges('>Z').fillet(.3).union(disk(x,v,z-1.6,.18,1.6))
+            add(tag+'_Solder'+str(i+1),joint,'Solder')
     return lengths

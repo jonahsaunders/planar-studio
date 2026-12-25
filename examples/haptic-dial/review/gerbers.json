@@ -1,13 +1,15 @@
 {
   "Stator": {
-    "plated": 99,
-    "unplated": 9,
+    "plated": 186,
+    "unplated": 6,
+    "verified_CPL_centers": 37,
     "outline_mm": [
       96.0,
       115.0
     ],
-    "verified_mask_openings_per_side": 12,
-    "F.Cu": 1200,
+    "winding_area_mask_openings_per_side": 7,
+    "verified_phase_feeds": 3,
+    "F.Cu": 1207,
     "In1.Cu": 1176,
     "In2.Cu": 1176,
     "In3.Cu": 1176,

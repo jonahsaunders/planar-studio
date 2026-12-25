@@ -1,6 +1,6 @@
 {
-  "solids": 630,
-  "items": 182,
+  "solids": 361,
+  "items": 195,
   "modules": [
     "Stator",
     "Encoder",
@@ -16,35 +16,15 @@
     96.0,
     115.0
   ],
-  "controller_top_center_mm": [
-    0.0,
-    -49.0,
-    13.4
+  "stm32_center_mm": [
+    -16,
+    -54
   ],
-  "controller_mounts_mm": [
-    [
-      -26.0,
-      -47.0
-    ],
-    [
-      -26.0,
-      -60.0
-    ],
-    [
-      26.0,
-      -47.0
-    ],
-    [
-      26.0,
-      -60.0
-    ]
+  "usb_center_mm": [
+    20,
+    -64
   ],
-  "encoder_port_mm": [
-    34.5,
-    -53.5,
-    6.4
-  ],
-  "controller_pcb_to_grip_mm": 4.0,
+  "populated_main_parts": 37,
   "usb_plug_test_mm": [
     31,
     13,
@@ -52,17 +32,14 @@
   ],
   "nominal_intersections": {},
   "lead_lengths_mm": {
-    "Phase_A": 32.37,
-    "Phase_B": 34.12,
-    "Phase_C": 36.04,
-    "J1_5V": 143.42,
-    "J1_GND": 136.56,
-    "J1_SCL": 136.14,
-    "J1_SDA": 130.99
+    "5V": 104.07,
+    "GND": 101.85,
+    "SCL": 100.16,
+    "SDA": 98.93
   },
   "rotor_to_mask_mm": 0.8,
   "magnet_to_mask_mm": 1.3,
   "pickup_to_package_mm": 1.35,
   "axial_float_mm": 0.2,
-  "scope": "Nominal rigid geometry and illustrative harness. Controller layout and cradle are approximate. No threads, adhesive, cable flex, tolerance stack, external power source or USB cable."
+  "scope": "Nominal rigid geometry and illustrative harness. Package leads and connector details are simplified. No threads, adhesive, cable flex, tolerance stack, external power source or USB cable."
 }

@@ -4,7 +4,7 @@ struct Bus {
   int status=32,index=0,raw=0;
   bool fail=false;
   void setSDA(int pin){assert(pin==PB7);}
-  void setSCL(int pin){assert(pin==PB8);}
+  void setSCL(int pin){assert(pin==PA15);}
   void begin(){}
   void setClock(int speed){assert(speed==100000);}
   void beginTransmission(int a){assert(a==0x36);}

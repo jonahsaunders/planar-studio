@@ -1,31 +1,39 @@
-# Revision A2 checks
+# Revision B verification
 
-The design uses the [KiStack workflow distributed with Backplane](https://github.com/BackplaneWorks/Backplane/tree/c9aa198272be05a911fd107133e557bd2b91ede2/deploy/kistack/skills). The placement converter and its [license](tools/KiStack-LICENSE) are included. Verification ran with KiCad CLI 10.0.8, CadQuery 2.7 Blender 4.3 and Node 24. The Backplane desktop application and the STM32 toolchain were unavailable in the build environment.
-
-| Check | Evidence and result |
+| Check | Result and evidence |
 |---|---|
-| Stator | [ERC](review/Stator-erc.json) and [DRC with schematic parity](review/Stator-drc.json) show zero violations and no unrouted connections |
-| Encoder | [ERC](review/Encoder-erc.json) and [DRC with schematic parity](review/Encoder-drc.json) show zero violations and no unrouted connections |
-| Motor path | [Winding report](review/winding.json) records 72 winding paths and three branches meeting at one star. At 20 °C the track estimates exclude barrel resistance |
-| Fabrication | [Gerber audit](review/gerbers.json) matched all 7,798 stator segments, pad flashes and plated drill locations. The stator has eight NPTH fixing holes and a 6.4 mm cable opening. The encoder has four fixing holes |
-| Placement | The five encoder CPL designators match the schematic BOM. U1 is at (20,20) mm. The final assembly preview needs manufacturer rotation confirmation |
-| Mechanical | [Fit report](review/fit.json) covers 182 named items with 630 solids in the nominal STEP assembly. No positive-volume interference was found. Wire routing, bearing preload, bolt clearance in the finished print and magnet attraction require bench checks |
-| Firmware | Host C++ tests exercise six modes, wrap, calibration and fault cutoffs. The sketch simulation uses an ideal rotor. No target build, electrical test or measured torque is asserted |
-| Planar Studio | Motor regression tests and the portable-file test pass. The menu callbacks were exercised with a simulated DOM. A full desktop session has yet to be tested |
+| KiCad 10.0.8 | No reported violations in [stator ERC](review/Stator-erc.json), [stator DRC and schematic parity](review/Stator-drc.json), [encoder ERC](review/Encoder-erc.json) or [encoder DRC and schematic parity](review/Encoder-drc.json) |
+| Winding | [Copper check](review/winding.json) found 16.036, 16.081 and 16.205 Ω to the star at 20 °C excluding barrels and link leads. Minimum nonlocal winding gap was 0.286 mm. |
+| Manufacturing files | [Gerber audit](review/gerbers.json) matched 7,798 winding segments and seven additional segments to the isolation links. It checks the winding drill locations, mask openings, and placement files for both boards. |
+| Mechanics | [Fit check](review/fit.json) found no nominal volume intersections across 361 solids including package bodies and leads, the grip sweep and a USB-C overmould envelope. |
+| Firmware | The C++ host tests run the controller and sketch with simulated pins, bridge and sensor. They cover alignment, six modes, timeouts, driver fault pulses and angle errors. |
+| Pending | ARM compilation, flashing, USB enumeration and inrush, assembly service review, rotor balance, encoder field, actual current, temperature and torque. |
 
-## Controller mounting checks
+## Controller design
 
-The spindle remains at the original KiCad (100, 100) mm datum. The A2 board extends from −48 to +48 mm in X and −67 to +48 mm in Y in the mechanical coordinate system. The controller centre is 49 mm forward of the spindle. Its top face sits 12.6 mm above the stator surface. H5–H8 use X = ±26 mm and Y = −47 or −60 mm. H9 is at (34.5, −53.5) mm.
+The spindle remains at KiCad (100, 100) mm. The board spans 96 × 115 mm. The 19 mm front overhang carries the USB-C receptacle and sensor connection. Control circuitry uses front and back signals and local GND, 3.3 V, VM, GND planes in the front strip. There is no solid plane under the active coil annulus. Preserve the 1.6 mm thickness when confirming the final stack.
 
-The fit check tests a 60 mm rotating grip envelope against the controller and harness and reserves a 31 × 13 × 7 mm straight USB plug envelope. The STEP file was reopened and all 630 solids passed validity checks. The harness omits the USB plug and supply leads. Check the physical board, cable and printed bracket before bonding.
+| Function | STM32G431CBT6 | Destination |
+|---|---|---|
+| Phase A | PA10, TIM1 CH3 | INW → OUTW → R1 → TP1 |
+| Phase B | PA8, TIM1 CH1 | INU → OUTU → R2 → TP2 |
+| Phase C | PA9, TIM1 CH2 | INV → OUTV → R3 → TP3 |
+| Enable and status | PB12, PB11 | STBY/RESET low at startup and EN/FAULT with 18 kΩ and 10 nF |
+| Encoder | PA15, PB7 | I²C1 clock and data with separate 4.7 kΩ pull-ups |
+| Serial | PA2 TX, PA3 RX | CH340N RXD and TXD at 3.3 V |
+| Programming | PA13, PA14, PG10 | J3 SWDIO, SWCLK and NRST |
 
-The updated Gerber export was compared with revision A. All six layers have identical copper segment and pad geometry. Plated holes are unchanged. Both mask layers add the five new mechanical openings. The stator profile, drill files and silkscreen must travel with the A2 design.
+Cross-check the [MCU datasheet](https://www.st.com/resource/en/datasheet/stm32g431cb.pdf), [STM32duino peripheral map](https://github.com/stm32duino/Arduino_Core_STM32/blob/main/variants/STM32G4xx/G431C%286-8-B%29T_G441CBT/PeripheralPins.c) and [STSPIN233 pinout and truth table](https://www.st.com/resource/en/datasheet/stspin233.pdf) before changing assignments. U2 pin 5 is VM. Pin 6, the exposed pad and all three SENSE pins go to ground. The three ENx inputs stay high. PB12 controls standby through a default-low node. PB11 latches a falling fault edge in firmware. The bridge can retry automatically before the firmware reacts.
 
-## Model scope
+Two independent 5.1 kΩ CC resistors request a 5 V connection. F1 precedes a [TPS22918 load switch](https://www.ti.com/lit/ds/symlink/tps22918.pdf) with a 1 nF rise-time capacitor. U5 regulates logic power. There is no PD controller. USB current negotiation, suspend current, reverse energy and EMC compliance remain unverified. Use a protected, powered data port for bench trials.
 
-The [assembly](mechanical/HapticDial.step) has nine subassemblies in one coordinate system. The stator centre plane is Z = 0. KiCad places the top surface at zero, so its eight auxiliary models use a −0.8 mm offset. The native board supplies the actual routed copper in KiCad. The STEP board bodies are clearance envelopes without etched traces. The [GLB](mechanical/HapticDial.glb?raw=true) shows the six checked copper paths as thin surfaces. Outer traces are raised slightly for visibility. For fabrication, use only the KiCad files and [order package](order/).
+The 1.45 V command ceiling corresponds to roughly 90 mA peak in the low-speed resistive approximation. The estimated 2.62 μs winding time constant is much shorter than the 40 μs PWM period. Pulsed currents and RMS heating can exceed the sinusoidal study values. Measure with a current probe. Neither the software voltage limit nor the USB fuse is a current loop.
 
-The encoder's local SOIC-8, SOT-23 and 0603 STEP files need no global 3D library. J1 gets wires instead of a header. The ST board is a reference based on [UM2516, figures 6–10](https://www.st.com/resource/en/user_manual/dm00564746-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf). The CAD check uses nominal part volumes. The real module may differ in component positions and heights. Check the cradle before gluing. The cable paths illustrate connections and omit stripped-end detail and strain relief.
+## Mechanical scope
+
+The STEP file contains both populated PCBs, rotors, bearings, hardware and sensor wiring. Each of the 37 main-board placements has an individual local model. MECH1 loads the seven surrounding mechanical groups. The separate Controller.step subassembly groups the soldered parts for CAD use and contains no daughterboard. It is omitted from MECH1 to prevent duplication.
+
+The models are nominal envelopes generated from package geometry, with simplified leads and connector internals. Copper and markings are visual layers in the GLB. The clearance check covers rigid shapes at the modeled positions and a 13 × 7 × 31 mm plug body. Tolerances, solder thickness, printed-part shrinkage, thread engagement, adhesive and cable movement still require a physical fit check.
 
 ## Why a separate winding test matters
 
@@ -45,15 +53,15 @@ node tools/winding.mjs
 python3 tools/check_copper.py
 python3 tools/schematic.py
 /usr/bin/python3 tools/layout.py
+python3 tools/export.py
 python3 tools/mechanics.py --print
 python3 tools/section.py
-python3 tools/export.py
 python3 tools/audit.py
 blender -b --factory-startup --python-exit-code 1 --python tools/render.py -- Hero Mount Motor Controller Sensor GLB Section
 sh firmware/check.sh
 python3 tools/package.py
 ```
 
-The Blender script uses DejaVu Sans Bold from the standard Linux font directory. It builds the renders from the STEP generator’s mesh output, the checked winding study and the exported front legends. The section and exploded views omit selected parts for clarity.
+The controller traces are stored in [routing.json](tools/routing.json). Update these routes when pin assignments or placements change. The Blender script uses DejaVu Sans Bold from the standard Linux font directory. It builds the renders from the STEP generator’s mesh output, the checked winding study and the exported front legends. The section and exploded views omit selected parts for clarity.
 
 For the standalone project ZIP, open the checked KiCad files directly. The winding generator requires the surrounding Planar Studio repository. Run the export script to generate fresh ERC and DRC reports before plotting. It stops if KiCad reports a violation. Do not use earlier order files after a failed rebuild. Plot timestamps, generated IDs and renderer output can vary between rebuilds.

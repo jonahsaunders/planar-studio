@@ -9,6 +9,11 @@ int main(){
   bridge.follow=false;
   command('e');assert(active&&bridge.enabled);
   command('x');assert(!active&&!bridge.enabled);
+  command('s');fault=true;loop();assert(!bridge.enabled&&Serial.last=="DRIVER FAULT");fault=false;
+  assert(!polarity);
+  bridge.follow=true;command('a');bridge.follow=false;
+  command('s');assert(active);irq();loop();assert(!bridge.enabled&&!polarity);
+  bridge.follow=true;command('a');bridge.follow=false;
   command('w');assert(active);
   elapsed_us+=751000;loop();assert(!bridge.enabled&&Serial.last=="TIMEOUT");
   command('s');Wire.status=0;loop();assert(!bridge.enabled&&Serial.last=="SENSOR ERROR");

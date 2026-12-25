@@ -31,8 +31,8 @@ def make(proj):
     for f in files.iterdir():f.unlink()
     layers='F.Cu,'+('In1.Cu,In2.Cu,In3.Cu,In4.Cu,' if proj=='Stator' else '')+'B.Cu,F.Mask,B.Mask,F.Silkscreen,Edge.Cuts'
     # The assembled board uses one lower-left datum for layers, drills and CPL.
-    g_origin=['--use-drill-file-origin'] if proj=='Encoder' else []
-    d_origin=['--drill-origin','plot'] if proj=='Encoder' else []
+    g_origin=['--use-drill-file-origin']
+    d_origin=['--drill-origin','plot']
     run('pcb export gerbers --subtract-soldermask --precision 6',*g_origin,'--layers',layers,'-o',str(files)+'/',pcb)
     run('pcb export drill --excellon-separate-th --format excellon --excellon-units mm --excellon-zeros-format decimal',*d_origin,'-o',str(files)+'/',pcb)
     plots=[f for f in sorted(files.iterdir()) if f.suffix!='.gbrjob']
@@ -50,25 +50,25 @@ def make(proj):
         start=src.index('	(footprint "Dial:Assembly"')
         end=src.index('	(footprint ',start+1)
         render_pcb=tmp/'BareStator.kicad_pcb'
-        render_pcb.write_text(src[:start]+src[end:])
+        render_pcb.write_text((src[:start]+src[end:]).replace('/Packages.3dshapes/', '/../stator/Packages.3dshapes/'))
     run('pcb render --quality basic --width 1100 --height 1000 --side top','-o',review/(proj+'.png'),render_pcb)
-    if proj=='Encoder':
+    if proj in boards:
         run('pcb export pos --format csv --units mm --side front --smd-only --use-drill-file-origin','-o',tmp/'raw.csv',pcb)
-        convert_positions(tmp/'raw.csv',order/'Encoder-CPL.csv')
+        convert_positions(tmp/'raw.csv',order/(proj+'-CPL.csv'))
         run('sch export bom --fields Reference,Value,Footprint,LCSC --labels Ref,Value,Footprint,LCSC','-o',tmp/'parts.csv',sch)
-        placed=list(csv.DictReader((order/'Encoder-CPL.csv').open()))
+        placed=list(csv.DictReader((order/(proj+'-CPL.csv')).open()))
         refs={r['Designator'] for r in placed}
-        assert refs=={'U1','U2','C1','C2','C3'} and len(placed)==5
+        assert refs=={r for r,p in boards[proj].items() if p[3]} and len(placed)==len(refs),(refs,proj)
         for r in placed:
             x,y=float(r['Mid X']),float(r['Mid Y'])
-            assert 0<x<40 and 0<y<40 and r['Layer']=='T'
-            if r['Designator']=='U1':assert (x,y)==(20,20)
-        with (order/'Encoder-BOM.csv').open('w',newline='') as f:
+            assert 0<x<(40 if proj=="Encoder" else 96) and 0<y<(40 if proj=="Encoder" else 115) and r['Layer']=='T'
+            if proj=='Encoder' and r['Designator']=='U1':assert (x,y)==(20,20)
+        with (order/(proj+'-BOM.csv')).open('w',newline='') as f:
             w=csv.writer(f);w.writerow(['Comment','Designator','Footprint','LCSC Part #'])
             for row in csv.DictReader((tmp/'parts.csv').open()):
-                if row['Ref']=='J1':continue
+                if not boards[proj][row['Ref']][3]:continue
                 refs.remove(row['Ref'])
-                assert row['LCSC']==boards['Encoder'][row['Ref']][3]
+                assert row['LCSC']==boards[proj][row['Ref']][3]
                 w.writerow([row['Value'],row['Ref'],row['Footprint'].split(':')[1],row['LCSC']])
         assert not refs
 if __name__=='__main__':

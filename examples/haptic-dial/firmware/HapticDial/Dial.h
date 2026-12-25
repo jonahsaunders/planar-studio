@@ -4,7 +4,7 @@
 
 namespace dial {
 constexpr float tau = 6.28318530718f;
-constexpr float limit = 2.4f; // commanded peak phase volts, not current feedback
+constexpr float limit = 1.45f; // commanded peak phase volts, not current feedback
 inline float clamp(float x, float bound) { return fmaxf(-bound, fminf(bound, x)); }
 inline float wrap(float a) { return remainderf(a, tau); }
 inline bool goodStatus(uint8_t status) { return (status & 0x38) == 0x20; }
@@ -15,7 +15,7 @@ struct Phase { float a,b,c; };
 inline Phase field(float angle, float amplitude) {
   amplitude=clamp(amplitude,limit);
   float x=cosf(angle)*amplitude, y=sinf(angle)*amplitude;
-  return {6.f+x,6.f-.5f*x+.8660254f*y,6.f-.5f*x-.8660254f*y};
+  return {2.5f+x,2.5f-.5f*x+.8660254f*y,2.5f-.5f*x-.8660254f*y};
 }
 struct Controller {
   char mode='x';

@@ -8,14 +8,14 @@ from math import radians, sin, cos, pi, hypot
 args=sys.argv[sys.argv.index('--')+1:]
 quick='draft' in args
 sys.path.insert(0,str(Path('tools').resolve()))
-from dimensions import EX,EY,EZ
+from dimensions import WIDTH,FRONT
 mesh=Path('build/mesh')
 index=json.loads((mesh/'index.json').read_text())
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
 scene.render.engine='CYCLES'
 scene.cycles.use_denoising=False
-scene.cycles.samples=5 if quick else 32
+scene.cycles.samples=5 if quick else 64
 scene.cycles.max_bounces=4
 scene.cycles.use_adaptive_sampling=False
 scene.cycles.sample_clamp_indirect=4
@@ -100,19 +100,27 @@ for entry in copper['cfg']['physicalStack']:
     strokes=[(t['pts'],.30) for t in copper['tracks'] if t['layer']==layer]
     assert strokes
     plot('Coils '+layer,'Stator',z,'Traces',strokes)
-for group,x0,y0,z in [('Stator',100,-100,.816),('Encoder',20,20,-31.587)]:
+for group,x0,y0,z in [('Stator',WIDTH/2,-FRONT,.816),('Encoder',20,20,-31.587)]:
     for suffix,metal in [('F_Silkscreen.gto',False),('F_Cu.gtl',True)]:
-        if metal and group=='Stator':continue
+
         t=Path(f'build/{group}-plots/{group}-{suffix}').read_text()
         sizes={int(k):float(s) for k,s in re.findall(r'%ADD(\d+)C,([0-9.]+)\*%',t)}
+        rectangles={}
+        for k,aperture in re.findall(r'%ADD(\d+)RoundRect,([^*]+)',t):
+            r,*corners,rotation=map(float,aperture.split('X'))
+            rectangles[int(k)]=tuple(2*(r+max(map(abs,corners[j::2]))) for j in [0,1])
+        for k,w,h in re.findall(r'%ADD(\d+)R,([0-9.]+)X([0-9.]+)',t):
+            rectangles[int(k)]=float(w),float(h)
         strokes=[];pads=[];prev=None
         for line in t.splitlines():
             if m:=re.fullmatch(r'D(\d+)\*',line):tool=int(m[1])
             if m:=re.fullmatch(r'X(-?\d+)Y(-?\d+)D0([123])\*',line):
                 p=(int(m[1])/1e6-x0,int(m[2])/1e6-y0)
-                if m[3]=='1' and tool in sizes:strokes.append(([prev,p],sizes[tool]))
-                if m[3]=='3' and metal:
-                    w,h={10:(.9,.95),11:(1.475,.6),12:(1.7,1.7),14:(1.95,.6),15:(.9,.95)}.get(tool,(0,0))
+                if m[3]=='1' and tool in sizes:
+                    if not metal or group=='Encoder' or min(p[1],prev[1]) < -42 or sizes[tool]==.32:
+                        strokes.append(([prev,p],sizes[tool]))
+                if m[3]=='3' and metal and group=='Encoder':
+                    w,h=rectangles.get(tool,(0,0))
                     if w:pads.append(([(p[0]-w/2,p[1]),(p[0]+w/2,p[1])],h))
                     else:pads.append(([p],sizes[tool]))
                 prev=p
@@ -130,22 +138,23 @@ def label(txt,x,y,z,size,group='Controller',mat='Mark',back=False):
     if back:o.rotation_euler.x=pi
     o['assembly']=group
     objects[o.name]=o
-# The purchased module moves with its assembly datum, including markings.
-def esc(txt,x,y,z,size,back=False):
-    label(txt,EX+x,EY+y,EZ+z,size,back=back)
-esc('STM32',1.7,-5.61,.91,1.77)
-esc('G431CB',1.7,-7.12,.91,1.35)
-esc('B-G431B-ESC1',-11.6,9.9,.02,1.75)
-esc('MB1419',-11.6,7.7,.02,1.15)
-esc('ST-LINK',7.5,12.68,.02,1.23)
-esc('J8',13.8,-12.32,.02,1.25)
-for i in range(3):
-    esc('R003',-10.4,-.98-5.38*i,.66,1.39)
-    esc('L6387',4.95,-1.02-5.35*i,-3.36,1.13,True)
-    for x in (-14.74,-7.59):
-        esc('180N6F7',x,-1.02-5.35*i,-2.67,1.29,True)
-esc('STM32',2.7,8.92,-3.01,1.65,True)
-esc('F103',2.7,10.35,-3.01,1.32,True)
+# Top lands and traces at the same datum as the assembly files.
+lands=[];holes=[]
+for ref,num,x,y,w,h in json.load(open('build/lands.json')):
+    if ref in ('J2','J3') and num!='1':lands.append(([(x,y)],w))
+    else:lands.append(([(x-w/2,y),(x+w/2,y)],h))
+    if ref in ('J2','J3'):holes.append(([(x,y)],1.))
+plot('Controller vias','Stator',.809,'Mask',[([(x,-y)],.55) for net,w,layer,pt in json.load(open('tools/routing.json'))
+     if layer=='via' for x,y in [pt]])
+plot('Main lands','Stator',.813,'Gold',lands)
+plot('Main holes','Stator',.815,'Black',holes+ [([(0,-36.033018-2.6*i)],1.) for i in range(3)])
+label('STM32',-16,-53.25,2.414,1.67)
+label('G431CB',-16,-54.88,2.414,1.28)
+label('SPIN',0,-50.65,1.814,.79)
+label('233',0,-51.35,1.814,.72)
+label('CH340N',21.27,-48,2.564,1.15)
+label('050',31,-60,1.664,.97)
+for x in (-3,0,3):label('0',x,-45,1.27,.67)
 label('AS5600',0,0,-29.84,1.06,'Encoder')
 print('Finished artwork',flush=True)
 def point_camera(obj,direction):
@@ -189,27 +198,16 @@ def shoot(name,direction,ratio,ground=-42.62,crop=None):
     bpy.ops.render.render(write_still=True)
 def show(groups):
     for name,o in objects.items():o.hide_render=o['assembly'] not in groups
-if 'Hero' in args:shoot('Hero',(.43,-1,1.46),1.05)
-if 'Mount' in args:shoot('Mount',(.44,-1,.70),1.64,crop=(2,-48,8,85))
+if 'Hero' in args:shoot('Hero',(.32,-1,1.48),1.02)
+if 'Mount' in args:shoot('Mount',(.045,-1,1.26),2.35,crop=(0,-50,2,105))
 if 'Sensor' in args:
     show(['Encoder'])
     shoot('Sensor',(.34,-1,1.9),1.1,-33.21)
 if 'Controller' in args:
-    show(['Controller'])
-    objects['InsulatedCradle'].hide_render=True
-    duplicates=[]
-    for n,o in objects.items():
-        if o.hide_render:continue
-        c=o.copy()
-        scene.collection.objects.link(c)
-        c.matrix_world=Matrix.Translation((EX+48,EY,EZ-.8))@Matrix.Rotation(pi,4,'X')@Matrix.Translation((-EX,-EY,.8-EZ))@o.matrix_world
-        duplicates.append(c)
-    shoot('Controller',(.052,-1,2.65),2.2,EZ-7.67)
-    for c in duplicates:bpy.data.objects.remove(c,do_unlink=True)
+    show(['Controller','Stator'])
+    shoot('Controller',(.02,-1,2.35),1.65,-1,crop=(-9,-51,1.5,33))
 if 'Motor' in args:
     show(['Knob','Spindle','Stator','UpperRotor','LowerRotor','Controller'])
-    for n,o in objects.items():
-        if n.startswith(('Tray','Phase_','TP')):o.hide_render=False
     for n,o in objects.items():
         if n in ['PickupCup','PickupMagnet','ThrustSpacer']:o.hide_render=True
         o.location.z+=dict(UpperRotor=52,LowerRotor=-66,Knob=104).get(o['assembly'],0)

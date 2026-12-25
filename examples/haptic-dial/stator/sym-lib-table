@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "Dial") (type "KiCad") (uri "${KIPRJMOD}/Dial.kicad_sym") (options "") (descr "Stator controller")))

@@ -25,7 +25,7 @@ for(const sub of ['','encoder/','stator/']){
 console.log('Haptic Dial: preset, portable file, windings and Backplane paths passed.');
 
 // A portable copy needs every file that the two native KiCad viewers reference.
-for (const [board,count] of [['Encoder',5],['Stator',8]]) {
+for (const [board,count] of [['Encoder',5],['Stator',44]]) {
   const pcb=new URL(board.toLowerCase()+'/'+board+'.kicad_pcb',folder);
   const paths=[...readFileSync(pcb,'utf8').matchAll(/\(model\s+"([^"]+)"/g)].map(m=>m[1]);
   assert.equal(paths.length,count);
@@ -46,8 +46,8 @@ assert.equal(glb.readUInt32LE(4),2);
 assert.equal(glb.readUInt32LE(8),glb.length);
 const model=JSON.parse(glb.toString('utf8',20,20+glb.readUInt32LE(12)));
 const nodes=new Set(model.nodes.map(n=>n.name));
-for (const name of [...fit.modules,'Axle','Dial','STM32G431CBU6','U1_AS5600_Body','U2_XC6206_Body',
-    'C1_MLCC0603_Ceramic','C2_MLCC0603_Ceramic','C3_MLCC0603_Ceramic',...Object.keys(fit.lead_lengths_mm)]) {
+for (const name of [...fit.modules,'Axle','Dial','Main_U1_STM32G431_Body','Main_U2_STSPIN233_Body','Main_J1_USB_C_Shell','U1_AS5600_Body','U2_XC6206_Body',
+    'C1_MLCC0603_Ceramic','C2_MLCC0603_Ceramic','C3_MLCC0603_Ceramic',...Object.keys(fit.lead_lengths_mm).map(net=>'J1_'+net)]) {
   assert(nodes.has(name),name);
 }
 for(const side of ['Upper','Lower']) {
@@ -69,22 +69,37 @@ function bounds(name) {
   const {POSITION}=model.meshes[node.mesh].primitives[0].attributes;
   return model.accessors[POSITION];
 }
-const stator=bounds('WindingBoard'), esc=bounds('MB1419'), bracket=bounds('InsulatedCradle');
-for (const axis of [0,2]) {
-  assert(esc.min[axis]>stator.min[axis] && esc.max[axis]<stator.max[axis]);
-  assert(bracket.min[axis]>stator.min[axis] && bracket.max[axis]<stator.max[axis]);
-}
-assert(Math.abs(bracket.min[1]-stator.max[1])<.01);
-assert(Math.abs(bracket.max[1]-esc.min[1])<.01);
-assert(esc.min[2]-bounds('Dial').max[2]>=4);
+const stator=bounds('WindingBoard');
 assert.deepEqual(fit.stator_mm,[96,115]);
-assert.equal(fit.controller_mounts_mm.length,4);
-for(const [i,[x,y]] of fit.controller_mounts_mm.entries()){
-  const screw=bounds('TrayScrew'+i);
-  assert(Math.abs((screw.min[0]+screw.max[0])/2-x)<.01);
-  assert(Math.abs((screw.min[2]+screw.max[2])/2+y)<.01);
-  assert(screw.min[1]<stator.min[1] && screw.max[1]>stator.max[1]);
+assert.equal(saved.config.vdc,5);
+assert.equal(saved.config.current,.09);
+assert(!nodes.has('InsulatedCradle') && !nodes.has('MB1419'));
+assert.equal(fit.populated_main_parts,37);
+assert.equal(Object.keys(fit.lead_lengths_mm).length,4);
+const orderFile=name=>readFileSync(new URL('order/Stator-'+name+'.csv',folder),'utf8')
+  .trim().split(/\r?\n/).slice(1).map(line=>line.split(','));
+const bom=orderFile('BOM'),cpl=orderFile('CPL');
+assert.equal(cpl.length,37);
+assert.equal(new Set(bom.map(row=>row[1])).size,37);
+for(const [ref,x,y,layer] of cpl){
+  assert.equal(layer,'T');
+  assert(bom.some(row=>row[1]===ref && /^C\d+$/.test(row[3])));
+  const parts=[...nodes].filter(n=>n.startsWith('Main_'+ref+'_'));
+  assert(parts.length,ref);
+  const solids=parts.map(bounds);
+  // A pin, termination or contact must touch the main board.
+  assert(solids.some(s=>Math.abs(s.min[1]-stator.max[1])<.01 ||
+    (s.min[1]<stator.max[1] && s.max[1]>=stator.max[1]-.01)),ref);
+  const body=solids.find((_,i)=>/_(Body|Shell|Centre|Ceramic)$/.test(parts[i]));
+  assert(body,ref);
+  assert(Math.abs((body.min[0]+body.max[0])/2-(+x-48))<.01,ref);
+  assert(Math.abs((body.min[2]+body.max[2])/2-(67-y))<.01,ref);
+  assert(body.min[2]>bounds('Dial').max[2],ref);
 }
-assert.equal(load('review/gerbers.json').Stator.unplated,9);
-assert(example.views.some(v=>v.title==='Mount'));
-console.log('Haptic Dial: controller footprint, bracket contacts, fastener positions and grip clearance passed.');
+const report=load('review/gerbers.json').Stator;
+assert.equal(report.unplated,6);
+assert.equal(report.verified_phase_feeds,3);
+assert.equal(report.verified_CPL_centers,37);
+assert.equal(saved.config.physicalStack.reduce((n,l)=>n+report[l.name],0),7805);
+assert(example.views.some(v=>v.title==='Main PCB'));
+console.log('Haptic Dial: main-board contacts, heights, BOM and placement coordinates passed.');

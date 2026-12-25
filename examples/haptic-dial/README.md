@@ -1,77 +1,44 @@
-# Haptic Dial · Revision A2
+# Haptic Dial · Revision B
 
-[Complete project ZIP](https://github.com/jonahsaunders/planar-studio/raw/refs/heads/main/examples/Haptic-Dial-A.zip) · [3D assembly with windings](mechanical/HapticDial.glb?raw=true) · [Editable STEP assembly](mechanical/HapticDial.step?raw=true) · [Build guide](ASSEMBLY.md) · [Parts](Parts.csv)
+[Download the complete project](https://github.com/jonahsaunders/planar-studio/raw/refs/heads/main/examples/Haptic-Dial-B.zip) · [3D model with copper](mechanical/HapticDial.glb?raw=true) · [STEP assembly](mechanical/HapticDial.step?raw=true) · [KiCad schematic](review/Stator.pdf) · [JLCPCB files](order/)
 
-![Assembled haptic dial with a knurled grip, phase and encoder leads, and the STM32 board mounted above the front of the stator](review/Hero.jpg)
+![Assembled haptic dial with a 60 mm grip, an STM32G431 on the stator and a front USB-C port](review/Hero.jpg)
 
-Turn the 60 mm knob to feel virtual detents, scrub video or try a spring return. **The PCB itself forms the stationary part of the motor.** Its twelve copper coils act on the magnets inside the two orange discs. The STM32G431 on the blue board reads the shaft angle and drives the three motor phases.
+The **STM32G431CBT6 is soldered directly to the same six-layer PCB that forms the motor windings**. A three-phase STSPIN233 bridge drives twelve printed coils. Two rings of magnets turn with the grip. The firmware lets you try volume detents, an editing wheel, spring return, variable damping, a timer or a combination dial.
 
-**Prototype status** — KiCad and geometry checks passed. No board has been fabricated, no firmware has run on the STM32 and no JLCPCB order has been submitted. The model estimates about **8.8 mN·m at 0.15 A peak**. Measure torque, temperature, encoder accuracy and rotor runout on one unit before committing to more.
+**Prototype status** — Both boards passed KiCad electrical, layout and schematic-parity checks. The design still needs an STM32 target build, JLCPCB review and a physical prototype. The images are CAD renders.
 
-## Controller on the main PCB
+## On the main PCB
 
-![Controller on the four-screw bracket at the front edge of the stator](review/Mount.jpg)
+![Close view of the STM32G431 at left, STSPIN233 at right and three phase links above it](review/Controller.jpg)
 
-The B-G431B-ESC1 sits on an insulating bracket bolted to the green stator. The MCU faces up, the USB socket points right and three short phase wires run underneath the module. The encoder wires come up through the hole on the right. The STM32 board is a separately purchased module, fitted by hand after fabrication.
+The STM32 at left sends three PWM signals to the driver at right. R1–R3 connect its outputs to the copper winding ends. You can open those links to test the coils in isolation. There are no phase wires or controller mounting screws.
 
-**Use the A2 stator with the A2 bracket.** The front edge extends 19 mm beyond the original square frame. The 96 × 115 mm PCB keeps the original winding geometry, spindle and frame hole positions. The 40 × 40 mm encoder is unchanged. The download keeps the Revision A family filename.
+![Front strip with SWD, regulator, microcontroller, bridge, USB-C, fuse and sensor connection](review/Mount.jpg)
+
+| Area | Function |
+|---|---|
+| Left | J3 programming pads, 3.3 V regulator and U1 microcontroller |
+| Centre | U2 bridge with integrated switches and three removable links |
+| Right | USB-C 5 V and serial data, CH340N, ESD array, resettable fuse and controlled power-up |
+| Under the shaft | A four-wire connection to the AS5600 board places the angle sensor directly below the shaft magnet |
 
 ## Inside the motor
 
-![Cut through the grip and bearings showing the brass shaft, two white indexing pins and the paired magnet rotors separated by the stator](review/Section.jpg)
+![Cutaway through both rotors, stator, brass shaft, bearings and sensor](review/Section.jpg)
 
-The brass shaft passes through the middle of both hubs. The two white dowels keep the rotors aligned. Bond the hubs to the shaft and the grip to the upper retaining lid. The dark green stator stays fixed to the frame. This is a direct drive with no separate motor to buy.
+The shaft and two indexing pins join the upper and lower carriers through the stator opening. Each carrier holds 16 alternating axial magnets. The fixed PCB sits between them. The small diametric magnet at the bottom of the shaft lets the AS5600 measure rotation.
 
-<table>
-<tr><td width="46%">
-<img alt="Exploded view of the knob, lid, upper magnet carrier, printed motor winding, shaft, magnet ring and lower carrier" src="review/Motor.jpg">
-</td><td valign="middle">
+| Motor stack | Populated stator | Underside encoder |
+|---|---|---|
+| ![Exploded assembly](review/Motor.jpg) | ![Stator with coils and controller](review/Stator.png) | ![Angle sensor and regulator](review/Sensor.jpg) |
+| [Printed parts and models](mechanical/) | [KiCad main board](stator/) | [Encoder schematic](review/Encoder.pdf) |
 
-**Read the stack from the top down**
+The 5 V design trades peak torque for single-cable operation. At a modeled 90 mA peak phase current the study estimates **5.25 mN·m** and **203 mW** of copper loss. Real current ripple, magnetic flux and bearing drag need measurement. The firmware commands voltage and has no current feedback.
 
-1. Knurled grip and retaining lid.
-2. Upper carrier with 16 magnets seated in its pockets.
-3. Six-layer stator, Ø6 mm shaft and two index pins.
-4. Second set of 16 magnets lifted out of the lower carrier.
-5. Lower carrier and retaining lid.
+## Open and build
 
-The two rings face each other across the stator. Red and blue identify alternating poles on the faces toward the PCB. Copper is highlighted through the solder mask for visibility.
-
-[Dimensioned section](review/section.svg) · [Individual STEP modules](mechanical/modules/) · [Print files](mechanical/)
-
-</td></tr>
-</table>
-
-## Controller and sensor
-
-![Two sides of the same B-G431B-ESC1 reference model, with the STM32G431 and shunts at left and power MOSFETs, drivers and debugger at right](review/Controller.jpg)
-
-**Left** shows the motor-control MCU marked STM32 G431CB near the lower centre. **Right** shows the reverse of the same board. The six power switches are at the top left. The F103 near the bottom is the ST-LINK programmer. Buy one [B-G431B-ESC1](https://www.st.com/en/evaluation-tools/b-g431b-esc1.html) with its programmer attached. The model represents the module for layout and clearance review. Confirm component positions and cradle fit on your board revision.
-
-![Populated encoder with the central AS5600, regulator, three capacitors and four direct-solder connections](review/Sensor.jpg)
-
-The AS5600 sits below the shaft magnet. Its board carries a regulator and three capacitors. All five package models follow the encoder placement file. [Wiring and assembly](ASSEMBLY.md) lists each lead and its destination.
-
-## Open the project
-
-- **Planar Studio** — Choose **Projects → Example projects → Haptic Dial → Open motor winding** in a build from this checkout. Use the Assembly, Mount, Cutaway and Controller buttons to inspect the hardware. Import [Dial.planar.json](Dial.planar.json) directly in a compatible version. Changes in the motor workspace affect the winding study only.
-- **Backplane** — Open this folder with hidden files intact. The [manifest](.backplane.json) selects the stator and [STEP assembly](mechanical/HapticDial.step). Open the [encoder subfolder](encoder/) separately for the other board.
-- **KiCad 10** — Open [Stator.kicad_pro](stator/Stator.kicad_pro) and [Encoder.kicad_pro](encoder/Encoder.kicad_pro) as separate projects. Open the 3D viewer with Alt+3. The stator’s board-only footprint MECH1 links the assembly modules. Hide those models to inspect the copper underneath. The stator already contains the generated copper. Placing a second winding over it would bypass turns.
-- **Build** — Start with [Parts.csv](Parts.csv), [ordering instructions](order/README.md), the [mechanical and wiring guide](ASSEMBLY.md) and [firmware instructions](firmware/README.md).
-
-| Stator · 96 × 115 mm | Encoder · 40 × 40 mm |
-|---|---|
-| ![Stator with twelve masked copper spirals](review/Stator.png) | ![Populated encoder with the four wire pads on the right](review/Encoder.png) |
-| [Schematic](review/Stator.pdf) · [Gerbers and drill files](order/Stator-Gerbers.zip) | [Schematic](review/Encoder.pdf) · [Gerbers and drill files](order/Encoder-Gerbers.zip) · [BOM](order/Encoder-BOM.csv) · [Placement](order/Encoder-CPL.csv) |
-
-## Design choices
-
-The 60 mm dimension is the active winding diameter and the grip diameter. Four frame screws hold the stator. Four more screws secure the controller bracket. Twelve sectors surround a 24 mm routed opening. Each of three phases has four series coils with five turns on each of six layers. A pair of rotors carries 32 magnets. The assembled winding has three accessible terminals and an internal star point.
-
-The stator uses the standard JLCPCB stack. The 12-bit AS5600 communicates over I²C. USB-C PD provides motor power through a trigger cable. The separate ST-LINK Micro-B port handles programming and data. No integrated USB HID or single-cable operation is assumed.
-
-The planar model uses two idealized magnet centre fields. Neighbour fields, mechanical friction, PCB flex and actual magnet coverage can materially change the result. At 16.71 Ω per phase, the model gives about 0.56 W of total copper loss for balanced 0.15 A peak currents. Voltage-mode control limits demand to 2.4 V peak per phase. It does not measure winding current or temperature. The available torque may be substantially lower than predicted.
-
-## Evidence and reproduction
-
-[Verification and rebuild guide](VERIFY.md) covers physical connectivity, board checks, Gerber comparison, fit and firmware tests. [Motor family assumptions](https://github.com/jonahsaunders/planar-studio/blob/main/docs/motor-families.md#dual-rotor) describe the model boundaries.
+1. In Planar Studio, choose **Projects → Example projects → Haptic Dial → Open motor winding**, or import [Dial.planar.json](Dial.planar.json). The study covers the winding. Use the KiCad files for the populated board.
+2. Extract the ZIP with hidden files intact. Open the `haptic-dial` folder in KiStack Backplane. Its [manifest](.backplane.json) selects the stator and STEP assembly. The [encoder folder](encoder/) has its own manifest.
+3. In KiCad 10, open [Stator.kicad_pro](stator/Stator.kicad_pro) and the PCB 3D viewer. Each fitted component has a local STEP model. Hide MECH1 to inspect the populated board without the rotor and frame. [Encoder.kicad_pro](encoder/Encoder.kicad_pro) opens the sensor board.
+4. Review [components and sources](Parts.csv), the [order guide](order/README.md), [assembly and first power](ASSEMBLY.md), [firmware](firmware/) and [verification notes](VERIFY.md). Use a separate SWD programmer to flash the chip. USB-C supplies 5 V and serial communications. **Keep 12 V away from this revision.**

@@ -116,9 +116,9 @@ These KiCad 10 projects come with the repository and are separate from the plugi
 
 ### [Haptic Dial](examples/haptic-dial/README.md)
 
-[![Haptic Dial with the STM32 board mounted on the stator](examples/haptic-dial/review/Hero.jpg)](examples/haptic-dial/README.md)
+[![Haptic Dial with the STM32G431 soldered to the winding PCB](examples/haptic-dial/review/Hero.jpg)](examples/haptic-dial/README.md)
 
-Try a dual-rotor, six-layer PCB motor with programmable detents. Choose **Projects → Example projects → Haptic Dial → Open motor winding**. The [Backplane folder](examples/haptic-dial/) and [project ZIP](examples/Haptic-Dial-A.zip?raw=true) include the KiCad boards, [STEP assembly](examples/haptic-dial/mechanical/HapticDial.step?raw=true), [3D model with windings](examples/haptic-dial/mechanical/HapticDial.glb?raw=true), firmware and JLCPCB files. The A2 controller bracket mounts to the front of the stator. The design awaits a physical build.
+Try a dual-rotor, six-layer PCB motor with programmable detents. Choose **Projects → Example projects → Haptic Dial → Open motor winding**. The [Backplane folder](examples/haptic-dial/) and [project ZIP](examples/Haptic-Dial-B.zip?raw=true) include the KiCad boards, [STEP assembly](examples/haptic-dial/mechanical/HapticDial.step?raw=true), [3D model with windings](examples/haptic-dial/mechanical/HapticDial.glb?raw=true), firmware and JLCPCB files. Revision B puts the STM32G431, three-phase driver and 5 V USB-C interface directly on the stator. The design awaits a physical build.
 
 ### Power supplies
 

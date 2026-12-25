@@ -1,9 +1,9 @@
-"""Haptic Dial A2, millimetres. Origin at spindle, +Z towards the hand."""
+"""Haptic Dial B, millimetres. Origin at spindle, +Z towards the hand."""
 import math,json
 from pathlib import Path
 import cadquery as cq
 from itertools import combinations
-from dimensions import WIDTH,DEPTH,FRONT,BACK,EX,EY,EZ,SUPPORTS,PORT,PORT_D
+from dimensions import WIDTH,DEPTH,FRONT,BACK
 from models import box,populate,controller,harness,fasteners,color,colors
 import sys
 modules=Path("mechanical/modules")
@@ -45,8 +45,12 @@ def move(obj,x,y):return obj.translate((x,y,0))
 def flip(obj):return obj.rotate((0,0,0),(1,0,0),180)
 print('Creating populated assemblies',flush=True)
 stator=box(0,(FRONT+BACK)/2,-.8,WIDTH,DEPTH,1.6,5).cut(cylinder(12,-1,2))
-stator=drill(stator,four(40)+SUPPORTS,1.6,-1,2)
-stator=drill(stator,[PORT],PORT_D/2,-1,2)
+stator=drill(stator,four(40),1.6,-1,2)
+stator=drill(stator,[(43,-51-i*2.54) for i in range(4)]+[(-43,-50-i*2.54) for i in range(5)],.5,-1,2)
+for i in [-1,1]:
+    stator=drill(stator,[(20+i*2.89,-61.4)],.325,-1,2)
+    for y,d in [(-60.87,1.7),(-65.05,1.2)]:
+        stator=stator.cut(cq.Workplane('XY',origin=(20+i*4.32,y,-1)).slot2D(d,.6,90).extrude(2))
 stator=drill(stator,[(0,-36.033018-2.6*i) for i in range(3)],.5,-1,2)
 add('WindingBoard',stator,'PCB')
 group='Encoder'
@@ -55,8 +59,7 @@ encoder=drill(encoder,[(16,3.81-2.54*i) for i in range(4)],.5,-34,4)
 add('SensorBoard',encoder,'PCB')
 populate(add)
 group='Controller'
-tray=controller(add)
-add('InsulatedCradle',tray,'Guide','controller-cradle')
+controller(add)
 group='Harness'
 lengths=harness(add)
 group='Mount'
@@ -67,7 +70,7 @@ frame=block(96,-22.6,14,5).cut(cylinder(8,-24,18))
 frame=frame.cut(cylinder(9.55,-14.6,7)).cut(cylinder(9.55,-23.6,7))
 frame=drill(frame,four(40)+four(16),1.7,-25,20)
 frame=drill(frame,four(16),3.35,-12.1,5)
-# Weight relief windows and a through hole for the three phase wires.
+# Weight relief windows and an access hole below the winding test pads.
 for i in range(4):
     window=cq.Workplane('XY',origin=(0,0,-24)).center(0,32).rect(54,15).extrude(17).edges('|Z').fillet(4)
     frame=frame.cut(window.rotate((0,0,0),(0,0,1),90*i))
@@ -135,9 +138,8 @@ for name,part in items.items():
         if near(aa,bb):
             volume=a.intersect(b).Volume()
             if volume>1e-4:hits[name+' internal']=volume
-# Test a straight Micro-B plug with a 13 x 7 mm overmould out to the PCB
-# edge, and the complete swept envelope of the 60 mm grip.
-plug=box(EX+37,EY+8.22,EZ-2.97-3.5,31,13,7).val()
+# USB-C overmould begins just beyond the socket mouth.
+plug=box(20,-83.2,-1.,13,31,7).val()
 grip=cylinder(30,6.6,6.2).val()
 peripheral={e['name'] for e in records if e['group'] in ('Harness','Controller')}
 plug_bb,grip_bb=plug.BoundingBox(),grip.BoundingBox()
@@ -156,8 +158,8 @@ assy.export(str(path/'HapticDial.step'),write_pcurves=False)
 count=sum(len(part.Solids()) for part in items.values())
 print('Checked',len(items),'items with',count,'solids',flush=True)
 Path('review/fit.json').write_text(json.dumps(dict(solids=count,items=len(items),modules=list(subsets),
-    stator_mm=[WIDTH,DEPTH],controller_top_center_mm=[EX,EY,EZ],controller_mounts_mm=SUPPORTS,
-    encoder_port_mm=[*PORT,PORT_D],controller_pcb_to_grip_mm=abs(EY)-15-30,
+    stator_mm=[WIDTH,DEPTH],stm32_center_mm=[-16,-54],usb_center_mm=[20,-64],
+    populated_main_parts=37,
     usb_plug_test_mm=[31,13,7],nominal_intersections=hits,lead_lengths_mm=lengths,rotor_to_mask_mm=.8,
     magnet_to_mask_mm=1.3,pickup_to_package_mm=1.35,axial_float_mm=.2,
-    scope='Nominal rigid geometry and illustrative harness. Controller layout and cradle are approximate. No threads, adhesive, cable flex, tolerance stack, external power source or USB cable.'),indent=2)+'\n')
+    scope='Nominal rigid geometry and illustrative harness. Package leads and connector details are simplified. No threads, adhesive, cable flex, tolerance stack, external power source or USB cable.'),indent=2)+'\n')

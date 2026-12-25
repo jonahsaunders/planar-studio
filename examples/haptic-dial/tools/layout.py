@@ -3,7 +3,7 @@ import json, math, uuid, re
 from pathlib import Path
 import pcbnew as k
 from parts import *
-from dimensions import WIDTH,FRONT,BACK,EX,EY,SUPPORTS,PORT,PORT_D
+from dimensions import WIDTH,FRONT,BACK,DEPTH
 from link_models import link_models
 mm=k.FromMM
 def p(x,y):return k.VECTOR2I(round(1e6*(100+x)),round(1e6*(100+y)))
@@ -16,8 +16,8 @@ def graphic(pts,kind=k.SHAPE_T_SEGMENT,layer=k.Edge_Cuts,w=.05):
 def silk(text,x,y,s=1):
     t=k.PCB_TEXT(board);t.SetText(text);t.SetLayer(k.F_SilkS);t.SetPosition(p(x,y))
     t.SetTextSize(k.VECTOR2I(mm(s),mm(s)));t.SetTextThickness(mm(s*.16));add(t)
-def via(x,y,net='GND'):
-    t=k.PCB_VIA(board);t.SetPosition(p(x,y));t.SetDrill(mm(.3));t.SetWidth(mm(.7))
+def via(x,y,net="GND",drill=.3,width=.7):
+    t=k.PCB_VIA(board);t.SetPosition(p(x,y));t.SetDrill(mm(drill));t.SetWidth(mm(width))
     t.SetLayerPair(k.F_Cu,k.B_Cu);t.SetNet(nets[net]);add(t)
 def track(net,points,w=.30,layer='F.Cu'):
     for a,b in zip(points,points[1:]):
@@ -41,10 +41,21 @@ def part(ref,x,y,offset=None):
     val,fp,pins,code=components[ref];lib,name=fp.split(':')
     obj=k.FootprintLoad('stator/Dial.pretty' if lib=='Dial' else '/usr/share/kicad/footprints/'+lib+'.pretty',name)
     obj.SetFPID(k.LIB_ID(lib,name));obj.SetReference(ref);obj.SetValue(val);obj.SetPosition(p(x,y))
-    if ref in ("C2","C3"):obj.SetOrientationDegrees(180)
+    if isc and ref in ("C2","C3"):obj.SetOrientationDegrees(180)
     obj.SetPath(k.KIID_PATH('/'+uid(project)+'/'+uid(project+ref)))
+    if not isc:
+        if ref in pos:obj.SetOrientationDegrees(pos[ref][2])
+        if ref=='J1':obj.SetAttributes(k.FP_SMD)
+        obj.Models().clear()
+        if ref in models:
+            m=k.FP_3DMODEL();m.m_Filename='${KIPRJMOD}/Packages.3dshapes/'+models[ref]+'.step'
+            obj.Models().push_back(m)
     for pad in obj.Pads():
-        net=pins[int(pad.GetNumber())-1]
+        num=pad.GetNumber()
+        if not num:continue
+        net=pins[list(pinmap[ref]).index(num) if not isc and ref in pinmap else int(num)-1]
+        if not net and not isc:net='unconnected-('+ref+'-'+pinmap[ref][num]+'-Pad'+num+')'
+
         if net:netspec=nets[net];pad.SetNet(netspec)
     obj.Value().SetVisible(False);obj.Reference().SetVisible(False)
     if offset:silk(ref,x+offset[0],y+offset[1],.8)
@@ -58,27 +69,61 @@ def main_outline():
             cx=side*(x-r);cy=y-sign*r
             graphic([(cx,y),(cx+side*d,cy+sign*d),(side*x,cy)],k.SHAPE_T_ARC)
     for y in (top,bottom):graphic([(-x+r,y),(x-r,y)])
-    holes=[(40,-40),(-40,-40),(-40,40),(40,40)]+SUPPORTS+[PORT]
+    holes=[(40,-40),(-40,-40),(-40,40),(40,40)]
     for i,(x,y) in enumerate(holes):
-        if (x,y)==PORT:
-            lib,name='Dial','WirePort'
-            hole=k.FootprintLoad('stator/Dial.pretty',name)
-            assert hole.Pads()[0].GetDrillSize().x==mm(PORT_D)
-        else:
-            lib,name='MountingHole','MountingHole_3.2mm_M3'
-            hole=k.FootprintLoad('/usr/share/kicad/footprints/MountingHole.pretty',name)
+        lib,name='MountingHole','MountingHole_3.2mm_M3'
+        hole=k.FootprintLoad('/usr/share/kicad/footprints/MountingHole.pretty',name)
         hole.SetFPID(k.LIB_ID(lib,name))
         hole.SetAttributes(k.FP_BOARD_ONLY|k.FP_EXCLUDE_FROM_BOM|k.FP_EXCLUDE_FROM_POS_FILES)
         hole.SetPosition(p(x,-y));hole.SetReference(f'H{i+1}')
-        hole.SetValue('Encoder cable' if (x,y)==PORT else 'M3')
+        hole.SetValue('M3')
         hole.Value().SetVisible(False);hole.Reference().SetVisible(False);add(hole)
-    corners=[(EX+i*20.5,-EY+j*15.) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
-    for a,b in zip(corners,corners[1:]+corners[:1]):graphic([a,b],k.SHAPE_T_SEGMENT,k.F_Fab,.15)
-    silk('B-G431B-ESC1   /   A2',0,65.45,.9)
-    silk('USB',33,43.6,1.05)
-    silk('J8   ENC',35,59.5,.95)
-    silk('J7',-36,51,1.2)
-    silk('A   B   C',-36,54,1.)
+    silk('HAPTIC   /   B',-30,61,1.25)
+    silk('STM32G431',-15,65,.85)
+    silk('3-PHASE    /    5 V',0,62,1.)
+    silk('STSPIN233',0,60,.8)
+    silk('USB-C    /    5 V',33,64,.95)
+    silk('CH340N',28,47,.8)
+    silk('3V3',-32,48,.9)
+    silk('SWD',-42,46.5,.9)
+    silk('ENC',42,47.5,.9)
+    for i,name in enumerate(['VREF','DIO','CLK','RST','GND']):silk(name,-39,50+2.54*i,.80)
+    for i,name in enumerate(['5V','GND','CL','DA']):silk(name,40.1,51+2.54*i,.80)
+def controls():
+    for ref,(x,y,a) in pos.items():part(ref,x,y)
+    lands=[]
+    for o in board.GetFootprints():
+        if o.GetReference() not in pos:continue
+        for d in o.Pads():
+            if not d.IsOnLayer(k.F_Cu) or not d.GetNumber():continue
+            b=d.GetBoundingBox()
+            pt=d.GetPosition()
+            lands.append([o.GetReference(),d.GetNumber(),pt.x/1e6-100,100-pt.y/1e6,
+                          b.GetWidth()/1e6,b.GetHeight()/1e6])
+    Path('build/lands.json').write_text(json.dumps(sorted(lands)))
+    # All three winding ends run separately on F.Cu up to the isolation links.
+    for pts in [[(0,36.033018),(-1.2,36.033018),(-3,37.833018),(-3,44.175)],
+                [(0,38.633018),(1.2,38.633018),(3,40.433018),(3,44.175)],
+                [(0,41.233018),(0,44.175)]]:track('/WINDING',pts,.32)
+    # D+ and D- stay over In1, with the reversible port crossover at the pads.
+    for name,points in [
+        ('DP',[(20.75,59.955),(20.75,60.9),(20.5,61.15),(20,61.15),(19.75,60.9),(19.75,59.955)]),
+        ('DM',[(19.25,59.955),(19.25,58.8),(19.15,58.7)]),
+        ('DP',[(19.75,59.955),(19.75,58.25),(19.05,57.55),(19.05,56.1375),(19.05,53.8625),
+               (19.05,52.1),(19.365,51.785),(19.365,50.475)]),
+        ('DM',[(20.25,59.955),(20.25,58.8),(20.35,58.7),(20.35,58.15),(20.95,57.6),(20.95,56.1375),(20.95,53.8625),
+               (20.95,52.1),(20.635,51.785),(20.635,50.475)])]:track('/'+name,points,.18)
+    for x in [19.15,20.35]:via(x,58.7,'/DM',.25,.55)
+    track('/DM',[(19.15,58.7),(20.35,58.7)],.18,'B.Cu')
+    for layer,net in [(k.In1_Cu,'GND'),(k.In2_Cu,'V33'),(k.In3_Cu,'VM'),(k.In4_Cu,'GND')]:
+        z=k.ZONE(board);z.SetLayer(layer);z.SetNet(nets['/'+net]);z.SetLocalClearance(mm(.2))
+        z.SetMinThickness(mm(.17));z.SetPadConnection(k.ZONE_CONNECTION_FULL);z.Outline().NewOutline()
+        for x,y in [(-46,42.8),(46,42.8),(46,66),(-46,66)]:z.Outline().Append(p(x,y))
+        add(z)
+    for net,width,layer,pts in json.loads(Path('tools/routing.json').read_text()):
+        if layer=='via':via(*pts,net,.25,.55)
+        else:track(net,pts,width,layer)
+    board.BuildListOfNets();k.ZONE_FILLER(board).Fill(board.Zones())
 def motor():
     main_outline()
     graphic([(0,0),(12,0)],k.SHAPE_T_CIRCLE)
@@ -90,14 +135,14 @@ def motor():
             part('TP'+str('ABC'.index(n)+1),x,y);silk(n,x+2.6,y,1.1)
         elif not n.endswith('.1'):via(x,y,'/WINDING')
     silk('HAPTIC   /   01',0,-45,1.25)
-    silk('12 COILS     +     16 POLES',0,45.8,.85)
+    controls()
     for i in range(12):
         a=math.radians(75-30*i)
         silk('%s%d'%('ABC'[i%3],1+i//3),33.55*math.cos(a),33.55*math.sin(a),.82)
     for i in range(60):
         a=math.radians(6*i)
         def dial(r):return (r*math.cos(a),r*math.sin(a))
-        if abs(math.cos(a))>.20:
+        if abs(math.cos(a))>.20 and math.sin(a)<.9:
             graphic([dial(45),dial(46.6 if i%5==0 else 45.7)],k.SHAPE_T_SEGMENT,k.F_SilkS,.23)
 def sensor():
     outline(20,3,16)
@@ -125,6 +170,12 @@ for project,components in boards.items():
     board=k.BOARD();isc=project=='Encoder';board.SetCopperLayerCount(2 if isc else 6)
     board.GetDesignSettings().SetAuxOrigin(p(-20,20) if isc else p(-WIDTH/2,-FRONT))
     nets={n:add(k.NETINFO_ITEM(board,n)) for n in sorted({n for v in components.values() for n in v[2] if n})}
+    if not isc:
+        for ref,names in pinmap.items():
+            for (num,name),net in zip(names.items(),components[ref][2]):
+                if not net:
+                    n='unconnected-('+ref+'-'+name+'-Pad'+num+')'
+                    nets[n]=add(k.NETINFO_ITEM(board,n))
     (sensor if isc else motor)()
     base=Path(project.lower())/project
     filename=str(base)+'.kicad_pcb'
@@ -143,6 +194,11 @@ for project,components in boards.items():
     settings['board']['design_settings']['rules'].update(min_clearance=.2,min_track_width=.2,
         min_via_diameter=.65,min_through_hole_diameter=.3,min_hole_clearance=.25,
         min_copper_edge_clearance=.4,min_hole_to_hole=.3,min_via_annular_width=.17)
+    if not isc:
+        settings['board']['design_settings']['rules'].update(min_clearance=.15,min_track_width=.16,
+            min_via_diameter=.55,min_through_hole_diameter=.25,min_hole_clearance=.22,
+            min_hole_to_hole=.28,min_via_annular_width=.14)
+        settings['net_settings']['classes']=[dict(name='Default',clearance=.15,track_width=.18,via_diameter=.55,via_drill=.25)]
     settings['sheets']=[[uid(project),'Root']]
     base.with_suffix('.kicad_pro').write_text(json.dumps(settings,indent=2)+'\n')
     manifest={'project':project+'.kicad_pro','pcb':project+'.kicad_pcb','schematic':project+'.kicad_sch'}

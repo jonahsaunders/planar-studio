@@ -5,14 +5,14 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [],
       "rules": {
-        "min_clearance": 0.2,
-        "min_track_width": 0.2,
-        "min_via_diameter": 0.65,
-        "min_through_hole_diameter": 0.3,
-        "min_hole_clearance": 0.25,
+        "min_clearance": 0.15,
+        "min_track_width": 0.16,
+        "min_via_diameter": 0.55,
+        "min_through_hole_diameter": 0.25,
+        "min_hole_clearance": 0.22,
         "min_copper_edge_clearance": 0.4,
-        "min_hole_to_hole": 0.3,
-        "min_via_annular_width": 0.17
+        "min_hole_to_hole": 0.28,
+        "min_via_annular_width": 0.14
       },
       "track_widths": [],
       "via_dimensions": []
@@ -28,7 +28,15 @@
     "version": 1
   },
   "net_settings": {
-    "classes": [],
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.18,
+        "via_diameter": 0.55,
+        "via_drill": 0.25
+      }
+    ],
     "meta": {
       "version": 0
     }

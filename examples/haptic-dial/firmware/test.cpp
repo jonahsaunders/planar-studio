@@ -17,8 +17,8 @@ int main(){
       c.position=.001f*j;
       float v=c.demand(.0005f);assert(fabsf(v)<=limit);
       Phase p=field(c.position*8,v);
-      assert(fabsf(p.a+p.b+p.c-18.f)<.0001f);
-      for(float x:{p.a,p.b,p.c})assert(x>3.59f && x<8.41f);
+      assert(fabsf(p.a+p.b+p.c-7.5f)<.0001f);
+      for(float x:{p.a,p.b,p.c})assert(x>1.04f && x<3.96f);
     }
   }
   c.begin('e',0);c.position=tau;assert(c.ticks()==24);

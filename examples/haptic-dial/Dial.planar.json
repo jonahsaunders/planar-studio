@@ -40,7 +40,7 @@
     "padSize": 2,
     "padDrill": 1,
     "freq": 1000,
-    "current": 0.15,
+    "current": 0.09,
     "tempC": 25,
     "cExtra": 0,
     "arrayEnabled": true,
@@ -49,7 +49,7 @@
     "polePairs": 8,
     "bGap": 0.45,
     "rpm": 30,
-    "vdc": 12,
+    "vdc": 5,
     "coilSeries": true,
     "busEnabled": true,
     "tolerance": 0.004,
@@ -282,19 +282,19 @@
         ],
         [
           "Shaft power",
-          "27.5 mW"
+          "16.5 mW"
         ],
         [
           "Copper loss",
-          "564 mW"
+          "203 mW"
         ],
         [
           "Of which from phase routing",
-          "24.6 mW"
+          "8.87 mW"
         ],
         [
           "Efficiency (copper only)",
-          "4.65 %"
+          "7.52 %"
         ],
         [
           "Electrical time constant",
@@ -307,20 +307,20 @@
       ]
     },
     {
-      "title": "Torque–speed at 12 V",
+      "title": "Torque–speed at 5 V",
       "note": "Ideal voltage-only line with space-vector PWM. Driver current, winding temperature and reactance can limit actual torque.",
       "rows": [
         [
           "No-load speed",
-          "1700 rpm"
+          "708 rpm"
         ],
         [
           "Stall torque",
-          "24.2 mN·m"
+          "10.1 mN·m"
         ],
         [
           "Peak mechanical power",
-          "1.08 W"
+          "187 mW"
         ]
       ]
     }

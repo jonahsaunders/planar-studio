@@ -1,4 +1,4 @@
-"""Run the dial on the ST-LINK virtual COM port. An explicit flag enables torque."""
+"""Run the dial on the onboard CH340N serial port. An explicit flag enables torque."""
 import argparse,sys,time
 def events(mode,now,then):
     if mode not in ('v','e','w'):return 0

@@ -4,11 +4,11 @@
 
 ## PCB motors
 
-[Haptic Dial](haptic-dial/README.md) · [Project ZIP](Haptic-Dial-A.zip?raw=true)
+[Haptic Dial](haptic-dial/README.md) · [Project ZIP](Haptic-Dial-B.zip?raw=true)
 
-[![Haptic Dial with the STM32 board mounted on the stator](haptic-dial/review/Hero.jpg)](haptic-dial/README.md)
+[![Haptic Dial with the STM32G431 soldered to the winding PCB](haptic-dial/review/Hero.jpg)](haptic-dial/README.md)
 
-The dial pairs a six-layer dual-rotor stator with a two-layer angle sensor. In **Projects → Example projects → Haptic Dial**, open the motor winding. Open the example folder in Backplane for the [KiCad stator](haptic-dial/stator/), [encoder](haptic-dial/encoder/), [mechanics](haptic-dial/mechanical/) and [firmware](haptic-dial/firmware/). Revision A2 mounts the STM32 board on the stator and has passed design checks and awaits a physical build.
+The dial pairs a six-layer dual-rotor stator with a two-layer angle sensor. In **Projects → Example projects → Haptic Dial**, open the motor winding. Open the example folder in Backplane for the [KiCad stator](haptic-dial/stator/), [encoder](haptic-dial/encoder/), [mechanics](haptic-dial/mechanical/) and [firmware](haptic-dial/firmware/). Revision B integrates the STM32G431, three-phase bridge and USB-C on the stator. The design has passed digital checks and awaits a physical build.
 
 ## Coils and sensors
 
