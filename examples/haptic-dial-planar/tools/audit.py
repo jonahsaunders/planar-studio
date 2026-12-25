@@ -4,7 +4,7 @@ from collections import Counter,defaultdict
 from pathlib import Path
 from dimensions import WIDTH,DEPTH,FRONT,MOUNT
 from encoder import routes,feeds
-from parts import pos,models,boards
+from parts import pos,models,boards,U6_ALTERNATE
 d=json.load(open('build/checked.json'))
 def coord(x,y):return round(1e6*(WIDTH/2+x)),round(1e6*(-FRONT-y))
 def span(a,b,w):return tuple(sorted((a,b)))+(round(w,6),)
@@ -74,10 +74,20 @@ for layer,ext in zip(['F.Cu','In1.Cu','In2.Cu','In3.Cu','In4.Cu','B.Cu'],['gtl',
         summary[layer][n]=sum(got.values())
 assert all((r,coord(x,-y)) in pads for r,_,x,y,w,h in json.load(open('build/lands.json')))
 for kind in ('BOM','CPL'):
-    def rows(label):return {r['Designator']:r for r in csv.DictReader(open('order/'+label+'-'+kind+'.csv'))}
+    def rows(label):
+        with open('order/'+label+'-'+kind+'.csv') as f:
+            data=list(csv.DictReader(f))
+        indexed={r['Designator']:r for r in data}
+        assert len(indexed)==len(data),label
+        return indexed
     full=rows('Stator');pcba=rows('JLC')
     assert set(full)==set(models) and len(full)==51
-    assert pcba=={r:f for r,f in full.items() if r!='U6'}
+    assert pcba==full
+    if kind=='BOM':
+        alternate=rows('JLC-LDC5071')
+        part,code=U6_ALTERNATE
+        assert alternate=={**full,'U6':{**full['U6'],'Comment':part,'LCSC Part #':code}}
+        assert all(re.fullmatch('C[0-9]+',r['LCSC Part #']) for r in full.values())
     for r,fields in full.items():
         if kind=='BOM':assert fields['LCSC Part #']==boards['Stator'][r][3]
         else:
@@ -89,6 +99,7 @@ for cat in ['erc','drc']:
     assert all(not report.get(k) for k in ['violations','unconnected_items','schematic_parity'])
     assert all(not s['violations'] for s in report.get('sheets',[]))
 report=dict(segments=summary,outline_mm=[WIDTH,DEPTH],round_plated=sum(drills.values()),
-   nonplated=sum(holes.values()),verified_placements=len(full),pcba=len(pcba),hand_fit=['U6'])
+   nonplated=sum(holes.values()),verified_placements=len(full),pcba=len(pcba),hand_fit=[],
+   u6_options={boards['Stator']['U6'][0]:boards['Stator']['U6'][3],part:code})
 print(report)
 Path('review/gerbers.json').write_text(json.dumps(report,indent=2)+'\n')

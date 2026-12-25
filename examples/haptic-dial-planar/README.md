@@ -12,7 +12,7 @@ This is a prototype design. The digital checks passed. A physical build must est
 
 ![Six-turn exciter surrounding a pair of one-cycle receive windings and the projected signed area of the moving target](review/Encoder.png)
 
-The outer spiral produces an alternating field. As the aluminium sector rotates, eddy currents change the coupling to the two receive windings. Their patterns differ by a quarter turn. The LDC5072-Q1 measures both channels and the STM32 calculates the shaft angle. Excitation is independent of motor speed, so this approach can sense a stationary dial.
+The outer spiral produces an alternating field. As the aluminium sector rotates, eddy currents change the coupling to the two receive windings. Their patterns differ by a quarter turn. The TI LDC5072-Q1 or LDC5071-Q1 measures both channels and the STM32 calculates the shaft angle. Excitation is independent of motor speed, so this approach can sense a stationary dial.
 
 | Upper rotor viewed from below | Inside the motor |
 |---|---|
@@ -27,7 +27,7 @@ The stator grew to **116 × 143 mm** to clear the existing winding transitions. 
 
 1. In Planar Studio, open **Projects → Example projects → Planar Haptic Dial**. Use **Open planar encoder** for the sensor or **Open motor winding** for the motor. The two studies are also available as [Encoder.planar.json](Encoder.planar.json) and [Dial.planar.json](Dial.planar.json). Each study isolates one subsystem.
 2. Extract the project ZIP with hidden files. Open this folder in KiStack Backplane. The [manifest](.backplane.json) selects the complete stator and mechanical assembly. In [KiCad 10](stator/Stator.kicad_pro), hide MECH1 to inspect the board under the rotors.
-3. Use the [order guide](order/README.md), [materials list](Parts.csv), [assembly guide](ASSEMBLY.md), [firmware](firmware/) and [verification notes](VERIFY.md). The JLCPCB files cover 50 of 51 placements. Source U6 separately.
+3. Use the [order guide](order/README.md), [materials list](Parts.csv), [assembly guide](ASSEMBLY.md), [firmware](firmware/) and [verification notes](VERIFY.md). Both JLCPCB options cover all 51 placements. For the **LDC5071** use [JLC-LDC5071-BOM.csv](order/JLC-LDC5071-BOM.csv) with [JLC-CPL.csv](order/JLC-CPL.csv). The original LDC5072 uses [JLC-BOM.csv](order/JLC-BOM.csv) with the same placement file.
 4. Compare with the [earlier magnetic version](https://github.com/jonahsaunders/planar-studio/tree/main/examples/haptic-dial) if needed. The boards, upper rotor and firmware are different.
 
 ![Detail of the LDC5072 and controller](review/Controller.jpg)

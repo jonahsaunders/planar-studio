@@ -8,7 +8,7 @@
 
 [![Projected motor and inductive encoder artwork](haptic-dial-planar/review/Encoder.png)](haptic-dial-planar/README.md)
 
-Revision C integrates the magnetic motor and inductive position sensor on one PCB. Open **Projects → Example projects → Planar Haptic Dial** for both studies. The [order guide](haptic-dial-planar/order/README.md) identifies the separately sourced readout IC.
+Revision C integrates the magnetic motor and inductive position sensor on one PCB. Open **Projects → Example projects → Planar Haptic Dial** for both studies. The [order guide](haptic-dial-planar/order/README.md) includes two TI readout options for the same 51 JLCPCB placements.
 
 
 [Haptic Dial](haptic-dial/README.md) · [Project ZIP](Haptic-Dial-B.zip?raw=true)

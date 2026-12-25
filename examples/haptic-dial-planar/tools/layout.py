@@ -167,7 +167,11 @@ for project,components in boards.items():
     for ref,(_,_,_,code) in components.items():
         if code:
             tag='(property "Reference" "'+ref+'"'
-            src=src.replace(tag,'(property "LCSC" "'+code+'" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))\n\t\t'+tag)
+            fields=[('LCSC',code)]
+            if ref=='U6':
+                fields.extend(zip(('Alternate MPN','Alternate LCSC'),U6_ALTERNATE))
+            for name,value in fields:
+                src=src.replace(tag,f'(property "{name}" "{value}" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))\n\t\t'+tag)
     Path(filename).write_text(link_models(project,src))
     settings=json.load(open('/usr/share/kicad/template/kicad.kicad_pro'))
     settings['meta']['filename']=project+'.kicad_pro'

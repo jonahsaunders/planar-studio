@@ -42,8 +42,10 @@
   "round_plated": 225,
   "nonplated": 6,
   "verified_placements": 51,
-  "pcba": 50,
-  "hand_fit": [
-    "U6"
-  ]
+  "pcba": 51,
+  "hand_fit": [],
+  "u6_options": {
+    "LDC5072EPWRQ1": "C32577368",
+    "LDC5071EPWRQ1": "C35825739"
+  }
 }

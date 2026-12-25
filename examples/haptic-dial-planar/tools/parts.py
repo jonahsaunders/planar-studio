@@ -68,9 +68,10 @@ for i,(x,y,a,value,n) in enumerate([
 # Move the entire motor controller away from the rotating target.
 from dimensions import SHIFT
 for ref,(x,y,a) in list(pos.items()):pos[ref]=(x,y+SHIFT,a)
-# U6 is a separately sourced top-side TSSOP. The PCB coils are continuous
-# copper between each pair of pins and therefore share one DC net per loop.
-component('U6','LDC5072EPWRQ1','Package_SO:TSSOP-16_4.4x5mm_P0.65mm','',-25,58,-90,
+# U6 has two assembly options with identical PW pin assignments and footprint.
+U6_ALTERNATE = ('LDC5071EPWRQ1', 'C35825739')
+# Each coil forms a continuous copper path between its two pins on one DC net.
+component('U6','LDC5072EPWRQ1','Package_SO:TSSOP-16_4.4x5mm_P0.65mm','C32577368',-25,58,-90,
  'LCIN LCOUT TM0 IN0P IN1P IN0N IN1N AGC_EN TOUT OUT1N OUT1P OUT0N OUT0P VREG GND VCC',
  'EXC EXC TM0 RX0 RX1 RX0 RX1 AGC TOUT ENC1N ENC1P ENC0N ENC0P V33 GND V33','LDC5072')
 for ref,x,y,a,net in [

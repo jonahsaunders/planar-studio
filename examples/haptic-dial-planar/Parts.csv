@@ -19,7 +19,7 @@ Stator SMT,U2,1,STSPIN233 QFN-16-1EP_3x3mm_P0.5mm_EP1.75x1.75mm C2653468,https:/
 Stator SMT,U3,1,CH340N SOIC-8_3.9x4.9mm_P1.27mm C2977777,https://jlcpcb.com/partdetail/C2977777,Top side. Check inventory and library rotation.
 Stator SMT,U4,1,TPS22918DBVR SOT-23-6 C131941,https://jlcpcb.com/partdetail/C131941,Top side. Check inventory and library rotation.
 Stator SMT,U5,1,AP2112K-3.3TRG1 SOT-23-5 C51118,https://jlcpcb.com/partdetail/C51118,Top side. Check inventory and library rotation.
-Hand fit,U6,1,Texas Instruments LDC5072EPWRQ1 TSSOP-16 PW,https://www.digikey.com/en/products/detail/texas-instruments/LDC5072EPWRQ1/18181251,Excluded from JLC-BOM and JLC-CPL. Fit separately.
+Stator SMT,U6,1,TI LDC5072EPWRQ1 TSSOP-16 PW C32577368,https://jlcpcb.com/partdetail/TexasInstruments-LDC5072EPWRQ1/C32577368,Choose one. JLC-LDC5071-BOM.csv substitutes TI LDC5071EPWRQ1 C35825739 at this position. See order/README.md.
 Power,USB-C,1,5 V powered USB data connection rated at least 500 mA,USB host or powered hub,Use a data cable and accessible disconnect
 Programming,J3,1,ST-LINK SWD probe and 5-wire 2.54 mm pogo adapter,https://www.st.com/en/development-tools/stlink-v3minie.html,Use target voltage sense. Match signals before connecting
 Bring-up,USB tester,1,Current-limited 5 V source and USB-C breakout,Lab equipment,Check rails before connecting a host

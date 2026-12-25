@@ -28,6 +28,9 @@ def place(ref,lib,x,y,rx,ry):
     val,fp,pins,lcsc=(lib.split(':')[1],'',[1],'') if virtual else components[ref]
     fields=prop('Reference',ref,rx,ry,virtual)+prop('Value',val,rx,ry+2)+prop('Footprint',fp,x,y,True)
     if lcsc:fields+=prop('LCSC',lcsc,x,y,True)
+    if ref=='U6':
+        fields+=prop('Alternate MPN',U6_ALTERNATE[0],x,y,True)
+        fields+=prop('Alternate LCSC',U6_ALTERNATE[1],x,y,True)
     ids_=''.join(f'(pin "{i}" {ident()})' for i in (pinmap[ref] if project=="Stator" and ref in pinmap else range(1,len(pins)+1)))
     doc.append(f'''(symbol (lib_id "{lib}") (at {xy(x,y)} 0) (unit 1) (in_bom yes) (on_board yes)
       (uuid "{uid(project+ref)}") {fields} {ids_}
@@ -112,6 +115,7 @@ def motor():
     note(224,175,'U2 stays in standby while PB12 is low.')
     note(224,178,'PB11 monitors its open-drain fault pin.')
     note(224,183,'SENSE pins return to ground. Voltage mode.')
+    note(179,89,'U6 alternate   /   '+'   ·   '.join(U6_ALTERNATE))
 for project,components in boards.items():
     libs={};ids=count();numbers=count(1);doc=[]
     motor()

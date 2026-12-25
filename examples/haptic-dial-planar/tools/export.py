@@ -2,7 +2,7 @@
 from pathlib import Path
 import csv,json,os,subprocess,sys,shutil,zipfile
 from convert_position import convert_positions
-from parts import boards,models
+from parts import boards,models,U6_ALTERNATE
 from dimensions import WIDTH,DEPTH
 tmp=Path('build')
 tmp.mkdir(exist_ok=True)
@@ -73,17 +73,20 @@ def make(proj):
                 assert row['LCSC']==boards[proj][row['Ref']][3]
                 w.writerow([row['Value'],row['Ref'],row['Footprint'].split(':')[1],row['LCSC']])
         assert not refs
-        # Preserve the full CPL and matching full BOM as the CAD reference.
-        # The assembly upload intentionally excludes the hand-fit readout.
-        for kind in ['CPL','BOM']:
-            with (order/(proj+'-'+kind+'.csv')).open() as f:rows=list(csv.DictReader(f))
-            with (order/('JLC-'+kind+'.csv')).open('w',newline='') as f:
-                writer=csv.DictWriter(f,fieldnames=rows[0].keys())
-                writer.writeheader()
-                for row in rows:
-                    if row['Designator']=='U6':continue
-                    if kind=='BOM':assert row['LCSC Part #'].startswith('C')
-                    writer.writerow(row)
+        # Both PW options use the same 51 placements. Only the U6 order
+        # number and its matching BOM comment change in the alternate build.
+        for kind in ('CPL','BOM'):
+            shutil.copyfile(order/(proj+'-'+kind+'.csv'),order/('JLC-'+kind+'.csv'))
+        with (order/'JLC-BOM.csv').open() as f:
+            rows=list(csv.DictReader(f))
+        assert all(row['LCSC Part #'].startswith('C') for row in rows)
+        u6,=[row for row in rows if row['Designator']=='U6']
+        assert u6['Footprint']=='TSSOP-16_4.4x5mm_P0.65mm'
+        u6['Comment'],u6['LCSC Part #']=U6_ALTERNATE
+        with (order/'JLC-LDC5071-BOM.csv').open('w',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=rows[0].keys())
+            writer.writeheader()
+            writer.writerows(rows)
 if __name__=='__main__':
     run('version')
     for p in boards:validate(p)

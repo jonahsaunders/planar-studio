@@ -7,7 +7,7 @@
 | Circuit and PCB | KiCad 10.0.8 [ERC](review/Stator-erc.json) and [DRC with zone refill and schematic parity](review/Stator-drc.json). Zero reported violations, unconnected items or parity issues. |
 | Motor copper | [Winding report](review/winding.json). Twelve coils, six layers, five turns per coil per layer. The shortest checked nonlocal winding gap is 0.286 mm. Calculated phase resistances to the star are 16.036, 16.081 and 16.205 Ω at 20 °C before via barrels and phase exits. |
 | Encoder copper | [Continuity and spacing](review/encoder.json). Each coil has two intended ends and no branches. The smallest nonlocal track and via gaps are 0.238 mm on EXC, 0.450 mm on RX0 and 0.450 mm on RX1. |
-| Manufacturing exports | [Gerber comparison](review/gerbers.json). Verifies the track endpoints and widths for the six motor layers, phase exits, three inductors and four analog signals. Checks round drills, board extents, pad centres, placement rotations and both BOM/CPL pairs. |
+| Manufacturing exports | [Gerber comparison](review/gerbers.json). Verifies the track endpoints and widths for the six motor layers, phase exits, three inductors and four analog signals. Checks round drills, board extents, pad centres, placement rotations and all 51 references. The two assembly BOMs differ only in the U6 part number and ordering code. |
 | Mechanical model | [Fit report](review/fit.json). 366 solids checked with no nominal intersections. A swept envelope clears the controller and screw heads. Printed tolerances, end play, material density, adhesive, creep and flex still need measurements. |
 | Firmware | Host C++ tests exercise the six modes, raw channel rejection, a manual sweep, 720 synthetic angle samples, alignment, driver faults, heartbeat expiry and sensor loss. ARM compilation and physical testing are pending. |
 
@@ -15,7 +15,9 @@ The [Backplane placement utilities](https://github.com/BackplaneWorks/backplane/
 
 ## Signal path
 
-The TI [LDC5072-Q1 datasheet](https://www.ti.com/lit/ds/symlink/ldc5072-q1.pdf) gives the 3.3 V configuration in Figure 9-3. Both VCC and VREG are on V33. R8 and R12 pull TM0 and TOUT low. R9 selects automatic gain. C19 and C20 are matched 330 pF NP0 starting values. C23–C26 provide 10 nF shunts. R13–R16 pull all four outputs toward ground for loss-of-drive detection. See the [STM32G431 datasheet](https://www.st.com/resource/en/datasheet/stm32g431cb.pdf) for the ADC functions.
+TI lists both U6 parts on its [evaluation board](https://www.ti.com/lit/ug/snou162a/snou162a.pdf) in Table 1-1. The PW package pin assignments match. The [LDC5071-Q1 datasheet](https://www.ti.com/lit/ds/symlink/ldc5071-q1.pdf) in Figure 7-3 and the [LDC5072-Q1 datasheet](https://www.ti.com/lit/ds/symlink/ldc5072-q1.pdf) in Figure 9-3 show the shared 3.3 V supply arrangement. Use the [BOM for the fitted part](order/README.md) and repeat the oscillator, calibration and PWM checks on the actual hardware. Neither option has been bench tested on this PCB.
+
+Both VCC and VREG are on V33. R8 and R12 pull TM0 and TOUT low. R9 selects automatic gain. C19 and C20 are matched 330 pF NP0 starting values. C23–C26 provide 10 nF shunts. R13–R16 pull all four outputs toward ground for loss-of-drive detection. See the [STM32G431 datasheet](https://www.st.com/resource/en/datasheet/stm32g431cb.pdf) for the ADC functions.
 
 | Function | U6 pins | Stator connection |
 |---|---|---|

@@ -17,7 +17,7 @@ def package(target):
         assert z.testzip() is None
         for f in ['.backplane.json','stator/.backplane.json',
                   'mechanical/HapticDial.step','mechanical/HapticDial.glb','order/Stator-Gerbers.zip',
-                  'order/JLC-BOM.csv','order/JLC-CPL.csv','order/Stator-BOM.csv','order/Stator-CPL.csv','stator/Stator.kicad_pcb','Encoder.planar.json','review/Encoder.png']:
+                  'order/JLC-BOM.csv','order/JLC-LDC5071-BOM.csv','order/JLC-CPL.csv','order/Stator-BOM.csv','order/Stator-CPL.csv','stator/Stator.kicad_pcb','Encoder.planar.json','review/Encoder.png']:
             assert z.read(base+f)==(root/f).read_bytes()
         print(target.name,len(z.namelist()),'files',target.stat().st_size,'bytes')
 if __name__=='__main__':package(root.parent/'Haptic-Dial-Planar-C.zip')

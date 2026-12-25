@@ -186,11 +186,27 @@ const fitC=jsonC('review/fit.json');
 assert.deepEqual(fitC.nominal_intersections,{});
 assert.equal(fileC('mechanical/HapticDial.step').toString().match(/MANIFOLD_SOLID_BREP\(/g).length,fitC.solids);
 const refs=(label,kind)=>fileC('order/'+label+'-'+kind+'.csv').toString().trim().split(/\r?\n/).slice(1).map(s=>s.split(',')[kind==='BOM'?1:0]).sort();
-for(const label of ['Stator','JLC']){
-  const rows=refs(label,'BOM');
-  assert.deepEqual(rows,refs(label,'CPL'));
-  assert.equal(new Set(rows).size,label==='Stator'?51:50);
-  assert.equal(rows.includes('U6'),label==='Stator');
+const placementRefs=refs('JLC','CPL');
+assert.equal(placementRefs.length,51);
+assert.equal(new Set(placementRefs).size,51);
+assert.deepEqual(fileC('order/JLC-CPL.csv'),fileC('order/Stator-CPL.csv'));
+assert.deepEqual(fileC('order/JLC-BOM.csv'),fileC('order/Stator-BOM.csv'));
+const baseBOM=fileC('order/JLC-BOM.csv').toString();
+const altBOM=fileC('order/JLC-LDC5071-BOM.csv').toString();
+const u6Line=(mpn,code)=>mpn+',U6,TSSOP-16_4.4x5mm_P0.65mm,'+code;
+const primary=u6Line('LDC5072EPWRQ1','C32577368');
+const alternate=u6Line('LDC5071EPWRQ1','C35825739');
+assert(baseBOM.includes(primary));
+assert.equal(altBOM,baseBOM.replace(primary,alternate));
+for(const label of ['JLC','JLC-LDC5071']){
+  assert.deepEqual(refs(label,'BOM'),placementRefs);
+  const rows=fileC('order/'+label+'-BOM.csv').toString().trim().split(/\r?\n/).slice(1);
+  for(const row of rows)assert.match(row,/,C\d+$/);
+}
+for(const source of [pcbC,fileC('stator/Stator.kicad_sch').toString()]){
+  assert(source.includes('(property "LCSC" "C32577368"'));
+  assert(source.includes('(property "Alternate MPN" "LDC5071EPWRQ1"'));
+  assert(source.includes('(property "Alternate LCSC" "C35825739"'));
 }
 for(const line of fileC('order/Stator-CPL.csv').toString().trim().split(/\r?\n/).slice(1)){
   const [ref,x,y]=line.split(',');
