@@ -51,7 +51,8 @@ def make(proj):
         end=src.index('	(footprint ',start+1)
         render_pcb=tmp/'BareStator.kicad_pcb'
         render_pcb.write_text((src[:start]+src[end:]).replace('/Packages.3dshapes/', '/../stator/Packages.3dshapes/'))
-    run('pcb render --quality basic --width 1100 --height 1000 --side top','-o',review/(proj+'.png'),render_pcb)
+    size='--width 2400 --height 2750' if proj=='Stator' else '--width 1100 --height 1000'
+    run(f'pcb render --quality basic {size} --side top','-o',review/(proj+'.png'),render_pcb)
     if proj in boards:
         run('pcb export pos --format csv --units mm --side front --smd-only --use-drill-file-origin','-o',tmp/'raw.csv',pcb)
         convert_positions(tmp/'raw.csv',order/(proj+'-CPL.csv'))

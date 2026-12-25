@@ -77,7 +77,10 @@ for part in index['parts']:load_stl(part)
 print('Loaded all mechanical parts',flush=True)
 # Surface ribbons trace the actual winding paths. Display copper through mask.
 def plot(name,group,z,mat,paths):
-    v=[];f=[]
+    v=[];f=[];ends=set()
+    # Gerber strokes share endpoints. Deduplicate the discs and separate
+    # them from the ribbon by 1 micron to avoid coplanar render artifacts.
+    cap_z=z+math.copysign(.001,z)
     for points,width in paths:
         for (a,b),(c,d) in zip(points,points[1:]):
             length=hypot(d-b,c-a)
@@ -86,12 +89,15 @@ def plot(name,group,z,mat,paths):
             i=len(v)
             v.extend([(a+y,b-x,z),(c+y,d-x,z),(c-y,d+x,z),(a-y,b+x,z)])
             f.append((i,i+1,i+2,i+3) if z>=0 or group=='Encoder' else (i+3,i+2,i+1,i))
-        if len(points)==1 or group=='Stator' and name in ('Coils F.Cu','Coils B.Cu'):
+        if len(points)==1 or name in ('Coils F.Cu','Coils B.Cu') or name.endswith((' routing',' legend')):
             for a,b in points:
+                if (a,b,width) in ends:continue
+                ends.add((a,b,width))
                 i=len(v)
                 steps=12 if len(points)==1 else 6
-                v.extend((a+cos(j*2*pi/steps)*width/2,b+sin(j*2*pi/steps)*width/2,z) for j in range(steps))
-                f.append(tuple(range(i,i+steps)))
+                v.extend((a+cos(j*2*pi/steps)*width/2,b+sin(j*2*pi/steps)*width/2,cap_z if len(points)>1 else z) for j in range(steps))
+                cap=tuple(range(i,i+steps))
+                f.append(cap if z>=0 or group=='Encoder' else cap[::-1])
     if v:add(name,v,f,mat,group)
 copper=json.load(open('build/checked.json'))
 for entry in copper['cfg']['physicalStack']:
@@ -101,7 +107,10 @@ for entry in copper['cfg']['physicalStack']:
     assert strokes
     plot('Coils '+layer,'Stator',z,'Traces',strokes)
 for group,x0,y0,z in [('Stator',WIDTH/2,-FRONT,.816),('Encoder',20,20,-31.587)]:
-    for suffix,metal in [('F_Silkscreen.gto',False),('F_Cu.gtl',True)]:
+    layers=[('F_Silkscreen.gto',False),('F_Cu.gtl',True)]
+    if group=='Stator':layers.append(('B_Cu.gbl',True))
+    for suffix,metal in layers:
+        rear=suffix=='B_Cu.gbl'
 
         t=Path(f'build/{group}-plots/{group}-{suffix}').read_text()
         sizes={int(k):float(s) for k,s in re.findall(r'%ADD(\d+)C,([0-9.]+)\*%',t)}
@@ -111,20 +120,23 @@ for group,x0,y0,z in [('Stator',WIDTH/2,-FRONT,.816),('Encoder',20,20,-31.587)]:
             rectangles[int(k)]=tuple(2*(r+max(map(abs,corners[j::2]))) for j in [0,1])
         for k,w,h in re.findall(r'%ADD(\d+)R,([0-9.]+)X([0-9.]+)',t):
             rectangles[int(k)]=float(w),float(h)
-        strokes=[];pads=[];prev=None
+        strokes=[];pads=[];prev=None;winding=False
         for line in t.splitlines():
+            if line.startswith('%TO.N,'):winding=line=='%TO.N,/WINDING*%'
+            if line.startswith('%TD'):winding=False
             if m:=re.fullmatch(r'D(\d+)\*',line):tool=int(m[1])
             if m:=re.fullmatch(r'X(-?\d+)Y(-?\d+)D0([123])\*',line):
                 p=(int(m[1])/1e6-x0,int(m[2])/1e6-y0)
                 if m[3]=='1' and tool in sizes:
-                    if not metal or group=='Encoder' or min(p[1],prev[1]) < -42 or sizes[tool]==.32:
+                    if not winding or sizes[tool]==.32:
                         strokes.append(([prev,p],sizes[tool]))
                 if m[3]=='3' and metal and group=='Encoder':
                     w,h=rectangles.get(tool,(0,0))
                     if w:pads.append(([(p[0]-w/2,p[1]),(p[0]+w/2,p[1])],h))
                     else:pads.append(([p],sizes[tool]))
                 prev=p
-        plot(group+(' routing' if metal else ' legend'),group,z-(.01 if metal else 0),'Mask' if metal else 'Legend',strokes)
+        if rear:plot('Stator rear routing',group,-.806,'Mask',strokes)
+        else:plot(group+(' routing' if metal else ' legend'),group,z-(.01 if metal else 0),'Mask' if metal else 'Legend',strokes)
         if pads:plot('Encoder pads',group,z-.007,'Gold',pads)
 plot('Phase lands','Stator',.811,'Gold',[([(0,-36.033018-2.6*i)],2) for i in range(3)])
 plot('Via lands','Stator',.81,'Traces',[([(t['x'],t['y'])],.70) for t in copper['vias']+copper['pads'] if not t.get('number','').endswith('.1') and t.get('number') not in ('A','B','C')])
@@ -147,14 +159,20 @@ for ref,num,x,y,w,h in json.load(open('build/lands.json')):
 plot('Controller vias','Stator',.809,'Mask',[([(x,-y)],.55) for net,w,layer,pt in json.load(open('tools/routing.json'))
      if layer=='via' for x,y in [pt]])
 plot('Main lands','Stator',.813,'Gold',lands)
+plot('Back lands','Stator',-.813,'Gold',[([(x,y)],1.7) for [(x,y)],_ in holes])
+plot('Back drills','Stator',-.815,'Black',holes)
 plot('Main holes','Stator',.815,'Black',holes+ [([(0,-36.033018-2.6*i)],1.) for i in range(3)])
-label('STM32',-16,-53.25,2.414,1.67)
-label('G431CB',-16,-54.88,2.414,1.28)
-label('SPIN',0,-50.65,1.814,.79)
-label('233',0,-51.35,1.814,.72)
-label('CH340N',21.27,-48,2.564,1.15)
-label('050',31,-60,1.664,.97)
-for x in (-3,0,3):label('0',x,-45,1.27,.67)
+from parts import pos
+def chip(ref,txt,dy,z,size):
+    x,y,_=pos[ref]
+    label(txt,x,dy-y,z,size)
+chip('U1','STM32',.75,2.414,1.67)
+chip('U1','G431CB',-.88,2.414,1.28)
+chip('U2','SPIN',.35,1.814,.79)
+chip('U2','233',-.35,1.814,.72)
+chip('U3','CH340N',0,2.564,1.15)
+chip('F1','050',0,1.664,.97)
+for ref in ['R1','R2','R3']:chip(ref,'0',0,1.27,.67)
 label('AS5600',0,0,-29.84,1.06,'Encoder')
 print('Finished artwork',flush=True)
 def point_camera(obj,direction):

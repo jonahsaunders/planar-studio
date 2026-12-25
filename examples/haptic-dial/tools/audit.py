@@ -10,16 +10,20 @@ def gerber(t):
     assert '%FSLAX46Y46*%' in t and '%MOMM*%' in t
     sizes={int(k):float(s) for k,s in re.findall(r'%ADD(\d+)C,([0-9.]+)\*%',t)}
     strokes=Counter();pads=Counter();region=False;size=None;prev=None
-    # Only the three isolated front traces may enter the winding area.
+    # Match by X2 net, since the regulator stubs share winding widths.
+    # Also check every stroke entering the motor area regardless of its net.
+    winding=False
     boundary=24.5e6
     for line in t.splitlines():
+        if line.startswith('%TO.N,'):winding=line=='%TO.N,/WINDING*%'
+        if line.startswith('%TD'):winding=False
         if m:=re.fullmatch(r'D(\d+)\*',line):size=sizes.get(int(m[1]))
         if line=="G36*":region=True
         if line=="G37*":region=False
         if m:=re.fullmatch(r'X(-?\d+)Y(-?\d+)D0([123])\*',line):
             p=(int(m[1]),int(m[2]))
             if region:assert p[1]<boundary
-            elif m[3]=='1' and (max(prev[1],p[1])>=boundary or (size in (.30,.32) and p[0]<60e6)):
+            elif m[3]=='1' and (max(prev[1],p[1])>=boundary or winding):
                 assert size in (.30,.32)
                 strokes[tuple(sorted((prev,p)))]+=1
             if m[3]=='3' and (p[1]>=boundary or size==.7):pads[p,size]+=1
@@ -119,8 +123,8 @@ for project in ['Stator','Encoder']:
                     pts=[pair(*p) for p in t['pts']]
                     expected.update(tuple(sorted((a,b))) for a,b in zip(pts,pts[1:]) if a!=b)
             if name=='F.Cu':
-                feeds=[[(0,-36.033018),(-1.2,-36.033018),(-3,-37.833018),(-3,-44.175)],
-                       [(0,-38.633018),(1.2,-38.633018),(3,-40.433018),(3,-44.175)],
+                feeds=[[(0,-36.033018),(-1.2,-36.033018),(-3.5,-38.333018),(-3.5,-44.175)],
+                       [(0,-38.633018),(1.2,-38.633018),(3.5,-40.933018),(3.5,-44.175)],
                        [(0,-41.233018),(0,-44.175)]]
                 # No other F.Cu winding trace reaches the feed corridor.
                 assert not any(abs(x)<4 and y<-35 for t in d['tracks'] if t['layer']==name for x,y in t['pts'])

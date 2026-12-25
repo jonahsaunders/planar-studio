@@ -144,7 +144,7 @@ for project,components in boards.items():
     libs={};ids=count();numbers=count(1);doc=[]
     (sensor if project=='Encoder' else motor)()
     src=f'''(kicad_sch (version 20251024) (generator "eeschema") (uuid "{uid(project)}") (paper "{"A3" if project=="Stator" else "A4"}")
-    (title_block (title "Haptic Dial  /  {project}") (rev "{"B" if project=="Stator" else "A"}") (company "Planar Studio  •  Engineering example"))
+    (title_block (title "Haptic Dial  /  {project}") (rev "{"B2" if project=="Stator" else "A"}") (company "Planar Studio  •  Engineering example"))
     (lib_symbols {' '.join(libs.values())})
     {chr(10).join(doc)}
     (sheet_instances (path "/" (page "1"))))'''

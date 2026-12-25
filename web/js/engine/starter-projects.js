@@ -47,6 +47,7 @@ export const hardwareExamples = [{
   views: [
     { title: 'Assembly', image: 'images/haptic-dial-hero.jpg', caption: 'The STM32G431 and motor driver share the six-layer PCB with the twelve coils.' },
     { title: 'Main PCB', image: 'images/haptic-dial-mount.jpg', caption: 'From left to right, the programming pads, 3.3 V supply, STM32, driver, USB-C port and encoder connection.' },
+    { title: 'Routing', image: 'images/haptic-dial-routing.jpg', caption: 'The same controller area with components, front copper and back copper. All three views are from above.' },
     { title: 'Cutaway', image: 'images/haptic-dial-section.jpg', caption: 'The brass shaft joins the two rotors through the centre of the fixed PCB. The AS5600 reads its angle below.' },
     { title: 'Controller', image: 'images/haptic-dial-controller.jpg', caption: 'The STM32G431 at left drives the STSPIN233 at right. Three removable zero-ohm links connect the bridge to the coils.' },
   ],

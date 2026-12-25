@@ -78,17 +78,25 @@ def main_outline():
         hole.SetPosition(p(x,-y));hole.SetReference(f'H{i+1}')
         hole.SetValue('M3')
         hole.Value().SetVisible(False);hole.Reference().SetVisible(False);add(hole)
-    silk('HAPTIC   /   B',-30,61,1.25)
-    silk('STM32G431',-15,65,.85)
-    silk('3-PHASE    /    5 V',0,62,1.)
-    silk('STSPIN233',0,60,.8)
-    silk('USB-C    /    5 V',33,64,.95)
-    silk('CH340N',28,47,.8)
-    silk('3V3',-32,48,.9)
-    silk('SWD',-42,46.5,.9)
-    silk('ENC',42,47.5,.9)
-    for i,name in enumerate(['VREF','DIO','CLK','RST','GND']):silk(name,-39,50+2.54*i,.80)
-    for i,name in enumerate(['5V','GND','CL','DA']):silk(name,40.1,51+2.54*i,.80)
+    # Keep the legend aligned with the centres of the functional blocks.
+    def stroke(x1,y1,x2,y2,w=.16):
+        graphic([(x1,y1),(x2,y2)],k.SHAPE_T_SEGMENT,k.F_SilkS,w)
+    for x,txt in [(-42,'SWD'),(-30,'3V3'),(-14,'STM32G431'),(0,'STSPIN233'),(31,'5V IN'),(42,'ENC')]:
+        silk(txt,x,64.65,.92)
+    for a,b in [(-44.5,12.8),(27.2,44.5)]:stroke(a,63.2,b,63.2,.20)
+    for x in [-36,-24,-6.25,9,38]:
+        stroke(x,63.2,x,61.7,.23)
+    for i,name in enumerate(['REF','DIO','CLK','RST','GND']):silk(name,-39.5,50+2.54*i,.8)
+    for i,name in enumerate(['5V','GND','SCL','SDA']):silk(name,39.9,51+2.54*i,.8)
+    for x,name in [(-30,'REG'),(32,'PWR')]:
+        silk(name,x,47.75,1.)
+        for side in [-1,1]:stroke(x+side*2.5,47.75,x+side*4.4,47.75)
+    silk('USB',11.5,64.65,.92)
+    silk('3PWM',0,60.2,.85)
+    silk('CH340N',14,49,.82)
+    silk('F1',33,60,.8)
+    silk('0.5A',36,60,.8)
+    for i,x in enumerate([-3.5,0,3.5]):silk(['W','V','U'][i],x,47.03,.8)
 def controls():
     for ref,(x,y,a) in pos.items():part(ref,x,y)
     lands=[]
@@ -102,17 +110,17 @@ def controls():
                           b.GetWidth()/1e6,b.GetHeight()/1e6])
     Path('build/lands.json').write_text(json.dumps(sorted(lands)))
     # All three winding ends run separately on F.Cu up to the isolation links.
-    for pts in [[(0,36.033018),(-1.2,36.033018),(-3,37.833018),(-3,44.175)],
-                [(0,38.633018),(1.2,38.633018),(3,40.433018),(3,44.175)],
+    for pts in [[(0,36.033018),(-1.2,36.033018),(-3.5,38.333018),(-3.5,44.175)],
+                [(0,38.633018),(1.2,38.633018),(3.5,40.933018),(3.5,44.175)],
                 [(0,41.233018),(0,44.175)]]:track('/WINDING',pts,.32)
     # D+ and D- stay over In1, with the reversible port crossover at the pads.
     for name,points in [
         ('DP',[(20.75,59.955),(20.75,60.9),(20.5,61.15),(20,61.15),(19.75,60.9),(19.75,59.955)]),
         ('DM',[(19.25,59.955),(19.25,58.8),(19.15,58.7)]),
-        ('DP',[(19.75,59.955),(19.75,58.25),(19.05,57.55),(19.05,56.1375),(19.05,53.8625),
-               (19.05,52.1),(19.365,51.785),(19.365,50.475)]),
-        ('DM',[(20.25,59.955),(20.25,58.8),(20.35,58.7),(20.35,58.15),(20.95,57.6),(20.95,56.1375),(20.95,53.8625),
-               (20.95,52.1),(20.635,51.785),(20.635,50.475)])]:track('/'+name,points,.18)
+        ('DP',[(19.75,59.955),(19.75,58.25),(19.05,57.55),(19.05,56.3875),(19.05,54.1125),
+               (19.05,52.9),(19.365,52.585),(19.365,51.475)]),
+        ('DM',[(20.25,59.955),(20.25,58.8),(20.35,58.7),(20.35,58.15),(20.95,57.55),(20.95,56.3875),(20.95,54.1125),
+               (20.95,52.9),(20.635,52.585),(20.635,51.475)])]:track('/'+name,points,.18)
     for x in [19.15,20.35]:via(x,58.7,'/DM',.25,.55)
     track('/DM',[(19.15,58.7),(20.35,58.7)],.18,'B.Cu')
     for layer,net in [(k.In1_Cu,'GND'),(k.In2_Cu,'V33'),(k.In3_Cu,'VM'),(k.In4_Cu,'GND')]:
@@ -134,7 +142,7 @@ def motor():
         if n in ('A','B','C'):
             part('TP'+str('ABC'.index(n)+1),x,y);silk(n,x+2.6,y,1.1)
         elif not n.endswith('.1'):via(x,y,'/WINDING')
-    silk('HAPTIC   /   01',0,-45,1.25)
+    silk('HAPTIC   /   B2',0,-45,1.25)
     controls()
     for i in range(12):
         a=math.radians(75-30*i)
@@ -150,7 +158,7 @@ def sensor():
     part('C1',-5.7,-5,(1.85,-1.1));part('C2',-9.4,-2.4,(-2.5,.2))
     part('C3',-5.3,-1.905,(0,1.55));part('J1',16,-3.81,(0,-2.5))
     for i,s in enumerate(['5V','G','CL','DA']):silk(s,13,-3.81+i*2.54,.9)
-    silk('HAPTIC   /   01',0,-15,1.3);silk('ANGLE SENSOR    AS5600',0,15,.9)
+    silk('HAPTIC   /   B2',0,-15,1.3);silk('ANGLE SENSOR    AS5600',0,15,.9)
     silk('I2C    0x36',0,12.5,.9)
     track('+5V',[(16,-3.81),(11.81,-8),(-6.475,-8),(-6.475,-5),(-9.0625,-5)],.4)
     track('+3V3',[(-10.9375,-4.05),(-9.4,-4.05),(-8.625,-3.275),(-8.625,-2.4)],.4)

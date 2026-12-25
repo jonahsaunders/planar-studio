@@ -1,0 +1,69 @@
+{
+  "reference": "c8484751a69051b94d255087b75eb565ab9ed8ae",
+  "audit": "https://github.com/BackplaneWorks/backplane/tree/e8d62106fea4af11985047aa198400ab05f26967/deploy/kistack/skills/layout-placement",
+  "method": "KiStack placement_audit.py ties using KiCad 10 pcbnew pad bounding boxes and GEOS distances. Excludes live IPC and fixed-copper heuristics. Route totals count KiCad segment lengths and through vias outside /WINDING. Via barrels and planes are excluded.",
+  "B": {
+    "pin_gaps_mm": {
+      "C1:/V33=U1.48": 0.756,
+      "C2:/V33=U1.36": 0.625,
+      "C3:/V33=U1.24": 0.756,
+      "C4:/V33=U1.21": 0.729,
+      "C5:/V33=U1.20": 2.625,
+      "C7:/NRST=U1.7": 1.875,
+      "C8:/FAULT=U2.13": 1.9,
+      "C9:/VM=U2.5": 0.975,
+      "C11:/V33=U3.8": 0.825,
+      "C12:/V33=U3.5": 0.825,
+      "C13:/FUSED=U4.1": 0.725,
+      "C14:/CT=U4.4": 1.227,
+      "C15:/VM=U4.6": 1.225,
+      "C16:/VM=U5.1": 1.227,
+      "C17:/V33=U5.5": 1.227,
+      "C18:/V33=U1.1": 1.075
+    },
+    "controller_segments": 239,
+    "controller_length_mm": 554.424,
+    "controller_vias": 78,
+    "controller_ground_vias": 33,
+    "signal_group_length_mm": {
+      "PWM_U + PWM_V + PWM_W": 39.623,
+      "RX + TX": 97.11,
+      "SWCLK + SWDIO": 73.162,
+      "DP + DM": 25.41,
+      "PH_W + PH_U + PH_V": 15.813,
+      "SDA + SCL": 136.132
+    }
+  },
+  "B2": {
+    "pin_gaps_mm": {
+      "C1:/V33=U1.48": 0.525,
+      "C2:/V33=U1.36": 0.525,
+      "C3:/V33=U1.24": 0.525,
+      "C4:/V33=U1.21": 0.525,
+      "C5:/V33=U1.20": 1.152,
+      "C7:/NRST=U1.7": 0.525,
+      "C8:/FAULT=U2.13": 1.085,
+      "C9:/VM=U2.5": 0.625,
+      "C11:/V33=U3.8": 0.575,
+      "C12:/V33=U3.5": 0.575,
+      "C13:/FUSED=U4.1": 0.625,
+      "C14:/CT=U4.4": 0.625,
+      "C15:/VM=U4.6": 0.625,
+      "C16:/VM=U5.1": 0.625,
+      "C17:/V33=U5.5": 0.625,
+      "C18:/V33=U1.1": 0.525
+    },
+    "controller_segments": 217,
+    "controller_length_mm": 536.117,
+    "controller_vias": 77,
+    "controller_ground_vias": 40,
+    "signal_group_length_mm": {
+      "PWM_U + PWM_V + PWM_W": 36.74,
+      "RX + TX": 94.118,
+      "SWCLK + SWDIO": 69.422,
+      "DP + DM": 23.394,
+      "PH_W + PH_U + PH_V": 17.425,
+      "SDA + SCL": 126.465
+    }
+  }
+}

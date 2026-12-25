@@ -1,4 +1,4 @@
-# Haptic Dial · Revision B
+# Haptic Dial · Revision B2
 
 [Download the complete project](https://github.com/jonahsaunders/planar-studio/raw/refs/heads/main/examples/Haptic-Dial-B.zip) · [3D model with copper](mechanical/HapticDial.glb?raw=true) · [STEP assembly](mechanical/HapticDial.step?raw=true) · [KiCad schematic](review/Stator.pdf) · [JLCPCB files](order/)
 
@@ -9,6 +9,12 @@ The **STM32G431CBT6 is soldered directly to the same six-layer PCB that forms th
 **Prototype status** — Both boards passed KiCad electrical, layout and schematic-parity checks. The design still needs an STM32 target build, JLCPCB review and a physical prototype. The images are CAD renders.
 
 ## On the main PCB
+
+[Full board from above](review/Stator.png) · [Placement and copper](review/Routing.png) · [Layout measurements](VERIFY.md#layout-review) · [Planar encoder study](#could-the-stator-sense-its-own-position)
+
+![The same stator strip shown populated, with front copper and with rear copper. All three views face the component side.](review/Routing.png)
+
+The three views show the **same board** at the same scale. Start at the centre. The three phase links feed straight into the motor area. The STM32 sits just left of the driver, with its bypass capacitors aligned to the power pins. USB-C, protection and the serial bridge line up at the right. The blue tracks carry the programming, serial and sensor signals on the back.
 
 ![Close view of the STM32G431 at left, STSPIN233 at right and three phase links above it](review/Controller.jpg)
 
@@ -35,6 +41,14 @@ The shaft and two indexing pins join the upper and lower carriers through the st
 | [Printed parts and models](mechanical/) | [KiCad main board](stator/) | [Encoder schematic](review/Encoder.pdf) |
 
 The 5 V design trades peak torque for single-cable operation. At a modeled 90 mA peak phase current the study estimates **5.25 mN·m** and **203 mW** of copper loss. Real current ripple, magnetic flux and bearing drag need measurement. The firmware commands voltage and has no current feedback.
+
+## Could the stator sense its own position?
+
+Yes, with a new rotor target and readout circuit. **B2 still uses the AS5600 board.** The following three alternatives are clearance studies only. No pickup traces are in the order files.
+
+![Four rotary pickups at 18 mm, 36 mm, and 37 mm with a 60 degree rotation. Only the last configuration clears the front winding.](review/pickup.svg)
+
+The standard four loops cross the winding and extend into the centre opening. The rotated set clears the front motor copper by 0.82 mm, but its conductive target would reach a radius of 44 mm on a 29 mm rotor. Planar Studio also predicts very low response between loops. See the [geometry and signal study](VERIFY.md#planar-encoder-study) for the assumptions and a prototype plan.
 
 ## Open and build
 

@@ -1,6 +1,6 @@
 # Run the dial
 
-Use the **Generic G431CBTx** target for the STM32G431CBT6 on revision B. The CH340N provides serial data. Program through J3 using a separate SWD probe.
+Use the **Generic G431CBTx** target for the STM32G431CBT6 on revisions B and B2. The CH340N provides serial data. Program through J3 using a separate SWD probe.
 
 1. Install the STMicroelectronics STM32 core for Arduino, STM32CubeProgrammer and SimpleFOC 2.4.0. Choose Generic STM32G4 series, Generic G431CBTx, serial enabled, USB CDC disabled and STM32CubeProgrammer SWD. The [generic board files](https://github.com/stm32duino/Arduino_Core_STM32/tree/main/variants/STM32G4xx/G431C%286-8-B%29T_G441CBT) select the internal oscillator. The board uses PA2/PA3 for serial and PA15/PB7 for I²C1.
 2. Follow [first power](../ASSEMBLY.md#first-power) with the phase links open. Build [HapticDial.ino](HapticDial/HapticDial.ino), flash it through J3 and verify the serial IDLE message. A target build and physical test are outstanding. The [three-PWM driver](https://docs.simplefoc.com/bldcdriver3pwm) uses PA10, PA8, PA9 in winding order and PB12 for standby. A falling edge on PB11 latches a fault until a new alignment.

@@ -1,4 +1,4 @@
-"""Haptic Dial B, millimetres. Origin at spindle, +Z towards the hand."""
+"""Haptic Dial B2, millimetres. Origin at spindle, +Z towards the hand."""
 import math,json
 from pathlib import Path
 import cadquery as cq
@@ -158,7 +158,7 @@ assy.export(str(path/'HapticDial.step'),write_pcurves=False)
 count=sum(len(part.Solids()) for part in items.values())
 print('Checked',len(items),'items with',count,'solids',flush=True)
 Path('review/fit.json').write_text(json.dumps(dict(solids=count,items=len(items),modules=list(subsets),
-    stator_mm=[WIDTH,DEPTH],stm32_center_mm=[-16,-54],usb_center_mm=[20,-64],
+    stator_mm=[WIDTH,DEPTH],stm32_center_mm=[-14,-54.5],usb_center_mm=[20,-64],
     populated_main_parts=37,
     usb_plug_test_mm=[31,13,7],nominal_intersections=hits,lead_lengths_mm=lengths,rotor_to_mask_mm=.8,
     magnet_to_mask_mm=1.3,pickup_to_package_mm=1.35,axial_float_mm=.2,

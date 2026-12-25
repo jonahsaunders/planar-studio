@@ -103,3 +103,35 @@ assert.equal(report.verified_CPL_centers,37);
 assert.equal(saved.config.physicalStack.reduce((n,l)=>n+report[l.name],0),7805);
 assert(example.views.some(v=>v.title==='Main PCB'));
 console.log('Haptic Dial: main-board contacts, heights, BOM and placement coordinates passed.');
+
+// Compare the routing report with the actual board, including USB traces
+// generated outside routing.json. Exclude the motor and its link feeds.
+const board=readFileSync(new URL('stator/Stator.kicad_pcb',folder),'utf8');
+const layout=load('review/placement.json').B2;
+const segments=[...board.matchAll(/\(segment\s+\(start (\S+) (\S+)\)\s+\(end (\S+) (\S+)\)\s+\(width (\S+)\)\s+\(layer "(.*)"\)\s+\(net "\/(.*)"\)/g)]
+  .filter(m=>m[7]!=='WINDING');
+assert.equal(segments.length,layout.controller_segments);
+let copper=0;
+for(const [,x,y,u,v,,layer,net] of segments){
+  const dx=Math.abs(x-u),dy=Math.abs(y-v);
+  assert(dx===0||dy===0||Math.abs(dx-dy)<1e-6,net+' has a non-45-degree bend');
+  copper+=Math.hypot(dx,dy);
+  if(net.startsWith('PH_'))assert.equal(layer,'F.Cu');
+}
+assert.equal(+copper.toFixed(3),layout.controller_length_mm);
+const vias=[...board.matchAll(/\(via\s+\(at .*\)\s+\(size .*\)\s+\(drill .*\)\s+\(layers .*\)\s+\(net "\/(.*)"\)/g)]
+  .map(m=>m[1]).filter(n=>n!=='WINDING');
+assert.equal(vias.length,layout.controller_vias);
+assert.equal(vias.filter(n=>n==='GND').length,layout.controller_ground_vias);
+for(const net of ['TX','RX','SDA','SCL','SWCLK','SWDIO']){
+  assert(segments.some(m=>m[6]==='B.Cu' && m[7]===net && Math.abs(m[1]-m[3])>20),net);
+}
+assert.deepEqual(fit.stm32_center_mm,[-14,-54.5]);
+assert(nodes.has('Stator rear routing'));
+assert(example.views.some(v=>v.title==='Routing'));
+const pickup=load('review/pickup.json');
+assert.equal(pickup.standard.loops_touching_motor,4);
+assert(pickup.standard.clearance_to_bore_mm<0);
+assert.equal(pickup.rotated.loops_touching_motor,0);
+assert(pickup.rotated.target_outer_radius_mm>pickup.rotor_radius_mm);
+console.log('Haptic Dial: signal layers, segment geometry, via counts and pickup study passed.');
