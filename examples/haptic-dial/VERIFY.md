@@ -1,4 +1,4 @@
-# Revision A checks
+# Revision A2 checks
 
 The design uses the [KiStack workflow distributed with Backplane](https://github.com/BackplaneWorks/Backplane/tree/c9aa198272be05a911fd107133e557bd2b91ede2/deploy/kistack/skills). The placement converter and its [license](tools/KiStack-LICENSE) are included. Verification ran with KiCad CLI 10.0.8, CadQuery 2.7 Blender 4.3 and Node 24. The Backplane desktop application and the STM32 toolchain were unavailable in the build environment.
 
@@ -7,11 +7,19 @@ The design uses the [KiStack workflow distributed with Backplane](https://github
 | Stator | [ERC](review/Stator-erc.json) and [DRC with schematic parity](review/Stator-drc.json) show zero violations and no unrouted connections |
 | Encoder | [ERC](review/Encoder-erc.json) and [DRC with schematic parity](review/Encoder-drc.json) show zero violations and no unrouted connections |
 | Motor path | [Winding report](review/winding.json) records 72 winding paths and three branches meeting at one star. At 20 °C the track estimates exclude barrel resistance |
-| Fabrication | [Gerber audit](review/gerbers.json) matched all 7,798 stator segments, pad flashes and plated drill locations. Both boards have four NPTH fixing holes |
+| Fabrication | [Gerber audit](review/gerbers.json) matched all 7,798 stator segments, pad flashes and plated drill locations. The stator has eight NPTH fixing holes and a 6.4 mm cable opening. The encoder has four fixing holes |
 | Placement | The five encoder CPL designators match the schematic BOM. U1 is at (20,20) mm. The final assembly preview needs manufacturer rotation confirmation |
-| Mechanical | [Fit report](review/fit.json) covers 170 named items with 618 solids in the nominal STEP assembly. No positive-volume interference was found. Wire routing, bearing preload, bolt clearance in the finished print and magnet attraction require bench checks |
+| Mechanical | [Fit report](review/fit.json) covers 182 named items with 630 solids in the nominal STEP assembly. No positive-volume interference was found. Wire routing, bearing preload, bolt clearance in the finished print and magnet attraction require bench checks |
 | Firmware | Host C++ tests exercise six modes, wrap, calibration and fault cutoffs. The sketch simulation uses an ideal rotor. No target build, electrical test or measured torque is asserted |
 | Planar Studio | Motor regression tests and the portable-file test pass. The menu callbacks were exercised with a simulated DOM. A full desktop session has yet to be tested |
+
+## Controller mounting checks
+
+The spindle remains at the original KiCad (100, 100) mm datum. The A2 board extends from −48 to +48 mm in X and −67 to +48 mm in Y in the mechanical coordinate system. The controller centre is 49 mm forward of the spindle. Its top face sits 12.6 mm above the stator surface. H5–H8 use X = ±26 mm and Y = −47 or −60 mm. H9 is at (34.5, −53.5) mm.
+
+The fit check tests a 60 mm rotating grip envelope against the controller and harness and reserves a 31 × 13 × 7 mm straight USB plug envelope. The STEP file was reopened and all 630 solids passed validity checks. The harness omits the USB plug and supply leads. Check the physical board, cable and printed bracket before bonding.
+
+The updated Gerber export was compared with revision A. All six layers have identical copper segment and pad geometry. Plated holes are unchanged. Both mask layers add the five new mechanical openings. The stator profile, drill files and silkscreen must travel with the A2 design.
 
 ## Model scope
 
@@ -41,8 +49,9 @@ python3 tools/mechanics.py --print
 python3 tools/section.py
 python3 tools/export.py
 python3 tools/audit.py
-blender -b --factory-startup --python-exit-code 1 --python tools/render.py -- Hero Motor Controller Sensor GLB Section
+blender -b --factory-startup --python-exit-code 1 --python tools/render.py -- Hero Mount Motor Controller Sensor GLB Section
 sh firmware/check.sh
+python3 tools/package.py
 ```
 
 The Blender script uses DejaVu Sans Bold from the standard Linux font directory. It builds the renders from the STEP generator’s mesh output, the checked winding study and the exported front legends. The section and exploded views omit selected parts for clarity.

@@ -1,5 +1,6 @@
 """Compare all six finished Gerber coordinate sets to the checked artwork."""
 from collections import Counter
+from dimensions import SUPPORTS,PORT,PORT_D,WIDTH,BACK,FRONT
 from pathlib import Path
 import json,csv,zipfile,re,math
 d=json.load(open('build/checked.json'))
@@ -35,7 +36,15 @@ for project in ['Stator','Encoder']:
         drill=drills('PTH');holes=drills('NPTH')
         r=40 if project=='Stator' else 16
         cx,cy=(20,20) if project=='Encoder' else (100,-100)
-        assert holes==Counter(((cx+a*r,cy+b*r),3.2) for a in (-1,1) for b in (-1,1))
+        mounts=Counter(((cx+a*r,cy+b*r),3.2) for a in (-1,1) for b in (-1,1))
+        if project=='Stator':
+            mounts.update(((cx+x,cy+y),3.2) for x,y in SUPPORTS)
+            mounts[(cx+PORT[0],cy+PORT[1]),PORT_D]+=1
+            edge=z.read('Stator-Edge_Cuts.gm1').decode()
+            xy=[(int(x)/1e6,int(y)/1e6) for x,y in re.findall(r'(?m)^X(-?\d+)Y(-?\d+)',edge)]
+            assert [min(x for x,y in xy),max(x for x,y in xy)]==[cx-WIDTH/2,cx+WIDTH/2]
+            assert [min(y for x,y in xy),max(y for x,y in xy)]==[cy+FRONT,cy+BACK]
+        assert holes==mounts,(holes,mounts)
         summary[project]={'plated':sum(drill.values()),'unplated':sum(holes.values())}
         if project=='Encoder':
             assert sum(drill.values())==10
@@ -61,6 +70,14 @@ for project in ['Stator','Encoder']:
             for pin in centers['J1']:assert drill[pin,1.0]==1
             summary[project]['verified_CPL_centers']=len(placements)
             continue
+        # Only the three through-wire lands and unplated holes open the mask.
+        openings=Counter((pair(x-cx,y-cy),size) for ((x,y),size),count in holes.items() for _ in range(count))
+        for i in range(3):openings[pair(0,-36.033018-2.6*i),2.0]+=1
+        for side,ext in [('F','gts'),('B','gbs')]:
+            traces,flashes=gerber(z.read(f'Stator-{side}_Mask.{ext}').decode())
+            assert not traces and flashes==openings
+        summary[project]['outline_mm']=[WIDTH,BACK-FRONT]
+        summary[project]['verified_mask_openings_per_side']=sum(openings.values())
         pads=Counter()
         for p in d['pads']+d['vias']:
             n=p.get('number','')

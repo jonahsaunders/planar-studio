@@ -1,6 +1,6 @@
 {
-  "solids": 618,
-  "items": 170,
+  "solids": 630,
+  "items": 182,
   "modules": [
     "Stator",
     "Encoder",
@@ -12,15 +12,53 @@
     "LowerRotor",
     "Knob"
   ],
+  "stator_mm": [
+    96.0,
+    115.0
+  ],
+  "controller_top_center_mm": [
+    0.0,
+    -49.0,
+    13.4
+  ],
+  "controller_mounts_mm": [
+    [
+      -26.0,
+      -47.0
+    ],
+    [
+      -26.0,
+      -60.0
+    ],
+    [
+      26.0,
+      -47.0
+    ],
+    [
+      26.0,
+      -60.0
+    ]
+  ],
+  "encoder_port_mm": [
+    34.5,
+    -53.5,
+    6.4
+  ],
+  "controller_pcb_to_grip_mm": 4.0,
+  "usb_plug_test_mm": [
+    31,
+    13,
+    7
+  ],
   "nominal_intersections": {},
   "lead_lengths_mm": {
-    "Phase_A": 109.82,
-    "Phase_B": 108.99,
-    "Phase_C": 108.48,
-    "J1_5V": 127.64,
-    "J1_GND": 118.91,
-    "J1_SCL": 129.31,
-    "J1_SDA": 134.82
+    "Phase_A": 32.37,
+    "Phase_B": 34.12,
+    "Phase_C": 36.04,
+    "J1_5V": 143.42,
+    "J1_GND": 136.56,
+    "J1_SCL": 136.14,
+    "J1_SDA": 130.99
   },
   "rotor_to_mask_mm": 0.8,
   "magnet_to_mask_mm": 1.3,

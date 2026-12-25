@@ -4,7 +4,7 @@ out=['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 610" role="img
 <rect width="1180" height="610" rx="16" fill="#f6f7f4"/>
 <g font-family="Arial, sans-serif" fill="#17313a">
 <text x="38" y="48" font-size="26" font-weight="bold">Haptic Dial   /   Axial section</text>
-<text x="1140" y="46" font-size="16" text-anchor="end">REV A    ·    DIMENSIONS IN MM</text>''']
+<text x="1140" y="46" font-size="16" text-anchor="end">REV A2    ·    DIMENSIONS IN MM</text>''']
 def xy(x,y):return 394+7*x,224-7*y
 def rect(l,r,z,t,col):
     x,y=xy(l,t)
@@ -46,6 +46,6 @@ call(3,24,-3.6,277,'Lower magnet carrier','Opposite poles face across the PCB')
 call(4,7,-11.6,335,'Bearing frame','Two 626ZZ bearings, 0.2 axial play')
 call(5,2,-27.3,404,'Encoder magnet','Ø6 × 2.5, diametric magnetization')
 call(6,1,-30.8,467,'AS5600 angle sensor','1.35 nominal gap to the package')
-out.append('''<text x="38" y="546" font-size="16">The section omits the offset fasteners, wire harness and external motor controller.</text>
+out.append('''<text x="38" y="546" font-size="16">The section omits the offset fasteners, wire harness and front-mounted controller.</text>
 <text x="38" y="573" font-size="16">Set clearances with the finished parts. The STEP model shows nominal dimensions.</text></g></svg>''')
 Path('review/section.svg').write_text('\n'.join(out))

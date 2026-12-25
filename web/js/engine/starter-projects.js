@@ -45,7 +45,8 @@ export const hardwareExamples = [{
   id: 'haptic-dial', kind: 'motor', name: 'Haptic Dial', folder: 'examples/haptic-dial',
   target: 'Explore a six-layer stator between two rings of 16 magnets.',
   views: [
-    { title: 'Assembly', image: 'images/haptic-dial-hero.jpg', caption: 'The 60 mm knob drives both magnet carriers. The STM32 controller sits on the right.' },
+    { title: 'Assembly', image: 'images/haptic-dial-hero.jpg', caption: 'The STM32 controller sits on the front of the main PCB, 4 mm from the grip.' },
+    { title: 'Mount', image: 'images/haptic-dial-mount.jpg', caption: 'Four screws secure the bracket. Phase leads run underneath the controller, and the encoder wires pass through the opening at right.' },
     { title: 'Cutaway', image: 'images/haptic-dial-section.jpg', caption: 'The brass shaft joins the two rotors through the centre of the fixed PCB. The AS5600 reads its angle below.' },
     { title: 'Controller', image: 'images/haptic-dial-controller.jpg', caption: 'B-G431B-ESC1 reference model. The STM32G431 is on the left view. The reverse shows the six power switches.' },
   ],

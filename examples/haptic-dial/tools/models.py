@@ -67,7 +67,7 @@ def color(key):
     rgb=colors[key];return cq.Color(*[int(rgb[i:i+2],16)/255 for i in [0,2,4]],1.,True)
 
 # The main board and ST-LINK section remain joined. Controller is MCU side up.
-EX,EY,EZ=80.,-13.,-27.
+from dimensions import EX,EY,EZ,SUPPORTS,PORT
 J7=[(EX-19.2,EY-y) for y in [.95,6.35,11.75]]
 J8=[(EX+13.9,EY-y) for y in [1.65,3.6,5.55,7.5,9.45]]
 def controller(add):
@@ -154,14 +154,19 @@ def controller(add):
     put('MicroB',shell,'Tin')
     put('MicroB_tongue',box(19.15,8.22,-3.42,3.3,5.3,.51),'Black')
     put('MicroB_contacts',bundle([box(19.15,8.22+i*.65,-3.47,3.15,.28,.05) for i in range(-2,3)]),'Gold')
-    # Edge cradle. Short strips under the unused edge sections avoid the pot and driver.
-    tray=box(0,0,-15.6,44,33,2.4,2.1)
-    for y in [4.25,-3.67]:
-        tray=tray.union(box(-19.6,y,-13.2,1.6,.66 if y>0 else 1.10,11.6))
-    for y in [13.5,-11.32]:
-        tray=tray.union(box(19.6,y,-13.2,1.6,.65,11.6))
-    tray=tray.cut(box(0,0,-16,30,20,3.5,2.6))
-    return tray.translate((EX,EY,EZ))
+    # One printed frame. Four M3 lugs clamp it to the stator, with an open
+    # centre for the top-entry phase wires. No screws go through the ST module.
+    tray=box(EX,EY+.5,.8,44,33,2.4,2.1).cut(box(EX,EY,0,36,26,4,2.6))
+    # Clearance around the TP1 land at the back of the cable window.
+    tray=tray.cut(disk(0,-36.033018,0,2.15,4))
+    for x,y in SUPPORTS:
+        tab=box(x*.87,y,.8,7.,8.,2.4).union(disk(x,y,.8,4.,2.4))
+        tray=tray.union(tab).cut(disk(x,y,0,1.7,4))
+    # Wide uprights with narrow contact tips at the four unused edge strips.
+    for x,y,width in [(-19.6,4.25,.66),(-19.6,-3.67,1.1),
+                      (19.6,13.5,.65),(19.6,-11.32,.65)]:
+        tray=tray.union(box(EX+x,EY+y,3.2,2.25,width,EZ-4.8))
+    return tray
 
 from functools import lru_cache
 @lru_cache(None)
@@ -169,8 +174,10 @@ def package_models_cached():
     return package_models()['AS5600']
 
 def fasteners(add):
-    for which,span,z,length,bottom in [('Outer',40,.8,30,-22.6),('Inner',16,-12.1,25,-33.2)]:
-        for i,(x,y) in enumerate([(x,y) for x in [-span,span] for y in [-span,span]]):
+    for which,span,z,length,bottom in [('Outer',40,.8,30,-22.6),('Inner',16,-12.1,25,-33.2),
+                                      ('Tray',None,3.2,8,-.8)]:
+        locations=SUPPORTS if span is None else [(x,y) for x in [-span,span] for y in [-span,span]]
+        for i,(x,y) in enumerate(locations):
             head=disk(x,y,z,2.75,3).edges('>Z').fillet(.25)
             recess=cq.Workplane('XY',origin=(x,y,z+1.5)).polygon(6,2.5/math.cos(math.pi/6)).extrude(2)
             body=head.cut(recess).union(disk(x,y,z-length,1.5,length))
@@ -205,21 +212,22 @@ def harness(add):
     lengths={}
     for i,(x,y) in enumerate(J7):
         sy=-36.033018-2.6*i
-        points=[(0,sy,-.8),(0,sy,-30-i*1.45),(13,sy,-30-i*1.45),
-                (30,-39-i*2,-31-i*1.4),(49+i*1.85,-39-i*2,-31-i*1.4),
-                (53+i*1.75,y,-22.7),(x,y,-22.7),(x,y,EZ+.04)]
+        # The central cutout exposes all three stator terminals. Terminate
+        # directly on the power-side faces of J7 before seating the controller.
+        points=[(0,sy,1.03),(0,sy,4.55),(x,y,4.55),(x,y,EZ-1.64)]
         name='Phase_'+'ABC'[i];part,lengths[name]=lead(points,.56)
         add(name,part,['Orange','Yellow','Blue'][i])
         joint=disk(0,sy,.8,1,.23).edges('>Z').fillet(.16).union(disk(0,sy,-.8,.23,1.6))
         add('TP'+str(i+1),joint,'Solder')
     for i,j in enumerate([1,0,2,3]):
         x,y=J8[j];sy=3.81-i*2.54
-        # Cross GND and 5V on different levels beneath the frame.
-        low=-37.1+[-.7,1.35,0,-1.25][i]
-        detour=[(56,y+1.3,low),(64,y+1.3,low),(76,y,low)] if i==0 else [(56,y,low)]
-        route=[(16,sy,-33.2),(16,sy,low),(28,sy,low),*detour,
-               (106+2*j,y,low),(106+2*j,y,-23),
-               (x,y,-23),(x,y,EZ+.04)]
+        # Fan apart at J1 below the sensor, then rise together through
+        # the dedicated unplated hole outside the frame and across to J8.
+        low=[-38.5,-35.7,-37.4,-36.1][i]
+        u,v=PORT[0]+(1.5-j)*1.1,PORT[1]+(1.5-j)
+        high=EZ+3.25+.55*j
+        route=[(16,sy,-33.2),(16,sy,low),(27-2*j,sy,low),
+               (u,-28,low),(u,v,low),(u,v,high),(x,y,high),(x,y,EZ+.04)]
         name=['J1_5V','J1_GND','J1_SCL','J1_SDA'][i]
         part,lengths[name]=lead(route,.39)
         add(name,part,['Red','Black','Yellow','Lime'][i])

@@ -1,5 +1,5 @@
 """Blender 4.3. Run after mechanics.py, export.py and check_copper.py.
-blender -b -t 8 -noaudio --factory-startup --python-exit-code 1 --python tools/render.py -- Hero Motor Controller Sensor GLB
+blender -b -t 8 -noaudio --factory-startup --python-exit-code 1 --python tools/render.py -- Hero Mount Motor Controller Sensor GLB
 """
 import bpy, bmesh, math, struct, sys, re, json
 from mathutils import Vector, Matrix
@@ -7,13 +7,15 @@ from pathlib import Path
 from math import radians, sin, cos, pi, hypot
 args=sys.argv[sys.argv.index('--')+1:]
 quick='draft' in args
+sys.path.insert(0,str(Path('tools').resolve()))
+from dimensions import EX,EY,EZ
 mesh=Path('build/mesh')
 index=json.loads((mesh/'index.json').read_text())
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
 scene.render.engine='CYCLES'
 scene.cycles.use_denoising=False
-scene.cycles.samples=6 if quick else 40
+scene.cycles.samples=5 if quick else 32
 scene.cycles.max_bounces=4
 scene.cycles.use_adaptive_sampling=False
 scene.cycles.sample_clamp_indirect=4
@@ -128,19 +130,22 @@ def label(txt,x,y,z,size,group='Controller',mat='Mark',back=False):
     if back:o.rotation_euler.x=pi
     o['assembly']=group
     objects[o.name]=o
-label('STM32',81.7,-18.61,-26.09,1.77)
-label('G431CB',81.7,-20.12,-26.09,1.35)
-label('B-G431B-ESC1',68.4,-3.1,-26.98,1.75)
-label('MB1419',68.4,-5.3,-26.98,1.15)
-label('ST-LINK',87.5,-.32,-26.98,1.23)
-label('J8',93.8,-25.32,-26.98,1.25)
+# The purchased module moves with its assembly datum, including markings.
+def esc(txt,x,y,z,size,back=False):
+    label(txt,EX+x,EY+y,EZ+z,size,back=back)
+esc('STM32',1.7,-5.61,.91,1.77)
+esc('G431CB',1.7,-7.12,.91,1.35)
+esc('B-G431B-ESC1',-11.6,9.9,.02,1.75)
+esc('MB1419',-11.6,7.7,.02,1.15)
+esc('ST-LINK',7.5,12.68,.02,1.23)
+esc('J8',13.8,-12.32,.02,1.25)
 for i in range(3):
-    label('R003',69.6,-13.98-5.38*i,-26.34,1.39)
-    label('L6387',84.95,-14.02-5.35*i,-30.36,1.13,back=True)
-    for x in (65.26,72.41):
-        label('180N6F7',x,-14.02-5.35*i,-29.67,1.29,back=True)
-label('STM32',82.7,-4.08,-30.01,1.65,back=True)
-label('F103',82.7,-2.65,-30.01,1.32,back=True)
+    esc('R003',-10.4,-.98-5.38*i,.66,1.39)
+    esc('L6387',4.95,-1.02-5.35*i,-3.36,1.13,True)
+    for x in (-14.74,-7.59):
+        esc('180N6F7',x,-1.02-5.35*i,-2.67,1.29,True)
+esc('STM32',2.7,8.92,-3.01,1.65,True)
+esc('F103',2.7,10.35,-3.01,1.32,True)
 label('AS5600',0,0,-29.84,1.06,'Encoder')
 print('Finished artwork',flush=True)
 def point_camera(obj,direction):
@@ -162,7 +167,7 @@ scene.camera=camera
 bpy.ops.mesh.primitive_plane_add(size=1600)
 floor=bpy.context.object
 floor.data.materials.append(materials['Ground'])
-def shoot(name,direction,ratio,ground=-42.62):
+def shoot(name,direction,ratio,ground=-42.62,crop=None):
     floor.location.z=ground
     point_camera(camera,Vector(direction)*-1)
     bpy.context.view_layer.update()
@@ -174,14 +179,18 @@ def shoot(name,direction,ratio,ground=-42.62):
     camera.location=axes@(centre+Vector((0,0,500)))
     w,h=[hi-lo for lo,hi in box[:2]]
     camera.data.ortho_scale=max(w,h*ratio)*1.095/min(1,ratio)
-    sz=800 if quick else 1640
+    if crop:
+        camera.location=Vector(crop[:3])+axes@Vector((0,0,500))
+        camera.data.ortho_scale=crop[3]
+    sz=800 if quick else 1440
     scene.render.resolution_x=round(sz*min(1,ratio))
     scene.render.resolution_y=round(sz/max(1,ratio))
     scene.render.filepath=str(Path('build' if quick else 'review')/(name+('.png' if quick else '.jpg')))
     bpy.ops.render.render(write_still=True)
 def show(groups):
     for name,o in objects.items():o.hide_render=o['assembly'] not in groups
-if 'Hero' in args:shoot('Hero',(.32,-1,1.1),1.50)
+if 'Hero' in args:shoot('Hero',(.43,-1,1.46),1.05)
+if 'Mount' in args:shoot('Mount',(.44,-1,.70),1.64,crop=(2,-48,8,85))
 if 'Sensor' in args:
     show(['Encoder'])
     shoot('Sensor',(.34,-1,1.9),1.1,-33.21)
@@ -193,19 +202,25 @@ if 'Controller' in args:
         if o.hide_render:continue
         c=o.copy()
         scene.collection.objects.link(c)
-        c.matrix_world=Matrix.Translation((128,-13,-27.8))@Matrix.Rotation(pi,4,'X')@Matrix.Translation((-80,13,27.8))@o.matrix_world
+        c.matrix_world=Matrix.Translation((EX+48,EY,EZ-.8))@Matrix.Rotation(pi,4,'X')@Matrix.Translation((-EX,-EY,.8-EZ))@o.matrix_world
         duplicates.append(c)
-    shoot('Controller',(.052,-1,2.65),2.2,-34.67)
+    shoot('Controller',(.052,-1,2.65),2.2,EZ-7.67)
     for c in duplicates:bpy.data.objects.remove(c,do_unlink=True)
 if 'Motor' in args:
-    show(['Knob','Spindle','Stator','UpperRotor','LowerRotor'])
+    show(['Knob','Spindle','Stator','UpperRotor','LowerRotor','Controller'])
+    for n,o in objects.items():
+        if n.startswith(('Tray','Phase_','TP')):o.hide_render=False
     for n,o in objects.items():
         if n in ['PickupCup','PickupMagnet','ThrustSpacer']:o.hide_render=True
         o.location.z+=dict(UpperRotor=52,LowerRotor=-66,Knob=104).get(o['assembly'],0)
         if n=='UpperLid':o.location.z+=25
         if n.startswith('LowerMagnet'):o.location.z+=21
         if n=='LowerLid':o.location.z-=9
-    shoot('Motor',(.29,-1,.48),.7,-86)
+    edge=bpy.data.lights['Edge']
+    power=edge.energy
+    edge.energy=0
+    shoot('Motor',(.96,-.38,.485),.7,-86)
+    edge.energy=power
     for n,o in objects.items():
         o.location.z-=dict(UpperRotor=52,LowerRotor=-66,Knob=104).get(o['assembly'],0)
         if n=='UpperLid':o.location.z-=25
@@ -235,6 +250,7 @@ if 'GLB' in args:
     bpy.ops.export_scene.gltf(filepath=str(Path('mechanical/HapticDial.glb').resolve()),
         export_format='GLB',use_selection=True,export_apply=True,export_animations=False,
         export_cameras=False,export_lights=False,export_texcoords=False,export_yup=True)
+    for o in objects.values():o.parent=None
 if 'Section' in args:
     show(['Knob','Spindle','Stator','UpperRotor','LowerRotor','Mount','Encoder'])
     for n,o in objects.items():
@@ -242,7 +258,7 @@ if 'Section' in args:
         if o.type=='FONT':
             o.hide_render=True
             continue
-        if n.startswith(('Outer','Inner','Foot','Coils In')):o.hide_render=True;continue
+        if n.startswith(('Outer','Inner','Foot','Tray','Coils In')):o.hide_render=True;continue
         if min(p[1] for p in o.bound_box)>=0:continue
         if max(p[1] for p in o.bound_box)<=0:o.hide_render=True;continue
         o.modifiers.clear()

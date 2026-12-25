@@ -86,7 +86,7 @@ def motor():
     heading(18,93,'02    /    Electrical paths     •     four coils per phase, five turns on each of six layers')
     for i,(ph,coils) in enumerate([('A','01     04     07     10'),('B','02     05     08     11'),('C','03     06     09     12')]):
         note(22,105+i*8,f'J7   {ph}      →      TP{i+1}      →      {coils}      →      internal star',1.8)
-    note(126,105,'Connect the three leads separately to J7 on the ESC.')
+    note(126,105,'Fit the ESC on H5–H8. Wire TP1–3 to J7 separately.')
     note(126,113,'The centre of the star has no external terminal.')
     note(126,121,'Check all three pairs for approximately 32 Ω at 20 °C.')
     note(18,134,'The single KiCad net describes DC connectivity. Use the winding graph check to detect bypassed turns and verify phase order.')
@@ -94,7 +94,7 @@ for project,components in boards.items():
     libs={};ids=count();numbers=count(1);doc=[]
     (sensor if project=='Encoder' else motor)()
     src=f'''(kicad_sch (version 20251024) (generator "eeschema") (uuid "{uid(project)}") (paper "A4")
-    (title_block (title "Haptic Dial  /  {project}") (rev "A") (company "Planar Studio  •  Engineering example"))
+    (title_block (title "Haptic Dial  /  {project}") (rev "{"A2" if project=="Stator" else "A"}") (company "Planar Studio  •  Engineering example"))
     (lib_symbols {' '.join(libs.values())})
     {chr(10).join(doc)}
     (sheet_instances (path "/" (page "1"))))'''

@@ -60,3 +60,31 @@ for(const {image,caption} of example.views){
   assert(caption);
 }
 console.log('Haptic Dial: KiCad links, 3D assembly, six copper layers and preview assets passed.');
+
+// In the GLB, local positions are millimetres with Y up and +Z forward.
+// Test the actual assembly, so an old stand-alone module cannot silently ship.
+function bounds(name) {
+  const node=model.nodes.find(n=>n.name===name);
+  assert(node && !node.translation && !node.rotation && !node.scale,name);
+  const {POSITION}=model.meshes[node.mesh].primitives[0].attributes;
+  return model.accessors[POSITION];
+}
+const stator=bounds('WindingBoard'), esc=bounds('MB1419'), bracket=bounds('InsulatedCradle');
+for (const axis of [0,2]) {
+  assert(esc.min[axis]>stator.min[axis] && esc.max[axis]<stator.max[axis]);
+  assert(bracket.min[axis]>stator.min[axis] && bracket.max[axis]<stator.max[axis]);
+}
+assert(Math.abs(bracket.min[1]-stator.max[1])<.01);
+assert(Math.abs(bracket.max[1]-esc.min[1])<.01);
+assert(esc.min[2]-bounds('Dial').max[2]>=4);
+assert.deepEqual(fit.stator_mm,[96,115]);
+assert.equal(fit.controller_mounts_mm.length,4);
+for(const [i,[x,y]] of fit.controller_mounts_mm.entries()){
+  const screw=bounds('TrayScrew'+i);
+  assert(Math.abs((screw.min[0]+screw.max[0])/2-x)<.01);
+  assert(Math.abs((screw.min[2]+screw.max[2])/2+y)<.01);
+  assert(screw.min[1]<stator.min[1] && screw.max[1]>stator.max[1]);
+}
+assert.equal(load('review/gerbers.json').Stator.unplated,9);
+assert(example.views.some(v=>v.title==='Mount'));
+console.log('Haptic Dial: controller footprint, bracket contacts, fastener positions and grip clearance passed.');

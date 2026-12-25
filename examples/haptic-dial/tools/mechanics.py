@@ -1,9 +1,10 @@
-"""Haptic Dial A, millimetres. Origin at PCB centre, +Z towards the hand."""
+"""Haptic Dial A2, millimetres. Origin at spindle, +Z towards the hand."""
 import math,json
 from pathlib import Path
 import cadquery as cq
 from itertools import combinations
-from models import populate,controller,harness,fasteners,color,colors
+from dimensions import WIDTH,DEPTH,FRONT,BACK,EX,EY,EZ,SUPPORTS,PORT,PORT_D
+from models import box,populate,controller,harness,fasteners,color,colors
 import sys
 modules=Path("mechanical/modules")
 modules.mkdir(parents=True,exist_ok=True)
@@ -43,7 +44,9 @@ def add(name,obj,material,printas=None):
 def move(obj,x,y):return obj.translate((x,y,0))
 def flip(obj):return obj.rotate((0,0,0),(1,0,0),180)
 print('Creating populated assemblies',flush=True)
-stator=drill(block(96,-.8,1.6,5).cut(cylinder(12,-1,2)),four(40),1.6,-1,2)
+stator=box(0,(FRONT+BACK)/2,-.8,WIDTH,DEPTH,1.6,5).cut(cylinder(12,-1,2))
+stator=drill(stator,four(40)+SUPPORTS,1.6,-1,2)
+stator=drill(stator,[PORT],PORT_D/2,-1,2)
 stator=drill(stator,[(0,-36.033018-2.6*i) for i in range(3)],.5,-1,2)
 add('WindingBoard',stator,'PCB')
 group='Encoder'
@@ -132,14 +135,29 @@ for name,part in items.items():
         if near(aa,bb):
             volume=a.intersect(b).Volume()
             if volume>1e-4:hits[name+' internal']=volume
+# Test a straight Micro-B plug with a 13 x 7 mm overmould out to the PCB
+# edge, and the complete swept envelope of the 60 mm grip.
+plug=box(EX+37,EY+8.22,EZ-2.97-3.5,31,13,7).val()
+grip=cylinder(30,6.6,6.2).val()
+peripheral={e['name'] for e in records if e['group'] in ('Harness','Controller')}
+plug_bb,grip_bb=plug.BoundingBox(),grip.BoundingBox()
+for name,part in items.items():
+    if near(plug_bb,boxes[name]):
+        vol=plug.intersect(part).Volume()
+        if vol>1e-4:hits['USB plug / '+name]=vol
+    if name in peripheral and near(grip_bb,boxes[name]):
+        vol=grip.intersect(part).Volume()
+        if vol>1e-4:hits['Grip sweep / '+name]=vol
 assert not hits,hits
 for group,sub in subsets.items():
-    sub.export(str(modules/(group+'.step')))
+    sub.export(str(modules/(group+'.step')),write_pcurves=False)
     assy.add(sub)
 assy.export(str(path/'HapticDial.step'),write_pcurves=False)
 count=sum(len(part.Solids()) for part in items.values())
 print('Checked',len(items),'items with',count,'solids',flush=True)
 Path('review/fit.json').write_text(json.dumps(dict(solids=count,items=len(items),modules=list(subsets),
-    nominal_intersections=hits,lead_lengths_mm=lengths,rotor_to_mask_mm=.8,
+    stator_mm=[WIDTH,DEPTH],controller_top_center_mm=[EX,EY,EZ],controller_mounts_mm=SUPPORTS,
+    encoder_port_mm=[*PORT,PORT_D],controller_pcb_to_grip_mm=abs(EY)-15-30,
+    usb_plug_test_mm=[31,13,7],nominal_intersections=hits,lead_lengths_mm=lengths,rotor_to_mask_mm=.8,
     magnet_to_mask_mm=1.3,pickup_to_package_mm=1.35,axial_float_mm=.2,
     scope='Nominal rigid geometry and illustrative harness. Controller layout and cradle are approximate. No threads, adhesive, cable flex, tolerance stack, external power source or USB cable.'),indent=2)+'\n')

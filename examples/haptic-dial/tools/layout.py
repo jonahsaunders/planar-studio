@@ -3,6 +3,7 @@ import json, math, uuid, re
 from pathlib import Path
 import pcbnew as k
 from parts import *
+from dimensions import WIDTH,FRONT,BACK,EX,EY,SUPPORTS,PORT,PORT_D
 from link_models import link_models
 mm=k.FromMM
 def p(x,y):return k.VECTOR2I(round(1e6*(100+x)),round(1e6*(100+y)))
@@ -48,8 +49,38 @@ def part(ref,x,y,offset=None):
     obj.Value().SetVisible(False);obj.Reference().SetVisible(False)
     if offset:silk(ref,x+offset[0],y+offset[1],.8)
     add(obj)
+def main_outline():
+    # Preserve the spindle at (100,100) in KiCad. Extend only the front edge.
+    x=WIDTH/2;top=-BACK;bottom=-FRONT;r=5.;d=r/math.sqrt(2)
+    for side in [-1,1]:
+        graphic([(side*x,top+r),(side*x,bottom-r)])
+        for y,sign in [(top,-1),(bottom,1)]:
+            cx=side*(x-r);cy=y-sign*r
+            graphic([(cx,y),(cx+side*d,cy+sign*d),(side*x,cy)],k.SHAPE_T_ARC)
+    for y in (top,bottom):graphic([(-x+r,y),(x-r,y)])
+    holes=[(40,-40),(-40,-40),(-40,40),(40,40)]+SUPPORTS+[PORT]
+    for i,(x,y) in enumerate(holes):
+        if (x,y)==PORT:
+            lib,name='Dial','WirePort'
+            hole=k.FootprintLoad('stator/Dial.pretty',name)
+            assert hole.Pads()[0].GetDrillSize().x==mm(PORT_D)
+        else:
+            lib,name='MountingHole','MountingHole_3.2mm_M3'
+            hole=k.FootprintLoad('/usr/share/kicad/footprints/MountingHole.pretty',name)
+        hole.SetFPID(k.LIB_ID(lib,name))
+        hole.SetAttributes(k.FP_BOARD_ONLY|k.FP_EXCLUDE_FROM_BOM|k.FP_EXCLUDE_FROM_POS_FILES)
+        hole.SetPosition(p(x,-y));hole.SetReference(f'H{i+1}')
+        hole.SetValue('Encoder cable' if (x,y)==PORT else 'M3')
+        hole.Value().SetVisible(False);hole.Reference().SetVisible(False);add(hole)
+    corners=[(EX+i*20.5,-EY+j*15.) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+    for a,b in zip(corners,corners[1:]+corners[:1]):graphic([a,b],k.SHAPE_T_SEGMENT,k.F_Fab,.15)
+    silk('B-G431B-ESC1   /   A2',0,65.45,.9)
+    silk('USB',33,43.6,1.05)
+    silk('J8   ENC',35,59.5,.95)
+    silk('J7',-36,51,1.2)
+    silk('A   B   C',-36,54,1.)
 def motor():
-    outline(48,5,40)
+    main_outline()
     graphic([(0,0),(12,0)],k.SHAPE_T_CIRCLE)
     d=json.load(open('build/checked.json'))
     for t in d['tracks']:track('/WINDING',[(x,-y) for x,y in t['pts']],layer=t['layer'])
@@ -92,7 +123,7 @@ def sensor():
     add(zone);board.BuildListOfNets();k.ZONE_FILLER(board).Fill(board.Zones())
 for project,components in boards.items():
     board=k.BOARD();isc=project=='Encoder';board.SetCopperLayerCount(2 if isc else 6)
-    board.GetDesignSettings().SetAuxOrigin(p(-20,20) if isc else p(-48,48))
+    board.GetDesignSettings().SetAuxOrigin(p(-20,20) if isc else p(-WIDTH/2,-FRONT))
     nets={n:add(k.NETINFO_ITEM(board,n)) for n in sorted({n for v in components.values() for n in v[2] if n})}
     (sensor if isc else motor)()
     base=Path(project.lower())/project
