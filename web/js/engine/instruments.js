@@ -112,6 +112,7 @@ function dialPickup(c) {
   const a=artwork({kind:'position',boardLayers:['F.Cu','In1.Cu','In2.Cu','In3.Cu','In4.Cu','B.Cu']});
   const round=v=>Math.round(v*1e6)/1e6;
   // The polar construction uses clockwise board coordinates from the USB edge.
+  /** @returns {[number, number]} */
   const pt=(t,r)=>[round(r*Math.sin(t)),round(r*Math.cos(t))];
   const sample=(s,e,f)=>{
     const n=Math.ceil(Math.abs(e-s)/(tau/432));
