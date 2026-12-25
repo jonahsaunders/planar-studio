@@ -1,0 +1,44 @@
+{
+  "solids": 366,
+  "items": 184,
+  "modules": [
+    "Stator",
+    "Controller",
+    "Mount",
+    "Spindle",
+    "UpperRotor",
+    "LowerRotor",
+    "Knob"
+  ],
+  "stator_mm": [
+    116.0,
+    143.0
+  ],
+  "stm32_center_mm": [
+    -14,
+    -72.5
+  ],
+  "usb_center_mm": [
+    20,
+    -82.0
+  ],
+  "populated_main_parts": 51,
+  "usb_plug_test_mm": [
+    31,
+    13,
+    7
+  ],
+  "nominal_intersections": {},
+  "rotor_to_mask_mm": 0.8,
+  "magnet_to_mask_mm": 1.3,
+  "target_air_gap_mm": 1.05,
+  "balance_gap_mm": 0.9,
+  "target_thickness_mm": 0.15,
+  "target_radii_mm": [
+    44.8,
+    52.3
+  ],
+  "sweep_radius_mm": 54.2,
+  "axial_float_mm": 0.2,
+  "scope": "Nominal rigid geometry. Package leads and connector details are simplified. No threads, adhesive, cable flex, tolerance stack, external power source or USB cable."
+}

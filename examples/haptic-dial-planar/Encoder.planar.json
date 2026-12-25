@@ -1,0 +1,47 @@
+{
+  "kind": "position",
+  "name": "Haptic Dial C encoder",
+  "version": "2.0.2",
+  "schemaVersion": 2,
+  "config": {
+    "tolerance": 0.004,
+    "motion": "annular",
+    "pitch": 18,
+    "loopRadius": 6,
+    "targetRadius": 7,
+    "lift": 2,
+    "position": 0,
+    "angle": 30,
+    "traceW": 0.35,
+    "traceS": 0.35,
+    "boardT": 1.6,
+    "copperOz": 1,
+    "tempC": 25,
+    "_schemaVersion": 2
+  },
+  "summary": "Six-turn exciter and two one-cycle differential pickups.",
+  "results": [
+    {
+      "title": "Position sensing",
+      "rows": [
+        [
+          "RX0",
+          "0.73046 rel."
+        ],
+        [
+          "RX1",
+          "-0.68295 rel."
+        ],
+        [
+          "Exciter turns",
+          "6.00000 "
+        ],
+        [
+          "Target gap",
+          "1.05000 mm"
+        ]
+      ],
+      "note": "Haptic Dial C · ideal signed area"
+    }
+  ]
+}

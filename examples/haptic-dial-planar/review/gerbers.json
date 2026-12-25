@@ -1,0 +1,49 @@
+{
+  "segments": {
+    "F.Cu": {
+      "WINDING": 1210,
+      "EXC": 2599,
+      "RX0": 6,
+      "RX1": 6,
+      "ENC1N": 4,
+      "ENC1P": 4,
+      "ENC0N": 4,
+      "ENC0P": 4
+    },
+    "In1.Cu": {
+      "WINDING": 1176,
+      "RX0": 813
+    },
+    "In2.Cu": {
+      "WINDING": 1176,
+      "RX1": 813
+    },
+    "In3.Cu": {
+      "WINDING": 1176,
+      "RX0": 44,
+      "ENC1N": 5,
+      "ENC1P": 5,
+      "ENC0N": 6,
+      "ENC0P": 7
+    },
+    "In4.Cu": {
+      "WINDING": 1176,
+      "RX1": 44
+    },
+    "B.Cu": {
+      "WINDING": 1897,
+      "EXC": 3
+    }
+  },
+  "outline_mm": [
+    116.0,
+    143.0
+  ],
+  "round_plated": 225,
+  "nonplated": 6,
+  "verified_placements": 51,
+  "pcba": 50,
+  "hand_fit": [
+    "U6"
+  ]
+}

@@ -19,11 +19,11 @@ const families={
     diameter,field('bore','Inner via diameter circle',20,1,180,.1,'mm'),{...turns,value:24},
     field('viaDrill','Via drill',.3,.1,2),field('viaPad','Via diameter',.65,.2,3),
     field('current','Primary RMS',1,.001,1e4,.1,'A')]],
-  position:['Position sensing','PS1',positionPickup,[pick('motion','Encoder geometry',{rotary:'Rotary',linear:'Linear'}),
+  position:['Position sensing','PS1',positionPickup,[pick('motion','Encoder geometry',{rotary:'Rotary',linear:'Linear',annular:'Haptic Dial C ring'}),
     field('pitch','Radius or pitch',18,2,250,.1,'mm'),field('loopRadius','Pickup radius',6,1,80,.1,'mm'),
     field('targetRadius','Target radius',7,.1,100,.1,'mm'),field('lift','Target clearance',2,.01,100,.1,'mm'),
     {...field('position','Offset',0,-375,375,.1,'mm'),when:c=>c.motion==='linear'},
-    {...field('angle','Angle',30,0,360,1,'°'),when:c=>c.motion==='rotary'}]],
+    {...field('angle','Angle',30,0,360,1,'°'),when:c=>c.motion!=='linear'}]],
   transmission:['Transmission lines','TL1',transmission,[pick('line','Construction',{microstrip:'Microstrip',stripline:'Stripline',cpw:'Coplanar waveguide',pair:'Differential microstrip'}),
     length,field('impedance','Target impedance',50,5,500,.5,'Ω')]],
   heater:['PCB heater','HT1',heater,[length,field('rows','Straight runs',30,2,300,1),field('drive','Applied voltage',1,.001,100,.1,'V'),
@@ -51,8 +51,10 @@ for(const [id,[title,prefix,solve,fields]] of Object.entries(families)){
         label:id==='heater'?'Solve run length':'Match impedance',
         onClick:()=>{try{api.setMany(matchDimension(id,api.config(),api.boardContext?.()));}catch(err){api.toast(err.message,'warn');}}
       }]}]:[];
-      panel.group({key:'instrument',title,open:true,fields:[...fields,...actions]});
-      panel.group({key:'construction',title:'Copper and stack',open:true,fields:settings});
+      const visible=list=>id==='position'?list.map(f=>['motion','angle','position'].includes(f.key)?f:
+        {...f,when:c=>c.motion!=='annular'}):list;
+      panel.group({key:'instrument',title,open:true,fields:[...visible(fields),...actions]});
+      panel.group({key:'construction',title:'Copper and stack',open:true,fields:visible(settings)});
     },
     compute(c,env={},opt={}){
       for(const f of specs) {
@@ -66,6 +68,7 @@ for(const [id,[title,prefix,solve,fields]] of Object.entries(families)){
     },
     layerList:(_,r)=>[...new Set([...r.art.tracks,...r.art.pads].map(q=>q.layer))].map(name=>[name,colourFor(name)]),
     handles(c,r,api){
+      if(id==='position' && c.motion==='annular')return [];
       const key=fields.some(f=>f.key==='length')?'length':id==='position'?'loopRadius':'dOuter';
       const v=c[key],base=key==='loopRadius'?(c.motion==='linear'?1.5*c.pitch:c.pitch):0, scale=key==='loopRadius'?1:2;
       const spec=fields.find(f=>f.key===key);

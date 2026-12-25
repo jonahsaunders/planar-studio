@@ -1,0 +1,40 @@
+{
+  "loops": {
+    "EXC": {
+      "pins": [
+        1,
+        2
+      ],
+      "track_mm": 2015.325,
+      "vias": 2,
+      "min_nonlocal_track_via_gap_mm": 0.238
+    },
+    "RX0": {
+      "pins": [
+        4,
+        6
+      ],
+      "track_mm": 627.308,
+      "vias": 6,
+      "min_nonlocal_track_via_gap_mm": 0.4502
+    },
+    "RX1": {
+      "pins": [
+        5,
+        7
+      ],
+      "track_mm": 630.598,
+      "vias": 6,
+      "min_nonlocal_track_via_gap_mm": 0.4501
+    }
+  },
+  "free_space_uH": 10.413,
+  "ideal_MHz": 3.84,
+  "area_sweep": {
+    "samples": 360,
+    "monotone": true,
+    "normalized_min_magnitude": 0.998,
+    "normalized_max_magnitude": 1.0065
+  },
+  "scope": "Copper centre lines and via lands. Ignore pairs within 1.5 mm along a path. The projected signed area ignores fields, eddy currents, layer spacing, gain, noise and motor coupling. Measure L, Rp, resonance and angle error with the actual rotor."
+}

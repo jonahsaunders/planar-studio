@@ -106,7 +106,64 @@ export function currentPickup(c,env={}) {
     'Centered straight primary, air core and high impedance readout below resonance. Two-channel mode splits the annulus. Reverse one channel before differential subtraction. Provide the bore cutout on the destination board.');
 }
 
+// Revision C. Keep the exciter and both receivers in the common artwork
+// format so the instrument preview and the PCB build use the same points.
+function dialPickup(c) {
+  const a=artwork({kind:'position',boardLayers:['F.Cu','In1.Cu','In2.Cu','In3.Cu','In4.Cu','B.Cu']});
+  const round=v=>Math.round(v*1e6)/1e6;
+  // The polar construction uses clockwise board coordinates from the USB edge.
+  const pt=(t,r)=>[round(r*Math.sin(t)),round(r*Math.cos(t))];
+  const sample=(s,e,f)=>{
+    const n=Math.ceil(Math.abs(e-s)/(tau/432));
+    return seq(n+1,j=>f(s+(e-s)*j/n));
+  };
+  function wire(net,pts,layer='F.Cu',width=.2) {
+    a.tracks.push(track(layer,width,pts.map(([x,y])=>[round(x),-round(y)]),{net}));
+  }
+  function hole(net,[x,y]) {
+    a.vias.push(via(x,-y,{net,diameter:.55,drill:.25,from:0,to:5}));
+  }
+  const spiral=sample(0,6*tau,t=>pt(t-.38,51.38+.68*Math.min(1,t/tau)+.488*Math.max(0,t/tau-1)));
+  wire('EXC',spiral,'F.Cu',.25);
+  hole('EXC',spiral[0]);
+  wire('EXC',[spiral[0],[-19.14,49.5],[-21.075,51.435],[-21.075,54.9]],'B.Cu');
+  hole('EXC',[-21.075,54.9]);
+  wire('EXC',[[-21.075,54.9],[-22.4875,54.9],[-22.725,55.1375]]);
+  wire('EXC',[spiral.at(-1),[-21.075,51.972],[-21.075,53.2],[-22.9,53.2],[-23.375,53.675],[-23.375,55.1375]]);
+  const start=.064,end=tau-.041,base=-.49;
+  for(let i=0;i<2;i++){
+    const net='RX'+i, layer='In'+(1+i)+'.Cu', jump='In'+(3+i)+'.Cu';
+    // The difference of squared radii sets the signed area per radian.
+    const phase=(i?-1:1)*Math.PI/4;
+    const branch=(t,sign)=>pt(t+base,Math.sqrt(48**2+sign*96*2.68*Math.sin(t+phase)));
+    const roots=(i?[1,5]:[3,7]).map(k=>k*Math.PI/4);
+    const cuts=[start,...roots.flatMap(t=>[t-.155,t+.155]),end];
+    for(let j=0;j<cuts.length-1;j++){
+      wire(net,sample(cuts[j],cuts[j+1],t=>branch(t,1)),j%2?jump:layer);
+      if(j)hole(net,branch(cuts[j],1));
+    }
+    wire(net,[branch(end,1),...sample(end,start,t=>branch(t,-1))],layer);
+    for(let p=0;p<2;p++){
+      const x=(p?-24:-26)-i,xpin=(p?-24.675:-25.975)-i*.65;
+      const t=Math.asin(x/55.4),b=branch(start,(p?1:-1)*(i?-1:1)),lead=pt(t,55.4);
+      wire(net,[b,pt(t,Math.hypot(...b)),lead],layer);
+      hole(net,lead);
+      wire(net,[lead,[x,51.8],[xpin,51.8+Math.abs(x-xpin)],[xpin,55.1375]]);
+    }
+  }
+  // Ideal half-annulus projection, excluding field strength and lead-out asymmetry.
+  const angles=seq(121,i=>3*i);
+  const series=[0,1].map(i=>{
+    const response=x=>(i?-1:1)*Math.sin(Math.PI/2-x*tau/360-base+(i?-1:1)*Math.PI/4);
+    return {name:'RX'+i,values:angles.map(response),at:response(c.angle)};
+  });
+  return out(a,[['RX0',series[0].at,'rel.'],['RX1',series[1].at,'rel.'],['Exciter turns',6,''],['Target gap',1.05,'mm']],
+    'Haptic Dial C · ideal signed area','Target angle clockwise from +X (°)','Relative overlap',angles,series,
+    'Fixed six-layer artwork for a single mechanical cycle. The target spans radii 44.8–52.3 mm. The ideal curves omit lead-outs, lift, gain and metal coupling. Use the project PCB for fabrication.');
+}
+
 export function positionPickup(c) {
+  if(c.motion==='annular')return dialPickup(c);
   const a=artwork({kind:'position'}), linear=c.motion==='linear', r=c.loopRadius;
   const spacing=linear?c.pitch:Math.SQRT2*c.pitch;
   if(spacing<=2*r+c.traceW+c.traceS) throw new Error('Increase pickup spacing or reduce loop radius.');

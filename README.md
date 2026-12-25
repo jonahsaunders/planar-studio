@@ -114,6 +114,12 @@ Under **Artifacts**, download `planar-studio-demo-<commit SHA>`. Extract it and 
 
 These KiCad 10 projects come with the repository and are separate from the plugin installer.
 
+### [Planar Haptic Dial](examples/haptic-dial-planar/README.md)
+
+[![Six-layer motor, inductive encoder and controller on one PCB](examples/haptic-dial-planar/review/Hero.jpg)](examples/haptic-dial-planar/README.md)
+
+Choose **Projects → Example projects → Planar Haptic Dial** to open the winding or the planar encoder. Revision C uses a conductive rotor target and two differential receive windings. The [project ZIP](examples/Haptic-Dial-Planar-C.zip?raw=true) includes the KiCad project, detailed 3D assembly, cut profiles and prototype order files. Physical validation is pending.
+
 ### [Haptic Dial](examples/haptic-dial/README.md)
 
 [![Haptic Dial with the STM32G431 soldered to the winding PCB](examples/haptic-dial/review/Hero.jpg)](examples/haptic-dial/README.md)

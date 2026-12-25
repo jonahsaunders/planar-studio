@@ -1,0 +1,6 @@
+{
+  "project": "stator/Stator.kicad_pro",
+  "pcb": "stator/Stator.kicad_pcb",
+  "schematic": "stator/Stator.kicad_sch",
+  "mech": "mechanical/HapticDial.step"
+}

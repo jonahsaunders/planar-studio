@@ -896,6 +896,18 @@ function openProjectTemplates(entries, title) {
           target: '_blank', rel: 'noopener noreferrer', text: 'View project and 3D files on GitHub ↗' }),
         el('p', {}, 'Backplane folder ', el('code', { text: starter.folder })),
         row);
+      if(starter.id==='haptic-dial-planar'){
+        const encoder=el('button',{type:'button',class:'export-card'},
+          el('span',{class:'t',text:'Open planar encoder'}),
+          el('span',{class:'d',text:'View the exciter and both receivers in Position sensing.'}));
+        encoder.addEventListener('click',()=>{
+          if(!canReplaceDesign('position'))return;
+          close();
+          activateDesign({kind:'position',name:'Haptic Dial C encoder',
+            config:{...instruments['position'].defaults(),motion:'annular'}},newDesignId(),false);
+        });
+        folder.append(encoder);
+      }
       list.append(folder);
     } else list.append(row);
   }

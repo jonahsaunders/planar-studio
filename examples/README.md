@@ -4,6 +4,13 @@
 
 ## PCB motors
 
+[Planar Haptic Dial](haptic-dial-planar/README.md) · [Project ZIP](Haptic-Dial-Planar-C.zip?raw=true)
+
+[![Projected motor and inductive encoder artwork](haptic-dial-planar/review/Encoder.png)](haptic-dial-planar/README.md)
+
+Revision C integrates the magnetic motor and inductive position sensor on one PCB. Open **Projects → Example projects → Planar Haptic Dial** for both studies. The [order guide](haptic-dial-planar/order/README.md) identifies the separately sourced readout IC.
+
+
 [Haptic Dial](haptic-dial/README.md) · [Project ZIP](Haptic-Dial-B.zip?raw=true)
 
 [![Haptic Dial with the STM32G431 soldered to the winding PCB](haptic-dial/review/Hero.jpg)](haptic-dial/README.md)

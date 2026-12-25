@@ -1,0 +1,5 @@
+(footprint "Phase" (version 20240108) (generator "pcbnew") (layer "F.Cu")
+ (attr through_hole)
+ (fp_circle (center 0 0) (end 1.22 0) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))
+ (fp_circle (center 0 0) (end 1.25 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+ (pad "1" thru_hole circle (at 0 0) (size 2 2) (drill 1) (layers "*.Cu" "*.Mask")))

@@ -1,0 +1,328 @@
+{
+  "kind": "motor",
+  "name": "Planar Haptic Dial",
+  "version": "2.0.2",
+  "schemaVersion": 2,
+  "config": {
+    "obstacleEnabled": false,
+    "areaWidth": 60,
+    "areaHeight": 45,
+    "areaClearance": 0.5,
+    "obstacles": [],
+    "obstacleBoard": null,
+    "obstacleSeedX": 0,
+    "obstacleSeedY": 0,
+    "obstacleSeedAuto": true,
+    "shape": "wedge",
+    "turns": 5,
+    "dOuter": 60,
+    "dInner": 26,
+    "traceW": 0.3,
+    "traceS": 0.3,
+    "layers": 6,
+    "connection": "series",
+    "ppt": 128,
+    "sides": 6,
+    "fillet": 1.2,
+    "aspect": 0.62,
+    "cornerR": 4,
+    "spanDeg": 26,
+    "sfM": 5,
+    "sfN1": 0.6,
+    "sfN2": 1.2,
+    "sfN3": 1.2,
+    "customPoly": null,
+    "boardT": 1.6,
+    "epsR": 4.4,
+    "copperOz": 1,
+    "viaDrill": 0.3,
+    "viaPad": 0.7,
+    "padSize": 2,
+    "padDrill": 1,
+    "freq": 1000,
+    "current": 0.09,
+    "tempC": 25,
+    "cExtra": 0,
+    "arrayEnabled": true,
+    "coilCount": 12,
+    "phases": 3,
+    "polePairs": 8,
+    "bGap": 0.45,
+    "rpm": 30,
+    "vdc": 5,
+    "coilSeries": true,
+    "busEnabled": true,
+    "tolerance": 0.004,
+    "motorFamily": "dual-rotor",
+    "stepperPolePairs": 2,
+    "stepperFill": 0.8,
+    "stepIndex": 0,
+    "microsteps": 1,
+    "cellShape": "circle",
+    "cellDiameter": 12,
+    "linearCoils": 9,
+    "polePitch": 30,
+    "travel": 40,
+    "moverX": 0,
+    "moverY": 0,
+    "driveAngle": 0,
+    "gridCols": 3,
+    "gridRows": 3,
+    "gridPitch": 20,
+    "yPolePitch": 30,
+    "currentY": 0,
+    "topGap": 1.3,
+    "bottomGap": 1.3,
+    "magnetThickness": 3,
+    "magnetDiameter": 8,
+    "magnetBr": 1.42,
+    "rotorOffset": 0,
+    "planarConstruction": "pcb-grid",
+    "wireRows": 2,
+    "wireCols": 2,
+    "wirePitch": 20,
+    "wireWidth": 12,
+    "wireDiameter": 0.5,
+    "wireInsulated": 0.56,
+    "wireTurns": 8,
+    "magnetCols": 3,
+    "magnetRows": 3,
+    "magnetFill": 0.85,
+    "planarMagnetT": 4,
+    "planarGap": 1,
+    "planarFaceHarmonic": 0.45,
+    "planarLowerGap": 1,
+    "planarLowerB": 0.45,
+    "planarOffsetX": 0,
+    "planarOffsetY": 0,
+    "crossedDrive": "linear-pcb",
+    "crossedXCoils": 6,
+    "crossedYCoils": 6,
+    "crossedHeight": 12,
+    "planarForceX": 0,
+    "planarForceY": 0,
+    "planarPhaseR": 0,
+    "flexureX": 0,
+    "flexureY": 0,
+    "toothPitch": 2,
+    "toothFill": 0.5,
+    "toothDepth": 0.6,
+    "sawyerGap": 0.1,
+    "sawyerHead": 24,
+    "sawyerMicrosteps": 4,
+    "motorGeometry": true,
+    "terminalAngle": -90,
+    "terminalBreakout": "phases",
+    "motorTopology": "wye",
+    "rotaryWinding": "spiral",
+    "windingMode": "repeat",
+    "windingSchedule": null,
+    "physicalStack": [
+      {
+        "name": "F.Cu",
+        "thicknessMm": 0.035,
+        "centerHeightMm": 0.0175
+      },
+      {
+        "name": "In1.Cu",
+        "thicknessMm": 0.0152,
+        "centerHeightMm": 0.253
+      },
+      {
+        "name": "In2.Cu",
+        "thicknessMm": 0.0152,
+        "centerHeightMm": 0.3682
+      },
+      {
+        "name": "In3.Cu",
+        "thicknessMm": 0.0152,
+        "centerHeightMm": 1.1662
+      },
+      {
+        "name": "In4.Cu",
+        "thicknessMm": 0.0152,
+        "centerHeightMm": 1.2814
+      },
+      {
+        "name": "B.Cu",
+        "thicknessMm": 0.035,
+        "centerHeightMm": 1.5169
+      }
+    ],
+    "starterProject": "haptic-dial-planar",
+    "_schemaVersion": 2
+  },
+  "summary": "12 coils, eight pole pairs, two rotors. Estimates only.",
+  "results": [
+    {
+      "title": "Dual-rotor winding",
+      "rows": [
+        [
+          "Upper / lower field estimate",
+          "0.229 / 0.229 T"
+        ],
+        [
+          "Combined field at copper midplane",
+          "0.457 T"
+        ],
+        [
+          "Rotor face spacing",
+          "4.20 mm"
+        ],
+        [
+          "Total stack (excluding rotor back plates)",
+          "10.20 mm"
+        ],
+        [
+          "Coil shape",
+          "wedge"
+        ],
+        [
+          "Terminals",
+          "3 grouped terminals; star (wye), -90°"
+        ],
+        [
+          "Coils / phases / pole pairs",
+          "12 / 3 / 8"
+        ],
+        [
+          "Coils per phase (mean)",
+          "4.00; series"
+        ],
+        [
+          "Turns per coil",
+          "5.00 × 6 layers"
+        ],
+        [
+          "Series turns per phase",
+          "120.0"
+        ],
+        [
+          "Winding factor kw",
+          "0.9703"
+        ],
+        [
+          "Distribution / pitch factors",
+          "1.0000 / 0.9703"
+        ],
+        [
+          "Phase A branches",
+          "C1+ → C4+ → C7+ → C10+"
+        ],
+        [
+          "Phase B branches",
+          "C2+ → C5+ → C8+ → C11+"
+        ],
+        [
+          "Phase C branches",
+          "C3+ → C6+ → C9+ → C12+"
+        ],
+        [
+          "Coil span",
+          "26.00°"
+        ],
+        [
+          "Conductor length per coil",
+          "1278 mm"
+        ],
+        [
+          "Copper mass, whole stator",
+          "0.9 g"
+        ]
+      ]
+    },
+    {
+      "title": "Magnetics",
+      "note": "Sinusoidal model: Kt = (phases/2)·p·λ with λ = N·kw·Φ. kw includes signed phase distribution; scalar results describe balanced imposed currents and omit torque ripple.",
+      "rows": [
+        [
+          "Airgap flux density (peak)",
+          "0.457 T"
+        ],
+        [
+          "Pole area",
+          "143.5 mm²"
+        ],
+        [
+          "Flux per pole",
+          "41.8 µWb"
+        ],
+        [
+          "Flux linkage per phase",
+          "4.87 mWb·t"
+        ],
+        [
+          "Kt (per peak amp)",
+          "0.05838 N·m/A"
+        ],
+        [
+          "Ke (mechanical)",
+          "0.03892 V·s/rad"
+        ],
+        [
+          "Kv",
+          "245.36 rpm/V"
+        ]
+      ]
+    },
+    {
+      "title": "Operating point",
+      "rows": [
+        [
+          "Speed",
+          "30 rpm"
+        ],
+        [
+          "Electrical frequency",
+          "4.0 Hz"
+        ],
+        [
+          "Back-EMF (peak, per winding)",
+          "0.12 V"
+        ],
+        [
+          "Shaft power",
+          "16.5 mW"
+        ],
+        [
+          "Copper loss",
+          "203 mW"
+        ],
+        [
+          "Of which from phase routing",
+          "8.87 mW"
+        ],
+        [
+          "Efficiency (copper only)",
+          "7.52 %"
+        ],
+        [
+          "Electrical time constant",
+          "2.62 µs"
+        ],
+        [
+          "SRF margin over f_elec",
+          "9479938×"
+        ]
+      ]
+    },
+    {
+      "title": "Torque–speed at 5 V",
+      "note": "Ideal voltage-only line with space-vector PWM. Driver current, winding temperature and reactance can limit actual torque.",
+      "rows": [
+        [
+          "No-load speed",
+          "708 rpm"
+        ],
+        [
+          "Stall torque",
+          "10.1 mN·m"
+        ],
+        [
+          "Peak mechanical power",
+          "187 mW"
+        ]
+      ]
+    }
+  ]
+}

@@ -39,7 +39,7 @@ export const starterProjects = [
   },
 ];
 
-// The project also has a mechanical assembly and two KiCad boards under examples/.
+// Hardware examples have mechanical assemblies and KiCad projects under examples/.
 // Keep its identity separate from the generic three-phase starter.
 export const hardwareExamples = [{
   id: 'haptic-dial', kind: 'motor', name: 'Haptic Dial', folder: 'examples/haptic-dial',
@@ -67,3 +67,17 @@ export const hardwareExamples = [{
     })),
   }),
 }];
+
+hardwareExamples.unshift({
+  ...hardwareExamples[0],
+  id: 'haptic-dial-planar', name: 'Planar Haptic Dial', folder: 'examples/haptic-dial-planar',
+  target: 'Inspect the motor winding of the single-board dial with inductive position feedback.',
+  views: [
+    { title: 'Assembly', image: 'images/dial-c-hero.jpg', caption: 'One six-layer PCB carries the motor, STM32, driver and inductive angle sensor.' },
+    { title: 'Encoder', image: 'images/dial-c-encoder.jpg', caption: 'A six-turn exciter surrounds two receive windings. The curves show ideal projected area.' },
+    { title: 'Target', image: 'images/dial-c-target.jpg', caption: 'The silver aluminium half-ring faces the stator. Blue marks the insulating PET counterweight.' },
+    { title: 'Electronics', image: 'images/dial-c-mount.jpg', caption: 'The LDC5072 at the upper left sends four analog signals to the STM32 below it.' },
+    { title: 'Motor', image: 'images/dial-c-motor.jpg', caption: 'Exploded view of the two magnet carriers and the fixed stator. Only the upper carrier holds the encoder target.' },
+  ],
+  expected: 'Motor estimates exclude the sensor and new rotor inertia. See the example project for KiCad, mechanical files and calibration.',
+});

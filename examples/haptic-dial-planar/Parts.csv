@@ -1,0 +1,44 @@
+Group,Reference,Quantity,Part or specification,Sourcing reference,Assembly note
+PCB,Stator,1,116 x 143 x 1.6 mm 6-layer FR4,https://jlcpcb.com/,Order one PCB design with plated-over filled vias
+Stator SMT,C1 C2 C3 C4 C7 C11 C12 C18 C21,9,100nF C_0603_1608Metric C14663,https://jlcpcb.com/partdetail/C14663,Top side. Check inventory and library rotation.
+Stator SMT,C5 C13 C15 C16 C17 C22,6,1uF C_0603_1608Metric C15849,https://jlcpcb.com/partdetail/C15849,Top side. Check inventory and library rotation.
+Stator SMT,C6 C9,2,4.7uF C_0603_1608Metric C19666,https://jlcpcb.com/partdetail/C19666,Top side. Check inventory and library rotation.
+Stator SMT,C8 C23 C24 C25 C26,5,10nF C_0603_1608Metric C57112,https://jlcpcb.com/partdetail/C57112,Top side. Check inventory and library rotation.
+Stator SMT,C10,1,22uF C_0805_2012Metric C45783,https://jlcpcb.com/partdetail/C45783,Top side. Check inventory and library rotation.
+Stator SMT,C14,1,1nF C_0603_1608Metric C1588,https://jlcpcb.com/partdetail/C1588,Top side. Check inventory and library rotation.
+Stator SMT,C19 C20,2,330pF C_0603_1608Metric C605209,https://jlcpcb.com/partdetail/C605209,Top side. Check inventory and library rotation.
+Stator SMT,D1,1,USBLC6-2SC6 SOT-23-6 C7519,https://jlcpcb.com/partdetail/C7519,Top side. Check inventory and library rotation.
+Stator SMT,F1,1,ASMD1206-050 Fuse_1206_3216Metric C135338,https://jlcpcb.com/partdetail/C135338,Top side. Check inventory and library rotation.
+Stator SMT,J1,1,TYPE-C-31-M-12 USB_C_Receptacle_HRO_TYPE-C-31-M-12 C165948,https://jlcpcb.com/partdetail/C165948,Top side. Check inventory and library rotation.
+Stator SMT,R1 R2 R3,3,0 R_0603_1608Metric C21189,https://jlcpcb.com/partdetail/C21189,Top side. Check inventory and library rotation.
+Stator SMT,R4 R5,2,5k1 R_0603_1608Metric C23186,https://jlcpcb.com/partdetail/C23186,Top side. Check inventory and library rotation.
+Stator SMT,R6 R7 R8 R9 R11 R12 R13 R14 R15 R16,10,10k R_0603_1608Metric C25804,https://jlcpcb.com/partdetail/C25804,Top side. Check inventory and library rotation.
+Stator SMT,R10,1,18k R_0603_1608Metric C25810,https://jlcpcb.com/partdetail/C25810,Top side. Check inventory and library rotation.
+Stator SMT,U1,1,STM32G431CBT6 LQFP-48_7x7mm_P0.5mm C529355,https://jlcpcb.com/partdetail/C529355,Top side. Check inventory and library rotation.
+Stator SMT,U2,1,STSPIN233 QFN-16-1EP_3x3mm_P0.5mm_EP1.75x1.75mm C2653468,https://jlcpcb.com/partdetail/C2653468,Top side. Check inventory and library rotation.
+Stator SMT,U3,1,CH340N SOIC-8_3.9x4.9mm_P1.27mm C2977777,https://jlcpcb.com/partdetail/C2977777,Top side. Check inventory and library rotation.
+Stator SMT,U4,1,TPS22918DBVR SOT-23-6 C131941,https://jlcpcb.com/partdetail/C131941,Top side. Check inventory and library rotation.
+Stator SMT,U5,1,AP2112K-3.3TRG1 SOT-23-5 C51118,https://jlcpcb.com/partdetail/C51118,Top side. Check inventory and library rotation.
+Hand fit,U6,1,Texas Instruments LDC5072EPWRQ1 TSSOP-16 PW,https://www.digikey.com/en/products/detail/texas-instruments/LDC5072EPWRQ1/18181251,Excluded from JLC-BOM and JLC-CPL. Fit separately.
+Power,USB-C,1,5 V powered USB data connection rated at least 500 mA,USB host or powered hub,Use a data cable and accessible disconnect
+Programming,J3,1,ST-LINK SWD probe and 5-wire 2.54 mm pogo adapter,https://www.st.com/en/development-tools/stlink-v3minie.html,Use target voltage sense. Match signals before connecting
+Bring-up,USB tester,1,Current-limited 5 V source and USB-C breakout,Lab equipment,Check rails before connecting a host
+Magnets,Rotor,32,8 x 3 mm axial N52 neodymium discs,https://www.jc-magnetics.com/8x3mm-Epoxy-Coated-Neodymium-Magnets,Buy spares and measure fit in 8.28 mm pockets
+Mechanics,Bearings,2,626ZZ shielded 6 x 19 x 6 mm,https://vxb.com/products/626zz-bearing-6x19x6-shielded-miniature,Select low-friction bearings
+Mechanics,Shaft,1,6 mm brass rod cut to 35 mm RS PRO 682630,https://us.rs-online.com/product/rs-pro/682630/74989937/,Cut to 35 mm and check bearing fit
+Mechanics,Index pins,2,2 mm nylon rod cut to 10 mm,Model or plastics supplier,Nonmagnetic
+Fasteners,Outer,4,M3 x 30 mm stainless socket screw with nut and washer,Standard metric hardware,Stator corners through frame
+Fasteners,Feet,4,10 mm high x 10 mm diameter adhesive feet,Standard hardware,Fit to frame
+Printing,Lids,2,retainer.stl,mechanical/,Bond over pockets
+Printing,Grip,1,knob.stl,mechanical/,Knurled edge and index dot
+Printing,Frame,1,frame.stl,mechanical/,Measure bearing seats
+Printing,Thrust,1,thrust-spacer.stl,mechanical/,Fit over shaft against inner race
+Printing,Outer spacers,4,stator-spacer.stl,mechanical/,7.8 mm
+Consumables,Adhesive,1,Two-part structural epoxy compatible with print material and coated magnets,Hardware supplier,Keep adhesive off bearing races
+Consumables,Bench,1,Solder and flux plus insulating tape and temporary nonmagnetic shims,Electronics distributor,Use calipers and a DMM for acceptance
+Printing,Top,1,upper-rotor.stl,mechanical/,Nonconductive PA12 or tough resin. Large flange faces upward.
+Printing,Bottom,1,lower-rotor.stl,mechanical/,Same material as upper carrier
+Printing,Collar,1,shaft-collar.stl,mechanical/,Stop below bearing with 0.2 mm end play
+Encoder,Target,1,0.15 mm bare aluminium shim stock,Sheet metal or shim stock supplier,Cut mechanical/aluminium.svg. No steel or magnetic alloy.
+Encoder,Balance,1,0.30 mm nonmetallized PET sheet,Plastic sheet supplier,Cut mechanical/pet.svg. Match first moments by trimming or adding nonmetallic tape.
+Encoder,Bond,2,0.05 mm nonconductive transfer adhesive,Adhesive film supplier,Full surface under both halves. Verify bond and clearances.

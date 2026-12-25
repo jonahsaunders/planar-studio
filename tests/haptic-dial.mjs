@@ -135,3 +135,69 @@ assert(pickup.standard.clearance_to_bore_mm<0);
 assert.equal(pickup.rotated.loops_touching_motor,0);
 assert(pickup.rotated.target_outer_radius_mm>pickup.rotor_radius_mm);
 console.log('Haptic Dial: signal layers, segment geometry, via counts and pickup study passed.');
+
+// Revision C. Reconstruct both designs, then compare every inductive trace
+// and every layer transition against the portable KiCad PCB.
+const {instruments}=await import('../web/js/ws/instruments.js');
+const planar=hardwareExamples.find(p=>p.id==='haptic-dial-planar');
+assert(planar);
+const rootC=new URL('../'+planar.folder+'/',import.meta.url);
+const fileC=path=>readFileSync(new URL(path,rootC));
+const jsonC=path=>JSON.parse(fileC(path));
+const windingC=readDesign(jsonC('Dial.planar.json'),'motor',{motor},{});
+assert.deepEqual(windingC.config,{...planar.setup(motor.defaults()),starterProject:planar.id});
+assert.deepEqual(interconnectGroups(motor.compute(windingC.config,{}).art),jsonC('review/winding.json').connections);
+const position=readDesign(jsonC('Encoder.planar.json'),'position',instruments,{});
+const ring=instruments.position.compute(position.config,{});
+assert.equal(position.config.motion,'annular');
+assert.equal(ring.art.vias.length,14);
+assert.equal(ring.chart.series.length,2);
+for(let i=0;i<ring.chart.series[0].values.length;i++){
+  assert(Math.abs(Math.hypot(...ring.chart.series.map(s=>s.values[i]))-1)<1e-6);
+}
+const pcbC=fileC('stator/Stator.kicad_pcb').toString();
+const expectedSegments=[],actualSegments=[];
+const um=v=>Math.round(v*1e6);
+const segmentKey=(net,layer,w,a,b)=>[net,layer,um(w),...[a,b].map(p=>p.map(um).join(',')).sort()].join('/');
+for(const {net,layer,width,pts} of ring.art.tracks){
+  for(let i=1;i<pts.length;i++){
+    const xy=([x,y])=>[100+x,100-y];
+    expectedSegments.push(segmentKey(net,layer,width,xy(pts[i-1]),xy(pts[i])));
+  }
+}
+for(const [,x,y,u,v,w,l,n] of pcbC.matchAll(/\(segment\s+\(start (\S+) (\S+)\)\s+\(end (\S+) (\S+)\)\s+\(width (\S+)\)\s+\(layer "(.*)"\)\s+\(net "\/(EXC|RX0|RX1)"\)/g)){
+  actualSegments.push(segmentKey(n,l,w,[x,y],[u,v]));
+}
+assert.deepEqual(actualSegments.sort(),expectedSegments.sort());
+const actualVias=[...pcbC.matchAll(/\(via\s+\(at (\S+) (\S+)\)\s+\(size (\S+)\)\s+\(drill (\S+)\)\s+\(layers "F.Cu" "B.Cu"\)\s+\(net "\/(EXC|RX0|RX1)"\)/g)]
+  .map(([,x,y,d,h,n])=>[n,um(x),um(y),um(d),um(h)].join('/'));
+assert.deepEqual(actualVias.sort(),ring.art.vias.map(v=>[v.net,um(100+v.x),um(100-v.y),um(v.diameter),um(v.drill)].join('/')).sort());
+for(const v of planar.views)assert.equal(readFileSync(new URL('../web/'+v.image,import.meta.url)).readUInt16BE(0),0xffd8);
+for(const path of Object.values(jsonC('.backplane.json')))assert(fileC(path).length>0);
+const modelsC=[...pcbC.matchAll(/\(model\s+"\$\{KIPRJMOD\}\/([^"]+)"/g)];
+assert.equal(modelsC.length,56);
+for(const [,path] of modelsC)assert(fileC('stator/'+path).toString('ascii',0,13).startsWith('ISO-10303-21'));
+const glbC=fileC('mechanical/HapticDial.glb');
+const modelC=JSON.parse(glbC.toString('utf8',20,20+glbC.readUInt32LE(12)));
+const namesC=modelC.nodes.map(n=>n.name);
+for(const part of ['WindingBoard','Main_U6_LDC5072_Body','Main_U1_STM32G431_Body','AluminiumTarget','PETBalance','RX0 In1.Cu','RX1 In2.Cu'])assert(namesC.includes(part),part);
+assert(!namesC.some(n=>/AS5600|SensorBoard|PickupMagnet|Harness/.test(n)));
+const fitC=jsonC('review/fit.json');
+assert.deepEqual(fitC.nominal_intersections,{});
+assert.equal(fileC('mechanical/HapticDial.step').toString().match(/MANIFOLD_SOLID_BREP\(/g).length,fitC.solids);
+const refs=(label,kind)=>fileC('order/'+label+'-'+kind+'.csv').toString().trim().split(/\r?\n/).slice(1).map(s=>s.split(',')[kind==='BOM'?1:0]).sort();
+for(const label of ['Stator','JLC']){
+  const rows=refs(label,'BOM');
+  assert.deepEqual(rows,refs(label,'CPL'));
+  assert.equal(new Set(rows).size,label==='Stator'?51:50);
+  assert.equal(rows.includes('U6'),label==='Stator');
+}
+for(const line of fileC('order/Stator-CPL.csv').toString().trim().split(/\r?\n/).slice(1)){
+  const [ref,x,y]=line.split(',');
+  const node=modelC.nodes.find(n=>n.name.startsWith('Main_'+ref+'_')&&/_(Body|Shell|Centre|Ceramic)$/.test(n.name));
+  const b=modelC.accessors[modelC.meshes[node.mesh].primitives[0].attributes.POSITION];
+  assert(Math.abs((b.min[0]+b.max[0])/2-(x-58))<.01,ref);
+  assert(Math.abs((b.min[2]+b.max[2])/2-(85-y))<.01,ref);
+}
+assert(jsonC('review/encoder.json').area_sweep.monotone);
+console.log('Planar Haptic Dial: PCB matches '+expectedSegments.length+' encoder segments, 14 vias, 51 placements and one rotor target.');
